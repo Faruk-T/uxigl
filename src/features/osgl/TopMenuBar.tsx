@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { LayoutGrid, Moon, Palette, Search, Sun } from 'lucide-react';
+import { LayoutGrid, LayoutPanelLeft, Moon, Palette, Search, Sun } from 'lucide-react';
 import {
   TopAppsDropdown, TopViewDropdown, TopWidgetsDropdown, TopWindowDropdown, type TopMenuKey,
 } from './TopMenuDropdowns';
@@ -47,10 +47,10 @@ export function TopMenuBar({
 }: TopMenuBarProps) {
   const labels =
     locale === 'en'
-      ? { modules: 'Modules', window: 'Window', view: 'View' }
+      ? { modules: 'Modules', window: 'Window', view: 'View', classic: 'Classic', switchToClassic: 'Switch to Classic Web View' }
       : locale === 'ru'
-        ? { modules: 'Модули', window: 'Окно', view: 'Вид' }
-        : { modules: 'Modüller', window: 'Pencere', view: 'Görünüm' };
+        ? { modules: 'Модули', window: 'Окно', view: 'Вид', classic: 'Классик', switchToClassic: 'Переключиться на классический вид' }
+        : { modules: 'Modüller', window: 'Pencere', view: 'Görünüm', classic: 'Klasik', switchToClassic: 'Klasik Web Görünümüne Geç' };
   const [openMenu, setOpenMenu] = useState<TopMenuKey>(null);
   const activeMenu: TopMenuKey = arrangeMenuOpen ? 'window' : openMenu;
   const topTextColor = effectiveIsLightBg ? '#0f172a' : '#f8fafc';
@@ -245,6 +245,35 @@ export function TopMenuBar({
           <button type="button" onClick={onOpenSpotlight} title="Modül & Pencere Ara (Ctrl+K)" aria-label="Modül Ara" style={trayIconBtnStyle()}>
             <Search size={15.5} />
           </button>
+
+          {onSwitchToClassic && (
+            <button
+              type="button"
+              data-testid="osgl-switch-classic-btn"
+              onClick={onSwitchToClassic}
+              title={labels.switchToClassic}
+              aria-label={labels.switchToClassic}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                height: 26,
+                padding: showMobileLayout ? '0 7px' : '0 10px',
+                borderRadius: 999,
+                border: `1px solid ${topPillBorder}`,
+                backgroundColor: topPillBg,
+                color: topTextColor,
+                textShadow: topTextShadow,
+                fontSize: 11.5,
+                fontWeight: 700,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <LayoutPanelLeft size={13.5} />
+              {!showMobileLayout && <span>{labels.classic}</span>}
+            </button>
+          )}
 
           <button
             type="button" onClick={onToggleMode}
