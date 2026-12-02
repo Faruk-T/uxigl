@@ -22,6 +22,16 @@ export const OSGL_SHELL_CSS = `
   }
   .macosgl-win-anim-open { animation: macosglWinOpen 0.14s ease-out; }
   .macosgl-win-anim-close { opacity: 0 !important; transition: opacity 0.14s ease-out !important; }
+  @keyframes macosglWinMinimize {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(0, 56px, 0) scale(0.86); }
+  }
+  .macosgl-win-anim-minimize {
+    animation: macosglWinMinimize 0.16s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+    transform-origin: center bottom;
+    pointer-events: none !important;
+    will-change: transform, opacity;
+  }
   @keyframes osglWinPulse {
     0%, 100% { opacity: 1; }
     40% { opacity: 0.92; }

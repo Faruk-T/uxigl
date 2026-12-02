@@ -81,6 +81,7 @@ export function useWindowManager({
   const [topZ, setTopZ] = useState(initialTopZ);
   const topZRef = useRef(initialTopZ);
   const [closingWindowIds, setClosingWindowIds] = useState<string[]>([]);
+  const [minimizingWindowIds, setMinimizingWindowIds] = useState<string[]>([]);
   const [highlightedWindowId, setHighlightedWindowId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
 
@@ -212,10 +213,23 @@ export function useWindowManager({
     }
   };
 
-  const toggleMinimize = (winId: string) =>
-    setWindows((prev) =>
-      prev.map((w) => (w.id === winId ? { ...w, minimized: !w.minimized, fullscreen: false } : w))
-    );
+  const toggleMinimize = (winId: string) => {
+    const target = windows.find((w) => w.id === winId);
+    if (!target) return;
+    if (!target.minimized && windowAnimation && qualityMode === 'quality') {
+      setMinimizingWindowIds((prev) => (prev.includes(winId) ? prev : [...prev, winId]));
+      window.setTimeout(() => {
+        setWindows((prev) =>
+          prev.map((w) => (w.id === winId ? { ...w, minimized: true, fullscreen: false } : w))
+        );
+        setMinimizingWindowIds((prev) => prev.filter((id) => id !== winId));
+      }, 160);
+    } else {
+      setWindows((prev) =>
+        prev.map((w) => (w.id === winId ? { ...w, minimized: !w.minimized, fullscreen: false } : w))
+      );
+    }
+  };
 
   const toggleMaximize = (winId: string) => {
     const nextZ = allocateZ(1);
@@ -237,28 +251,28 @@ export function useWindowManager({
     notifyWindowReflow();
   };
 
-  const latestRef = useRef({ windows, closingWindowIds, closeWindow, toggleFullscreen });
-  latestRef.current = { windows, closingWindowIds, closeWindow, toggleFullscreen };
+  const latestRef = useRef({ windows, closingWindowIds, minimizingWindowIds, toggleMinimize, toggleFullscreen });
+  latestRef.current = { windows, closingWindowIds, minimizingWindowIds, toggleMinimize, toggleFullscreen };
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
       if (
         document.querySelector(
-          '[role="dialog"][aria-modal="true"], [role="alertdialog"], .sheetgl-container--fullscreen'
+          '[role="dialog"][aria-modal="true"], [role="alertdialog"], .sheetgl-container--fullscreen, [data-osgl-modal="true"]'
         )
       ) {
         return;
       }
-      const { windows: wins, closingWindowIds: closing, closeWindow: closeFn, toggleFullscreen: exitFullFn } =
+      const { windows: wins, closingWindowIds: closing, minimizingWindowIds: minimizing, toggleMinimize: minimizeFn, toggleFullscreen: exitFullFn } =
         latestRef.current;
       const activeTop = wins
-        .filter((w) => !w.minimized && !closing.includes(w.id))
+        .filter((w) => !w.minimized && !closing.includes(w.id) && !minimizing.includes(w.id))
         .sort((a, b) => b.zIndex - a.zIndex)[0];
       if (!activeTop) return;
       e.preventDefault();
       if (activeTop.fullscreen) exitFullFn(activeTop.id);
-      else closeFn(activeTop.id);
+      else minimizeFn(activeTop.id);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -285,7 +299,7 @@ export function useWindowManager({
   };
 
   return {
-    windows, setWindows, windowBoundsByApp, topZ, closingWindowIds, highlightedWindowId,
+    windows, setWindows, windowBoundsByApp, topZ, closingWindowIds, minimizingWindowIds, highlightedWindowId,
     openApp, openSideBySidePair, focusWindow, closeWindow,
     toggleMinimize, toggleMaximize, toggleFullscreen, snapWindow, arrangeWindows,
   };

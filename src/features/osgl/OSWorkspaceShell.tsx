@@ -333,7 +333,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
 
           <FloatingWindows
             apps={os.allApps} windows={os.windows} setWindows={os.setWindows}
-            closingWindowIds={os.closingWindowIds} highlightedWindowId={os.highlightedWindowId}
+            closingWindowIds={os.closingWindowIds} minimizingWindowIds={os.minimizingWindowIds} highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation} windowControlsSide={os.windowControlsSide}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}

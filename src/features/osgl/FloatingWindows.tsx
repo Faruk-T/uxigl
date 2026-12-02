@@ -13,7 +13,7 @@ import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
 export function FloatingWindows({
-  apps, windows, setWindows, closingWindowIds, highlightedWindowId,
+  apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
   windowAnimation, windowControlsSide = 'right', qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
@@ -21,7 +21,7 @@ export function FloatingWindows({
 }: {
   apps: OSWorkspaceApp[]; windows: FloatingWindowState[];
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
-  closingWindowIds: string[]; highlightedWindowId: string | null;
+  closingWindowIds: string[]; minimizingWindowIds?: string[]; highlightedWindowId: string | null;
   windowAnimation: boolean; windowControlsSide?: WindowControlsSide; qualityMode: QualityMode;
   glassOpacity: number; glassBlur: number; customRadiusPx?: number;
   paletteTokens: {
@@ -125,6 +125,7 @@ export function FloatingWindows({
         const isMaximized = Boolean(win.maximized) && !isFullscreen;
         const isTallOrExpanded = isFullscreen || isMaximized || win.height >= 680;
         const isClosing = closingWindowIds.includes(win.id);
+        const isMinimizing = minimizingWindowIds.includes(win.id);
         const isHighlighted = highlightedWindowId === win.id;
         const radius = isFullscreen ? 0 : customRadiusPx ? customRadiusPx + 6 : isMaximized ? 18 : 16;
         const maxBottomReserve = dockVisible ? 102 : 20;
@@ -134,7 +135,9 @@ export function FloatingWindows({
           windowAnimation && qualityMode === 'quality'
             ? isClosing
               ? 'macosgl-win-anim-close'
-              : 'macosgl-win-anim-open'
+              : isMinimizing
+                ? 'macosgl-win-anim-minimize'
+                : 'macosgl-win-anim-open'
             : '',
           isHighlighted ? 'osgl-win-highlight' : '',
         ]
