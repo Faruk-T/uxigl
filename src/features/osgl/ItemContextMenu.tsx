@@ -1,18 +1,23 @@
 import {
+  AppWindow,
+  Check,
   ExternalLink,
   FolderInput,
   FolderOpen,
   FolderPlus,
+  History,
+  Maximize2,
   Minus,
   Pencil,
   Pin,
   PinOff,
+  RotateCcw,
   SlidersHorizontal,
   Trash2,
   XCircle,
 } from 'lucide-react';
 import { ContextMenuItem, ContextSubMenu } from './WindowChrome';
-import type { DesktopFolder, FloatingWindowState, OSWorkspaceApp } from './types';
+import type { AppWindowOpenMode, DesktopFolder, FloatingWindowState, OSWorkspaceApp } from './types';
 import type { ItemContextMenuState } from './useFoldersAndDockState';
 
 export function ItemContextMenu({
@@ -33,6 +38,8 @@ export function ItemContextMenu({
   onOpenDockCustomizer,
   onMoveAppsToFolder,
   onCreateFolderWithApps,
+  windowOpenModeByApp,
+  onSetAppWindowOpenMode,
   onCloseMenu,
 }: {
   menu: ItemContextMenuState;
@@ -52,6 +59,8 @@ export function ItemContextMenu({
   onOpenDockCustomizer: () => void;
   onMoveAppsToFolder: (folderId: string, appIds: string[]) => void;
   onCreateFolderWithApps: (appIds: string[]) => void;
+  windowOpenModeByApp?: Record<string, AppWindowOpenMode>;
+  onSetAppWindowOpenMode?: (appId: string, mode: AppWindowOpenMode | undefined) => void;
   onCloseMenu: () => void;
 }) {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
@@ -181,6 +190,51 @@ export function ItemContextMenu({
               )}
             </>
           )}
+        </>
+      )}
+
+      {onSetAppWindowOpenMode && (
+        <>
+          <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
+          <ContextSubMenu
+            icon={<AppWindow size={14} />}
+            label="Pencere Açılış Modu"
+            isDark={isDark}
+          >
+            {(
+              [
+                { id: 'maximized', label: 'Daima Tam Ekran', icon: <Maximize2 size={14} /> },
+                { id: 'optimum', label: 'Optimum Ortalı', icon: <AppWindow size={14} /> },
+                { id: 'remember', label: 'Son Konum ve Boyutu Hatırla', icon: <History size={14} /> },
+              ] as const
+            ).map((opt) => {
+              const active = windowOpenModeByApp?.[menu.targetId] === opt.id;
+              return (
+                <ContextMenuItem
+                  key={opt.id}
+                  icon={active ? <Check size={14} /> : opt.icon}
+                  label={opt.label}
+                  onClick={() => {
+                    onSetAppWindowOpenMode(menu.targetId, opt.id);
+                    onCloseMenu();
+                  }}
+                />
+              );
+            })}
+            {windowOpenModeByApp?.[menu.targetId] && (
+              <>
+                <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
+                <ContextMenuItem
+                  icon={<RotateCcw size={14} />}
+                  label="Genel Ayarı Kullan"
+                  onClick={() => {
+                    onSetAppWindowOpenMode(menu.targetId, undefined);
+                    onCloseMenu();
+                  }}
+                />
+              </>
+            )}
+          </ContextSubMenu>
         </>
       )}
 

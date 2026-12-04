@@ -1,7 +1,7 @@
-﻿import { Button, Slider } from '../../../components/primitives';
+import { Button, Slider } from '../../../components/primitives';
 import { Switch } from '../../../components/primitives';
 import type { GoogleIconStyle } from '../../../core/contracts/ThemeContract';
-import type { IconBgStyle } from '../types';
+import type { IconBgStyle, WindowOpenMode } from '../types';
 import {
   StudioChoicePill,
   StudioFieldLabel,
@@ -12,29 +12,16 @@ const ICON_SYMBOL_PRESETS = ['#ffffff', '#0f172a', '#38bdf8', '#fbbf24', '#10b98
 
 export function DesktopDockTab({
   dockVisible, setDockVisible, widgetsVisible, setWidgetsVisible,
-  windowAnimation, setWindowAnimation, windowControlsSide = 'right', setWindowControlsSide,
+  windowAnimation, setWindowAnimation,
   onResetIcons, onResetWidgets, onCreateFolder, onOpenDockCustomizer, onResetDock,
 }: Pick<
   OSThemeStudioProps,
   | 'dockVisible' | 'setDockVisible' | 'widgetsVisible' | 'setWidgetsVisible'
-  | 'windowAnimation' | 'setWindowAnimation' | 'windowControlsSide' | 'setWindowControlsSide'
+  | 'windowAnimation' | 'setWindowAnimation'
   | 'onResetIcons' | 'onResetWidgets' | 'onCreateFolder' | 'onOpenDockCustomizer' | 'onResetDock'
 >) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      {setWindowControlsSide && (
-        <div>
-          <StudioFieldLabel>Pencere Kontrol Düğmeleri Konumu</StudioFieldLabel>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <StudioChoicePill active={windowControlsSide === 'right'} onClick={() => setWindowControlsSide('right')}>
-              Sağ Taraf (Varsayılan)
-            </StudioChoicePill>
-            <StudioChoicePill active={windowControlsSide === 'left'} onClick={() => setWindowControlsSide('left')}>
-              Sol Taraf (macOS)
-            </StudioChoicePill>
-          </div>
-        </div>
-      )}
       <div
         style={{
           display: 'flex', flexDirection: 'column', gap: 12, padding: 16, borderRadius: 14,
@@ -90,6 +77,140 @@ export function DesktopDockTab({
   );
 }
 
+const WINDOW_OPEN_MODES: Array<{ id: WindowOpenMode; label: string; desc: string }> = [
+  {
+    id: 'maximized',
+    label: 'Daima Tam Ekran',
+    desc: 'Her pencere açıldığında ekranı kaplayarak açılır.',
+  },
+  {
+    id: 'optimum',
+    label: 'Optimum Ortalı',
+    desc: 'Pencere içeriği için en uygun boyutta ve ekrana ortalanmış açılır.',
+  },
+  {
+    id: 'remember',
+    label: 'Son Konum ve Boyutu Hatırla',
+    desc: 'Kapatılmadan veya simge durumuna küçültülmeden önceki boyut ve konumda açılır.',
+  },
+  {
+    id: 'fixed',
+    label: 'Sabit Boyut',
+    desc: 'Tüm pencereler aşağıda belirlenen en ve boy değerleriyle ortalı açılır.',
+  },
+];
+
+export function WindowBehaviorsTab({
+  windowControlsSide = 'right',
+  setWindowControlsSide,
+  windowOpenMode = 'remember',
+  setWindowOpenMode,
+  fixedWindowSize = { width: 1080, height: 720 },
+  setFixedWindowSize,
+}: Pick<
+  OSThemeStudioProps,
+  | 'windowControlsSide'
+  | 'setWindowControlsSide'
+  | 'windowOpenMode'
+  | 'setWindowOpenMode'
+  | 'fixedWindowSize'
+  | 'setFixedWindowSize'
+>) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {setWindowControlsSide && (
+        <div>
+          <StudioFieldLabel>Pencere Kontrol Düğmeleri Konumu</StudioFieldLabel>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <StudioChoicePill active={windowControlsSide === 'right'} onClick={() => setWindowControlsSide('right')}>
+              Sağ Taraf (Varsayılan)
+            </StudioChoicePill>
+            <StudioChoicePill active={windowControlsSide === 'left'} onClick={() => setWindowControlsSide('left')}>
+              Sol Taraf (macOS)
+            </StudioChoicePill>
+          </div>
+        </div>
+      )}
+
+      {setWindowOpenMode && (
+        <div>
+          <StudioFieldLabel>Pencereler Nasıl Açılsın?</StudioFieldLabel>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
+            {WINDOW_OPEN_MODES.map((opt) => {
+              const active = windowOpenMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  data-testid={`window-open-mode-${opt.id}`}
+                  onClick={() => setWindowOpenMode(opt.id)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    gap: 4,
+                    padding: '10px 12px',
+                    borderRadius: 12,
+                    border: active ? '1.5px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle)',
+                    background: active ? 'var(--uxu-primary-container)' : 'var(--uxu-surface-tonal)',
+                    color: 'var(--uxu-text-primary)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <span style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)' }}>
+                    {opt.label}
+                  </span>
+                  <span style={{ fontSize: 11.5, lineHeight: 1.35, color: 'var(--uxu-text-secondary)' }}>
+                    {opt.desc}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {windowOpenMode === 'fixed' && setFixedWindowSize && (
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 14,
+            padding: 16,
+            borderRadius: 14,
+            background: 'var(--uxu-surface-tonal)',
+            border: '1px solid var(--uxu-border-subtle)',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <StudioFieldLabel>Sabit Pencere Boyutu (Test &amp; Önizleme)</StudioFieldLabel>
+            <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--uxu-primary)' }}>
+              {fixedWindowSize.width} × {fixedWindowSize.height} px
+            </span>
+          </div>
+          <Slider
+            label={`Genişlik (En): ${fixedWindowSize.width} px`}
+            min={640}
+            max={1920}
+            step={20}
+            value={fixedWindowSize.width}
+            onChange={(w) => setFixedWindowSize({ ...fixedWindowSize, width: w })}
+          />
+          <Slider
+            label={`Yükseklik (Boy): ${fixedWindowSize.height} px`}
+            min={420}
+            max={1200}
+            step={20}
+            value={fixedWindowSize.height}
+            onChange={(h) => setFixedWindowSize({ ...fixedWindowSize, height: h })}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function IconsTab({
   theme,
   iconBgStyle,
@@ -104,6 +225,8 @@ export function IconsTab({
   setIconColor,
   iconSizePx,
   setIconSizePx,
+  iconGlyphScale = 56,
+  setIconGlyphScale,
 }: Pick<
   OSThemeStudioProps,
   | 'theme'
@@ -119,6 +242,8 @@ export function IconsTab({
   | 'setIconColor'
   | 'iconSizePx'
   | 'setIconSizePx'
+  | 'iconGlyphScale'
+  | 'setIconGlyphScale'
 >) {
   const rawFontScale = theme.preferences.fontScale || 100;
   const fontScalePct = rawFontScale <= 5 ? Math.round(rawFontScale * 100) : Math.round(rawFontScale);
@@ -222,6 +347,13 @@ export function IconsTab({
         <StudioFieldLabel>Simge Büyüklüğü ({iconSizePx}px)</StudioFieldLabel>
         <Slider min={46} max={80} value={iconSizePx} onChange={setIconSizePx} />
       </div>
+
+      {setIconGlyphScale && (
+        <div>
+          <StudioFieldLabel>İkon Görsel Büyüklüğü (%{iconGlyphScale})</StudioFieldLabel>
+          <Slider min={36} max={78} value={iconGlyphScale} onChange={setIconGlyphScale} />
+        </div>
+      )}
 
       <div>
         <StudioFieldLabel>Simge Yazı Boyutu Ölçeği ({fontScalePct}%)</StudioFieldLabel>

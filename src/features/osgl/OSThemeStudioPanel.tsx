@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { GoogleIcon } from '../../components/primitives';
 import { AppearanceTab, WallpaperTab } from './theme-studio/AppearanceAndWallpaperTabs';
-import { DesktopDockTab, IconsTab } from './theme-studio/DesktopAndIconsTabs';
+import { DesktopDockTab, IconsTab, WindowBehaviorsTab } from './theme-studio/DesktopAndIconsTabs';
 import {
   OS_THEME_CATEGORIES,
   type OSThemeCategory,
@@ -125,6 +125,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
         {activeCategory === 'appearance' && <AppearanceTab {...props} />}
         {activeCategory === 'wallpaper' && <WallpaperTab {...props} />}
         {activeCategory === 'desktop' && <DesktopDockTab {...props} />}
+        {activeCategory === 'windows' && <WindowBehaviorsTab {...props} />}
         {activeCategory === 'icons' && <IconsTab {...props} />}
         {activeCategory === 'typography' && <TypographyTab {...props} />}
         {activeCategory === 'performance' && <PerformanceResetTab {...props} />}

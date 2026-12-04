@@ -1,6 +1,6 @@
 import type { ThemeContextContract } from '../../../core/contracts/ThemeContract';
 import type { OSWallpaperId } from '../osglEngine';
-import type { BgMode, IconBgStyle, QualityMode, WindowControlsSide } from '../types';
+import type { BgMode, FixedWindowSize, IconBgStyle, QualityMode, WindowControlsSide, WindowOpenMode } from '../types';
 
 export { StudioChoicePill, StudioFieldLabel } from './StudioPrimitives';
 
@@ -8,6 +8,7 @@ export type OSThemeCategory =
   | 'appearance'
   | 'wallpaper'
   | 'desktop'
+  | 'windows'
   | 'icons'
   | 'typography'
   | 'performance';
@@ -41,6 +42,13 @@ export const OS_THEME_CATEGORIES: OSThemeCategoryItem[] = [
     subtitle: 'Alt Dock çubuğu, masaüstü widget görünürlüğü ve yerleşim sıfırlama',
     googleIcon: 'dock_to_bottom',
     badgeBg: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+  },
+  {
+    id: 'windows',
+    label: 'Pencere Davranışları',
+    subtitle: 'Pencere kontrol düğmeleri, açılış modu ve sabit boyut ayarları',
+    googleIcon: 'web_asset',
+    badgeBg: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
   },
   {
     id: 'icons',
@@ -91,6 +99,10 @@ export interface OSThemeStudioProps {
   setWindowAnimation: (v: boolean) => void;
   windowControlsSide?: WindowControlsSide;
   setWindowControlsSide?: (side: WindowControlsSide) => void;
+  windowOpenMode?: WindowOpenMode;
+  setWindowOpenMode?: (mode: WindowOpenMode) => void;
+  fixedWindowSize?: FixedWindowSize;
+  setFixedWindowSize?: (size: FixedWindowSize) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor?: string;
@@ -103,6 +115,8 @@ export interface OSThemeStudioProps {
   setIconColor?: (c: string) => void;
   iconSizePx: number;
   setIconSizePx: (px: number) => void;
+  iconGlyphScale?: number;
+  setIconGlyphScale?: (pct: number) => void;
   onResetIcons?: () => void;
   onResetWidgets?: () => void;
   onCreateFolder?: () => void;

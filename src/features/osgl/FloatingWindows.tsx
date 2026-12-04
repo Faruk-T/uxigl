@@ -1,9 +1,11 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { AppWindow, Check, History, Maximize2, RotateCcw } from 'lucide-react';
 import { Badge } from '../../components/primitives';
 import { GoogleIcon } from '../../components/primitives';
-import { TrafficLights } from './WindowChrome';
+import { ContextMenuItem, TrafficLights } from './WindowChrome';
 import {
   OS_THEME_STUDIO_APP_ID,
+  type AppWindowOpenMode,
   type FloatingWindowState,
   type OSWorkspaceApp,
   type QualityMode,
@@ -16,6 +18,7 @@ export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
   windowAnimation, windowControlsSide = 'right', qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
+  windowOpenModeByApp, onSetAppWindowOpenMode,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
   renderWindowContent, renderThemeStudio,
 }: {
@@ -29,6 +32,8 @@ export function FloatingWindows({
     borderSubtle: string; surfaceTonal: string; textPrimary: string;
   };
   dockVisible?: boolean;
+  windowOpenModeByApp?: Record<string, AppWindowOpenMode>;
+  onSetAppWindowOpenMode?: (appId: string, mode: AppWindowOpenMode | undefined) => void;
   onFocus: (id: string) => void; onClose: (id: string) => void; onMinimize: (id: string) => void;
   onMaximize: (id: string) => void; onFullscreen: (id: string) => void;
   onSnapWindow: (id: string, zone: Exclude<SnapZone, null>) => void;
@@ -36,6 +41,21 @@ export function FloatingWindows({
   renderThemeStudio: () => React.ReactNode;
 }) {
   const ptr = useFloatingWindowPointer({ windows, dockVisible, setWindows, onFocus, onSnapWindow });
+  const [titleMenu, setTitleMenu] = useState<{ x: number; y: number; appId: string } | null>(null);
+
+  useEffect(() => {
+    if (!titleMenu) return;
+    const close = () => setTitleMenu(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('click', close);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('click', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [titleMenu]);
 
   useLayoutEffect(() => {
     for (const win of windows) {
@@ -222,6 +242,12 @@ export function FloatingWindows({
                 if (isFullscreen) onFullscreen(win.id);
                 else onMaximize(win.id);
               }}
+              onContextMenu={(e) => {
+                if (!onSetAppWindowOpenMode) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setTitleMenu({ x: e.clientX, y: e.clientY, appId: win.appId });
+              }}
               style={{
                 position: 'relative', zIndex: 2, height: 38, padding: '0 14px',
                 borderTopLeftRadius: radius, borderTopRightRadius: radius,
@@ -335,6 +361,66 @@ export function FloatingWindows({
           </div>
         );
       })}
+      {titleMenu && onSetAppWindowOpenMode && (
+        <div
+          data-macos-context="true"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'fixed',
+            left: Math.max(8, Math.min(titleMenu.x, (typeof window !== 'undefined' ? window.innerWidth : 1280) - 244)),
+            top: Math.max(8, Math.min(titleMenu.y, (typeof window !== 'undefined' ? window.innerHeight : 820) - 200)),
+            width: 236,
+            padding: 6,
+            borderRadius: 14,
+            backgroundColor: paletteTokens.bgElevated,
+            color: paletteTokens.textPrimary,
+            backdropFilter: 'blur(26px)',
+            border: `1px solid ${paletteTokens.borderStrong}`,
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.36)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+            zIndex: 2300,
+          }}
+        >
+          <div style={{ padding: '4px 8px', fontSize: 11, fontWeight: 800, opacity: 0.7 }}>
+            Pencere Açılış Modu
+          </div>
+          {(
+            [
+              { id: 'maximized', label: 'Daima Tam Ekran', icon: <Maximize2 size={14} /> },
+              { id: 'optimum', label: 'Optimum Ortalı', icon: <AppWindow size={14} /> },
+              { id: 'remember', label: 'Son Konum ve Boyutu Hatırla', icon: <History size={14} /> },
+            ] as const
+          ).map((opt) => {
+            const active = windowOpenModeByApp?.[titleMenu.appId] === opt.id;
+            return (
+              <ContextMenuItem
+                key={opt.id}
+                icon={active ? <Check size={14} /> : opt.icon}
+                label={opt.label}
+                onClick={() => {
+                  onSetAppWindowOpenMode(titleMenu.appId, opt.id);
+                  setTitleMenu(null);
+                }}
+              />
+            );
+          })}
+          {windowOpenModeByApp?.[titleMenu.appId] && (
+            <>
+              <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
+              <ContextMenuItem
+                icon={<RotateCcw size={14} />}
+                label="Genel Ayarı Kullan"
+                onClick={() => {
+                  onSetAppWindowOpenMode(titleMenu.appId, undefined);
+                  setTitleMenu(null);
+                }}
+              />
+            </>
+          )}
+        </div>
+      )}
     </>
   );
 }

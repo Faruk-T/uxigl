@@ -13,6 +13,13 @@ export type BgMode = 'aurora' | 'gradient' | 'solid' | 'image';
 export type QualityMode = 'quality' | 'performance';
 export type WindowArrangeMode = 'cascade' | 'grid' | 'side-by-side' | 'quadrants';
 export type WindowControlsSide = 'right' | 'left';
+export type WindowOpenMode = 'maximized' | 'optimum' | 'remember' | 'fixed';
+export type AppWindowOpenMode = 'maximized' | 'optimum' | 'remember';
+
+export interface FixedWindowSize {
+  width: number;
+  height: number;
+}
 
 export interface WindowBounds {
   x: number;
@@ -147,12 +154,16 @@ export interface PersistedOSGLState {
   widgetUserPrefs?: Record<string, WidgetUserPrefs>;
   windowAnimation?: boolean;
   windowControlsSide?: WindowControlsSide;
+  windowOpenMode?: WindowOpenMode;
+  fixedWindowSize?: FixedWindowSize;
+  windowOpenModeByApp?: Record<string, AppWindowOpenMode>;
   iconBgStyle?: IconBgStyle;
   iconBgColor?: string;
   iconGradColor1?: string;
   iconGradColor2?: string;
   iconColor?: string;
   iconSizePx?: number;
+  iconGlyphScale?: number;
   iconSlots?: Record<string, number>;
   iconOrderVersion?: number;
   windowMaxVersion?: number;
