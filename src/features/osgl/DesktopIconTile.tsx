@@ -60,7 +60,6 @@ export function DesktopIconTile({
   const rawScale = (theme?.preferences as { fontScale?: number } | undefined)?.fontScale ?? 1;
   const scaleFactor = rawScale > 3 ? rawScale / 100 : rawScale;
   const labelFontSize = Math.max(9, Math.min(20, Math.round(12 * scaleFactor)));
-  const hasBadge = Boolean(app.badge && String(app.badge).trim() !== '0');
   const iconSurf = resolveIconSurface(
     app,
     iconBgStyle,
@@ -128,31 +127,19 @@ export function DesktopIconTile({
           color: iconSurf.color,
         }}
       >
-        {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={iconGlyphSize} />}
-        {hasBadge && (
-          <span
-            style={{
-              position: 'absolute',
-              top: -5,
-              right: -5,
-              minWidth: 19,
-              height: 19,
-              padding: '0 5px',
-              borderRadius: 999,
-              backgroundColor: '#ef4444',
-              color: '#ffffff',
-              fontSize: 10.5,
-              fontWeight: 800,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 2px 6px rgba(239, 68, 68, 0.45)',
-              border: '2px solid rgba(255,255,255,0.92)',
-            }}
-          >
-            {app.badge}
-          </span>
-        )}
+        {React.isValidElement(app.iconNode)
+          ? React.cloneElement(
+              app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
+              {
+                size: iconGlyphSize,
+                style: {
+                  ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
+                  width: iconGlyphSize,
+                  height: iconGlyphSize,
+                },
+              }
+            )
+          : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={iconGlyphSize} />}
       </div>
       <span
         style={{

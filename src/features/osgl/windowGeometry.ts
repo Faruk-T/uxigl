@@ -1,4 +1,4 @@
-﻿import type React from 'react';
+import type React from 'react';
 import { osWasmEngine } from './osglEngine';
 import type { FloatingWindowState, WindowBounds } from './types';
 

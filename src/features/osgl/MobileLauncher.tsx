@@ -1,4 +1,4 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Search } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
 import { MobileActiveSheet, MobileBottomDock } from './MobileActiveSheet';
@@ -159,18 +159,6 @@ export function MobileLauncher({
                   }}
                 >
                   {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={32} />}
-                  {app.badge && app.badge !== '0' && (
-                    <span
-                      style={{
-                        position: 'absolute', top: -5, right: -5, minWidth: 19, height: 19, padding: '0 5px',
-                        borderRadius: 999, backgroundColor: '#ef4444', color: '#ffffff',
-                        fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        border: '2px solid rgba(255,255,255,0.9)',
-                      }}
-                    >
-                      {app.badge}
-                    </span>
-                  )}
                 </div>
                 <span
                   style={{

@@ -437,7 +437,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
               dockApps={os.effectiveDockApps} allApps={os.allApps} isDark={os.isDark} effectiveIsLightBg={os.effectiveIsLightBg}
               glassBlur={os.glassBlur} windows={os.windows} iconBgStyle={os.iconBgStyle}
               iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2}
-              iconColor={os.iconColor} primaryColor={os.paletteTokens.primary} onOpenApp={os.openApp}
+              iconColor={os.iconColor} iconGlyphScale={os.iconGlyphScale} primaryColor={os.paletteTokens.primary} onOpenApp={os.openApp}
               onPinAppToDock={os.pinAppToDock} onReorderDock={os.reorderDock}
               onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}
               onOpenDockItemContextMenu={(e, appId) => {
@@ -455,6 +455,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         folder={activeOpenFolder} allDesktopApps={os.desktopApps} isDark={os.isDark}
         primaryColor={os.paletteTokens.primary} iconBgStyle={os.iconBgStyle} iconBgColor={os.iconBgColor}
         iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor}
+        iconSizePx={os.iconSizePx} iconGlyphScale={os.iconGlyphScale}
         onClose={() => os.setOpenFolderId(null)} onOpenApp={os.openApp}
         onRenameFolder={os.renameFolder} onRecolorFolder={os.recolorFolder}
         onSetFolderApps={os.setFolderApps} onRemoveAppFromFolder={os.removeAppFromFolder}

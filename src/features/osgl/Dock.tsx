@@ -21,6 +21,7 @@ export function Dock({
   iconGradColor1,
   iconGradColor2,
   iconColor,
+  iconGlyphScale = 56,
   primaryColor,
   onOpenApp,
   onPinAppToDock,
@@ -43,6 +44,7 @@ export function Dock({
   iconGradColor1: string;
   iconGradColor2: string;
   iconColor: string;
+  iconGlyphScale?: number;
   primaryColor: string;
   onOpenApp: (id: string) => void;
   onPinAppToDock?: (appId: string) => void;
@@ -114,6 +116,21 @@ export function Dock({
   ];
 
   const useDarkDockGlass = isDark;
+  const dockGlyphSize = Math.round(46 * (Math.max(36, Math.min(78, iconGlyphScale)) / 100));
+  const renderAppGlyph = (app: OSWorkspaceApp) =>
+    React.isValidElement(app.iconNode)
+      ? React.cloneElement(
+          app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
+          {
+            size: dockGlyphSize,
+            style: {
+              ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
+              width: dockGlyphSize,
+              height: dockGlyphSize,
+            },
+          }
+        )
+      : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />;
 
   return (
     <div
@@ -218,9 +235,9 @@ export function Dock({
             {mag.hoveredIdx === idx && renderDockTooltip(app.label)}
             <span
               className="osgl-dock-app-glyph"
-              style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+              style={{ width: dockGlyphSize, height: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
-              {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={27} />}
+              {renderAppGlyph(app)}
             </span>
             {isRunning && (
               <span
@@ -277,10 +294,10 @@ export function Dock({
               >
                 {mag.hoveredIdx === idx && renderDockTooltip(`${app.label} · Açık`)}
                 <span
-              className="osgl-dock-app-glyph"
-              style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
-            >
-                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={27} />}
+                  className="osgl-dock-app-glyph"
+                  style={{ width: dockGlyphSize, height: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+                >
+                  {renderAppGlyph(app)}
                 </span>
                 <span
                   style={{

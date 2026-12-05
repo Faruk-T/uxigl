@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FolderOutput, Plus, Settings, Trash2, X } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
@@ -13,12 +13,14 @@ import {
 
 export function DesktopFolderPopoverModal({
   folder, allDesktopApps, isDark, primaryColor, iconBgStyle, iconBgColor,
-  iconGradColor1, iconGradColor2, iconColor, onClose, onOpenApp,
+  iconGradColor1, iconGradColor2, iconColor, iconSizePx = 56, iconGlyphScale = 56,
+  onClose, onOpenApp,
   onRenameFolder, onRecolorFolder, onSetFolderApps, onRemoveAppFromFolder, onDissolveFolder,
 }: {
   folder: DesktopFolder | null; allDesktopApps: OSWorkspaceApp[]; isDark: boolean;
   primaryColor: string; iconBgStyle: IconBgStyle; iconBgColor: string;
   iconGradColor1: string; iconGradColor2: string; iconColor: string;
+  iconSizePx?: number; iconGlyphScale?: number;
   onClose: () => void; onOpenApp: (appId: string) => void;
   onRenameFolder: (folderId: string, nextName: string) => void;
   onRecolorFolder: (folderId: string, color: string) => void;
@@ -293,15 +295,47 @@ export function DesktopFolderPopoverModal({
                       <button
                         type="button" onClick={() => { onOpenApp(app.id); onClose(); }}
                         style={{
-                          width: 56, height: 56, borderRadius: 15, border: surf.border ?? 'none',
+                          width: Math.max(44, Math.min(72, iconSizePx)),
+                          height: Math.max(44, Math.min(72, iconSizePx)),
+                          borderRadius: Math.round(Math.max(44, Math.min(72, iconSizePx)) * 0.26),
+                          border: surf.border ?? 'none',
                           background: surf.background, color: surf.color, cursor: 'grab',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           boxShadow: '0 8px 18px rgba(0,0,0,0.24)',
                         }}
                       >
-                        <span className="osgl-folder-popover-glyph" style={{ width: 32, height: 32, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', pointerEvents: 'none' }}>
-                          {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={28} />}
-                        </span>
+                        {(() => {
+                          const boxSize = Math.max(44, Math.min(72, iconSizePx));
+                          const glyphSize = Math.round(boxSize * (Math.max(36, Math.min(78, iconGlyphScale)) / 100));
+                          return (
+                            <span
+                              className="osgl-folder-popover-glyph"
+                              style={{
+                                width: glyphSize,
+                                height: glyphSize,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                overflow: 'hidden',
+                                pointerEvents: 'none',
+                              }}
+                            >
+                              {React.isValidElement(app.iconNode)
+                                ? React.cloneElement(
+                                    app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
+                                    {
+                                      size: glyphSize,
+                                      style: {
+                                        ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
+                                        width: glyphSize,
+                                        height: glyphSize,
+                                      },
+                                    }
+                                  )
+                                : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={glyphSize} />}
+                            </span>
+                          );
+                        })()}
                       </button>
                       <button
                         type="button" title="Masaüstüne Çıkar" aria-label={`${app.label} modülünü masaüstüne çıkar`}

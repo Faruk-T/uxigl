@@ -18,6 +18,7 @@ export function DesktopFolderTile({
   isDragged,
   isDropHighlight,
   iconBoxSize,
+  iconGlyphScale = 56,
   barTextColor,
   effectiveIsLightBg,
   isDark,
@@ -45,6 +46,7 @@ export function DesktopFolderTile({
   isDragged: boolean;
   isDropHighlight: boolean;
   iconBoxSize: number;
+  iconGlyphScale?: number;
   barTextColor: string;
   effectiveIsLightBg: boolean;
   isDark: boolean;
@@ -81,6 +83,8 @@ export function DesktopFolderTile({
 
   const previewApps = folderApps.slice(0, 4);
   const miniSize = Math.max(16, Math.floor((iconBoxSize - 18) / 2));
+  const glyphRatio = Math.max(36, Math.min(78, iconGlyphScale)) / 100;
+  const miniGlyphSize = Math.max(8, Math.round(miniSize * glyphRatio));
   const folderIconSurf = folder.iconNode
     ? resolveIconSurface(
         {
@@ -219,15 +223,27 @@ export function DesktopFolderTile({
                   <span
                     className="osgl-folder-mini-glyph"
                     style={{
-                      width: Math.max(10, Math.round(miniSize * 0.66)),
-                      height: Math.max(10, Math.round(miniSize * 0.66)),
+                      width: miniGlyphSize,
+                      height: miniGlyphSize,
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       overflow: 'hidden',
                     }}
                   >
-                    {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={Math.max(10, Math.round(miniSize * 0.62))} />}
+                    {React.isValidElement(app.iconNode)
+                      ? React.cloneElement(
+                          app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
+                          {
+                            size: miniGlyphSize,
+                            style: {
+                              ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
+                              width: miniGlyphSize,
+                              height: miniGlyphSize,
+                            },
+                          }
+                        )
+                      : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={miniGlyphSize} />}
                   </span>
                 </span>
               );

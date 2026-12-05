@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import type { CommandPaletteAction } from '../../components/composites';
 import { GoogleIcon } from '../../components/primitives';
 import type { OSWorkspaceApp, WindowArrangeMode } from './types';

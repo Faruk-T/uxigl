@@ -1,4 +1,4 @@
-﻿import { createPortal } from 'react-dom';
+import { createPortal } from 'react-dom';
 import { EyeOff, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { resolveWidgetLabel, type OSDesktopWidgetDefinition, type WidgetSize } from './types';
 import {

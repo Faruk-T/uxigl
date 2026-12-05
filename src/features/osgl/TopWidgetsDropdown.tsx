@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Check, Eye, EyeOff, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { ContextMenuItem } from './WindowChrome';
 import { resolveWidgetLabel, type OSDesktopWidgetDefinition } from './types';
