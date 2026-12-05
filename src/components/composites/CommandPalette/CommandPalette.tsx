@@ -54,8 +54,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   }, [actions, query]);
 
   useEffect(() => {
+    if (open) {
+      setQuery('');
+      setSelectedIndex(0);
+    }
+  }, [open]);
+
+  useEffect(() => {
     setSelectedIndex(0);
-  }, [query, open]);
+  }, [query]);
 
   if (!open) return null;
 
