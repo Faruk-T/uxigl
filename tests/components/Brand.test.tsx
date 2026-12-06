@@ -24,7 +24,7 @@ describe('Brand Components (UXILogo & GithubIcon)', () => {
       render(<UXILogo size={58} preserveRatio />);
 
       const img = screen.getByRole('img');
-      expect(Number(img.getAttribute('width'))).toBeGreaterThan(58);
+      expect(Number(img.getAttribute('width'))).toBe(58);
       expect(img.getAttribute('height')).toBe('58');
     });
 

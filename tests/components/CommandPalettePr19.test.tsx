@@ -100,7 +100,8 @@ describe('CommandPalette Composite Component', () => {
       <CommandPalette open={true} onClose={onClose} actions={actions} />
     );
 
-    const backdrop = container.querySelector('.uxu-cmd-backdrop') as HTMLElement;
+    const backdrop = document.querySelector('.uxu-cmd-backdrop') as HTMLElement;
+    fireEvent.mouseDown(backdrop);
     fireEvent.click(backdrop);
     expect(onClose).toHaveBeenCalledTimes(1);
 

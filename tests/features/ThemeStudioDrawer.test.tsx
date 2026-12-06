@@ -38,6 +38,7 @@ describe('ThemeStudioDrawer Feature Component', () => {
 
   it('should switch between CSS Variables and ThemeProvider JSON export formats', () => {
     renderStudio(true);
+    fireEvent.click(screen.getByRole('tab', { name: /Efektler & Dışa Aktar/i }));
 
     const codePre = () => document.querySelector('.uxu-theme-export-pre code')?.textContent ?? '';
     expect(codePre()).toContain(':root');
@@ -53,6 +54,7 @@ describe('ThemeStudioDrawer Feature Component', () => {
 
   it('should toggle reduced motion switch and reset preferences to defaults', () => {
     renderStudio(true);
+    fireEvent.click(screen.getByRole('tab', { name: /Efektler & Dışa Aktar/i }));
 
     const motionSwitch = screen.getByRole('switch', { name: /Hareketi Azalt/i });
     expect(motionSwitch.getAttribute('aria-checked')).toBe('false');

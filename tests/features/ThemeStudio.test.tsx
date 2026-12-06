@@ -224,7 +224,7 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(tablist).toHaveAttribute('aria-orientation', 'vertical');
 
     const tabs = within(tablist).getAllByRole('tab');
-    expect(tabs).toHaveLength(6);
+    expect(tabs).toHaveLength(7);
     expect(tabs[0]).toHaveTextContent('Görünüm');
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
     expect(tabs[0]).toHaveAttribute('tabindex', '0');
@@ -260,12 +260,12 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
 
     // ArrowUp to first tab, then ArrowUp wraps to last tab ('Performans & Sıfırla')
     await user.keyboard('{ArrowUp}{ArrowUp}');
-    expect(tabs[5]).toHaveFocus();
-    expect(tabs[5]).toHaveAttribute('aria-selected', 'true');
-    expect(tabs[5]).toHaveAttribute('tabindex', '0');
+    expect(tabs[6]).toHaveFocus();
+    expect(tabs[6]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs[6]).toHaveAttribute('tabindex', '0');
     panel = screen.getByRole('tabpanel');
-    expect(panel).toHaveAttribute('id', tabs[5].getAttribute('aria-controls'));
-    expect(panel).toHaveAttribute('aria-labelledby', tabs[5].getAttribute('id'));
+    expect(panel).toHaveAttribute('id', tabs[6].getAttribute('aria-controls'));
+    expect(panel).toHaveAttribute('aria-labelledby', tabs[6].getAttribute('id'));
     expect(
       screen.getByRole('heading', { name: 'Performans & Sıfırla' })
     ).toBeInTheDocument();
@@ -280,10 +280,10 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
 
     // End -> jumps to last tab ('Performans & Sıfırla')
     await user.keyboard('{End}');
-    expect(tabs[5]).toHaveFocus();
-    expect(tabs[5]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs[6]).toHaveFocus();
+    expect(tabs[6]).toHaveAttribute('aria-selected', 'true');
     panel = screen.getByRole('tabpanel');
-    expect(panel).toHaveAttribute('id', tabs[5].getAttribute('aria-controls'));
-    expect(panel).toHaveAttribute('aria-labelledby', tabs[5].getAttribute('id'));
+    expect(panel).toHaveAttribute('id', tabs[6].getAttribute('aria-controls'));
+    expect(panel).toHaveAttribute('aria-labelledby', tabs[6].getAttribute('id'));
   });
 });

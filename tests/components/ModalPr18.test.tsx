@@ -49,7 +49,7 @@ describe('Modal Composite Component', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
 
     // Backdrop overlay
-    const backdrop = container.querySelector('.uxu-modal-backdrop') as HTMLElement;
+    const backdrop = document.querySelector('.uxu-modal-backdrop') as HTMLElement;
     fireEvent.click(backdrop);
     expect(onClose).toHaveBeenCalledTimes(2);
   });

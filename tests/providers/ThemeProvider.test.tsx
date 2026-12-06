@@ -136,6 +136,6 @@ describe('ThemeProvider & useTheme', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
     expect(storageAdapter.clearPreferences).toHaveBeenCalled();
-    expect(screen.getByTestId('radius').textContent).toBe('squircle');
+    expect(screen.getByTestId('radius').textContent).toBe('pill');
   });
 });

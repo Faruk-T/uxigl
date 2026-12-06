@@ -81,9 +81,10 @@ describe('TopHeader Composite Component', () => {
     renderHeader();
 
     const toggleBtn = screen.getByRole('button', { name: /Karanlık\/Aydınlık Modu Değiştir/i });
-    expect(toggleBtn.textContent).toContain('light_mode');
+    expect(toggleBtn.querySelector('.uxu-google-icon, .uxu-google-icon-svg-fallback')).not.toBeNull();
+    const initialTheme = document.documentElement.getAttribute('data-theme');
 
     fireEvent.click(toggleBtn);
-    expect(toggleBtn.textContent).toContain('dark_mode');
+    expect(document.documentElement.getAttribute('data-theme')).not.toBe(initialTheme);
   });
 });
