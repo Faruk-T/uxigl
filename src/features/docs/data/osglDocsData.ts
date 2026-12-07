@@ -357,16 +357,16 @@ export const OSGL_FEATURE_PILLARS: OsglFeatureCardItem[] = [
     bulletsTr: [
       '8 yönlü kenar/köşe boyutlandırma (n, s, e, w, ne, nw, se, sw) ve minimum 380×220px koruma.',
       '12px Manyetik Pencere Boşluğu (WINDOW_MAGNETIC_MARGIN): Serbest pencereler birbirine bitişmez, canlı hizalama kılavuzlarıyla mıknatıslanır.',
-      '7 Snap Bölgesi (Maximize, Sol/Sağ Yarı, 4 Köşe Kadran) + başlık çubuğundan sürükleyerek küçültme + Tam Ekran (Esc çıkışı).',
-      '4 Düzenleme Modu: Cascade, Grid, Side-by-Side (Yan Yana) ve Quadrants (2×2) + @container osgl-win duyarlı gövde.',
-      'Sağ veya Sol pencere kontrol düğmeleri (windowControlsSide) ve uygulama bazlı konum/boyut hafızası (windowBoundsByApp).',
+      '7 Snap Bölgesi (Maximize, Sol/Sağ Yarı, 4 Köşe Kadran) + başlık çubuğundan sürükleyerek küçültme + Escape ile GPU hızlandırmalı küçültme.',
+      '4 Pencere Açılış Modu (Daima Tam Ekran, Optimum Ortalı, Son Konumu Hatırla, Sabit Boyut) + açık pencere başlığı sağ tık menüsü.',
+      'Sağ veya Sol pencere kontrol düğmeleri (windowControlsSide), 60 FPS requestAnimationFrame sürükleme ve konum/boyut hafızası.',
     ],
     bulletsEn: [
       '8-direction edge/corner resizing (n, s, e, w, ne, nw, se, sw) with 380×220px min bounds.',
       '12px Window Magnetic Margin (WINDOW_MAGNETIC_MARGIN): Floating windows snap with live alignment guides instead of touching flush.',
-      '7 Snap Zones (Maximize, Left/Right Half, 4 Quadrants) + unmaximize-on-drag + Fullscreen (Esc exit).',
-      '4 Arrange Modes: Cascade, Grid, Side-by-Side, and Quadrants (2×2) + @container osgl-win responsive body.',
-      'Switchable right or left window controls (windowControlsSide) and persisted bounds (windowBoundsByApp).',
+      '7 Snap Zones (Maximize, Left/Right Half, 4 Quadrants) + unmaximize-on-drag + GPU-composited Escape minimize animation.',
+      '4 Window Open Modes (Maximized, Optimum Centered, Remember Bounds, Fixed Size) + live titlebar right-click mode switcher.',
+      'Switchable right/left window controls, 60 FPS requestAnimationFrame pointer pipeline, and persisted bounds (windowBoundsByApp).',
     ],
   },
   {
@@ -449,14 +449,14 @@ export const OSGL_FEATURE_PILLARS: OsglFeatureCardItem[] = [
     bulletsTr: [
       '7 WebGL Aurora sahnesi: dijios-oxford, sequoia, sonoma, ventura, monterey, bigsur, midnight.',
       '4 Arka Plan Modu: WebGL Aurora, Çift Renkli Gradyan, Düz Renk ve Özel Görsel (URL veya dosya yükleme).',
-      '6 Simge Stili (IconBgStyle): vivid, gradient, soft, glass, sun, mono + 44–84px boyut ayarı.',
-      'Otomatik eklenen "os-theme-studio" penceresi: 6 kategori (Görünüm, Duvar Kağıdı, Masaüstü & Dock, Simgeler, Yazı Tipi, Performans & Sıfırla).',
+      '6 Simge Stili (IconBgStyle): vivid, gradient, soft, glass, sun, mono + 46–80px kutu boyutu ve %36–78 ikon görsel büyüklüğü (iconGlyphScale).',
+      'Otomatik eklenen "os-theme-studio" penceresi: 7 kategori (Görünüm, Duvar Kağıdı, Masaüstü & Dock, Pencere Davranışları, Simgeler, Yazı Tipi, Performans & Sıfırla).',
     ],
     bulletsEn: [
       '7 WebGL Aurora scenes: dijios-oxford, sequoia, sonoma, ventura, monterey, bigsur, midnight.',
       '4 Background Modes: WebGL Aurora, Dual-Color Gradient, Solid Color, and Custom Image (URL or file upload).',
-      '6 Icon Styles (IconBgStyle): vivid, gradient, soft, glass, sun, mono + 44–84px size slider.',
-      'Auto-injected "os-theme-studio" app with 6 tabs (Appearance, Wallpaper, Desktop & Dock, Icons, Typography, Performance & Reset).',
+      '6 Icon Styles (IconBgStyle): vivid, gradient, soft, glass, sun, mono + 46–80px tile size and 36–78% glyph scale (iconGlyphScale).',
+      'Auto-injected "os-theme-studio" app with 7 tabs (Appearance, Wallpaper, Desktop & Dock, Window Behaviors, Icons, Typography, Performance & Reset).',
     ],
   },
   {

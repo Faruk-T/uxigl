@@ -2,10 +2,16 @@ import React, { useMemo } from 'react';
 import { Search } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
 import { MobileActiveSheet, MobileBottomDock } from './MobileActiveSheet';
-import { resolveIconSurface, type IconBgStyle, type OSWorkspaceApp } from './types';
+import {
+  OS_THEME_STUDIO_APP_ID,
+  resolveIconSurface,
+  type IconBgStyle,
+  type OSWorkspaceApp,
+} from './types';
 
 export function MobileLauncher({
   apps,
+  allApps,
   dockApps,
   isMobileViewport,
   desktopBackground,
@@ -22,6 +28,7 @@ export function MobileLauncher({
   iconGradColor1,
   iconGradColor2,
   iconColor,
+  iconGlyphScale = 56,
   searchQuery,
   setSearchQuery,
   mobileOpenAppId,
@@ -32,6 +39,7 @@ export function MobileLauncher({
   renderThemeStudio,
 }: {
   apps: OSWorkspaceApp[];
+  allApps?: OSWorkspaceApp[];
   dockApps: OSWorkspaceApp[];
   isMobileViewport: boolean;
   desktopBackground: string;
@@ -54,6 +62,7 @@ export function MobileLauncher({
   iconGradColor1: string;
   iconGradColor2: string;
   iconColor: string;
+  iconGlyphScale?: number;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   mobileOpenAppId: string | null;
@@ -73,7 +82,21 @@ export function MobileLauncher({
     );
   }, [apps, searchQuery]);
 
-  const mobileActiveApp = mobileOpenAppId ? apps.find((m) => m.id === mobileOpenAppId) : null;
+  const lookupList = allApps ?? apps;
+  const mobileActiveApp: OSWorkspaceApp | null = mobileOpenAppId
+    ? lookupList.find((m) => m.id === mobileOpenAppId) ??
+      (mobileOpenAppId === OS_THEME_STUDIO_APP_ID
+        ? {
+            id: OS_THEME_STUDIO_APP_ID,
+            label: 'OS Tema Stüdyosu',
+            shortLabel: 'Tema',
+            googleIcon: 'palette',
+            category: 'Sistem',
+            gradient: 'linear-gradient(135deg, #d946ef, #7c3aed)',
+          }
+        : null)
+    : null;
+  const mobileGlyphSize = Math.round(58 * (Math.max(36, Math.min(78, iconGlyphScale)) / 100));
 
   return (
     <div
@@ -158,7 +181,7 @@ export function MobileLauncher({
                     color: iconSurf.color,
                   }}
                 >
-                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={32} />}
+                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={mobileGlyphSize} />}
                 </div>
                 <span
                   style={{
