@@ -58,7 +58,7 @@ function buildSnapshotFromProps(props: OSThemeStudioProps): ThemeStudioDraftValu
     windowOpenMode: props.windowOpenMode ?? 'remember',
     fixedWindowSize: props.fixedWindowSize ?? { width: 1080, height: 720 },
     windowHeaderColorMode: props.windowHeaderColorMode ?? 'full',
-    windowMinimizeAnimation: props.windowMinimizeAnimation ?? 'genie',
+    windowMinimizeAnimation: props.windowMinimizeAnimation ?? 'scale',
     windowAnimationIntensity: props.windowAnimationIntensity ?? 100,
     iconBgStyle: props.iconBgStyle,
     iconBgColor: props.iconBgColor ?? '',
@@ -488,7 +488,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             ...prev,
             qualityMode: 'quality',
             windowAnimation: true,
-            windowMinimizeAnimation: 'genie',
+            windowMinimizeAnimation: 'scale',
             windowAnimationIntensity: 100,
             themePrefs: { ...prev.themePrefs, reducedMotion: false },
           };

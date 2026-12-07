@@ -201,7 +201,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     savedState?.windowHeaderColorMode ?? 'full'
   );
   const [windowMinimizeAnimation, setWindowMinimizeAnimation] = useState<WindowMinimizeAnimation>(
-    savedState?.windowMinimizeAnimation ?? 'genie'
+    savedState?.windowMinimizeAnimation ?? 'scale'
   );
   const [windowAnimationIntensity, setWindowAnimationIntensity] = useState<number>(
     savedState?.windowAnimationIntensity ?? 100

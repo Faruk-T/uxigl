@@ -56,7 +56,7 @@ export function useWindowManager({
   showMobileLayout,
   setMobileOpenAppId,
   windowAnimation,
-  windowMinimizeAnimation = 'genie',
+  windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
   qualityMode,
   dockVisible = true,

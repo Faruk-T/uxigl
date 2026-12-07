@@ -21,7 +21,7 @@ import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowG
 
 export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
-  windowAnimation, windowMinimizeAnimation = 'genie', windowAnimationIntensity = 100,
+  windowAnimation, windowMinimizeAnimation = 'scale', windowAnimationIntensity = 100,
   windowControlsSide = 'right', windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', iconGlyphScale = 100, isDark = false,
   qualityMode, glassOpacity, glassBlur,

@@ -30,7 +30,7 @@ export function FloatingWindows({
   minimizingWindowIds = [],
   highlightedWindowId,
   windowAnimation,
-  windowMinimizeAnimation = 'genie',
+  windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
   windowControlsSide = 'left',
   windowHeaderColorMode = 'full',

@@ -84,7 +84,7 @@ export function PerformanceResetTab({
   setQualityMode,
   windowAnimation,
   setWindowAnimation,
-  windowMinimizeAnimation = 'genie',
+  windowMinimizeAnimation = 'scale',
   setWindowMinimizeAnimation,
   windowAnimationIntensity = 100,
   setWindowAnimationIntensity,
