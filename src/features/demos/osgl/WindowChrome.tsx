@@ -21,19 +21,20 @@ export function TrafficLights({
   const [hovered, setHovered] = useState(false);
 
   const btnStyle = (bg: string): React.CSSProperties => ({
-    width: 13,
-    height: 13,
+    width: 16,
+    height: 16,
     borderRadius: 999,
-    border: 'none',
+    border: '1px solid rgba(255, 255, 255, 0.72)',
     backgroundColor: bg,
     cursor: 'pointer',
     padding: 0,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: 'rgba(15, 23, 42, 0.78)',
+    color: '#0f172a',
     lineHeight: 1,
-    boxShadow: 'inset 0 0 0 0.5px rgba(0, 0, 0, 0.16)',
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)',
+    transition: 'transform 0.12s ease, box-shadow 0.14s ease',
   });
 
   return (
@@ -45,7 +46,14 @@ export function TrafficLights({
         display: 'flex',
         flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
         alignItems: 'center',
-        gap: 7,
+        gap: 6,
+        padding: 4,
+        borderRadius: 999,
+        backgroundColor: 'rgba(15, 23, 42, 0.24)',
+        border: '1px solid rgba(255, 255, 255, 0.24)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        boxShadow: 'inset 0 1px 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.14)',
       }}
     >
       <button

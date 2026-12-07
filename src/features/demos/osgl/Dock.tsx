@@ -25,6 +25,7 @@ export function Dock({
   iconColor,
   primaryColor,
   onOpenApp,
+  onMinimizeApp,
   onCloseApp,
   onOpenDockCustomizer,
   onArrangeGrid,
@@ -45,6 +46,7 @@ export function Dock({
   iconColor: string;
   primaryColor: string;
   onOpenApp: (id: string) => void;
+  onMinimizeApp?: (winId: string) => void;
   onCloseApp?: (id: string) => void;
   onOpenDockCustomizer?: () => void;
   onArrangeGrid: () => void;
@@ -260,6 +262,13 @@ export function Dock({
               onClick={() => {
                 setDockContext(null);
                 onOpenApp(id);
+              }}
+              onDoubleClick={() => {
+                if (!onMinimizeApp) return;
+                const activeWin = windows
+                  .filter((w) => w.appId === id && !w.minimized)
+                  .sort((a, b) => b.zIndex - a.zIndex)[0];
+                if (activeWin) onMinimizeApp(activeWin.id);
               }}
               onContextMenu={(e) => {
                 e.preventDefault();

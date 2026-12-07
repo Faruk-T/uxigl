@@ -17,7 +17,8 @@ import {
 } from './types';
 import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
 import { useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
-import type { OSWorkspaceApp } from '../../osgl/types';
+import { WebGLWindowFxCanvas } from '../../osgl/WebGLWindowFxCanvas';
+import { resolveIconSurface, type OSWorkspaceApp } from '../../osgl/types';
 import { TrafficLights } from './WindowChrome';
 import { WindowContent } from './WindowContent';
 import { FULLBLEED_APP_IDS } from './useWindowManager';
@@ -38,6 +39,7 @@ export function FloatingWindows({
   iconGradColor1 = '',
   iconGradColor2 = '',
   iconColor = '',
+  iconGlyphScale = 100,
   isDark = false,
   qualityMode,
   glassOpacity,
@@ -69,6 +71,7 @@ export function FloatingWindows({
   iconGradColor1?: string;
   iconGradColor2?: string;
   iconColor?: string;
+  iconGlyphScale?: number;
   isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number;
@@ -125,29 +128,29 @@ export function FloatingWindows({
           style={
             g.orientation === 'vertical'
               ? {
-                  position: 'absolute',
-                  left: g.pos,
-                  top: g.start,
-                  width: 0,
-                  height: Math.max(24, g.end - g.start),
-                  borderLeft: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
-                  boxShadow: `0 0 8px ${paletteTokens.primary}`,
-                  opacity: 0.9,
-                  pointerEvents: 'none',
-                  zIndex: 1945,
-                }
+                position: 'absolute',
+                left: g.pos,
+                top: g.start,
+                width: 0,
+                height: Math.max(24, g.end - g.start),
+                borderLeft: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
+                boxShadow: `0 0 8px ${paletteTokens.primary}`,
+                opacity: 0.9,
+                pointerEvents: 'none',
+                zIndex: 1945,
+              }
               : {
-                  position: 'absolute',
-                  left: g.start,
-                  top: g.pos,
-                  width: Math.max(24, g.end - g.start),
-                  height: 0,
-                  borderTop: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
-                  boxShadow: `0 0 8px ${paletteTokens.primary}`,
-                  opacity: 0.9,
-                  pointerEvents: 'none',
-                  zIndex: 1945,
-                }
+                position: 'absolute',
+                left: g.start,
+                top: g.pos,
+                width: Math.max(24, g.end - g.start),
+                height: 0,
+                borderTop: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
+                boxShadow: `0 0 8px ${paletteTokens.primary}`,
+                opacity: 0.9,
+                pointerEvents: 'none',
+                zIndex: 1945,
+              }
           }
         />
       ))}
@@ -266,6 +269,17 @@ export function FloatingWindows({
             />
 
             {(() => {
+              const iconSurf = resolveIconSurface(
+                app as unknown as OSWorkspaceApp,
+                iconBgStyle,
+                paletteTokens.primary,
+                isDark,
+                iconColor,
+                iconBgColor,
+                iconGradColor1,
+                iconGradColor2
+              );
+              const titleGlyphSize = Math.max(11, Math.min(20, Math.round(14 * (iconGlyphScale / 100))));
               const headerStyle = resolveWindowHeaderStyle({
                 mode: windowHeaderColorMode,
                 app: app as unknown as OSWorkspaceApp,
@@ -313,53 +327,79 @@ export function FloatingWindows({
                     flexShrink: 0,
                   }}
                 >
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
-                  alignItems: 'center',
-                  gap: 8,
-                }}
-              >
-                <TrafficLights
-                  maximized={isMaximized}
-                  fullscreen={isFullscreen}
-                  controlsSide={windowControlsSide}
-                  onClose={() => onClose(win.id)}
-                  onMinimize={() => onMinimize(win.id)}
-                  onMaximize={() => onMaximize(win.id)}
-                  onFullscreen={onFullscreen ? () => onFullscreen(win.id) : undefined}
-                />
-                <div
-                  style={{
-                    margin: '0 4px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    opacity: 0.85,
-                  }}
-                >
-                  <GoogleIcon name={app.googleIcon} size={16} />
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
+                      alignItems: 'center',
+                      gap: 8,
+                    }}
+                  >
+                    <TrafficLights
+                      maximized={isMaximized}
+                      fullscreen={isFullscreen}
+                      controlsSide={windowControlsSide}
+                      onClose={() => onClose(win.id)}
+                      onMinimize={() => onMinimize(win.id)}
+                      onMaximize={() => onMaximize(win.id)}
+                      onFullscreen={onFullscreen ? () => onFullscreen(win.id) : undefined}
+                    />
+                    <div
+                      style={{
+                        margin: '0 4px',
+                        width: 24,
+                        height: 24,
+                        borderRadius: 7,
+                        background: iconSurf.background,
+                        color: iconSurf.color,
+                        border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
+                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.22)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <GoogleIcon name={app.googleIcon} size={titleGlyphSize} />
+                    </div>
+                    <span style={{ fontSize: 13.5, fontWeight: 800 }}>{app.label}</span>
+                  </div>
+                  <Badge
+                    size="sm"
+                    variant="tonal"
+                    tone="info"
+                    style={
+                      headerStyle.isVibrant
+                        ? {
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          color: headerStyle.textColor,
+                          backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                          borderColor: 'rgba(255, 255, 255, 0.28)',
+                        }
+                        : { display: 'inline-flex', alignItems: 'center', gap: 6 }
+                    }
+                  >
+                    <span
+                      style={{
+                        width: 18,
+                        height: 18,
+                        borderRadius: 5,
+                        background: iconSurf.background,
+                        color: iconSurf.color,
+                        border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <GoogleIcon name={app.googleIcon} size={Math.max(10, Math.round(titleGlyphSize * 0.82))} />
+                    </span>
+                    {app.category}
+                  </Badge>
                 </div>
-                <span style={{ fontSize: 13.5, fontWeight: 800 }}>{app.label}</span>
-              </div>
-              <Badge
-                size="sm"
-                variant="tonal"
-                tone="info"
-                style={
-                  headerStyle.isVibrant
-                    ? {
-                        color: headerStyle.textColor,
-                        backgroundColor: 'rgba(255, 255, 255, 0.18)',
-                        borderColor: 'rgba(255, 255, 255, 0.28)',
-                      }
-                    : undefined
-                }
-              >
-                {app.category}
-              </Badge>
-            </div>
               );
             })()}
 
@@ -404,8 +444,52 @@ export function FloatingWindows({
                 iconGradColor1={iconGradColor1}
                 iconGradColor2={iconGradColor2}
                 preloaderDurMs={preloaderDurMs}
+                intensity={windowAnimationIntensity}
                 radius={radius}
               />
+            )}
+
+            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
+              <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
+                <WebGLWindowFxCanvas
+                  mode="minimize"
+                  variant={windowMinimizeAnimation}
+                  gradient={app.gradient}
+                  fallbackColor={paletteTokens.primary}
+                  durationMs={animDurMs}
+                  intensity={windowAnimationIntensity}
+                  borderRadius={radius}
+                />
+              </div>
+            )}
+
+            {launchingWindowIds.includes(win.id) && (
+              <WindowLaunchPreloader
+                app={app as unknown as OSWorkspaceApp}
+                iconBgStyle={iconBgStyle}
+                primaryColor={paletteTokens.primary}
+                isDark={isDark}
+                iconColor={iconColor}
+                iconBgColor={iconBgColor}
+                iconGradColor1={iconGradColor1}
+                iconGradColor2={iconGradColor2}
+                preloaderDurMs={preloaderDurMs}
+                radius={radius}
+              />
+            )}
+
+            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
+              <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
+                <WebGLWindowFxCanvas
+                  mode="minimize"
+                  variant={windowMinimizeAnimation}
+                  gradient={app.gradient}
+                  fallbackColor={paletteTokens.primary}
+                  durationMs={animDurMs}
+                  intensity={windowAnimationIntensity}
+                  borderRadius={radius}
+                />
+              </div>
             )}
 
             {!isFullscreen &&

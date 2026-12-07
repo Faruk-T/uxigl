@@ -1,4 +1,4 @@
-﻿import React, { memo, useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 
 import type { WindowControlsSide } from './types';
@@ -28,19 +28,19 @@ export function TrafficLights({
     width: 17,
     height: 17,
     borderRadius: '50%',
-    border: 'none',
+    border: '1px solid rgba(255, 255, 255, 0.72)',
     backgroundColor: vividBg,
-    opacity: focused || isHovered ? 1 : 0.72,
+    opacity: focused || isHovered ? 1 : 0.85,
     cursor: 'pointer',
     padding: 0,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: 'rgba(15, 23, 42, 0.78)',
+    color: '#0f172a',
     lineHeight: 1,
     boxShadow: isHovered
-      ? `inset 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 2px 7px color-mix(in srgb, ${vividBg} 45%, transparent)`
-      : 'inset 0 0 0 0.5px rgba(0, 0, 0, 0.16)',
+      ? `0 2px 6px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px rgba(0, 0, 0, 0.24), 0 0 8px color-mix(in srgb, ${vividBg} 55%, transparent)`
+      : '0 1px 2px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)',
     transform: isHovered ? 'scale(1.1)' : 'scale(1)',
     transition: 'transform 0.12s ease, opacity 0.14s ease, box-shadow 0.14s ease',
   });
@@ -139,7 +139,20 @@ export function TrafficLights({
       data-osgl-window-controls={side}
       onMouseLeave={() => setActiveHint(null)}
       onPointerDown={(e) => e.stopPropagation()}
-      style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 7, flexShrink: 0 }}
+      style={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 6,
+        flexShrink: 0,
+        padding: 4,
+        borderRadius: 999,
+        backgroundColor: 'rgba(15, 23, 42, 0.24)',
+        border: '1px solid rgba(255, 255, 255, 0.24)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        boxShadow: 'inset 0 1px 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.14)',
+      }}
     >
       {side === 'left' ? <>{closeBtn}{otherBtns}</> : <>{otherBtns}{closeBtn}</>}
 

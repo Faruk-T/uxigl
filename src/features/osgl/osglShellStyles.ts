@@ -85,10 +85,10 @@ export const OSGL_SHELL_CSS = `
     animation: osglWinPreloaderBar 0.75s ease-in-out infinite;
   }
   @keyframes osglWinPulse {
-    0%, 100% { opacity: 1; }
-    40% { opacity: 0.92; }
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.006); }
   }
-  .osgl-win-highlight { animation: osglWinPulse 0.36s ease-out; }
+  .osgl-win-highlight { animation: osglWinPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes osglMenuPop {
     from { opacity: 0; transform: translateY(-5px) scale(0.985); }
     to { opacity: 1; transform: translateY(0) scale(1); }

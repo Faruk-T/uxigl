@@ -1,4 +1,4 @@
-﻿import { Button, Slider, Switch } from '../../../components/primitives';
+import { Button, Slider, Switch } from '../../../components/primitives';
 import type { WindowMinimizeAnimation } from '../types';
 import type { UIDensity } from '../../../core/contracts/ThemeContract';
 import {

@@ -346,7 +346,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
             closingWindowIds={os.closingWindowIds} minimizingWindowIds={os.minimizingWindowIds} highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation} windowMinimizeAnimation={os.windowMinimizeAnimation} windowAnimationIntensity={os.windowAnimationIntensity} windowControlsSide={os.windowControlsSide}
             windowHeaderColorMode={os.windowHeaderColorMode} iconBgStyle={os.iconBgStyle}
-            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} isDark={os.isDark}
+            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} iconGlyphScale={os.iconGlyphScale} isDark={os.isDark}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}
             dockVisible={os.dockVisible}
@@ -401,6 +401,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
               glassBlur={os.glassBlur} windows={os.windows} iconBgStyle={os.iconBgStyle}
               iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2}
               iconColor={os.iconColor} iconGlyphScale={os.iconGlyphScale} primaryColor={os.paletteTokens.primary} onOpenApp={os.openApp}
+              onMinimizeApp={os.toggleMinimize}
               onPinAppToDock={os.pinAppToDock} onReorderDock={os.reorderDock}
               onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}
               onOpenDockItemContextMenu={(e, appId) => {

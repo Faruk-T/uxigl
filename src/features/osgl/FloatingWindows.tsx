@@ -4,6 +4,7 @@ import { GoogleIcon } from '../../components/primitives';
 import { TrafficLights } from './WindowChrome';
 import {
   OS_THEME_STUDIO_APP_ID,
+  resolveIconSurface,
   type FloatingWindowState,
   type IconBgStyle,
   type OSWorkspaceApp,
@@ -14,6 +15,7 @@ import {
 } from './types';
 import { resolveWindowHeaderStyle } from './windowHeaderStyle';
 import { useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
+import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
@@ -21,7 +23,7 @@ export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
   windowAnimation, windowMinimizeAnimation = 'genie', windowAnimationIntensity = 100,
   windowControlsSide = 'right', windowHeaderColorMode = 'full',
-  iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', isDark = false,
+  iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', iconGlyphScale = 100, isDark = false,
   qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
@@ -32,7 +34,7 @@ export function FloatingWindows({
   closingWindowIds: string[]; minimizingWindowIds?: string[]; highlightedWindowId: string | null;
   windowAnimation: boolean; windowMinimizeAnimation?: WindowMinimizeAnimation; windowAnimationIntensity?: number;
   windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
-  iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; iconColor?: string; isDark?: boolean;
+  iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; iconColor?: string; iconGlyphScale?: number; isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number; glassBlur: number; customRadiusPx?: number;
   paletteTokens: {
@@ -86,29 +88,29 @@ export function FloatingWindows({
           style={
             g.orientation === 'vertical'
               ? {
-                  position: 'absolute',
-                  left: g.pos,
-                  top: g.start,
-                  width: 0,
-                  height: Math.max(24, g.end - g.start),
-                  borderLeft: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
-                  boxShadow: `0 0 8px ${paletteTokens.primary}`,
-                  opacity: 0.9,
-                  pointerEvents: 'none',
-                  zIndex: 1945,
-                }
+                position: 'absolute',
+                left: g.pos,
+                top: g.start,
+                width: 0,
+                height: Math.max(24, g.end - g.start),
+                borderLeft: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
+                boxShadow: `0 0 8px ${paletteTokens.primary}`,
+                opacity: 0.9,
+                pointerEvents: 'none',
+                zIndex: 1945,
+              }
               : {
-                  position: 'absolute',
-                  left: g.start,
-                  top: g.pos,
-                  width: Math.max(24, g.end - g.start),
-                  height: 0,
-                  borderTop: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
-                  boxShadow: `0 0 8px ${paletteTokens.primary}`,
-                  opacity: 0.9,
-                  pointerEvents: 'none',
-                  zIndex: 1945,
-                }
+                position: 'absolute',
+                left: g.start,
+                top: g.pos,
+                width: Math.max(24, g.end - g.start),
+                height: 0,
+                borderTop: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${paletteTokens.primary}`,
+                boxShadow: `0 0 8px ${paletteTokens.primary}`,
+                opacity: 0.9,
+                pointerEvents: 'none',
+                zIndex: 1945,
+              }
           }
         />
       ))}
@@ -235,6 +237,17 @@ export function FloatingWindows({
             />
 
             {(() => {
+              const iconSurf = resolveIconSurface(
+                app,
+                iconBgStyle,
+                paletteTokens.primary,
+                isDark,
+                iconColor,
+                iconBgColor,
+                iconGradColor1,
+                iconGradColor2
+              );
+              const titleGlyphSize = Math.max(11, Math.min(20, Math.round(14 * (iconGlyphScale / 100))));
               const headerStyle = resolveWindowHeaderStyle({
                 mode: windowHeaderColorMode,
                 app,
@@ -271,7 +284,7 @@ export function FloatingWindows({
                     textShadow: headerStyle.textShadow,
                     borderBottom: headerStyle.borderBottom,
                     cursor: isFullscreen ? 'default' : 'grab',
-                    userSelect: 'none', flexShrink: 0, opacity: isFocused ? 1 : 0.85,
+                    userSelect: 'none', flexShrink: 0,
                   }}
                 >
                   {windowControlsSide === 'left' && (
@@ -289,9 +302,22 @@ export function FloatingWindows({
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1, justifyContent: windowControlsSide === 'left' ? 'flex-start' : undefined }}>
                     <span
                       className="osgl-window-titlebar-icon"
-                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, opacity: 0.92, flexShrink: 0, overflow: 'hidden' }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 22,
+                        height: 22,
+                        borderRadius: 6,
+                        background: iconSurf.background,
+                        color: iconSurf.color,
+                        border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
+                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.22)',
+                        flexShrink: 0,
+                        overflow: 'hidden',
+                      }}
                     >
-                      {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={16} />}
+                      {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={titleGlyphSize} />}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, overflow: 'hidden' }}>
                       {app.category && (
@@ -359,8 +385,52 @@ export function FloatingWindows({
                 iconGradColor1={iconGradColor1}
                 iconGradColor2={iconGradColor2}
                 preloaderDurMs={preloaderDurMs}
+                intensity={windowAnimationIntensity}
                 radius={radius}
               />
+            )}
+
+            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
+              <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
+                <WebGLWindowFxCanvas
+                  mode="minimize"
+                  variant={windowMinimizeAnimation}
+                  gradient={app.gradient}
+                  fallbackColor={paletteTokens.primary}
+                  durationMs={animDurMs}
+                  intensity={windowAnimationIntensity}
+                  borderRadius={radius}
+                />
+              </div>
+            )}
+
+            {launchingWindowIds.includes(win.id) && (
+              <WindowLaunchPreloader
+                app={app}
+                iconBgStyle={iconBgStyle}
+                primaryColor={paletteTokens.primary}
+                isDark={isDark}
+                iconColor={iconColor}
+                iconBgColor={iconBgColor}
+                iconGradColor1={iconGradColor1}
+                iconGradColor2={iconGradColor2}
+                preloaderDurMs={preloaderDurMs}
+                radius={radius}
+              />
+            )}
+
+            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
+              <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
+                <WebGLWindowFxCanvas
+                  mode="minimize"
+                  variant={windowMinimizeAnimation}
+                  gradient={app.gradient}
+                  fallbackColor={paletteTokens.primary}
+                  durationMs={animDurMs}
+                  intensity={windowAnimationIntensity}
+                  borderRadius={radius}
+                />
+              </div>
             )}
 
             {!isFullscreen && !isMaximized &&

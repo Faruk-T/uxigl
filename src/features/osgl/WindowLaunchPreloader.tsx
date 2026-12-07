@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GoogleIcon } from '../../components/primitives';
 import { resolveIconSurface, type FloatingWindowState, type IconBgStyle, type OSWorkspaceApp, type QualityMode } from './types';
+import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 
 export function useWindowLaunchPreloader({
   allWindows,
@@ -86,6 +87,7 @@ export function WindowLaunchPreloader({
   iconGradColor1,
   iconGradColor2,
   preloaderDurMs,
+  intensity = 100,
   radius,
 }: {
   app: OSWorkspaceApp;
@@ -97,6 +99,7 @@ export function WindowLaunchPreloader({
   iconGradColor1?: string;
   iconGradColor2?: string;
   preloaderDurMs: number;
+  intensity?: number;
   radius: number;
 }) {
   const iconSurf = resolveIconSurface(
@@ -135,8 +138,18 @@ export function WindowLaunchPreloader({
         } as React.CSSProperties
       }
     >
+      <WebGLWindowFxCanvas
+        mode="launch"
+        gradient={iconSurf.background}
+        fallbackColor={primaryColor}
+        durationMs={preloaderDurMs}
+        intensity={intensity}
+        borderRadius={radius}
+      />
       <div
         style={{
+          position: 'relative',
+          zIndex: 1,
           width: 76,
           height: 76,
           borderRadius: 22,
@@ -155,6 +168,8 @@ export function WindowLaunchPreloader({
       </div>
       <div
         style={{
+          position: 'relative',
+          zIndex: 1,
           fontSize: 20,
           fontWeight: 800,
           letterSpacing: '-0.02em',
@@ -167,6 +182,8 @@ export function WindowLaunchPreloader({
       </div>
       <div
         style={{
+          position: 'relative',
+          zIndex: 1,
           width: 112,
           height: 3,
           borderRadius: 999,

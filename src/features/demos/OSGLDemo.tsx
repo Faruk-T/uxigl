@@ -231,10 +231,10 @@ export function OSGLDemo({
           animation: osglWinPreloaderBar 0.75s ease-in-out infinite;
         }
         @keyframes osglWinPulse {
-          0%, 100% { filter: brightness(1); }
-          40% { filter: brightness(1.12); }
+          0%, 100% { transform: scale(1); }
+          40% { transform: scale(1.006); }
         }
-        .osgl-win-highlight { animation: osglWinPulse 0.45s ease-out; }
+        .osgl-win-highlight { animation: osglWinPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
         .osgl-mobile-compact .uxu-card { padding: 8px !important; border-radius: 12px !important; }
         .osgl-mobile-compact .uxu-card:has(.uxu-sheetgl-wrapper) { padding: 0 !important; border: none !important; background: transparent !important; box-shadow: none !important; }
         .osgl-mobile-compact .uxu-card__header { padding: 0 0 6px 0 !important; margin-bottom: 6px !important; gap: 6px !important; }
@@ -401,6 +401,7 @@ export function OSGLDemo({
             iconGradColor1={os.iconGradColor1}
             iconGradColor2={os.iconGradColor2}
             iconColor={os.iconColor}
+            iconGlyphScale={os.iconGlyphScale}
             isDark={os.isDark}
             qualityMode={os.qualityMode}
             glassOpacity={os.glassOpacity}
@@ -465,6 +466,7 @@ export function OSGLDemo({
               iconColor={os.iconColor}
               primaryColor={os.paletteTokens.primary}
               onOpenApp={os.openApp}
+              onMinimizeApp={os.toggleMinimize}
               onCloseApp={(appId) => {
                 const win = os.windows.find((w) => w.appId === appId);
                 if (win) os.closeWindow(win.id);

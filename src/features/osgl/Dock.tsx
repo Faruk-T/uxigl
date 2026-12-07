@@ -24,6 +24,7 @@ export function Dock({
   iconGlyphScale = 100,
   primaryColor,
   onOpenApp,
+  onMinimizeApp,
   onPinAppToDock,
   onReorderDock,
   onOpenDockCustomizer,
@@ -47,6 +48,7 @@ export function Dock({
   iconGlyphScale?: number;
   primaryColor: string;
   onOpenApp: (id: string) => void;
+  onMinimizeApp?: (winId: string) => void;
   onPinAppToDock?: (appId: string) => void;
   onReorderDock?: (draggedAppId: string, targetAppId: string) => void;
   onOpenDockCustomizer?: () => void;
@@ -118,6 +120,14 @@ export function Dock({
   const useDarkDockGlass = isDark;
   const dockGlyphSize = Math.max(16, Math.min(36, Math.round(27 * (iconGlyphScale / 100))));
 
+  const handleDockItemDoubleClick = (appId: string) => {
+    if (!onMinimizeApp) return;
+    const activeWin = windows
+      .filter((w) => w.appId === appId && !w.minimized)
+      .sort((a, b) => b.zIndex - a.zIndex)[0];
+    if (activeWin) onMinimizeApp(activeWin.id);
+  };
+
   return (
     <div
       data-macos-dock="true"
@@ -157,7 +167,15 @@ export function Dock({
         const dockSurf = resolveIconSurface(
           app, iconBgStyle, primaryColor, isDark, iconColor, iconBgColor, iconGradColor1, iconGradColor2
         );
-        return (
+        const handleDockItemDoubleClick = (appId: string) => {
+    if (!onMinimizeApp) return;
+    const activeWin = windows
+      .filter((w) => w.appId === appId && !w.minimized)
+      .sort((a, b) => b.zIndex - a.zIndex)[0];
+    if (activeWin) onMinimizeApp(activeWin.id);
+  };
+
+  return (
           <button
             key={app.id}
             ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
@@ -205,6 +223,7 @@ export function Dock({
             onFocus={() => mag.setHoveredIdx(idx)}
             onBlur={() => mag.setHoveredIdx((prev) => (prev === idx ? null : prev))}
             onClick={() => onOpenApp(app.id)}
+            onDoubleClick={() => handleDockItemDoubleClick(app.id)}
             style={{
               position: 'relative', width: 46, height: 46, padding: 0, borderRadius: 13,
               border: dockSurf.border ?? 'none', background: dockSurf.background,
@@ -250,7 +269,15 @@ export function Dock({
             const dockSurf = resolveIconSurface(
               app, iconBgStyle, primaryColor, isDark, iconColor, iconBgColor, iconGradColor1, iconGradColor2
             );
-            return (
+            const handleDockItemDoubleClick = (appId: string) => {
+    if (!onMinimizeApp) return;
+    const activeWin = windows
+      .filter((w) => w.appId === appId && !w.minimized)
+      .sort((a, b) => b.zIndex - a.zIndex)[0];
+    if (activeWin) onMinimizeApp(activeWin.id);
+  };
+
+  return (
               <button
                 key={`running-${app.id}`}
                 ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
@@ -267,6 +294,7 @@ export function Dock({
                 onFocus={() => mag.setHoveredIdx(idx)}
                 onBlur={() => mag.setHoveredIdx((prev) => (prev === idx ? null : prev))}
                 onClick={() => onOpenApp(app.id)}
+            onDoubleClick={() => handleDockItemDoubleClick(app.id)}
                 style={{
                   position: 'relative', width: 46, height: 46, padding: 0, borderRadius: 13,
                   border: dockSurf.border ?? 'none', background: dockSurf.background,
@@ -388,7 +416,15 @@ export function Dock({
 
       {utilityActions.map((action, offsetIdx) => {
         const idx = visibleDockApps.length + visibleRunningUnpinned.length + (overflowApps.length > 0 ? 1 : 0) + offsetIdx;
-        return (
+        const handleDockItemDoubleClick = (appId: string) => {
+    if (!onMinimizeApp) return;
+    const activeWin = windows
+      .filter((w) => w.appId === appId && !w.minimized)
+      .sort((a, b) => b.zIndex - a.zIndex)[0];
+    if (activeWin) onMinimizeApp(activeWin.id);
+  };
+
+  return (
           <button
             key={action.id}
             ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
