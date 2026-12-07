@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { buildOpenedWindowList } from '../../src/features/osgl/windowStateReducers';
-import { resolveWindowHeaderStyle } from '../../src/features/osgl/windowHeaderStyle';
+import { resolveWindowHeaderStyle, shouldUseTrafficLightPill } from '../../src/features/osgl/windowHeaderStyle';
 import { WindowBehaviorsTab } from '../../src/features/osgl/theme-studio/WindowBehaviorsTab';
 import { useWindowManager } from '../../src/features/osgl/useWindowManager';
 import type {
@@ -239,6 +239,22 @@ describe('OSGL Window Behaviors & Open Modes', () => {
     });
     expect(softGrad.background).toContain('color-mix');
     expect(softGrad.textColor).toBe(tokens.textPrimary);
+  });
+
+  it('shouldUseTrafficLightPill enables pill backdrop only when controls sit over dark/accented header region', () => {
+    expect(shouldUseTrafficLightPill('full', 'left')).toBe(true);
+    expect(shouldUseTrafficLightPill('full', 'right')).toBe(true);
+
+    expect(shouldUseTrafficLightPill('right-gradient', 'left')).toBe(false);
+    expect(shouldUseTrafficLightPill('right-gradient', 'right')).toBe(true);
+
+    expect(shouldUseTrafficLightPill('left-gradient', 'right')).toBe(false);
+    expect(shouldUseTrafficLightPill('left-gradient', 'left')).toBe(true);
+
+    expect(shouldUseTrafficLightPill('default', 'left')).toBe(false);
+    expect(shouldUseTrafficLightPill('default', 'right')).toBe(false);
+    expect(shouldUseTrafficLightPill('soft-gradient', 'left')).toBe(false);
+    expect(shouldUseTrafficLightPill('soft-gradient', 'right')).toBe(false);
   });
 
   it('WindowBehaviorsTab renders window header color options and calls setWindowHeaderColorMode', () => {

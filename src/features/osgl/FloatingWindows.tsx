@@ -13,7 +13,7 @@ import {
   type WindowHeaderColorMode,
   type WindowMinimizeAnimation,
 } from './types';
-import { resolveWindowHeaderStyle } from './windowHeaderStyle';
+import { resolveWindowHeaderStyle, shouldUseTrafficLightPill } from './windowHeaderStyle';
 import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 import { PersistedWindowBody } from './useWindowBodyPersistence';
@@ -304,7 +304,7 @@ export function FloatingWindows({
                   {windowControlsSide === 'left' && (
                     <TrafficLights
                       side="left"
-                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
+                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, 'left')}
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       focused={isFocused}
@@ -360,7 +360,7 @@ export function FloatingWindows({
                   {windowControlsSide !== 'left' && (
                     <TrafficLights
                       side="right"
-                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
+                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, 'right')}
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       focused={isFocused}

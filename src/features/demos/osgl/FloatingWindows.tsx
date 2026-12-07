@@ -15,7 +15,7 @@ import {
   type WindowHeaderColorMode,
   type WindowMinimizeAnimation,
 } from './types';
-import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
+import { resolveWindowHeaderStyle, shouldUseTrafficLightPill } from '../../osgl/windowHeaderStyle';
 import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from '../../osgl/WebGLWindowFxCanvas';
 import { PersistedWindowBody } from '../../osgl/useWindowBodyPersistence';
@@ -356,7 +356,7 @@ export function FloatingWindows({
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       controlsSide={windowControlsSide}
-                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
+                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, windowControlsSide)}
                       onClose={() => onClose(win.id)}
                       onMinimize={() => onMinimize(win.id)}
                       onMaximize={() => onMaximize(win.id)}

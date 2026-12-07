@@ -1,4 +1,4 @@
-import type { IconBgStyle, OSWorkspaceApp, WindowHeaderColorMode } from './types';
+import type { IconBgStyle, OSWorkspaceApp, WindowControlsSide, WindowHeaderColorMode } from './types';
 
 export interface ResolvedWindowHeaderStyle {
   background?: string;
@@ -66,6 +66,16 @@ function resolveAccentSource({
     stop1,
     stop2,
   };
+}
+
+export function shouldUseTrafficLightPill(
+  mode: WindowHeaderColorMode | undefined,
+  controlsSide: WindowControlsSide | undefined
+): boolean {
+  if (mode === 'full') return true;
+  if (mode === 'left-gradient') return controlsSide === 'left';
+  if (mode === 'right-gradient') return controlsSide === 'right';
+  return false;
 }
 
 export function resolveWindowHeaderStyle({
