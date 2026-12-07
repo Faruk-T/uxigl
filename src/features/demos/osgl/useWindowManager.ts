@@ -56,6 +56,8 @@ export function useWindowManager({
   showMobileLayout,
   setMobileOpenAppId,
   windowAnimation,
+  windowOpenMode = 'remember',
+  fixedWindowSize = { width: 1080, height: 720 },
   windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
   qualityMode,
@@ -66,6 +68,8 @@ export function useWindowManager({
   showMobileLayout: boolean;
   setMobileOpenAppId: (id: string | null) => void;
   windowAnimation: boolean;
+  windowOpenMode?: import('./types').WindowOpenMode;
+  fixedWindowSize?: import('./types').FixedWindowSize;
   windowMinimizeAnimation?: import('./types').WindowMinimizeAnimation;
   windowAnimationIntensity?: number;
   qualityMode: QualityMode;
@@ -187,17 +191,39 @@ export function useWindowManager({
         : isLargeApp
           ? 520
           : 460;
+    const targetW =
+      windowOpenMode === 'fixed'
+        ? fixedWindowSize.width
+        : windowOpenMode === 'remember'
+          ? (savedBounds?.width ?? defaultW)
+          : defaultW;
+    const targetH =
+      windowOpenMode === 'fixed'
+        ? fixedWindowSize.height
+        : windowOpenMode === 'remember'
+          ? (savedBounds?.height ?? defaultH)
+          : defaultH;
+    const centeredX = Math.max(20, Math.round((vw - targetW) / 2));
+    const centeredY = Math.max(12, Math.round((vh - targetH - (dockVisible ? 88 : 20)) / 2));
+    const targetX =
+      windowOpenMode === 'fixed' || windowOpenMode === 'optimum'
+        ? centeredX
+        : (savedBounds?.x ?? 240 + offset);
+    const targetY =
+      windowOpenMode === 'fixed' || windowOpenMode === 'optimum'
+        ? centeredY
+        : (savedBounds?.y ?? 20 + offset);
     const newWin = clampWindowToViewport(
       {
         id: `win-${appId}-${Date.now()}`,
         appId,
-        x: savedBounds?.x ?? 240 + offset,
-        y: savedBounds?.y ?? 20 + offset,
-        width: savedBounds?.width ?? defaultW,
-        height: savedBounds?.height ?? defaultH,
+        x: targetX,
+        y: targetY,
+        width: targetW,
+        height: targetH,
         zIndex: nextZ,
         minimized: false,
-        maximized: appId === 'docs',
+        maximized: appId === 'docs' || windowOpenMode === 'maximized',
         fullscreen: false,
       },
       vw,

@@ -1,8 +1,20 @@
 import type { OSWallpaperId } from '../OSGLEngine';
-import type { DesktopFolder, WindowHeaderColorMode, WindowMinimizeAnimation } from '../../osgl/types';
+import type {
+  DesktopFolder,
+  FixedWindowSize,
+  WindowHeaderColorMode,
+  WindowMinimizeAnimation,
+  WindowOpenMode,
+} from '../../osgl/types';
 import type { WidgetUserPrefs } from './widgets/widgetCustomization';
 
-export type { DesktopFolder, WindowHeaderColorMode, WindowMinimizeAnimation };
+export type {
+  DesktopFolder,
+  FixedWindowSize,
+  WindowHeaderColorMode,
+  WindowMinimizeAnimation,
+  WindowOpenMode,
+};
 
 export type IconBgStyle = 'vivid' | 'gradient' | 'soft' | 'glass' | 'sun' | 'mono';
 export type BgMode = 'aurora' | 'gradient' | 'solid' | 'image';
@@ -134,6 +146,8 @@ export interface PersistedOSGLState {
   widgetUserPrefs?: Partial<Record<DesktopWidgetId, WidgetUserPrefs>>;
   windowAnimation?: boolean;
   windowControlsSide?: WindowControlsSide;
+  windowOpenMode?: WindowOpenMode;
+  fixedWindowSize?: FixedWindowSize;
   windowHeaderColorMode?: WindowHeaderColorMode;
   windowMinimizeAnimation?: WindowMinimizeAnimation;
   windowAnimationIntensity?: number;

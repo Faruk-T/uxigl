@@ -14,11 +14,13 @@ import type { OSWallpaperId as CoreOSWallpaperId } from '../../osgl/osglEngine';
 import type { OSWallpaperId } from '../OSGLEngine';
 import type {
   BgMode,
+  FixedWindowSize,
   IconBgStyle,
   QualityMode,
   WindowControlsSide,
   WindowHeaderColorMode,
   WindowMinimizeAnimation,
+  WindowOpenMode,
 } from './types';
 
 export interface ThemeStudioPanelProps {
@@ -46,6 +48,10 @@ export interface ThemeStudioPanelProps {
   setWindowAnimation: (v: boolean) => void;
   windowControlsSide?: WindowControlsSide;
   setWindowControlsSide?: (side: WindowControlsSide) => void;
+  windowOpenMode?: WindowOpenMode;
+  setWindowOpenMode?: (mode: WindowOpenMode) => void;
+  fixedWindowSize?: FixedWindowSize;
+  setFixedWindowSize?: (size: FixedWindowSize) => void;
   windowHeaderColorMode?: WindowHeaderColorMode;
   setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
   windowMinimizeAnimation?: WindowMinimizeAnimation;
@@ -125,6 +131,10 @@ export function ThemeStudioPanel(props: ThemeStudioPanelProps) {
       setWindowAnimation={props.setWindowAnimation}
       windowControlsSide={props.windowControlsSide}
       setWindowControlsSide={props.setWindowControlsSide}
+      windowOpenMode={props.windowOpenMode}
+      setWindowOpenMode={props.setWindowOpenMode}
+      fixedWindowSize={props.fixedWindowSize}
+      setFixedWindowSize={props.setFixedWindowSize}
       windowHeaderColorMode={props.windowHeaderColorMode}
       setWindowHeaderColorMode={props.setWindowHeaderColorMode}
       windowMinimizeAnimation={props.windowMinimizeAnimation}

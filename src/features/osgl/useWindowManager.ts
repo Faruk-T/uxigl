@@ -308,6 +308,19 @@ export function useWindowManager({
       ) {
         return;
       }
+      const openPopover = document.querySelector<HTMLElement>(
+        '[data-osgl-popover="true"], [data-macos-window="true"] [role="dialog"]'
+      );
+      if (openPopover) {
+        const closeBtn = openPopover.querySelector<HTMLElement>(
+          '[data-osgl-popover-close="true"], button[aria-label*="Kapat" i], button[aria-label*="Close" i]'
+        );
+        if (closeBtn) {
+          e.preventDefault();
+          closeBtn.click();
+        }
+        return;
+      }
       const { windows: wins, closingWindowIds: closing, minimizingWindowIds: minimizing, toggleMinimize: minimizeFn, toggleFullscreen: exitFullFn } =
         latestRef.current;
       const activeTop = wins

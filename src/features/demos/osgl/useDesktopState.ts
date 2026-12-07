@@ -28,6 +28,7 @@ import {
   type DesktopFolder,
   type DesktopWidgetId,
   type EnterpriseOSApp,
+  type FixedWindowSize,
   type IconBgStyle,
   type QualityMode,
   type WidgetPosition,
@@ -35,6 +36,7 @@ import {
   type WindowControlsSide,
   type WindowHeaderColorMode,
   type WindowMinimizeAnimation,
+  type WindowOpenMode,
 } from './types';
 import type { WidgetUserPrefs } from './widgets/widgetCustomization';
 import { FULLBLEED_APP_IDS, useWindowManager } from './useWindowManager';
@@ -197,6 +199,12 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const [windowControlsSide, setWindowControlsSide] = useState<WindowControlsSide>(
     savedState?.windowControlsSide ?? 'left'
   );
+  const [windowOpenMode, setWindowOpenMode] = useState<WindowOpenMode>(
+    savedState?.windowOpenMode ?? 'remember'
+  );
+  const [fixedWindowSize, setFixedWindowSize] = useState<FixedWindowSize>(
+    savedState?.fixedWindowSize ?? { width: 1080, height: 720 }
+  );
   const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
     savedState?.windowHeaderColorMode ?? 'full'
   );
@@ -325,6 +333,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     showMobileLayout,
     setMobileOpenAppId,
     windowAnimation,
+    windowOpenMode,
+    fixedWindowSize,
     windowMinimizeAnimation,
     windowAnimationIntensity,
     qualityMode,
@@ -369,6 +379,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     widgetsVisible,
     windowAnimation,
     windowControlsSide,
+    windowOpenMode,
+    fixedWindowSize,
     windowHeaderColorMode,
     windowMinimizeAnimation,
     windowAnimationIntensity,
@@ -422,7 +434,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
 
   const onDiscardThemeChanges = useCallback(() => {
     themePreviewActiveRef.current = false;
@@ -478,6 +490,10 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setWindowAnimation,
     windowControlsSide,
     setWindowControlsSide,
+    windowOpenMode,
+    setWindowOpenMode,
+    fixedWindowSize,
+    setFixedWindowSize,
     windowHeaderColorMode,
     setWindowHeaderColorMode,
     windowMinimizeAnimation,
@@ -576,6 +592,10 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     windowAnimation,
     windowControlsSide,
     setWindowControlsSide,
+    windowOpenMode,
+    setWindowOpenMode,
+    fixedWindowSize,
+    setFixedWindowSize,
     windowHeaderColorMode,
     setWindowHeaderColorMode,
     windowMinimizeAnimation,
