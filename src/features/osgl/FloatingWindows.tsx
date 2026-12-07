@@ -5,16 +5,21 @@ import { TrafficLights } from './WindowChrome';
 import {
   OS_THEME_STUDIO_APP_ID,
   type FloatingWindowState,
+  type IconBgStyle,
   type OSWorkspaceApp,
   type QualityMode,
   type WindowControlsSide,
+  type WindowHeaderColorMode,
 } from './types';
+import { resolveWindowHeaderStyle } from './windowHeaderStyle';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
 export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, highlightedWindowId,
-  windowAnimation, windowControlsSide = 'right', qualityMode, glassOpacity, glassBlur,
+  windowAnimation, windowControlsSide = 'right', windowHeaderColorMode = 'default',
+  iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', isDark = false,
+  qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
   renderWindowContent, renderThemeStudio,
@@ -22,7 +27,9 @@ export function FloatingWindows({
   apps: OSWorkspaceApp[]; windows: FloatingWindowState[];
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
   closingWindowIds: string[]; highlightedWindowId: string | null;
-  windowAnimation: boolean; windowControlsSide?: WindowControlsSide; qualityMode: QualityMode;
+  windowAnimation: boolean; windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
+  iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; isDark?: boolean;
+  qualityMode: QualityMode;
   glassOpacity: number; glassBlur: number; customRadiusPx?: number;
   paletteTokens: {
     primary: string; bgElevated: string; borderStrong: string;
@@ -209,83 +216,102 @@ export function FloatingWindows({
               }}
             />
 
-            <div
-              data-osgl-window-titlebar="true"
-              onPointerDown={(e) => ptr.handlePointerDownTitle(e, win)}
-              onPointerMove={ptr.handlePointerMoveTitle}
-              onPointerUp={ptr.finishDragTitle}
-              onPointerCancel={ptr.finishDragTitle}
-              onDoubleClick={() => {
-                if (isFullscreen) onFullscreen(win.id);
-                else onMaximize(win.id);
-              }}
-              style={{
-                position: 'relative', zIndex: 2, height: 38, padding: '0 14px',
-                borderTopLeftRadius: radius, borderTopRightRadius: radius,
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
-                backgroundColor: isFocused
-                  ? `color-mix(in srgb, ${paletteTokens.surfaceTonal} 72%, transparent)`
-                  : `color-mix(in srgb, ${paletteTokens.surfaceTonal} 42%, transparent)`,
-                borderBottom: `1px solid ${paletteTokens.borderSubtle}`,
-                cursor: isFullscreen ? 'default' : 'grab',
-                userSelect: 'none', flexShrink: 0, opacity: isFocused ? 1 : 0.85,
-              }}
-            >
-              {windowControlsSide === 'left' && (
-                <TrafficLights
-                  side="left"
-                  maximized={isMaximized}
-                  fullscreen={isFullscreen}
-                  focused={isFocused}
-                  onClose={() => onClose(win.id)}
-                  onMinimize={() => onMinimize(win.id)}
-                  onMaximize={() => onMaximize(win.id)}
-                  onFullscreen={() => onFullscreen(win.id)}
-                />
-              )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1, justifyContent: windowControlsSide === 'left' ? 'flex-start' : undefined }}>
-                <span
-                  className="osgl-window-titlebar-icon"
-                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, opacity: 0.92, flexShrink: 0, overflow: 'hidden' }}
-                >
-                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={16} />}
-                </span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, overflow: 'hidden' }}>
-                  {app.category && (
-                    <>
-                      <span style={{ fontSize: 12, fontWeight: 500, opacity: 0.62, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {app.category}
-                      </span>
-                      <span style={{ fontSize: 12, opacity: 0.4, flexShrink: 0 }} aria-hidden="true">/</span>
-                    </>
-                  )}
-                  <span style={{ fontSize: 13, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {app.label}
-                  </span>
-                </div>
-              </div>
-              {app.headerActions && (
+            {(() => {
+              const headerStyle = resolveWindowHeaderStyle({
+                mode: windowHeaderColorMode,
+                app,
+                iconBgStyle,
+                primaryColor: paletteTokens.primary,
+                isDark,
+                iconBgColor,
+                iconGradColor1,
+                iconGradColor2,
+                isFocused,
+                paletteTokens,
+              });
+              return (
                 <div
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onDoubleClick={(e) => e.stopPropagation()}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}
+                  data-osgl-window-titlebar="true"
+                  data-osgl-window-header-mode={windowHeaderColorMode}
+                  onPointerDown={(e) => ptr.handlePointerDownTitle(e, win)}
+                  onPointerMove={ptr.handlePointerMoveTitle}
+                  onPointerUp={ptr.finishDragTitle}
+                  onPointerCancel={ptr.finishDragTitle}
+                  onDoubleClick={() => {
+                    if (isFullscreen) onFullscreen(win.id);
+                    else onMaximize(win.id);
+                  }}
+                  style={{
+                    position: 'relative', zIndex: 2, height: 38, padding: '0 14px',
+                    borderTopLeftRadius: radius, borderTopRightRadius: radius,
+                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+                    ...(headerStyle.background
+                      ? { background: headerStyle.background }
+                      : { backgroundColor: headerStyle.backgroundColor }),
+                    color: headerStyle.textColor,
+                    textShadow: headerStyle.textShadow,
+                    borderBottom: headerStyle.borderBottom,
+                    cursor: isFullscreen ? 'default' : 'grab',
+                    userSelect: 'none', flexShrink: 0, opacity: isFocused ? 1 : 0.85,
+                  }}
                 >
-                  {app.headerActions}
+                  {windowControlsSide === 'left' && (
+                    <TrafficLights
+                      side="left"
+                      maximized={isMaximized}
+                      fullscreen={isFullscreen}
+                      focused={isFocused}
+                      onClose={() => onClose(win.id)}
+                      onMinimize={() => onMinimize(win.id)}
+                      onMaximize={() => onMaximize(win.id)}
+                      onFullscreen={() => onFullscreen(win.id)}
+                    />
+                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1, justifyContent: windowControlsSide === 'left' ? 'flex-start' : undefined }}>
+                    <span
+                      className="osgl-window-titlebar-icon"
+                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 18, height: 18, opacity: 0.92, flexShrink: 0, overflow: 'hidden' }}
+                    >
+                      {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={16} />}
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, overflow: 'hidden' }}>
+                      {app.category && (
+                        <>
+                          <span style={{ fontSize: 12, fontWeight: 500, color: headerStyle.mutedTextColor, opacity: headerStyle.isVibrant ? 0.9 : 0.62, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {app.category}
+                          </span>
+                          <span style={{ fontSize: 12, color: headerStyle.mutedTextColor, opacity: headerStyle.isVibrant ? 0.65 : 0.4, flexShrink: 0 }} aria-hidden="true">/</span>
+                        </>
+                      )}
+                      <span style={{ fontSize: 13, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {app.label}
+                      </span>
+                    </div>
+                  </div>
+                  {app.headerActions && (
+                    <div
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onDoubleClick={(e) => e.stopPropagation()}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}
+                    >
+                      {app.headerActions}
+                    </div>
+                  )}
+                  {windowControlsSide !== 'left' && (
+                    <TrafficLights
+                      side="right"
+                      maximized={isMaximized}
+                      fullscreen={isFullscreen}
+                      focused={isFocused}
+                      onClose={() => onClose(win.id)}
+                      onMinimize={() => onMinimize(win.id)}
+                      onMaximize={() => onMaximize(win.id)}
+                      onFullscreen={() => onFullscreen(win.id)}
+                    />
+                  )}
                 </div>
-              )}
-              {windowControlsSide !== 'left' && (
-                <TrafficLights
-                  side="right"
-                  maximized={isMaximized}
-                  fullscreen={isFullscreen}
-                  focused={isFocused}
-                  onClose={() => onClose(win.id)}
-                  onMinimize={() => onMinimize(win.id)}
-                  onMaximize={() => onMaximize(win.id)}
-                  onFullscreen={() => onFullscreen(win.id)}
-                />
-              )}
-            </div>
+              );
+            })()}
 
             <div
               className={`macosgl-scroll osgl-window-body ${isTallOrExpanded ? 'osgl-window-body--expanded' : ''}`}

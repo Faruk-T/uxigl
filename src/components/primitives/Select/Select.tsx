@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Check,
@@ -71,12 +71,8 @@ export const Select: React.FC<SelectProps> = ({
   const filteredOptions = useMemo(() => {
     const raw = query.trim();
     if (!raw) return options;
-    return options.filter(
-      (opt) =>
-        matchesTrSearch(opt.label, raw) ||
-        matchesTrSearch(opt.description, raw) ||
-        matchesTrSearch(opt.group, raw) ||
-        matchesTrSearch(opt.value, raw)
+    return options.filter((opt) =>
+      matchesTrSearch([opt.label, opt.description, opt.group, opt.value].filter(Boolean).join(' '), raw)
     );
   }, [options, query]);
 

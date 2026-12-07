@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   OS_THEME_STUDIO_APP_ID,
   type AppWindowOpenMode,
@@ -192,8 +192,18 @@ export function useWindowManager({
       );
       notifyWindowReflow();
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [apps, showMobileLayout, windows, windowBoundsByApp, allocateZ, setMobileOpenAppId]
+    [
+      allowedIds,
+      apps,
+      showMobileLayout,
+      windows,
+      windowBoundsByApp,
+      windowOpenMode,
+      fixedWindowSize,
+      windowOpenModeByApp,
+      allocateZ,
+      setMobileOpenAppId,
+    ]
   );
 
   const openSideBySidePair = useCallback(

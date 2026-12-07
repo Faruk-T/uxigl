@@ -159,4 +159,25 @@ describe('CommandPalette', () => {
     await user.click(backdrop!);
     expect(onClose).toHaveBeenCalledTimes(3);
   });
+
+  it('supports cross-field Turkish multi-token search across title, subtitle, and category', async () => {
+    const user = userEvent.setup();
+    const { actions } = createActions();
+
+    render(
+      <CommandPalette
+        open={true}
+        onClose={vi.fn()}
+        actions={actions}
+        placeholder="Komut ara..."
+      />
+    );
+
+    const searchInput = screen.getByRole('textbox', { name: 'Komut ara...' });
+    await user.type(searchInput, 'bakis komuta');
+
+    const options = screen.getAllByRole('option');
+    expect(options).toHaveLength(1);
+    expect(options[0]).toHaveTextContent('Dashboard Genel Bakış');
+  });
 });

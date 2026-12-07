@@ -13,6 +13,7 @@ export function DesktopIconTile({
   isDropHighlight,
   iconBoxSize,
   iconGlyphSize,
+  iconGlyphScale = 100,
   barTextColor,
   effectiveIsLightBg,
   isDark,
@@ -39,6 +40,7 @@ export function DesktopIconTile({
   isDropHighlight: boolean;
   iconBoxSize: number;
   iconGlyphSize: number;
+  iconGlyphScale?: number;
   barTextColor: string;
   effectiveIsLightBg: boolean;
   isDark: boolean;
@@ -128,7 +130,20 @@ export function DesktopIconTile({
           color: iconSurf.color,
         }}
       >
-        {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={iconGlyphSize} />}
+        {app.iconNode ? (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: iconGlyphScale !== 100 ? `scale(${(iconGlyphScale / 100).toFixed(2)})` : undefined,
+            }}
+          >
+            {app.iconNode}
+          </span>
+        ) : (
+          <GoogleIcon name={app.googleIcon} size={iconGlyphSize} />
+        )}
         {hasBadge && (
           <span
             style={{

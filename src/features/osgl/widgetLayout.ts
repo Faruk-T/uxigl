@@ -1,4 +1,4 @@
-﻿import {
+import {
   WIDGET_GRID_STEP,
   WIDGET_MAX_HEIGHT,
   WIDGET_MAX_WIDTH,
@@ -7,6 +7,8 @@
   type WidgetPosition,
   type WidgetSize,
 } from './types';
+import type { MagneticGuideLine } from './windowGeometry';
+export type { MagneticGuideLine };
 
 export const WIDGET_MAGNETIC_MARGIN = 16;
 export const WIDGET_MAGNETIC_SNAP_THRESHOLD = 14;
@@ -30,14 +32,6 @@ export interface WidgetNeighborRect {
   y: number;
   width: number;
   height: number;
-}
-
-export interface MagneticGuideLine {
-  orientation: 'horizontal' | 'vertical';
-  pos: number;
-  start: number;
-  end: number;
-  kind: 'margin' | 'align';
 }
 
 export interface WidgetMagneticSnapResult {

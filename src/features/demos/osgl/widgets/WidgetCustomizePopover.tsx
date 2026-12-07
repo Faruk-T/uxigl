@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { EyeOff, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import type { WidgetSize } from '../types';
@@ -51,6 +51,18 @@ export function WidgetCustomizePopover({
   const activeSurface: WidgetSurfaceStyle = prefs.surfaceStyle ?? 'glass';
   const accent = prefs.accentHex || primaryColor;
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [onClose]);
+
   const pillStyle = (active: boolean): React.CSSProperties => ({
     padding: '5px 10px',
     borderRadius: 8,
@@ -74,6 +86,7 @@ export function WidgetCustomizePopover({
     >
       <div
         role="dialog"
+        aria-modal="true"
         aria-label={isTR ? `${title} Özelleştirme` : `${title} Settings`}
         data-testid="osgl-widget-customize-popover"
         onClick={(e) => e.stopPropagation()}
@@ -132,7 +145,13 @@ export function WidgetCustomizePopover({
                 Math.abs(currentSize.width - p.size.width) <= 24 &&
                 Math.abs(currentSize.height - p.size.height) <= 24;
               return (
-                <button key={p.id} type="button" onClick={() => onResize(p.size)} style={pillStyle(isMatch)}>
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={isMatch}
+                  onClick={() => onResize(p.size)}
+                  style={pillStyle(isMatch)}
+                >
                   {isTR ? p.labelTr : p.labelEn}
                 </button>
               );
@@ -155,6 +174,7 @@ export function WidgetCustomizePopover({
               <button
                 key={s.id}
                 type="button"
+                aria-pressed={activeSurface === s.id}
                 onClick={() => onUpdatePrefs({ surfaceStyle: s.id })}
                 style={pillStyle(activeSurface === s.id)}
               >
@@ -179,6 +199,7 @@ export function WidgetCustomizePopover({
                   type="button"
                   title={label}
                   aria-label={label}
+                  aria-pressed={active}
                   onClick={() => onUpdatePrefs({ accentHex: sw.hex || undefined })}
                   style={{
                     width: sw.hex ? 22 : 'auto',
@@ -212,6 +233,7 @@ export function WidgetCustomizePopover({
                   <button
                     key={opt.value}
                     type="button"
+                    aria-pressed={curVal === opt.value}
                     onClick={() =>
                       onUpdatePrefs({ options: { ...(prefs.options ?? {}), [field.key]: opt.value } })
                     }

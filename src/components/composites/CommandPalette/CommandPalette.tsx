@@ -123,11 +123,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const filteredActions = useMemo(() => {
     const q = query.trim();
     if (!q) return actions;
-    return actions.filter(
-      (item) =>
-        matchesTrSearch(item.title, q) ||
-        matchesTrSearch(item.subtitle, q) ||
-        matchesTrSearch(item.category, q)
+    return actions.filter((item) =>
+      matchesTrSearch([item.title, item.subtitle, item.category].filter(Boolean).join(' '), q)
     );
   }, [actions, query]);
 
@@ -205,7 +202,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={(e) => e.target.select()}
             placeholder={placeholder}
             aria-label={placeholder}
             className="uxu-cmd-palette__input"

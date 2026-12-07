@@ -1,10 +1,30 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Select, SelectOptionItem } from '../../src/components/primitives/Select/Select';
 
 describe('Select Primitive Component', () => {
+  let rectSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      x: 20,
+      y: 60,
+      left: 20,
+      top: 60,
+      right: 260,
+      bottom: 98,
+      width: 240,
+      height: 38,
+      toJSON: () => ({}),
+    } as DOMRect);
+  });
+
+  afterEach(() => {
+    rectSpy.mockRestore();
+  });
+
   const sampleOptions: SelectOptionItem[] = [
     { value: 'tr', label: 'Türkiye', badge: 'TR', badgeTone: 'primary' },
     { value: 'de', label: 'Almanya', description: 'Avrupa Birliği' },
@@ -125,5 +145,48 @@ describe('Select Primitive Component', () => {
     fireEvent.click(disabledOption);
 
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('supports cross-field Turkish multi-token search across label and description', () => {
+    render(
+      <Select
+        value=""
+        onChange={vi.fn()}
+        options={sampleOptions}
+        searchable
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button'));
+    const searchInput = screen.getByPlaceholderText(/Seçeneklerde ara/i);
+    fireEvent.change(searchInput, { target: { value: 'almanya birligi' } });
+
+    expect(screen.getByText('Almanya')).toBeDefined();
+    expect(screen.queryByText('Türkiye')).toBeNull();
+  });
+
+  it('closes the portal when trigger has zero bounding rect (hidden container)', () => {
+    rectSpy.mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 0,
+      bottom: 0,
+      width: 0,
+      height: 0,
+      toJSON: () => ({}),
+    } as DOMRect);
+
+    render(
+      <Select
+        value=""
+        onChange={vi.fn()}
+        options={sampleOptions}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.queryByRole('listbox')).toBeNull();
   });
 });

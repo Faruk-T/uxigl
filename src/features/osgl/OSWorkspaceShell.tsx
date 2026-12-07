@@ -218,10 +218,12 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
       windowControlsSide={os.windowControlsSide} setWindowControlsSide={os.setWindowControlsSide}
       windowOpenMode={os.windowOpenMode} setWindowOpenMode={os.setWindowOpenMode}
       fixedWindowSize={os.fixedWindowSize} setFixedWindowSize={os.setFixedWindowSize}
+      windowHeaderColorMode={os.windowHeaderColorMode} setWindowHeaderColorMode={os.setWindowHeaderColorMode}
       iconBgStyle={os.iconBgStyle} setIconBgStyle={os.setIconBgStyle}
       iconBgColor={os.iconBgColor} setIconBgColor={os.setIconBgColor} iconGradColor1={os.iconGradColor1} setIconGradColor1={os.setIconGradColor1}
       iconGradColor2={os.iconGradColor2} setIconGradColor2={os.setIconGradColor2} iconColor={os.iconColor} setIconColor={os.setIconColor}
-      iconSizePx={os.iconSizePx} setIconSizePx={os.setIconSizePx} onResetIcons={os.resetIconSlots} onResetWidgets={os.resetWidgetPositions}
+      iconSizePx={os.iconSizePx} setIconSizePx={os.setIconSizePx} iconGlyphScale={os.iconGlyphScale} setIconGlyphScale={os.setIconGlyphScale}
+      onResetIcons={os.resetIconSlots} onResetWidgets={os.resetWidgetPositions}
       onCreateFolder={() => os.createFolder()} onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)} onResetDock={os.resetDockToDefault}
       onSwitchToClassic={onSwitchToClassic} onOpenFullThemeStudio={handleOpenGlobalThemeStudio}
       loginBgUrl={loginBgUrl}
@@ -305,7 +307,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
           isDark={os.isDark} barTextColor={os.barTextColor}
           effectiveIsLightBg={os.effectiveIsLightBg} primaryColor={os.paletteTokens.primary}
           iconBgStyle={os.iconBgStyle} iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1}
-          iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} iconSizePx={os.iconSizePx}
+          iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} iconSizePx={os.iconSizePx} iconGlyphScale={os.iconGlyphScale}
           viewportSize={os.viewportSize} iconSlots={os.iconSlots} setIconSlots={os.setIconSlots}
           selectedAppIds={os.selectedAppIds} setSelectedAppIds={os.setSelectedAppIds}
           windows={os.windows} onOpenApp={os.openApp}
@@ -338,6 +340,8 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
             apps={os.allApps} windows={os.windows} setWindows={os.setWindows}
             closingWindowIds={os.closingWindowIds} highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation} windowControlsSide={os.windowControlsSide}
+            windowHeaderColorMode={os.windowHeaderColorMode} iconBgStyle={os.iconBgStyle}
+            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} isDark={os.isDark}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}
             dockVisible={os.dockVisible}
@@ -391,7 +395,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
               dockApps={os.effectiveDockApps} allApps={os.allApps} isDark={os.isDark} effectiveIsLightBg={os.effectiveIsLightBg}
               glassBlur={os.glassBlur} windows={os.windows} iconBgStyle={os.iconBgStyle}
               iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2}
-              iconColor={os.iconColor} primaryColor={os.paletteTokens.primary} onOpenApp={os.openApp}
+              iconColor={os.iconColor} iconGlyphScale={os.iconGlyphScale} primaryColor={os.paletteTokens.primary} onOpenApp={os.openApp}
               onPinAppToDock={os.pinAppToDock} onReorderDock={os.reorderDock}
               onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}
               onOpenDockItemContextMenu={(e, appId) => {

@@ -26,6 +26,7 @@ import {
   type WidgetSize,
   type WidgetUserPrefs,
   type WindowControlsSide,
+  type WindowHeaderColorMode,
   type WindowOpenMode,
 } from './types';
 import { useFoldersAndDockState } from './useFoldersAndDockState';
@@ -171,12 +172,16 @@ export function useDesktopState({
   const [windowOpenModeByApp, setWindowOpenModeByApp] = useState<Record<string, AppWindowOpenMode>>(
     savedState?.windowOpenModeByApp ?? {}
   );
+  const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
+    savedState?.windowHeaderColorMode ?? 'default'
+  );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(savedState?.iconBgStyle ?? 'vivid');
   const [iconBgColor, setIconBgColor] = useState<string>(savedState?.iconBgColor ?? '');
   const [iconGradColor1, setIconGradColor1] = useState<string>(savedState?.iconGradColor1 ?? '#0284c7');
   const [iconGradColor2, setIconGradColor2] = useState<string>(savedState?.iconGradColor2 ?? '#4f46e5');
   const [iconColor, setIconColor] = useState<string>(savedState?.iconColor ?? '');
   const [iconSizePx, setIconSizePx] = useState<number>(savedState?.iconSizePx ?? 60);
+  const [iconGlyphScale, setIconGlyphScale] = useState<number>(savedState?.iconGlyphScale ?? 100);
   const [iconSlots, setIconSlots] = useState<Record<string, number>>(() =>
     resolvePersistedIconSlots(savedState, allApps)
   );
@@ -205,6 +210,8 @@ export function useDesktopState({
     setWindowOpenMode(nextSaved?.windowOpenMode ?? 'remember');
     setFixedWindowSize(nextSaved?.fixedWindowSize ?? { width: 1080, height: 720 });
     setWindowOpenModeByApp(nextSaved?.windowOpenModeByApp ?? {});
+    setWindowHeaderColorMode(nextSaved?.windowHeaderColorMode ?? 'default');
+    setIconGlyphScale(nextSaved?.iconGlyphScale ?? 100);
     setEnabledWidgets({ ...buildDefaultEnabledWidgets(), ...(nextSaved?.enabledWidgets ?? {}) });
     setWidgetPositions({
       ...computeDefaultWidgetPositions(widgets, typeof window !== 'undefined' ? window.innerWidth : 1366),
@@ -298,8 +305,8 @@ export function useDesktopState({
     saveOSGLState(scopeKey, {
       locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
       uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets,
-      widgetPositions, widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, iconBgStyle, iconBgColor,
-      iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconSlots,
+      widgetPositions, widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, iconBgStyle, iconBgColor,
+      iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconSlots,
       iconOrderVersion: CURRENT_ICON_ORDER_VERSION,
       windowMaxVersion: CURRENT_WINDOW_MAX_VERSION,
       folders: foldersAndDock.folders.map(({ iconNode: _iconNode, ...rest }) => rest),
@@ -309,8 +316,8 @@ export function useDesktopState({
   }, [
     scopeKey, locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets, widgetPositions,
-    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
-    iconColor, iconSizePx, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
+    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
+    iconColor, iconSizePx, iconGlyphScale, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
     windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ,
   ]);
 
@@ -401,9 +408,9 @@ export function useDesktopState({
       const def = widgets.find((w) => w.id === id);
       if (def) setWidgetSizes((prev) => ({ ...prev, [id]: def.defaultSize }));
     },
-    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, iconBgStyle, setIconBgStyle,
+    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, iconBgStyle, setIconBgStyle,
     iconBgColor, setIconBgColor, iconGradColor1, setIconGradColor1, iconGradColor2, setIconGradColor2,
-    iconColor, setIconColor, iconSizePx, setIconSizePx, iconSlots, setIconSlots, resetIconSlots,
+    iconColor, setIconColor, iconSizePx, setIconSizePx, iconGlyphScale, setIconGlyphScale, iconSlots, setIconSlots, resetIconSlots,
     selectedAppIds, setSelectedAppIds, searchQuery, setSearchQuery, arrangeMenuOpen, setArrangeMenuOpen,
     contextMenu, setContextMenu, mobileOpenAppId, setMobileOpenAppId,
     ...foldersAndDock, ...windowMgr,

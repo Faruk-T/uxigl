@@ -6,6 +6,7 @@ import type {
   IconBgStyle,
   QualityMode,
   WindowControlsSide,
+  WindowHeaderColorMode,
   WindowOpenMode,
 } from '../types';
 
@@ -110,6 +111,8 @@ export interface OSThemeStudioProps {
   setWindowOpenMode?: (mode: WindowOpenMode) => void;
   fixedWindowSize?: FixedWindowSize;
   setFixedWindowSize?: (size: FixedWindowSize) => void;
+  windowHeaderColorMode?: WindowHeaderColorMode;
+  setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor?: string;
@@ -122,6 +125,8 @@ export interface OSThemeStudioProps {
   setIconColor?: (c: string) => void;
   iconSizePx: number;
   setIconSizePx: (px: number) => void;
+  iconGlyphScale?: number;
+  setIconGlyphScale?: (pct: number) => void;
   onResetIcons?: () => void;
   onResetWidgets?: () => void;
   onCreateFolder?: () => void;

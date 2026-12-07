@@ -1,4 +1,4 @@
-﻿import type { InputSurfaceStyle } from '../Input/Input';
+import type { InputSurfaceStyle } from '../Input/Input';
 import React, { useCallback, useLayoutEffect, useState } from 'react';
 import type {
   DisableableProps,
@@ -85,22 +85,7 @@ export function useSelectPortalPosition(
     const viewportH = window.innerHeight || 800;
     const viewportW = window.innerWidth || 1280;
 
-    // Keep popover open in headless / JSDOM environments where getBoundingClientRect() returns zero
-    if (rect.width === 0 && rect.height === 0) {
-      setOptionsMaxHeight(220);
-      setPopoverPos({
-        position: 'fixed',
-        left: 8,
-        top: 44,
-        width: 240,
-        maxHeight: 280,
-        zIndex: 10050,
-        margin: 0,
-      });
-      return;
-    }
-
-    if (rect.bottom < 0 || rect.top > viewportH) {
+    if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > viewportH) {
       setOpen(false);
       return;
     }

@@ -4,6 +4,7 @@ export * from './widgetCustomization';
 export * from './desktopGridUtils';
 export * from './desktopFoldersAndDock';
 export * from './windowGeometry';
+export * from './widgetLayout';
 export { OSWorkspaceShell, type OSWorkspaceShellProps } from './OSWorkspaceShell';
 export { OSGLApp, UXIAppShell, type OSGLAppProps } from './OSGLApp';
 export * from './stateMigration';

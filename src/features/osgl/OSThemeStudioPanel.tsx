@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useId, useRef, useState } from 'react';
-import { GoogleIcon } from '../../components/primitives';
+import { Button, GoogleIcon } from '../../components/primitives';
 import { AppearanceTab, WallpaperTab } from './theme-studio/AppearanceAndWallpaperTabs';
 import { DesktopDockTab, IconsTab } from './theme-studio/DesktopAndIconsTabs';
 import { WindowBehaviorsTab } from './theme-studio/WindowBehaviorsTab';
@@ -13,6 +13,7 @@ import {
   PerformanceResetTab,
   TypographyTab,
 } from './theme-studio/TypographyAndPerformanceTabs';
+import { useThemeStudioDraft } from './theme-studio/useThemeStudioDraft';
 
 export type { OSThemeStudioProps };
 
@@ -22,6 +23,14 @@ export type { OSThemeStudioProps };
  */
 export function OSThemeStudioPanel(props: OSThemeStudioProps) {
   const [activeCategory, setActiveCategory] = useState<OSThemeCategory>('appearance');
+  const {
+    draftProps,
+    isDirty,
+    savedNotice,
+    saveChanges,
+    discardChanges,
+    resetTabToDefaults,
+  } = useThemeStudioDraft(props);
   const tabIdPrefix = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const currentMeta =
@@ -136,43 +145,113 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
 
       {/* SAĞ AYAR SAHNESİ */}
       <section
-        className="osgl-theme-studio-main macosgl-scroll"
+        className="osgl-theme-studio-main"
         role="tabpanel"
         id={getPanelId(activeCategory)}
         aria-labelledby={getTabId(activeCategory)}
-        style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 18, minWidth: 0, minHeight: 0, overflowY: 'auto' }}
+        style={{ display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, overflow: 'hidden' }}
       >
-        <div>
-          <h3
-            style={{
-              margin: 0,
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: '-0.02em',
-              color: 'var(--uxu-text-primary)',
-            }}
-          >
-            {currentMeta.label}
-          </h3>
-          <p
-            style={{
-              margin: '4px 0 0',
-              fontSize: 12.5,
-              color: 'var(--uxu-text-muted)',
-              lineHeight: 1.45,
-            }}
-          >
-            {currentMeta.subtitle}
-          </p>
+        <div
+          className="macosgl-scroll"
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            padding: '18px 22px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 18,
+          }}
+        >
+          <div>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: 18,
+                fontWeight: 800,
+                letterSpacing: '-0.02em',
+                color: 'var(--uxu-text-primary)',
+              }}
+            >
+              {currentMeta.label}
+            </h3>
+            <p
+              style={{
+                margin: '4px 0 0',
+                fontSize: 12.5,
+                color: 'var(--uxu-text-muted)',
+                lineHeight: 1.45,
+              }}
+            >
+              {currentMeta.subtitle}
+            </p>
+          </div>
+
+          {activeCategory === 'appearance' && <AppearanceTab {...draftProps} />}
+          {activeCategory === 'wallpaper' && <WallpaperTab {...draftProps} />}
+          {activeCategory === 'desktop' && <DesktopDockTab {...draftProps} />}
+          {activeCategory === 'windows' && <WindowBehaviorsTab {...draftProps} />}
+          {activeCategory === 'icons' && <IconsTab {...draftProps} />}
+          {activeCategory === 'typography' && <TypographyTab {...draftProps} />}
+          {activeCategory === 'performance' && <PerformanceResetTab {...draftProps} />}
         </div>
 
-        {activeCategory === 'appearance' && <AppearanceTab {...props} />}
-        {activeCategory === 'wallpaper' && <WallpaperTab {...props} />}
-        {activeCategory === 'desktop' && <DesktopDockTab {...props} />}
-        {activeCategory === 'windows' && <WindowBehaviorsTab {...props} />}
-        {activeCategory === 'icons' && <IconsTab {...props} />}
-        {activeCategory === 'typography' && <TypographyTab {...props} />}
-        {activeCategory === 'performance' && <PerformanceResetTab {...props} />}
+        {/* SABİT ALT FOOTER: VARSAYILANLARA DÖN & DEĞİŞİKLİKLERİ KAYDET */}
+        <footer
+          data-testid="os-theme-studio-footer"
+          style={{
+            flexShrink: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+            padding: '12px 22px',
+            borderTop: '1px solid var(--uxu-border-subtle)',
+            background: 'var(--uxu-surface-elevated)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Button
+              size="sm"
+              variant="outlined"
+              data-testid="os-theme-reset-tab-defaults"
+              onClick={() => resetTabToDefaults(activeCategory)}
+            >
+              Varsayılanlara Dön
+            </Button>
+            {savedNotice && !isDirty && (
+              <span
+                data-testid="os-theme-saved-notice"
+                style={{ fontSize: 12, fontWeight: 600, color: 'var(--uxu-success, #10b981)' }}
+              >
+                Değişiklikler uygulandı
+              </span>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 'auto' }}>
+            {isDirty && (
+              <Button
+                size="sm"
+                variant="ghost"
+                data-testid="os-theme-discard-changes"
+                onClick={discardChanges}
+              >
+                Vazgeç
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant="filled"
+              disabled={!isDirty}
+              data-testid="os-theme-save-changes"
+              onClick={saveChanges}
+            >
+              Değişiklikleri Kaydet
+            </Button>
+          </div>
+        </footer>
       </section>
     </div>
   );

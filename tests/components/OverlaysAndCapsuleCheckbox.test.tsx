@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
@@ -14,7 +14,24 @@ import {
 } from '../../src/components/composites';
 
 describe('Portal Overlays, Turkish Multi-Token Search & Capsule Checkbox', () => {
+  let rectSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      x: 20,
+      y: 60,
+      left: 20,
+      top: 60,
+      right: 260,
+      bottom: 98,
+      width: 240,
+      height: 38,
+      toJSON: () => ({}),
+    } as DOMRect);
+  });
+
   afterEach(() => {
+    rectSpy.mockRestore();
     cleanup();
     document.body.style.overflow = '';
   });

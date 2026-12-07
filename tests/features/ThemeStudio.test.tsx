@@ -286,4 +286,92 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(panel).toHaveAttribute('id', tabs[6].getAttribute('aria-controls'));
     expect(panel).toHaveAttribute('aria-labelledby', tabs[6].getAttribute('id'));
   });
+
+  it('OSThemeStudioPanel: stages edits in draft until Değişiklikleri Kaydet is clicked, and shows Varsayılanlara Dön footer in every tab', async () => {
+    const user = userEvent.setup();
+    const setIconBgStyle = vi.fn();
+    const setWindowHeaderColorMode = vi.fn();
+    const setIconGlyphScale = vi.fn();
+    const setIconSizePx = vi.fn();
+
+    function ControlledHarness() {
+      const theme = useTheme();
+      return (
+        <OSThemeStudioPanel
+          theme={theme}
+          wallpaper="sequoia"
+          setWallpaper={vi.fn()}
+          bgMode="aurora"
+          setBgMode={vi.fn()}
+          solidBgColor="#0f172a"
+          setSolidBgColor={vi.fn()}
+          bgGradColor1="#1d4ed8"
+          setBgGradColor1={vi.fn()}
+          bgGradColor2="#06b6d4"
+          setBgGradColor2={vi.fn()}
+          customBgUrl=""
+          setCustomBgUrl={vi.fn()}
+          uploadedBgDataUrl=""
+          setUploadedBgDataUrl={vi.fn()}
+          qualityMode="quality"
+          setQualityMode={vi.fn()}
+          dockVisible={true}
+          setDockVisible={vi.fn()}
+          widgetsVisible={true}
+          setWidgetsVisible={vi.fn()}
+          windowAnimation={true}
+          setWindowAnimation={vi.fn()}
+          windowControlsSide="right"
+          setWindowControlsSide={vi.fn()}
+          windowHeaderColorMode="default"
+          setWindowHeaderColorMode={setWindowHeaderColorMode}
+          iconBgStyle="vivid"
+          setIconBgStyle={setIconBgStyle}
+          iconSizePx={60}
+          setIconSizePx={setIconSizePx}
+          iconGlyphScale={100}
+          setIconGlyphScale={setIconGlyphScale}
+        />
+      );
+    }
+
+    render(
+      <ThemeProvider>
+        <ControlledHarness />
+      </ThemeProvider>
+    );
+
+    const saveBtn = screen.getByTestId('os-theme-save-changes');
+    const resetBtn = screen.getByTestId('os-theme-reset-tab-defaults');
+    expect(saveBtn).toBeDisabled();
+    expect(resetBtn).toBeInTheDocument();
+
+    // Switch to Pencere Davranışları tab: footer remains visible
+    await user.click(screen.getByTestId('os-theme-tab-windows'));
+    expect(screen.getByTestId('os-theme-studio-footer')).toBeInTheDocument();
+    await user.click(screen.getByTestId('window-header-color-full'));
+
+    // Must NOT apply before clicking Değişiklikleri Kaydet
+    expect(setWindowHeaderColorMode).not.toHaveBeenCalled();
+    expect(saveBtn).toBeEnabled();
+
+    await user.click(saveBtn);
+    expect(setWindowHeaderColorMode).toHaveBeenCalledWith('full');
+
+    // Switch to Simgeler tab and verify İkon Sembol Boyutu + Varsayılanlara Dön
+    await user.click(screen.getByTestId('os-theme-tab-icons'));
+    expect(screen.getByText(/İkon Sembol Boyutu \(100%\)/)).toBeInTheDocument();
+
+    await user.click(screen.getByText('Liquid Glass'));
+    expect(setIconBgStyle).not.toHaveBeenCalled();
+
+    // Reset tab defaults stages vivid back without applying immediately
+    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    expect(setIconBgStyle).not.toHaveBeenCalled();
+
+    // Change again and save
+    await user.click(screen.getByText('Liquid Glass'));
+    await user.click(screen.getByTestId('os-theme-save-changes'));
+    expect(setIconBgStyle).toHaveBeenCalledWith('glass');
+  });
 });

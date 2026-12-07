@@ -104,6 +104,8 @@ export function IconsTab({
   setIconColor,
   iconSizePx,
   setIconSizePx,
+  iconGlyphScale = 100,
+  setIconGlyphScale,
 }: Pick<
   OSThemeStudioProps,
   | 'theme'
@@ -119,6 +121,8 @@ export function IconsTab({
   | 'setIconColor'
   | 'iconSizePx'
   | 'setIconSizePx'
+  | 'iconGlyphScale'
+  | 'setIconGlyphScale'
 >) {
   const rawFontScale = theme.preferences.fontScale || 100;
   const fontScalePct = rawFontScale <= 5 ? Math.round(rawFontScale * 100) : Math.round(rawFontScale);
@@ -222,6 +226,18 @@ export function IconsTab({
         <StudioFieldLabel>Simge Büyüklüğü ({iconSizePx}px)</StudioFieldLabel>
         <Slider min={46} max={80} value={iconSizePx} onChange={setIconSizePx} />
       </div>
+
+      {setIconGlyphScale && (
+        <div>
+          <StudioFieldLabel>İkon Sembol Boyutu ({iconGlyphScale}%)</StudioFieldLabel>
+          <Slider
+            min={70}
+            max={140}
+            value={iconGlyphScale}
+            onChange={(pct) => setIconGlyphScale(Math.round(pct))}
+          />
+        </div>
+      )}
 
       <div>
         <StudioFieldLabel>Simge Yazı Boyutu Ölçeği ({fontScalePct}%)</StudioFieldLabel>

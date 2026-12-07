@@ -63,6 +63,8 @@ export const Tabs: React.FC<TabsProps> = ({
   variant = 'underline',
 }) => {
   const tabRefs = useRef<Array<HTMLElement | null>>([]);
+  const firstEnabledIndex = items.findIndex((item) => !item.disabled);
+  const hasFocusableActive = items.some((item) => item.id === activeId && !item.disabled);
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLElement>,
@@ -120,6 +122,8 @@ export const Tabs: React.FC<TabsProps> = ({
       {items.map((item, idx) => {
         const isActive = item.id === activeId;
         const isDisabled = Boolean(item.disabled);
+        const isTabbable =
+          !isDisabled && (isActive || (!hasFocusableActive && idx === firstEnabledIndex));
         const inner = (
           <>
             {item.icon && <span className="uxu-tabs__icon">{item.icon}</span>}
@@ -145,7 +149,7 @@ export const Tabs: React.FC<TabsProps> = ({
               role="tab"
               aria-selected={isActive}
               aria-disabled={isDisabled || undefined}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={isTabbable ? 0 : -1}
               onClick={(e) => {
                 if (RouteService.isModifiedClick(e)) return;
                 e.preventDefault();
@@ -171,7 +175,7 @@ export const Tabs: React.FC<TabsProps> = ({
             role="tab"
             aria-selected={isActive}
             aria-disabled={isDisabled || undefined}
-            tabIndex={isActive && !isDisabled ? 0 : -1}
+            tabIndex={isTabbable ? 0 : -1}
             disabled={isDisabled}
             onClick={() => !isDisabled && onChange(item.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}

@@ -21,6 +21,8 @@ import { DesktopWidgets } from './osgl/DesktopWidgets';
 import { Dock } from './osgl/Dock';
 import { DesktopFolderPopoverModal } from '../osgl/DesktopFolderPopoverModal';
 import { DockCustomizerPopover } from '../osgl/DockCustomizerPopover';
+import { OSGLApp } from '../osgl/OSGLApp';
+import type { OSWorkspaceApp } from '../osgl/types';
 import { WIDGET_LABELS } from './osgl/widgets/renderWidgetCard';
 import { DEMO_WIDGET_CUSTOM_FIELDS } from './osgl/widgets/widgetCustomization';
 import { WidgetCustomizePopover } from './osgl/widgets/WidgetCustomizePopover';
@@ -32,13 +34,27 @@ export interface OSGLDemoProps {
   onOpenThemeStudio?: () => void;
   initialWallpaper?: OSWallpaperId;
   renderWindowContent?: (appId: string) => React.ReactNode;
+  /** When provided, delegates to the full parametric v4 OSGLApp engine */
+  apps?: OSWorkspaceApp[];
 }
 
 export function OSGLDemo({
   onNavigate,
+  onOpenThemeStudio,
   initialWallpaper = 'sequoia',
   renderWindowContent,
+  apps,
 }: OSGLDemoProps) {
+  if (apps && apps.length > 0) {
+    return (
+      <OSGLApp
+        apps={apps}
+        initialWallpaper={initialWallpaper}
+        renderWindowContent={renderWindowContent}
+        onOpenGlobalThemeStudio={onOpenThemeStudio}
+      />
+    );
+  }
   const os = useDesktopState(initialWallpaper);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [customizingWidget, setCustomizingWidget] = useState<{

@@ -67,6 +67,10 @@ export function SegmentedControl<T extends string = string>({
     0,
     options.findIndex((opt) => opt.value === value)
   );
+  const firstEnabledIndex = options.findIndex((opt) => !(disabled || opt.disabled));
+  const hasFocusableSelected = options.some(
+    (opt) => opt.value === value && !(disabled || opt.disabled)
+  );
 
   const trackStyle = useMemo<React.CSSProperties>(
     () =>
@@ -145,6 +149,9 @@ export function SegmentedControl<T extends string = string>({
         {options.map((option, idx) => {
           const isSelected = option.value === value;
           const isOptionDisabled = Boolean(disabled || option.disabled);
+          const isTabbable =
+            !isOptionDisabled &&
+            (isSelected || (!hasFocusableSelected && idx === firstEnabledIndex));
           const inner = (
             <>
               {option.icon && (
@@ -169,7 +176,7 @@ export function SegmentedControl<T extends string = string>({
                 role="tab"
                 aria-selected={isSelected}
                 aria-disabled={isOptionDisabled || undefined}
-                tabIndex={isSelected ? 0 : -1}
+                tabIndex={isTabbable ? 0 : -1}
                 className={`uxu-segmented__item ${
                   isSelected ? 'uxu-segmented__item--active' : ''
                 }`.trim()}
@@ -195,7 +202,7 @@ export function SegmentedControl<T extends string = string>({
               role="tab"
               aria-selected={isSelected}
               aria-disabled={isOptionDisabled || undefined}
-              tabIndex={isSelected && !isOptionDisabled ? 0 : -1}
+              tabIndex={isTabbable ? 0 : -1}
               disabled={isOptionDisabled}
               className={`uxu-segmented__item ${
                 isSelected ? 'uxu-segmented__item--active' : ''

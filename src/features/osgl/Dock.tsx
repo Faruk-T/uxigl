@@ -21,6 +21,7 @@ export function Dock({
   iconGradColor1,
   iconGradColor2,
   iconColor,
+  iconGlyphScale = 100,
   primaryColor,
   onOpenApp,
   onPinAppToDock,
@@ -43,6 +44,7 @@ export function Dock({
   iconGradColor1: string;
   iconGradColor2: string;
   iconColor: string;
+  iconGlyphScale?: number;
   primaryColor: string;
   onOpenApp: (id: string) => void;
   onPinAppToDock?: (appId: string) => void;
@@ -114,6 +116,7 @@ export function Dock({
   ];
 
   const useDarkDockGlass = isDark;
+  const dockGlyphSize = Math.max(16, Math.min(36, Math.round(27 * (iconGlyphScale / 100))));
 
   return (
     <div
@@ -220,7 +223,7 @@ export function Dock({
               className="osgl-dock-app-glyph"
               style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
-              {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={27} />}
+              {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
             </span>
             {isRunning && (
               <span
@@ -280,7 +283,7 @@ export function Dock({
               className="osgl-dock-app-glyph"
               style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
-                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={27} />}
+                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
                 </span>
                 <span
                   style={{
