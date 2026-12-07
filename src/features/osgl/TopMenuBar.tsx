@@ -264,25 +264,9 @@ export function TopMenuBar({
               onClick={onSwitchToClassic}
               title={labels.switchToClassic}
               aria-label={labels.switchToClassic}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                height: 26,
-                padding: showMobileLayout ? '0 7px' : '0 10px',
-                borderRadius: 999,
-                border: `1px solid ${topPillBorder}`,
-                backgroundColor: topPillBg,
-                color: topTextColor,
-                textShadow: topTextShadow,
-                fontSize: 11.5,
-                fontWeight: 700,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-              }}
+              style={trayIconBtnStyle()}
             >
-              <LayoutPanelLeft size={13.5} />
-              {!showMobileLayout && <span>{labels.classic}</span>}
+              <LayoutPanelLeft size={15.5} />
             </button>
           )}
 

@@ -43,6 +43,8 @@ export interface OSWorkspaceApp {
   badge?: string;
   category: string;
   gradient: string;
+  /** Optional explicit accent color used for subtle window border & titlebar tinting (falls back to gradient primary stop) */
+  accentColor?: string;
   description?: string;
   fullBleed?: boolean;
   defaultSize?: { width: number; height: number };

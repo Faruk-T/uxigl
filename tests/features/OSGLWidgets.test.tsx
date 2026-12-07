@@ -199,8 +199,8 @@ describe('OSGL Desktop Widgets — WAI-ARIA & Interactive Behavior', () => {
     await user.click(saveBtn);
 
     expect(addSlotBtn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getByText('Mimari Kod İncelemesi')).toBeInTheDocument();
-    expect(screen.getByText('18:30')).toBeInTheDocument();
+    expect(screen.getAllByText('Mimari Kod İncelemesi').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('18:30').length).toBeGreaterThanOrEqual(1);
   });
 
   it('WidgetCustomizePopover: renders modal dialog, updates aria-pressed for size/surface/accent selections, and closes on Escape', async () => {

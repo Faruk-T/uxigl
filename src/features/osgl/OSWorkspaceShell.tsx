@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CommandPalette } from '../../components/composites';
+import { CommandPalette, type CommandPaletteAction } from '../../components/composites';
 import { ContextMenu } from './ContextMenu';
 import { DesktopFolderPopoverModal } from './DesktopFolderPopoverModal';
 import { DesktopGrid } from './DesktopGrid';
@@ -35,6 +35,10 @@ export interface OSWorkspaceShellProps {
   enableBuiltInGlobalThemeStudio?: boolean;
   defaultOpenAppIds?: string[];
   externalOpenRequest?: { appId: string; nonce: number } | null;
+  /** Show `{category} / {label}` prefix in window titlebars (defaults to `false` for cleaner headers) */
+  showWindowCategoryPrefix?: boolean;
+  /** Optional host-provided Spotlight (Ctrl+K) actions (e.g. live student/record search) */
+  extraSpotlightActions?: CommandPaletteAction[];
   locale?: 'tr' | 'en' | 'ru';
   /** Optional project login background URL exposed as a quick background option in OS Theme Studio */
   loginBgUrl?: string;
@@ -63,7 +67,8 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
   storageScopeKey, initialWallpaper = 'dijios-oxford',
   brandLogo, brandTitle = 'uxiGL', brandSubtitle, onBrandClick, headerRightSlot, topBannerSlot,
   renderWindowContent, onSwitchToClassic, onOpenGlobalThemeStudio,
-  enableBuiltInGlobalThemeStudio = true, defaultOpenAppIds, externalOpenRequest, locale = 'tr',
+  enableBuiltInGlobalThemeStudio = true, defaultOpenAppIds, externalOpenRequest,
+  showWindowCategoryPrefix = false, extraSpotlightActions = [], locale = 'tr',
   loginBgUrl, externalBackground, onExternalBackgroundChange,
 }) => {
   const effectiveWidgets = useMemo<OSDesktopWidgetDefinition[]>(() => {
@@ -202,8 +207,11 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
   const hasFullscreenWindow = os.windows.some((w) => !w.minimized && Boolean(w.fullscreen));
 
   const spotlightActions = useMemo(
-    () => buildSpotlightActions({ allApps: os.allApps, openApp: os.openApp, arrangeWindows: os.arrangeWindows, onSwitchToClassic }),
-    [onSwitchToClassic, os.allApps, os.openApp, os.arrangeWindows]
+    () => [
+      ...buildSpotlightActions({ allApps: os.allApps, openApp: os.openApp, arrangeWindows: os.arrangeWindows, onSwitchToClassic }),
+      ...extraSpotlightActions,
+    ],
+    [onSwitchToClassic, os.allApps, os.openApp, os.arrangeWindows, extraSpotlightActions]
   );
   const activeOpenFolder = useMemo(() => os.folders.find((f) => f.id === os.openFolderId) ?? null, [os.folders, os.openFolderId]);
 
@@ -351,6 +359,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}
             dockVisible={os.dockVisible}
+            showWindowCategoryPrefix={showWindowCategoryPrefix}
             onFocus={os.focusWindow} onClose={os.closeWindow} onMinimize={os.toggleMinimize}
             onMaximize={os.toggleMaximize} onFullscreen={os.toggleFullscreen} onSnapWindow={os.snapWindow}
             renderWindowContent={resolvedRenderWindowContent} renderThemeStudio={renderThemeStudio}

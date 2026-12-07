@@ -27,6 +27,7 @@ export function FloatingWindows({
   iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', iconGlyphScale = 100, isDark = false,
   qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
+  showWindowCategoryPrefix = false,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
   renderWindowContent, renderThemeStudio,
 }: {
@@ -43,6 +44,7 @@ export function FloatingWindows({
     borderSubtle: string; surfaceTonal: string; textPrimary: string;
   };
   dockVisible?: boolean;
+  showWindowCategoryPrefix?: boolean;
   onFocus: (id: string) => void; onClose: (id: string) => void; onMinimize: (id: string) => void;
   onMaximize: (id: string) => void; onFullscreen: (id: string) => void;
   onSnapWindow: (id: string, zone: Exclude<SnapZone, null>) => void;
@@ -335,7 +337,7 @@ export function FloatingWindows({
                       {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={titleGlyphSize} />}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, overflow: 'hidden' }}>
-                      {app.category && (
+                      {showWindowCategoryPrefix && app.category && (
                         <>
                           <span style={{ fontSize: 12, fontWeight: 500, color: headerStyle.mutedTextColor, opacity: headerStyle.isVibrant ? 0.9 : 0.62, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {app.category}

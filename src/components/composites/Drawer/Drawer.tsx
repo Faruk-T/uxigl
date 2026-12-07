@@ -41,6 +41,10 @@ export interface DrawerProps extends IdentifiableProps {
   variant?: 'glass' | 'elevated' | 'tonal';
   /** Optional sticky footer slot for action buttons. */
   footer?: React.ReactNode;
+  /** Controls whether clicking the overlay dismisses the drawer (defaults to `true`). */
+  closeOnBackdropClick?: boolean;
+  /** Controls whether pressing `Escape` dismisses the drawer (defaults to `true`). */
+  closeOnEscape?: boolean;
   /** Main drawer body content. */
   children: React.ReactNode;
 }
@@ -80,12 +84,14 @@ export const Drawer: React.FC<DrawerProps> = ({
   size = 'md',
   variant = 'glass',
   footer,
+  closeOnBackdropClick = true,
+  closeOnEscape = true,
   children,
 }) => {
   const titleId = useId();
   const subtitleId = useId();
 
-  useKeyboardShortcut('Escape', onClose, { enabled: open });
+  useKeyboardShortcut('Escape', onClose, { enabled: open && closeOnEscape });
 
   useEffect(() => {
     if (!open) return;
@@ -101,7 +107,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   return (
     <div
       className={`uxu-drawer-overlay uxu-drawer-overlay--${placement}`}
-      onClick={onClose}
+      onClick={closeOnBackdropClick ? onClose : undefined}
       role="presentation"
     >
       <aside
