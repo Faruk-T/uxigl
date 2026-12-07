@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Button, GoogleIcon } from '../../components/primitives';
 import { AppearanceTab, WallpaperTab } from './theme-studio/AppearanceAndWallpaperTabs';
 import { DesktopDockTab, IconsTab } from './theme-studio/DesktopAndIconsTabs';
@@ -21,8 +21,77 @@ export type { OSThemeStudioProps };
  * Apple HIG Sistem Ayarları düzeninde (sol kategori menüsü + sağ içerik sahnesi)
  * OS Tema Stüdyosu pencere içeriği.
  */
+const THEME_STUDIO_TAB_KEY = 'uxu.osgl.themestudio.tab.v1';
+const THEME_STUDIO_SCROLL_KEY = 'uxu.osgl.themestudio.scroll.v1';
+
+function loadSavedCategory(): OSThemeCategory {
+  if (typeof window === 'undefined' || !window.localStorage) return 'appearance';
+  try {
+    const saved = window.localStorage.getItem(THEME_STUDIO_TAB_KEY) as OSThemeCategory | null;
+    if (saved && OS_THEME_CATEGORIES.some((c) => c.id === saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'appearance';
+}
+
 export function OSThemeStudioPanel(props: OSThemeStudioProps) {
-  const [activeCategory, setActiveCategory] = useState<OSThemeCategory>('appearance');
+  const [activeCategory, setActiveCategory] = useState<OSThemeCategory>(loadSavedCategory);
+  const contentScrollRef = useRef<HTMLDivElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    try {
+      window.localStorage.setItem(THEME_STUDIO_TAB_KEY, activeCategory);
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const el = contentScrollRef.current;
+    if (!el || typeof window === 'undefined' || !window.localStorage) return;
+    try {
+      const raw = window.localStorage.getItem(THEME_STUDIO_SCROLL_KEY);
+      const map = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+      const savedTop = map[activeCategory];
+      if (typeof savedTop === 'number' && savedTop >= 0) {
+        el.scrollTop = savedTop;
+        window.requestAnimationFrame(() => {
+          if (contentScrollRef.current) contentScrollRef.current.scrollTop = savedTop;
+        });
+      } else {
+        el.scrollTop = 0;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeCategory]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
+
+  const handleContentScroll = () => {
+    const el = contentScrollRef.current;
+    if (!el || typeof window === 'undefined' || !window.localStorage) return;
+    const top = el.scrollTop;
+    const cat = activeCategory;
+    if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(THEME_STUDIO_SCROLL_KEY);
+        const map = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+        map[cat] = top;
+        window.localStorage.setItem(THEME_STUDIO_SCROLL_KEY, JSON.stringify(map));
+      } catch {
+        // ignore storage errors
+      }
+    }, 90);
+  };
   const {
     draftProps,
     isDirty,
@@ -152,6 +221,8 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
         style={{ display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, overflow: 'hidden' }}
       >
         <div
+          ref={contentScrollRef}
+          onScroll={handleContentScroll}
           className="macosgl-scroll"
           style={{
             flex: 1,

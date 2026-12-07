@@ -52,6 +52,8 @@ export interface ThemeStudioPanelProps {
   setWindowMinimizeAnimation?: (anim: WindowMinimizeAnimation) => void;
   windowAnimationIntensity?: number;
   setWindowAnimationIntensity?: (pct: number) => void;
+  windowSnapEnabled?: boolean;
+  setWindowSnapEnabled?: (enabled: boolean) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor: string;
@@ -129,6 +131,8 @@ export function ThemeStudioPanel(props: ThemeStudioPanelProps) {
       setWindowMinimizeAnimation={props.setWindowMinimizeAnimation}
       windowAnimationIntensity={props.windowAnimationIntensity}
       setWindowAnimationIntensity={props.setWindowAnimationIntensity}
+      windowSnapEnabled={props.windowSnapEnabled}
+      setWindowSnapEnabled={props.setWindowSnapEnabled}
       iconBgStyle={props.iconBgStyle}
       setIconBgStyle={props.setIconBgStyle}
       iconBgColor={props.iconBgColor}

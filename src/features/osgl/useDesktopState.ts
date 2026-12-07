@@ -182,6 +182,9 @@ export function useDesktopState({
   const [windowAnimationIntensity, setWindowAnimationIntensity] = useState<number>(
     savedState?.windowAnimationIntensity ?? 100
   );
+  const [windowSnapEnabled, setWindowSnapEnabled] = useState<boolean>(
+    savedState?.windowSnapEnabled ?? true
+  );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(savedState?.iconBgStyle ?? 'vivid');
   const [iconBgColor, setIconBgColor] = useState<string>(savedState?.iconBgColor ?? '');
   const [iconGradColor1, setIconGradColor1] = useState<string>(savedState?.iconGradColor1 ?? '#0284c7');
@@ -314,7 +317,7 @@ export function useDesktopState({
     wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation,
     windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode,
-    windowMinimizeAnimation, windowAnimationIntensity,
+    windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled,
     iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale,
   };
   const persistedThemeRef = useRef(liveThemeSnapshot);
@@ -349,7 +352,7 @@ export function useDesktopState({
   }, [
     scopeKey, locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets, widgetPositions,
-    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
+    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
     iconColor, iconSizePx, iconGlyphScale, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
     windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ,
   ]);
@@ -363,7 +366,7 @@ export function useDesktopState({
     persistedThemeRef.current = liveThemeSnapshot;
     saveOSGLState(scopeKey, buildPersistedPayload(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scopeKey, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, locale, customAppIcons, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, windowOpenModeByApp, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+  }, [scopeKey, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, locale, customAppIcons, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, windowOpenModeByApp, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
 
   const onDiscardThemeChanges = useCallback(() => {
     themePreviewActiveRef.current = false;
@@ -456,7 +459,7 @@ export function useDesktopState({
       const def = widgets.find((w) => w.id === id);
       if (def) setWidgetSizes((prev) => ({ ...prev, [id]: def.defaultSize }));
     },
-    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, windowMinimizeAnimation, setWindowMinimizeAnimation, windowAnimationIntensity, setWindowAnimationIntensity, iconBgStyle, setIconBgStyle,
+    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, windowMinimizeAnimation, setWindowMinimizeAnimation, windowAnimationIntensity, setWindowAnimationIntensity, windowSnapEnabled, setWindowSnapEnabled, iconBgStyle, setIconBgStyle,
     iconBgColor, setIconBgColor, iconGradColor1, setIconGradColor1, iconGradColor2, setIconGradColor2,
     iconColor, setIconColor, iconSizePx, setIconSizePx, iconGlyphScale, setIconGlyphScale, iconSlots, setIconSlots, resetIconSlots,
     selectedAppIds, setSelectedAppIds, searchQuery, setSearchQuery, arrangeMenuOpen, setArrangeMenuOpen,

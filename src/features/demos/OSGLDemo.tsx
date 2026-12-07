@@ -394,6 +394,7 @@ export function OSGLDemo({
             windowAnimation={os.windowAnimation}
             windowMinimizeAnimation={os.windowMinimizeAnimation}
             windowAnimationIntensity={os.windowAnimationIntensity}
+            windowSnapEnabled={os.windowSnapEnabled}
             windowControlsSide={os.windowControlsSide}
             windowHeaderColorMode={os.windowHeaderColorMode}
             iconBgStyle={os.iconBgStyle}

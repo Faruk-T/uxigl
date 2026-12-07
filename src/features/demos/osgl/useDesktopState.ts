@@ -206,6 +206,9 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const [windowAnimationIntensity, setWindowAnimationIntensity] = useState<number>(
     savedState?.windowAnimationIntensity ?? 100
   );
+  const [windowSnapEnabled, setWindowSnapEnabled] = useState<boolean>(
+    savedState?.windowSnapEnabled ?? true
+  );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(
     savedState?.iconBgStyle ?? 'vivid'
   );
@@ -369,6 +372,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     windowHeaderColorMode,
     windowMinimizeAnimation,
     windowAnimationIntensity,
+    windowSnapEnabled,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,
@@ -418,7 +422,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
 
   const onDiscardThemeChanges = useCallback(() => {
     themePreviewActiveRef.current = false;
@@ -480,6 +484,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setWindowMinimizeAnimation,
     windowAnimationIntensity,
     setWindowAnimationIntensity,
+    windowSnapEnabled,
+    setWindowSnapEnabled,
     iconBgStyle,
     setIconBgStyle,
     iconBgColor,
@@ -576,6 +582,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setWindowMinimizeAnimation,
     windowAnimationIntensity,
     setWindowAnimationIntensity,
+    windowSnapEnabled,
+    setWindowSnapEnabled,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,

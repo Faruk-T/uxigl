@@ -137,6 +137,7 @@ export interface PersistedOSGLState {
   windowHeaderColorMode?: WindowHeaderColorMode;
   windowMinimizeAnimation?: WindowMinimizeAnimation;
   windowAnimationIntensity?: number;
+  windowSnapEnabled?: boolean;
   iconBgStyle?: IconBgStyle;
   iconBgColor?: string;
   iconGradColor1?: string;

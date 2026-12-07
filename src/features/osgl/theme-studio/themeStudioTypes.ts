@@ -118,6 +118,8 @@ export interface OSThemeStudioProps {
   setWindowMinimizeAnimation?: (anim: WindowMinimizeAnimation) => void;
   windowAnimationIntensity?: number;
   setWindowAnimationIntensity?: (pct: number) => void;
+  windowSnapEnabled?: boolean;
+  setWindowSnapEnabled?: (enabled: boolean) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor?: string;

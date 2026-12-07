@@ -18,6 +18,7 @@ import {
 import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
 import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from '../../osgl/WebGLWindowFxCanvas';
+import { PersistedWindowBody } from '../../osgl/useWindowBodyPersistence';
 import { resolveIconSurface, type OSWorkspaceApp } from '../../osgl/types';
 import { TrafficLights } from './WindowChrome';
 import { WindowContent } from './WindowContent';
@@ -32,6 +33,7 @@ export function FloatingWindows({
   windowAnimation,
   windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
+  windowSnapEnabled = true,
   windowControlsSide = 'left',
   windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid',
@@ -64,6 +66,7 @@ export function FloatingWindows({
   windowAnimation: boolean;
   windowMinimizeAnimation?: WindowMinimizeAnimation;
   windowAnimationIntensity?: number;
+  windowSnapEnabled?: boolean;
   windowControlsSide?: WindowControlsSide;
   windowHeaderColorMode?: WindowHeaderColorMode;
   iconBgStyle?: IconBgStyle;
@@ -101,6 +104,7 @@ export function FloatingWindows({
   const ptr = useFloatingWindowPointer({
     windows,
     dockVisible,
+    windowSnapEnabled,
     setWindows,
     onFocus,
     onSnapWindow: onSnapWindow ?? ((id) => onMaximize(id)),
@@ -382,7 +386,8 @@ export function FloatingWindows({
               );
             })()}
 
-            <div
+            <PersistedWindowBody
+              appId={app.id}
               className="macosgl-scroll osgl-win-container"
               style={{
                 position: 'relative',
@@ -410,7 +415,7 @@ export function FloatingWindows({
                 renderWindowContent={renderWindowContent}
                 {...sharedStudioProps}
               />
-            </div>
+            </PersistedWindowBody>
 
             {launchingWindowIds.includes(win.id) && (
               <WindowLaunchPreloader

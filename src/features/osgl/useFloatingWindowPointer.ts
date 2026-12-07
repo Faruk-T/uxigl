@@ -15,12 +15,14 @@ import {
 export function useFloatingWindowPointer({
   windows = [],
   dockVisible = true,
+  windowSnapEnabled = true,
   setWindows,
   onFocus,
   onSnapWindow,
 }: {
   windows?: FloatingWindowState[];
   dockVisible?: boolean;
+  windowSnapEnabled?: boolean;
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
   onFocus: (id: string) => void;
   onSnapWindow: (id: string, zone: Exclude<SnapZone, null>) => void;
@@ -147,13 +149,15 @@ export function useFloatingWindowPointer({
     }
 
     drag.moved = true;
-    const nextZone = detectEdgeSnapZone(e.clientX, e.clientY, vw, vh, drag.snapZone);
+    const nextZone = windowSnapEnabled
+      ? detectEdgeSnapZone(e.clientX, e.clientY, vw, vh, drag.snapZone)
+      : null;
     if (nextZone !== drag.snapZone) {
       drag.snapZone = nextZone;
       setSnapPreview(nextZone);
     }
 
-    if (nextZone) {
+    if (nextZone || !windowSnapEnabled) {
       setMagneticGuides([]);
       const clamped = clampWindowDragPosition(drag.origX + dx, drag.origY + dy, drag.winW, vw, vh);
       drag.curX = clamped.x;
@@ -243,15 +247,20 @@ export function useFloatingWindowPointer({
       vw,
       vh
     );
-    const magnetic = computeWindowResizeMagneticSnap({
-      rawBounds,
-      dir: res.dir,
-      siblings: getSiblingBounds(res.winId),
-      vw,
-      vh,
-    });
-    res.cur = magnetic.bounds;
-    setMagneticGuides(magnetic.guides);
+    if (windowSnapEnabled) {
+      const magnetic = computeWindowResizeMagneticSnap({
+        rawBounds,
+        dir: res.dir,
+        siblings: getSiblingBounds(res.winId),
+        vw,
+        vh,
+      });
+      res.cur = magnetic.bounds;
+      setMagneticGuides(magnetic.guides);
+    } else {
+      res.cur = rawBounds;
+      setMagneticGuides([]);
+    }
     if (res.rafId === null) {
       res.rafId = requestAnimationFrame(() => {
         const el = windowRefs.current[res.winId];

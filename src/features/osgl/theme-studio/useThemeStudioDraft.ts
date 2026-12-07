@@ -31,6 +31,7 @@ export interface ThemeStudioDraftValues {
   windowHeaderColorMode: WindowHeaderColorMode;
   windowMinimizeAnimation: WindowMinimizeAnimation;
   windowAnimationIntensity: number;
+  windowSnapEnabled: boolean;
   iconBgStyle: IconBgStyle;
   iconBgColor: string;
   iconGradColor1: string;
@@ -60,6 +61,7 @@ function buildSnapshotFromProps(props: OSThemeStudioProps): ThemeStudioDraftValu
     windowHeaderColorMode: props.windowHeaderColorMode ?? 'full',
     windowMinimizeAnimation: props.windowMinimizeAnimation ?? 'scale',
     windowAnimationIntensity: props.windowAnimationIntensity ?? 100,
+    windowSnapEnabled: props.windowSnapEnabled ?? true,
     iconBgStyle: props.iconBgStyle,
     iconBgColor: props.iconBgColor ?? '',
     iconGradColor1: props.iconGradColor1 ?? '#0284c7',
@@ -91,6 +93,7 @@ function areSnapshotsEqual(a: ThemeStudioDraftValues, b: ThemeStudioDraftValues)
     a.windowHeaderColorMode === b.windowHeaderColorMode &&
     a.windowMinimizeAnimation === b.windowMinimizeAnimation &&
     a.windowAnimationIntensity === b.windowAnimationIntensity &&
+    a.windowSnapEnabled === b.windowSnapEnabled &&
     a.iconBgStyle === b.iconBgStyle &&
     a.iconBgColor === b.iconBgColor &&
     a.iconGradColor1 === b.iconGradColor1 &&
@@ -168,6 +171,9 @@ function applyFieldToProps<K extends keyof Omit<ThemeStudioDraftValues, 'themePr
       break;
     case 'windowAnimationIntensity':
       props.setWindowAnimationIntensity?.(value as number);
+      break;
+    case 'windowSnapEnabled':
+      props.setWindowSnapEnabled?.(value as boolean);
       break;
     case 'iconBgStyle':
       props.setIconBgStyle(value as IconBgStyle);
@@ -271,6 +277,9 @@ function applySnapshotDiff(
   }
   if (next.windowAnimationIntensity !== prev.windowAnimationIntensity) {
     props.setWindowAnimationIntensity?.(next.windowAnimationIntensity);
+  }
+  if (next.windowSnapEnabled !== prev.windowSnapEnabled) {
+    props.setWindowSnapEnabled?.(next.windowSnapEnabled);
   }
   if (next.iconBgStyle !== prev.iconBgStyle) props.setIconBgStyle(next.iconBgStyle);
   if (next.iconBgColor !== prev.iconBgColor) props.setIconBgColor?.(next.iconBgColor);
@@ -452,6 +461,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             windowOpenMode: 'remember',
             fixedWindowSize: { width: 1080, height: 720 },
             windowHeaderColorMode: 'full',
+            windowSnapEnabled: true,
           };
           break;
         case 'icons':
@@ -538,6 +548,8 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       setWindowMinimizeAnimation: props.setWindowMinimizeAnimation ? (a) => updateDraft('windowMinimizeAnimation', a) : undefined,
       windowAnimationIntensity: draft.windowAnimationIntensity,
       setWindowAnimationIntensity: props.setWindowAnimationIntensity ? (pct) => updateDraft('windowAnimationIntensity', pct) : undefined,
+      windowSnapEnabled: draft.windowSnapEnabled,
+      setWindowSnapEnabled: props.setWindowSnapEnabled ? (v) => updateDraft('windowSnapEnabled', v) : undefined,
       iconBgStyle: draft.iconBgStyle,
       setIconBgStyle: (s) => updateDraft('iconBgStyle', s),
       iconBgColor: draft.iconBgColor,

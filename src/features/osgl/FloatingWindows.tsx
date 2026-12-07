@@ -16,12 +16,13 @@ import {
 import { resolveWindowHeaderStyle } from './windowHeaderStyle';
 import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
+import { PersistedWindowBody } from './useWindowBodyPersistence';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
 export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
-  windowAnimation, windowMinimizeAnimation = 'scale', windowAnimationIntensity = 100,
+  windowAnimation, windowMinimizeAnimation = 'scale', windowAnimationIntensity = 100, windowSnapEnabled = true,
   windowControlsSide = 'right', windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', iconGlyphScale = 100, isDark = false,
   qualityMode, glassOpacity, glassBlur,
@@ -32,7 +33,7 @@ export function FloatingWindows({
   apps: OSWorkspaceApp[]; windows: FloatingWindowState[];
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
   closingWindowIds: string[]; minimizingWindowIds?: string[]; highlightedWindowId: string | null;
-  windowAnimation: boolean; windowMinimizeAnimation?: WindowMinimizeAnimation; windowAnimationIntensity?: number;
+  windowAnimation: boolean; windowMinimizeAnimation?: WindowMinimizeAnimation; windowAnimationIntensity?: number; windowSnapEnabled?: boolean;
   windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
   iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; iconColor?: string; iconGlyphScale?: number; isDark?: boolean;
   qualityMode: QualityMode;
@@ -48,7 +49,7 @@ export function FloatingWindows({
   renderWindowContent: (appId: string) => React.ReactNode;
   renderThemeStudio: () => React.ReactNode;
 }) {
-  const ptr = useFloatingWindowPointer({ windows, dockVisible, setWindows, onFocus, onSnapWindow });
+  const ptr = useFloatingWindowPointer({ windows, dockVisible, windowSnapEnabled, setWindows, onFocus, onSnapWindow });
 
   useLayoutEffect(() => {
     for (const win of windows) {
@@ -373,7 +374,8 @@ export function FloatingWindows({
               );
             })()}
 
-            <div
+            <PersistedWindowBody
+              appId={app.id}
               className={`macosgl-scroll osgl-window-body ${isTallOrExpanded ? 'osgl-window-body--expanded' : ''}`}
               style={{
                 position: 'relative', zIndex: 1, flex: 1, minHeight: 0,
@@ -387,7 +389,7 @@ export function FloatingWindows({
               }}
             >
               {app.id === OS_THEME_STUDIO_APP_ID ? renderThemeStudio() : renderWindowContent(app.id)}
-            </div>
+            </PersistedWindowBody>
 
             {launchingWindowIds.includes(win.id) && (
               <WindowLaunchPreloader

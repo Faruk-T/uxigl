@@ -67,6 +67,8 @@ export function WindowBehaviorsTab({
   setFixedWindowSize,
   windowHeaderColorMode = 'full',
   setWindowHeaderColorMode,
+  windowSnapEnabled = true,
+  setWindowSnapEnabled,
 }: {
   windowControlsSide?: WindowControlsSide;
   setWindowControlsSide?: (side: WindowControlsSide) => void;
@@ -76,6 +78,8 @@ export function WindowBehaviorsTab({
   setFixedWindowSize?: (size: FixedWindowSize) => void;
   windowHeaderColorMode?: WindowHeaderColorMode;
   setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
+  windowSnapEnabled?: boolean;
+  setWindowSnapEnabled?: (enabled: boolean) => void;
 }) {
   const [widthDraft, setWidthDraft] = useState(String(fixedWindowSize.width));
   const [heightDraft, setHeightDraft] = useState(String(fixedWindowSize.height));
@@ -115,6 +119,28 @@ export function WindowBehaviorsTab({
             </StudioChoicePill>
             <StudioChoicePill active={windowControlsSide === 'right'} onClick={() => setWindowControlsSide('right')}>
               Sağ Taraf (Varsayılan)
+            </StudioChoicePill>
+          </div>
+        </div>
+      )}
+
+      {setWindowSnapEnabled && (
+        <div>
+          <StudioFieldLabel>Pencere Hizalama &amp; Snap Sistemi</StudioFieldLabel>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <StudioChoicePill
+              active={windowSnapEnabled}
+              data-testid="window-snap-enabled-on"
+              onClick={() => setWindowSnapEnabled(true)}
+            >
+              Açık (Kenar &amp; Manyetik Hizalama)
+            </StudioChoicePill>
+            <StudioChoicePill
+              active={!windowSnapEnabled}
+              data-testid="window-snap-enabled-off"
+              onClick={() => setWindowSnapEnabled(false)}
+            >
+              Kapalı (Serbest Sürükleme)
             </StudioChoicePill>
           </div>
         </div>
