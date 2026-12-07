@@ -339,6 +339,7 @@ export function FloatingWindows({
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       controlsSide={windowControlsSide}
+                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
                       onClose={() => onClose(win.id)}
                       onMinimize={() => onMinimize(win.id)}
                       onMaximize={() => onMaximize(win.id)}

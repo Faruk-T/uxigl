@@ -290,6 +290,7 @@ export function FloatingWindows({
                   {windowControlsSide === 'left' && (
                     <TrafficLights
                       side="left"
+                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       focused={isFocused}
@@ -345,6 +346,7 @@ export function FloatingWindows({
                   {windowControlsSide !== 'left' && (
                     <TrafficLights
                       side="right"
+                      pill={windowHeaderColorMode === 'full' || windowHeaderColorMode === 'left-gradient' || windowHeaderColorMode === 'right-gradient'}
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
                       focused={isFocused}

@@ -5,6 +5,7 @@ export function TrafficLights({
   maximized,
   fullscreen = false,
   controlsSide = 'left',
+  pill = false,
   onClose,
   onMinimize,
   onMaximize,
@@ -13,6 +14,7 @@ export function TrafficLights({
   maximized: boolean;
   fullscreen?: boolean;
   controlsSide?: 'left' | 'right';
+  pill?: boolean;
   onClose: () => void;
   onMinimize: () => void;
   onMaximize: () => void;
@@ -24,7 +26,7 @@ export function TrafficLights({
     width: 16,
     height: 16,
     borderRadius: 999,
-    border: '1px solid rgba(255, 255, 255, 0.72)',
+    border: pill ? '1px solid rgba(255, 255, 255, 0.72)' : 'none',
     backgroundColor: bg,
     cursor: 'pointer',
     padding: 0,
@@ -33,7 +35,9 @@ export function TrafficLights({
     justifyContent: 'center',
     color: '#0f172a',
     lineHeight: 1,
-    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)',
+    boxShadow: pill
+      ? '0 1px 2px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)'
+      : 'inset 0 0 0 0.5px rgba(0, 0, 0, 0.16)',
     transition: 'transform 0.12s ease, box-shadow 0.14s ease',
   });
 
@@ -42,19 +46,28 @@ export function TrafficLights({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onPointerDown={(e) => e.stopPropagation()}
-      style={{
-        display: 'flex',
-        flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
-        alignItems: 'center',
-        gap: 6,
-        padding: 4,
-        borderRadius: 999,
-        backgroundColor: 'rgba(15, 23, 42, 0.24)',
-        border: '1px solid rgba(255, 255, 255, 0.24)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-        boxShadow: 'inset 0 1px 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.14)',
-      }}
+      style={
+        pill
+          ? {
+              display: 'flex',
+              flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
+              alignItems: 'center',
+              gap: 6,
+              padding: 4,
+              borderRadius: 999,
+              backgroundColor: 'rgba(15, 23, 42, 0.24)',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              boxShadow: 'inset 0 1px 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.14)',
+            }
+          : {
+              display: 'flex',
+              flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
+              alignItems: 'center',
+              gap: 7,
+            }
+      }
     >
       <button
         type="button"
