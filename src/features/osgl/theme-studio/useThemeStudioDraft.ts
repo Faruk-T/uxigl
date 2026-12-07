@@ -227,8 +227,10 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
     if (nextTp.fontFamilyPreset !== prevTp.fontFamilyPreset && nextTp.fontFamilyPreset) {
       props.theme.setFontFamilyPreset(nextTp.fontFamilyPreset);
     }
-    if (nextTp.iconStyle !== prevTp.iconStyle) props.theme.setIconStyle(nextTp.iconStyle);
-    if (nextTp.iconFilled !== prevTp.iconFilled) props.theme.setIconFilled(nextTp.iconFilled);
+    if (nextTp.iconStyle !== prevTp.iconStyle && nextTp.iconStyle) props.theme.setIconStyle(nextTp.iconStyle);
+    if (nextTp.iconFilled !== prevTp.iconFilled && typeof nextTp.iconFilled === 'boolean') {
+      props.theme.setIconFilled(nextTp.iconFilled);
+    }
     if (nextTp.density !== prevTp.density) props.theme.setDensity(nextTp.density);
     if (nextTp.reducedMotion !== prevTp.reducedMotion) props.theme.setReducedMotion(nextTp.reducedMotion);
 
