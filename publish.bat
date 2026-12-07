@@ -108,6 +108,12 @@ git diff --cached --quiet
 if errorlevel 1 git commit -m "chore: release v%NEW_VER%"
 git tag -f "v%NEW_VER%"
 git push origin main --tags
+if errorlevel 1 (
+    echo [HATA] Git push basarisiz oldu!
+    popd
+    pause
+    exit /b 1
+)
 echo.
 
 :deploy_remote

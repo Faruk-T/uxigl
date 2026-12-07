@@ -9,9 +9,13 @@ import {
 import {
   ENTERPRISE_APPS,
   type FloatingWindowState,
+  type IconBgStyle,
   type QualityMode,
   type WindowControlsSide,
+  type WindowHeaderColorMode,
 } from './types';
+import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
+import type { OSWorkspaceApp } from '../../osgl/types';
 import { TrafficLights } from './WindowChrome';
 import { WindowContent } from './WindowContent';
 import { FULLBLEED_APP_IDS } from './useWindowManager';
@@ -23,6 +27,12 @@ export function FloatingWindows({
   highlightedWindowId,
   windowAnimation,
   windowControlsSide = 'left',
+  windowHeaderColorMode = 'default',
+  iconBgStyle = 'vivid',
+  iconBgColor = '',
+  iconGradColor1 = '',
+  iconGradColor2 = '',
+  isDark = false,
   qualityMode,
   glassOpacity,
   glassBlur,
@@ -44,6 +54,12 @@ export function FloatingWindows({
   highlightedWindowId: string | null;
   windowAnimation: boolean;
   windowControlsSide?: WindowControlsSide;
+  windowHeaderColorMode?: WindowHeaderColorMode;
+  iconBgStyle?: IconBgStyle;
+  iconBgColor?: string;
+  iconGradColor1?: string;
+  iconGradColor2?: string;
+  isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number;
   glassBlur: number;
@@ -225,34 +241,53 @@ export function FloatingWindows({
               }}
             />
 
-            <div
-              data-osgl-window-titlebar="true"
-              onPointerDown={(e) => ptr.handlePointerDownTitle(e, win)}
-              onPointerMove={ptr.handlePointerMoveTitle}
-              onPointerUp={ptr.finishDragTitle}
-              onPointerCancel={ptr.finishDragTitle}
-              onDoubleClick={() => {
-                if (isFullscreen && onFullscreen) onFullscreen(win.id);
-                else onMaximize(win.id);
-              }}
-              style={{
-                position: 'relative',
-                zIndex: 2,
-                height: 44,
-                padding: '0 14px',
-                borderTopLeftRadius: radius,
-                borderTopRightRadius: radius,
-                display: 'flex',
-                flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                backgroundColor: `color-mix(in srgb, ${paletteTokens.surfaceTonal} 42%, transparent)`,
-                borderBottom: `1px solid ${paletteTokens.borderSubtle}`,
-                cursor: isFullscreen ? 'default' : 'grab',
-                userSelect: 'none',
-                flexShrink: 0,
-              }}
-            >
+            {(() => {
+              const headerStyle = resolveWindowHeaderStyle({
+                mode: windowHeaderColorMode,
+                app: app as unknown as OSWorkspaceApp,
+                iconBgStyle,
+                primaryColor: paletteTokens.primary,
+                isDark,
+                iconBgColor,
+                iconGradColor1,
+                iconGradColor2,
+                isFocused: visibleWindows.length === 0 || win.zIndex >= Math.max(...visibleWindows.map((w) => w.zIndex)),
+                paletteTokens,
+              });
+              return (
+                <div
+                  data-osgl-window-titlebar="true"
+                  data-osgl-window-header-mode={windowHeaderColorMode}
+                  onPointerDown={(e) => ptr.handlePointerDownTitle(e, win)}
+                  onPointerMove={ptr.handlePointerMoveTitle}
+                  onPointerUp={ptr.finishDragTitle}
+                  onPointerCancel={ptr.finishDragTitle}
+                  onDoubleClick={() => {
+                    if (isFullscreen && onFullscreen) onFullscreen(win.id);
+                    else onMaximize(win.id);
+                  }}
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    height: 44,
+                    padding: '0 14px',
+                    borderTopLeftRadius: radius,
+                    borderTopRightRadius: radius,
+                    display: 'flex',
+                    flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    ...(headerStyle.background
+                      ? { background: headerStyle.background }
+                      : { backgroundColor: headerStyle.backgroundColor }),
+                    color: headerStyle.textColor,
+                    textShadow: headerStyle.textShadow,
+                    borderBottom: headerStyle.borderBottom,
+                    cursor: isFullscreen ? 'default' : 'grab',
+                    userSelect: 'none',
+                    flexShrink: 0,
+                  }}
+                >
               <div
                 style={{
                   display: 'flex',
@@ -287,6 +322,8 @@ export function FloatingWindows({
                 {app.category}
               </Badge>
             </div>
+              );
+            })()}
 
             <div
               className="macosgl-scroll osgl-win-container"

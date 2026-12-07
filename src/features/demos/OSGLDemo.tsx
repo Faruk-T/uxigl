@@ -291,6 +291,7 @@ export function OSGLDemo({
           iconGradColor2={os.iconGradColor2}
           iconColor={os.iconColor}
           iconSizePx={os.iconSizePx}
+          iconGlyphScale={os.iconGlyphScale}
           iconLabelScale={os.iconLabelScale}
           viewportSize={os.viewportSize}
           iconSlots={os.iconSlots}
@@ -334,6 +335,12 @@ export function OSGLDemo({
             highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation}
             windowControlsSide={os.windowControlsSide}
+            windowHeaderColorMode={os.windowHeaderColorMode}
+            iconBgStyle={os.iconBgStyle}
+            iconBgColor={os.iconBgColor}
+            iconGradColor1={os.iconGradColor1}
+            iconGradColor2={os.iconGradColor2}
+            isDark={os.isDark}
             qualityMode={os.qualityMode}
             glassOpacity={os.glassOpacity}
             glassBlur={os.glassBlur}

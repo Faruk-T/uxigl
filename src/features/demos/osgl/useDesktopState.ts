@@ -32,6 +32,7 @@ import {
   type WidgetPosition,
   type WidgetSize,
   type WindowControlsSide,
+  type WindowHeaderColorMode,
 } from './types';
 import type { WidgetUserPrefs } from './widgets/widgetCustomization';
 import { FULLBLEED_APP_IDS, useWindowManager } from './useWindowManager';
@@ -194,6 +195,9 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const [windowControlsSide, setWindowControlsSide] = useState<WindowControlsSide>(
     savedState?.windowControlsSide ?? 'left'
   );
+  const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
+    savedState?.windowHeaderColorMode ?? 'default'
+  );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(
     savedState?.iconBgStyle ?? 'vivid'
   );
@@ -206,6 +210,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   );
   const [iconColor, setIconColor] = useState<string>(savedState?.iconColor ?? '');
   const [iconSizePx, setIconSizePx] = useState<number>(savedState?.iconSizePx ?? 62);
+  const [iconGlyphScale, setIconGlyphScale] = useState<number>(savedState?.iconGlyphScale ?? 100);
   const [iconLabelScale, setIconLabelScale] = useState<number>(savedState?.iconLabelScale ?? 100);
   const [iconSlots, setIconSlots] = useState<Record<string, number>>(() => {
     if (savedState?.iconSlots && Object.keys(savedState.iconSlots).length > 0) {
@@ -356,12 +361,14 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     widgetUserPrefs,
     windowAnimation,
     windowControlsSide,
+    windowHeaderColorMode,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,
     iconGradColor2,
     iconColor,
     iconSizePx,
+    iconGlyphScale,
     iconLabelScale,
     iconSlots,
     folders,
@@ -414,10 +421,14 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setQualityMode,
     dockVisible,
     setDockVisible,
+    widgetsVisible,
+    setWidgetsVisible,
     windowAnimation,
     setWindowAnimation,
     windowControlsSide,
     setWindowControlsSide,
+    windowHeaderColorMode,
+    setWindowHeaderColorMode,
     iconBgStyle,
     setIconBgStyle,
     iconBgColor,
@@ -430,6 +441,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setIconColor,
     iconSizePx,
     setIconSizePx,
+    iconGlyphScale,
+    setIconGlyphScale,
     iconLabelScale,
     setIconLabelScale,
     preferences,
@@ -503,12 +516,16 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     windowAnimation,
     windowControlsSide,
     setWindowControlsSide,
+    windowHeaderColorMode,
+    setWindowHeaderColorMode,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,
     iconGradColor2,
     iconColor,
     iconSizePx,
+    iconGlyphScale,
+    setIconGlyphScale,
     iconLabelScale,
     iconSlots,
     setIconSlots,

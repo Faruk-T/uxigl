@@ -25,6 +25,7 @@ export function DesktopGrid({
   iconGradColor2,
   iconColor,
   iconSizePx,
+  iconGlyphScale = 100,
   iconLabelScale = 100,
   viewportSize,
   iconSlots,
@@ -50,6 +51,7 @@ export function DesktopGrid({
   iconGradColor2: string;
   iconColor: string;
   iconSizePx: number;
+  iconGlyphScale?: number;
   iconLabelScale?: number;
   viewportSize: { w: number; h: number };
   iconSlots: Record<string, number>;
@@ -79,7 +81,7 @@ export function DesktopGrid({
   const desktopIconRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const iconBoxSize = Math.max(44, Math.min(84, iconSizePx));
-  const iconGlyphSize = Math.round(iconBoxSize * 0.62);
+  const iconGlyphSize = Math.max(14, Math.min(iconBoxSize - 6, Math.round(iconBoxSize * 0.62 * (iconGlyphScale / 100))));
   const cellHeight = iconBoxSize + 50;
   const cellWidth = iconBoxSize + 36;
   const rowGap = 8;
