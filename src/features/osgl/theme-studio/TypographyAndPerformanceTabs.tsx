@@ -18,7 +18,7 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
         <StudioFieldLabel>Yazı Tipi Ailesi</StudioFieldLabel>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 10 }}>
           {theme.availableFontPresets.map((preset) => {
             const active = preferences.fontFamilyPreset === preset.id;
             return (

@@ -12,6 +12,28 @@ import {
   type SnapZone,
 } from './windowGeometry';
 
+export function areMagneticGuidesEqual(
+  a: readonly MagneticGuideLine[],
+  b: readonly MagneticGuideLine[]
+): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i];
+    const y = b[i];
+    if (
+      x.orientation !== y.orientation ||
+      x.pos !== y.pos ||
+      x.start !== y.start ||
+      x.end !== y.end ||
+      x.kind !== y.kind
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function useFloatingWindowPointer({
   windows = [],
   dockVisible = true,
@@ -28,11 +50,21 @@ export function useFloatingWindowPointer({
   onSnapWindow: (id: string, zone: Exclude<SnapZone, null>) => void;
 }) {
   const windowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const windowsRef = useRef<FloatingWindowState[]>(windows);
+  windowsRef.current = windows;
+
   const [snapPreview, setSnapPreview] = useState<SnapZone>(null);
   const [magneticGuides, setMagneticGuides] = useState<MagneticGuideLine[]>([]);
+  const guidesRef = useRef<MagneticGuideLine[]>([]);
+
+  const updateMagneticGuides = (next: MagneticGuideLine[]) => {
+    if (areMagneticGuidesEqual(guidesRef.current, next)) return;
+    guidesRef.current = next;
+    setMagneticGuides(next);
+  };
 
   const getSiblingBounds = (excludeWinId: string): WindowBounds[] =>
-    windows
+    windowsRef.current
       .filter((w) => w.id !== excludeWinId && !w.minimized && !w.maximized && !w.fullscreen)
       .map((w) => ({ x: w.x, y: w.y, width: w.width, height: w.height }));
 
@@ -94,7 +126,7 @@ export function useFloatingWindowPointer({
       snapZone: null,
       rafId: null,
     };
-    setMagneticGuides([]);
+    updateMagneticGuides([]);
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     } catch {
@@ -157,8 +189,9 @@ export function useFloatingWindowPointer({
       setSnapPreview(nextZone);
     }
 
+    let pendingGuides: MagneticGuideLine[];
     if (nextZone || !windowSnapEnabled) {
-      setMagneticGuides([]);
+      pendingGuides = [];
       const clamped = clampWindowDragPosition(drag.origX + dx, drag.origY + dy, drag.winW, vw, vh);
       drag.curX = clamped.x;
       drag.curY = clamped.y;
@@ -175,8 +208,10 @@ export function useFloatingWindowPointer({
       });
       drag.curX = magnetic.x;
       drag.curY = magnetic.y;
-      setMagneticGuides(magnetic.guides);
+      pendingGuides = magnetic.guides;
     }
+
+    updateMagneticGuides(pendingGuides);
 
     if (drag.rafId === null) {
       drag.rafId = requestAnimationFrame(() => {
@@ -197,7 +232,7 @@ export function useFloatingWindowPointer({
     const { winId, curX, curY, moved, snapZone } = drag;
     dragRef.current = null;
     setSnapPreview(null);
-    setMagneticGuides([]);
+    updateMagneticGuides([]);
     if (!moved) return;
     if (snapZone) {
       onSnapWindow(winId, snapZone);
@@ -226,7 +261,7 @@ export function useFloatingWindowPointer({
       cur: { ...orig },
       rafId: null,
     };
-    setMagneticGuides([]);
+    updateMagneticGuides([]);
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     } catch {
@@ -256,10 +291,10 @@ export function useFloatingWindowPointer({
         vh,
       });
       res.cur = magnetic.bounds;
-      setMagneticGuides(magnetic.guides);
+      updateMagneticGuides(magnetic.guides);
     } else {
       res.cur = rawBounds;
-      setMagneticGuides([]);
+      updateMagneticGuides([]);
     }
     if (res.rafId === null) {
       res.rafId = requestAnimationFrame(() => {
@@ -271,7 +306,6 @@ export function useFloatingWindowPointer({
           el.style.height = `${res.cur.height}px`;
           el.style.setProperty('--osgl-win-body-h', `${Math.max(220, res.cur.height - 38)}px`);
         }
-        window.dispatchEvent(new Event('resize'));
         res.rafId = null;
       });
     }
@@ -283,7 +317,7 @@ export function useFloatingWindowPointer({
     if (res.rafId !== null) cancelAnimationFrame(res.rafId);
     const { winId, cur } = res;
     resizeRef.current = null;
-    setMagneticGuides([]);
+    updateMagneticGuides([]);
     setWindows((prev) =>
       prev.map((w) => (w.id === winId ? { ...w, ...cur, restoreBounds: undefined } : w))
     );

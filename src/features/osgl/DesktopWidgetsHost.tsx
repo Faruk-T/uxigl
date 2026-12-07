@@ -45,11 +45,25 @@ export function DesktopWidgetsHost({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [maximizedId]);
 
+  const resolvedRef = React.useRef<Record<string, WidgetPosition>>({});
+
   const {
-    draggingId, dragPreviewPos, resizingId, resizePreviewSize,
+    draggingId, dragPreviewPos, resizingId, resizePreviewSize, magneticGuides,
     handlePointerDown, handlePointerMove, handlePointerUp,
     handleResizeDown, handleResizeMove, handleResizeUp,
-  } = useWidgetDragResize({ viewportSize, onMoveWidget, onResizeWidget });
+  } = useWidgetDragResize({
+    viewportSize,
+    getNeighbors: (excludeId) =>
+      widgets
+        .filter((w) => w.id !== excludeId && enabledWidgets[w.id] !== false && w.id !== maximizedId)
+        .map((w) => {
+          const p = resolvedRef.current[w.id] ?? widgetPositions[w.id] ?? { x: 20, y: 20 };
+          const s = widgetSizes[w.id] ?? w.defaultSize;
+          return { id: w.id, x: p.x, y: p.y, width: s.width, height: s.height };
+        }),
+    onMoveWidget,
+    onResizeWidget,
+  });
 
   const baseCardStyle: React.CSSProperties = {
     width: '100%', height: '100%', boxSizing: 'border-box', overflow: 'hidden',
@@ -90,9 +104,42 @@ export function DesktopWidgetsHost({
       .map((v) => ({ id: v.def.id, pos: v.pos, size: v.size, locked: v.isDragging || v.isResizing })),
     viewportSize.h
   );
+  resolvedRef.current = resolved;
 
   return (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 2, overflow: 'hidden' }}>
+      {magneticGuides.map((g, idx) => (
+        <div
+          key={`wguide-${g.orientation}-${g.pos}-${idx}`}
+          data-osgl-widget-guide={g.kind}
+          aria-hidden="true"
+          style={
+            g.orientation === 'vertical'
+              ? {
+                  position: 'absolute',
+                  left: g.pos,
+                  top: g.start,
+                  width: 0,
+                  height: Math.max(24, g.end - g.start),
+                  borderLeft: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${primaryColor}`,
+                  opacity: 0.85,
+                  pointerEvents: 'none',
+                  zIndex: 18,
+                }
+              : {
+                  position: 'absolute',
+                  left: g.start,
+                  top: g.pos,
+                  width: Math.max(24, g.end - g.start),
+                  height: 0,
+                  borderTop: `1.5px ${g.kind === 'margin' ? 'dashed' : 'solid'} ${primaryColor}`,
+                  opacity: 0.85,
+                  pointerEvents: 'none',
+                  zIndex: 18,
+                }
+          }
+        />
+      ))}
       {visible.map(({ def, isDragging, isResizing, rawSize }) => {
         const isMaximized = maximizedId === def.id;
         const basePos = isMaximized ? { x: 12, y: 12 } : (resolved[def.id] ?? { x: 20, y: 20 });

@@ -77,9 +77,9 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     let nextIdx: number | null = null;
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
       nextIdx = (idx + 1) % STUDIO_DRAWER_CATEGORIES.length;
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
       nextIdx = (idx - 1 + STUDIO_DRAWER_CATEGORIES.length) % STUDIO_DRAWER_CATEGORIES.length;
     } else if (e.key === 'Home') {
       nextIdx = 0;
@@ -168,28 +168,12 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '196px minmax(0, 1fr)',
-            flex: 1,
-            minHeight: 0,
-            overflow: 'hidden',
-          }}
-        >
+        <div className="uxu-theme-modal__layout">
           <aside
+            className="uxu-theme-modal__sidebar"
             role="tablist"
             aria-orientation="vertical"
             aria-label="Tema Stüdyosu Kategorileri"
-            style={{
-              padding: '12px 10px',
-              borderRight: '1px solid var(--uxu-border-subtle)',
-              background: 'var(--uxu-surface-tonal)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 4,
-              overflowY: 'auto',
-            }}
           >
             {STUDIO_DRAWER_CATEGORIES.map((cat, idx) => {
               const active = cat.id === activeTab;

@@ -169,6 +169,16 @@ export const OSGL_SHELL_CSS = `
       border-bottom: 1px solid var(--border) !important;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .macosgl-app-icon-box,
+    .osgl-menubar-dropdown,
+    .macosgl-win-anim-open,
+    .macosgl-win-anim-minimize,
+    .osgl-win-highlight {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 `;
 
 export function buildSpotlightActions(params: {

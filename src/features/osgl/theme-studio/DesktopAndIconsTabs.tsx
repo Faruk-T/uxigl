@@ -135,7 +135,7 @@ export function WindowBehaviorsTab({
       {setWindowOpenMode && (
         <div>
           <StudioFieldLabel>Pencereler Nasıl Açılsın?</StudioFieldLabel>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: 8 }}>
             {WINDOW_OPEN_MODES.map((opt) => {
               const active = windowOpenMode === opt.id;
               return (
