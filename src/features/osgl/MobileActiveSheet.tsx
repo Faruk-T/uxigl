@@ -88,7 +88,8 @@ export function MobileActiveSheet({
     <div
       style={{
         position: 'absolute', inset: 0,
-        backgroundColor: 'var(--canvas)', color: 'var(--text)',
+        backgroundColor: 'var(--canvas, var(--uxu-bg-canvas, #0f172a))',
+        color: 'var(--text, var(--uxu-text-primary, #f8fafc))',
         display: 'flex', flexDirection: 'column', zIndex: 50,
       }}
     >
@@ -97,7 +98,8 @@ export function MobileActiveSheet({
           padding: '10px 14px',
           minHeight: 48,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-          backgroundColor: 'var(--surface)', borderBottom: '1px solid var(--border)',
+          backgroundColor: 'var(--surface, var(--uxu-bg-elevated, #1e293b))',
+          borderBottom: '1px solid var(--border, var(--uxu-border-subtle, rgba(148,163,184,0.2)))',
           flexShrink: 0,
         }}
       >
@@ -112,8 +114,10 @@ export function MobileActiveSheet({
           onClick={onClose}
           aria-label="Kapat"
           style={{
-            border: '1px solid var(--border)', width: 30, height: 30, borderRadius: 999,
-            backgroundColor: 'var(--surface-muted)', color: 'inherit',
+            border: '1px solid var(--border, var(--uxu-border-subtle, rgba(148,163,184,0.2)))',
+            width: 30, height: 30, borderRadius: 999,
+            backgroundColor: 'var(--surface-muted, var(--uxu-surface-tonal, rgba(148,163,184,0.14)))',
+            color: 'inherit',
             display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
           }}
         >
@@ -121,10 +125,10 @@ export function MobileActiveSheet({
         </button>
       </div>
       <div
-        className="macosgl-scroll"
+        className="osgl-window-body macosgl-scroll"
         style={{
           flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column',
-          padding: app.fullBleed ? 0 : 14, overflowY: 'auto',
+          padding: app.fullBleed ? 0 : 14, overflowY: 'auto', overflowX: 'hidden',
         }}
       >
         {app.id === OS_THEME_STUDIO_APP_ID ? renderThemeStudio() : renderWindowContent(app.id)}

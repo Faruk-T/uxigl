@@ -384,8 +384,8 @@ export function FloatingWindows({
                 padding: isFullBleed ? 0 : 12,
                 overflowY: isFullBleed ? 'hidden' : 'auto',
                 overflowX: 'hidden',
-                background: 'var(--canvas)',
-                color: 'var(--text)',
+                background: 'var(--canvas, var(--uxu-bg-canvas, #0f172a))',
+                color: 'var(--text, var(--uxu-text-primary, #f8fafc))',
               }}
             >
               {app.id === OS_THEME_STUDIO_APP_ID ? renderThemeStudio() : renderWindowContent(app.id)}

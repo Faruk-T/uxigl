@@ -315,12 +315,12 @@ export default function App() {
           style={{
             maxWidth: 1280,
             margin: '0 auto',
-            padding: isMobile ? '0 14px' : '0 24px',
-            height: isMobile ? 60 : 68,
+            padding: isMobile ? '0 12px' : '0 24px',
+            height: isMobile ? 58 : 68,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 10,
+            gap: isMobile ? 8 : 10,
           }}
         >
           {/* LEFT: BRAND LOGO (SheetGL & FileManGL Exact Proportions) */}
@@ -362,17 +362,19 @@ export default function App() {
                   GL
                 </span>
               </span>
-              <span
-                style={{
-                  fontSize: isMobile ? 10.5 : 11.5,
-                  fontWeight: 500,
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: isDark ? '#64748B' : '#94A3B8',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                v{__UXIGL_VERSION__}
-              </span>
+              {!isMobile && (
+                <span
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: 500,
+                    fontFamily: "'JetBrains Mono', monospace",
+                    color: isDark ? '#64748B' : '#94A3B8',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  v{__UXIGL_VERSION__}
+                </span>
+              )}
             </div>
           </a>
 
@@ -506,23 +508,25 @@ export default function App() {
 
           {/* RIGHT: SEARCH (⌘K), LANG, THEME TOGGLE, PILL CTA BUTTON */}
           <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 6 : 10, flexShrink: 0 }}>
-            <button
-              type="button"
-              onClick={onOpenCommandPalette}
-              title="Spotlight Komut Paleti (⌘K)"
-              style={{
-                padding: '6px 10px',
-                borderRadius: 9,
-                border: `1px solid ${colors.border}`,
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.04)',
-                color: colors.text,
-                fontSize: 12,
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              ⌘K
-            </button>
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title="Spotlight Komut Paleti (⌘K)"
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 9,
+                  border: `1px solid ${colors.border}`,
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.04)',
+                  color: colors.text,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                ⌘K
+              </button>
+            )}
 
             <button
               type="button"
@@ -562,27 +566,29 @@ export default function App() {
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            <a
-              href="https://github.com/umitunc/uxigl"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub Deposu (umitunc/uxigl)"
-              aria-label="GitHub Repository"
-              style={{
-                width: isMobile ? 34 : 38,
-                height: isMobile ? 34 : 38,
-                borderRadius: 10,
-                border: `1px solid ${colors.border}`,
-                backgroundColor: isDark ? '#0D1322' : '#F1F5F9',
-                color: colors.text,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textDecoration: 'none',
-              }}
-            >
-              <GithubIcon size={16} />
-            </a>
+            {!isMobile && (
+              <a
+                href="https://github.com/umitunc/uxigl"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub Deposu (umitunc/uxigl)"
+                aria-label="GitHub Repository"
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 10,
+                  border: `1px solid ${colors.border}`,
+                  backgroundColor: isDark ? '#0D1322' : '#F1F5F9',
+                  color: colors.text,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textDecoration: 'none',
+                }}
+              >
+                <GithubIcon size={16} />
+              </a>
+            )}
 
             <a
               href="/dashboard/overview"
@@ -594,8 +600,8 @@ export default function App() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: isMobile ? 5 : 8,
-                padding: isMobile ? '7px 13px' : '10px 20px',
+                gap: isMobile ? 4 : 8,
+                padding: isMobile ? '7px 11px' : '10px 20px',
                 borderRadius: 999,
                 background:
                   'linear-gradient(135deg, #10B981 0%, #0284C7 52%, #6366F1 100%)',

@@ -113,6 +113,37 @@ export const OSGL_SHELL_CSS = `
     height: max(420px, calc(var(--osgl-win-body-h, 680px) - 144px)) !important;
     min-height: max(420px, calc(var(--osgl-win-body-h, 680px) - 144px)) !important;
   }
+  @media (max-width: 768px) {
+    .osgl-theme-studio {
+      display: flex !important;
+      flex-direction: column !important;
+      margin: -14px !important;
+      min-height: calc(100% + 28px) !important;
+      overflow: hidden !important;
+    }
+    .osgl-theme-studio-aside {
+      flex-direction: row !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      min-height: 48px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      border-right: none !important;
+      border-bottom: 1px solid var(--uxu-border-subtle) !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    .osgl-theme-studio-aside > button {
+      width: auto !important;
+      height: 34px !important;
+      flex-shrink: 0 !important;
+      padding: 5px 10px !important;
+      white-space: nowrap !important;
+    }
+    .osgl-theme-studio-main {
+      padding: 14px 14px !important;
+    }
+  }
   @container osgl-win (max-width: 650px) {
     .osgl-theme-studio {
       display: flex !important;

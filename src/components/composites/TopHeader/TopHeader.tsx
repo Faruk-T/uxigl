@@ -248,7 +248,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         >
           <GoogleIcon name="search" size={14} />
           <span className="uxu-hide-mobile">Ara...</span>
-          <kbd className="uxu-spotlight-trigger__kbd">⌘K</kbd>
+          <kbd className="uxu-spotlight-trigger__kbd uxu-hide-mobile">⌘K</kbd>
         </button>
 
         {/* Quick Dark/Light Mode Switch */}
@@ -269,7 +269,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             href="https://github.com/umitunc/uxigl"
             target="_blank"
             rel="noopener noreferrer"
-            className="uxu-btn uxu-btn--glass uxu-btn--sm"
+            className="uxu-btn uxu-btn--glass uxu-btn--sm uxu-hide-mobile"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
