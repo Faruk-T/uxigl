@@ -221,6 +221,7 @@ export function Dock({
             )}
             <button
               ref={(el) => { dockItemRefs.current[idx] = el; }}
+              data-osgl-dock-app={id}
               type="button"
               draggable
               aria-label={app.label}

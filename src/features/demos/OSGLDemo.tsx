@@ -175,42 +175,42 @@ export function OSGLDemo({
         .macosgl-win-anim-close { opacity: 0 !important; transition: opacity 0.15s ease-out !important; }
         @keyframes macosglWinMinimizeGenie {
           0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-          45% { opacity: 0.75; transform: translate3d(0, calc(32px * var(--osgl-win-anim-travel, 1)), 0) scaleX(0.66) scaleY(0.54); }
-          100% { opacity: 0; transform: translate3d(0, calc(96px * var(--osgl-win-anim-travel, 1)), 0) scaleX(0.28) scaleY(0.16); }
+          48% { opacity: 0.9; transform: translate3d(calc(var(--osgl-dock-dx, 0px) * 0.45), calc(var(--osgl-dock-dy, 180px) * 0.42), 0) scale(0.56); }
+          100% { opacity: 0; transform: translate3d(var(--osgl-dock-dx, 0px), var(--osgl-dock-dy, 180px), 0) scale(0.08); }
         }
         @keyframes macosglWinMinimizeScale {
           0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-          100% { opacity: 0; transform: translate3d(0, calc(36px * var(--osgl-win-anim-travel, 1)), 0) scale(0.74); }
+          100% { opacity: 0; transform: translate3d(calc(var(--osgl-dock-dx, 0px) * 0.65), calc(var(--osgl-dock-dy, 160px) * 0.65), 0) scale(0.18); }
         }
         @keyframes macosglWinMinimizeSlide {
           0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-          100% { opacity: 0; transform: translate3d(0, calc(120px * var(--osgl-win-anim-travel, 1)), 0) scale(0.95); }
+          100% { opacity: 0; transform: translate3d(calc(var(--osgl-dock-dx, 0px) * 0.35), var(--osgl-dock-dy, 180px), 0) scale(0.82); }
         }
         @keyframes macosglWinMinimizeSuck {
           0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) skewX(0deg); }
-          100% { opacity: 0; transform: translate3d(0, calc(104px * var(--osgl-win-anim-travel, 1)), 0) scale(0.22) skewX(-8deg); }
+          100% { opacity: 0; transform: translate3d(var(--osgl-dock-dx, 0px), var(--osgl-dock-dy, 180px), 0) scale(0.06) skewX(-6deg); }
         }
         .macosgl-win-anim-minimize-genie {
-          animation: macosglWinMinimizeGenie var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
-          transform-origin: center bottom;
+          animation: macosglWinMinimizeGenie var(--osgl-win-anim-dur, 200ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+          transform-origin: center center;
           pointer-events: none !important;
           will-change: transform, opacity;
         }
         .macosgl-win-anim-minimize-scale {
-          animation: macosglWinMinimizeScale var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-          transform-origin: center bottom;
+          animation: macosglWinMinimizeScale var(--osgl-win-anim-dur, 200ms) cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+          transform-origin: center center;
           pointer-events: none !important;
           will-change: transform, opacity;
         }
         .macosgl-win-anim-minimize-slide {
-          animation: macosglWinMinimizeSlide var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-          transform-origin: center bottom;
+          animation: macosglWinMinimizeSlide var(--osgl-win-anim-dur, 200ms) cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+          transform-origin: center center;
           pointer-events: none !important;
           will-change: transform, opacity;
         }
         .macosgl-win-anim-minimize-suck {
-          animation: macosglWinMinimizeSuck var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
-          transform-origin: center bottom;
+          animation: macosglWinMinimizeSuck var(--osgl-win-anim-dur, 200ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+          transform-origin: center center;
           pointer-events: none !important;
           will-change: transform, opacity;
         }

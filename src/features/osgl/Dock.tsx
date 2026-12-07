@@ -178,6 +178,7 @@ export function Dock({
   return (
           <button
             key={app.id}
+            data-osgl-dock-app={app.id}
             ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
             type="button"
             draggable
@@ -280,6 +281,7 @@ export function Dock({
   return (
               <button
                 key={`running-${app.id}`}
+                data-osgl-dock-app={app.id}
                 ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
                 type="button"
                 aria-label={`${app.label} (Açık — sağ tıkla sabitle)`}

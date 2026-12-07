@@ -3,6 +3,33 @@ import { GoogleIcon } from '../../components/primitives';
 import { resolveIconSurface, type FloatingWindowState, type IconBgStyle, type OSWorkspaceApp, type QualityMode } from './types';
 import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 
+export function computeDockGlideVector(
+  winRect: { left: number; top: number; width: number; height: number },
+  appId: string
+): { dx: number; dy: number } {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return { dx: 0, dy: 180 };
+  }
+  const winCenterX = winRect.left + winRect.width / 2;
+  const winCenterY = winRect.top + winRect.height / 2;
+  const dockItem =
+    document.querySelector(`[data-macos-dock="true"] [data-osgl-dock-app="${appId}"]`) ??
+    document.querySelector('[data-macos-dock="true"]');
+  if (dockItem) {
+    const rect = dockItem.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      return {
+        dx: Math.round(rect.left + rect.width / 2 - winCenterX),
+        dy: Math.round(rect.top + rect.height / 2 - winCenterY),
+      };
+    }
+  }
+  return {
+    dx: Math.round(window.innerWidth / 2 - winCenterX),
+    dy: Math.round(window.innerHeight - 40 - winCenterY),
+  };
+}
+
 export function useWindowLaunchPreloader({
   allWindows,
   visibleWindows,

@@ -14,7 +14,7 @@ import {
   type WindowMinimizeAnimation,
 } from './types';
 import { resolveWindowHeaderStyle } from './windowHeaderStyle';
-import { useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
+import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
@@ -149,6 +149,17 @@ export function FloatingWindows({
         const isHighlighted = highlightedWindowId === win.id;
         const animDurMs = Math.max(90, Math.min(340, Math.round(180 * (windowAnimationIntensity / 100))));
         const animTravel = Math.max(0.35, Math.min(1.5, windowAnimationIntensity / 100));
+        const dockVec = isMinimizing
+          ? computeDockGlideVector(
+              {
+                left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
+                top: isFullscreen ? 0 : isMaximized ? 10 : win.y,
+                width: isFullscreen ? 1280 : win.width,
+                height: isFullscreen ? 800 : win.height,
+              },
+              app.id
+            )
+          : { dx: 0, dy: 180 };
         const radius = isFullscreen ? 0 : customRadiusPx ? customRadiusPx + 6 : isMaximized ? 18 : 16;
         const maxBottomReserve = dockVisible ? 102 : 20;
 
@@ -190,6 +201,8 @@ export function FloatingWindows({
                 '--osgl-win-body-h': bodyHeightVar,
                 '--osgl-win-anim-dur': `${animDurMs}ms`,
                 '--osgl-win-anim-travel': String(animTravel),
+                '--osgl-dock-dx': `${dockVec.dx}px`,
+                '--osgl-dock-dy': `${dockVec.dy}px`,
                 position: isFullscreen ? 'fixed' : 'absolute',
                 left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
                 top: isFullscreen ? 0 : isMaximized ? 10 : win.y,

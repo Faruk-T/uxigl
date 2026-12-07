@@ -16,7 +16,7 @@ import {
   type WindowMinimizeAnimation,
 } from './types';
 import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
-import { useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
+import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
 import { WebGLWindowFxCanvas } from '../../osgl/WebGLWindowFxCanvas';
 import { resolveIconSurface, type OSWorkspaceApp } from '../../osgl/types';
 import { TrafficLights } from './WindowChrome';
@@ -189,6 +189,17 @@ export function FloatingWindows({
         const animTravel = Math.max(0.35, Math.min(1.5, windowAnimationIntensity / 100));
         const radius = isFullscreen ? 0 : customRadiusPx ? customRadiusPx + 6 : 18;
         const maxBottomReserve = dockVisible ? 104 : 20;
+        const dockVec = isMinimizing
+          ? computeDockGlideVector(
+              {
+                left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
+                top: isFullscreen ? 0 : isMaximized ? 12 : win.y,
+                width: isFullscreen ? vwNow : isMaximized ? vwNow - 28 : win.width,
+                height: isFullscreen ? vhNow : isMaximized ? vhNow - maxBottomReserve : win.height,
+              },
+              app.id
+            )
+          : { dx: 0, dy: 180 };
 
         const winAnimClass = [
           windowAnimation && qualityMode === 'quality'
@@ -220,6 +231,8 @@ export function FloatingWindows({
                 '--osgl-win-w': `${win.width}px`,
                 '--osgl-win-anim-dur': `${animDurMs}ms`,
                 '--osgl-win-anim-travel': String(animTravel),
+                '--osgl-dock-dx': `${dockVec.dx}px`,
+                '--osgl-dock-dy': `${dockVec.dy}px`,
                 '--osgl-win-body-h': isFullscreen
                   ? 'calc(100dvh - 44px)'
                   : `${Math.max(180, win.height - 44)}px`,

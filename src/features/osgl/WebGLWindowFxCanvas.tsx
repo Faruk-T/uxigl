@@ -102,8 +102,8 @@ const FRAG_SRC = `
     }
 
     vec3 grad = mix(u_colorA, u_colorB, clamp(mUv.x * 0.65 + mUv.y * 0.35, 0.0, 1.0));
-    float shimmer = 0.15 * sin((mUv.x + mUv.y) * 10.0 - p * 9.0) * inten;
-    gl_FragColor = vec4(grad + shimmer, mask * 0.62);
+    float shimmer = 0.12 * sin((mUv.x + mUv.y) * 10.0 - p * 9.0) * inten;
+    gl_FragColor = vec4(grad + shimmer, mask * 0.24);
   }
 `;
 
