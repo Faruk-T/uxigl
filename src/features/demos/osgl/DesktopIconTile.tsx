@@ -1,5 +1,6 @@
 import React from 'react';
 import { GoogleIcon } from '../../../components/primitives';
+import { useOptionalTheme } from '../../../providers/ThemeProvider';
 import { resolveIconSurface, type EnterpriseOSApp, type IconBgStyle } from './types';
 
 export function DesktopIconTile({
@@ -59,6 +60,14 @@ export function DesktopIconTile({
   onClick: (e: React.MouseEvent) => void;
   onContextMenu?: (e: React.MouseEvent) => void;
 }) {
+  const theme = useOptionalTheme();
+  const rawThemeScale = (theme?.preferences as { fontScale?: number } | undefined)?.fontScale;
+  const effectiveLabelScale =
+    typeof rawThemeScale === 'number'
+      ? rawThemeScale > 3
+        ? rawThemeScale
+        : rawThemeScale * 100
+      : iconLabelScale;
   const isNumericBadge = Boolean(app.badge && /^\d+$/.test(app.badge));
   const iconSurf = resolveIconSurface(
     app,
@@ -172,7 +181,7 @@ export function DesktopIconTile({
       </div>
       <span
         style={{
-          fontSize: Math.round(((12 * iconLabelScale) / 100) * 10) / 10,
+          fontSize: Math.max(9, Math.min(20, Math.round(((12 * effectiveLabelScale) / 100) * 10) / 10)),
           fontWeight: 500,
           letterSpacing: '-0.01em',
           color: barTextColor,
