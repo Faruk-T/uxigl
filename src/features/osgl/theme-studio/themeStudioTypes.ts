@@ -7,6 +7,7 @@ import type {
   QualityMode,
   WindowControlsSide,
   WindowHeaderColorMode,
+  WindowMinimizeAnimation,
   WindowOpenMode,
 } from '../types';
 
@@ -113,6 +114,10 @@ export interface OSThemeStudioProps {
   setFixedWindowSize?: (size: FixedWindowSize) => void;
   windowHeaderColorMode?: WindowHeaderColorMode;
   setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
+  windowMinimizeAnimation?: WindowMinimizeAnimation;
+  setWindowMinimizeAnimation?: (anim: WindowMinimizeAnimation) => void;
+  windowAnimationIntensity?: number;
+  setWindowAnimationIntensity?: (pct: number) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor?: string;

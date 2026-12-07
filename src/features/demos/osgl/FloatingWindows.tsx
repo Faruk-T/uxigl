@@ -13,8 +13,10 @@ import {
   type QualityMode,
   type WindowControlsSide,
   type WindowHeaderColorMode,
+  type WindowMinimizeAnimation,
 } from './types';
 import { resolveWindowHeaderStyle } from '../../osgl/windowHeaderStyle';
+import { useWindowLaunchPreloader, WindowLaunchPreloader } from '../../osgl/WindowLaunchPreloader';
 import type { OSWorkspaceApp } from '../../osgl/types';
 import { TrafficLights } from './WindowChrome';
 import { WindowContent } from './WindowContent';
@@ -24,8 +26,11 @@ export function FloatingWindows({
   windows,
   setWindows,
   closingWindowIds,
+  minimizingWindowIds = [],
   highlightedWindowId,
   windowAnimation,
+  windowMinimizeAnimation = 'genie',
+  windowAnimationIntensity = 100,
   windowControlsSide = 'left',
   windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid',
@@ -52,8 +57,11 @@ export function FloatingWindows({
   windows: FloatingWindowState[];
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
   closingWindowIds: string[];
+  minimizingWindowIds?: string[];
   highlightedWindowId: string | null;
   windowAnimation: boolean;
+  windowMinimizeAnimation?: WindowMinimizeAnimation;
+  windowAnimationIntensity?: number;
   windowControlsSide?: WindowControlsSide;
   windowHeaderColorMode?: WindowHeaderColorMode;
   iconBgStyle?: IconBgStyle;
@@ -96,6 +104,13 @@ export function FloatingWindows({
   });
 
   const visibleWindows = windows.filter((w) => !w.minimized);
+  const { launchingWindowIds, preloaderDurMs } = useWindowLaunchPreloader({
+    allWindows: windows,
+    visibleWindows,
+    windowAnimation,
+    qualityMode,
+    windowAnimationIntensity,
+  });
   const vwNow = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vhNow = typeof window !== 'undefined' ? window.innerHeight : 800;
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
@@ -165,7 +180,10 @@ export function FloatingWindows({
         const isFullscreen = Boolean(win.fullscreen);
         const isMaximized = Boolean(win.maximized) && !isFullscreen;
         const isClosing = closingWindowIds.includes(win.id);
+        const isMinimizing = minimizingWindowIds.includes(win.id);
         const isHighlighted = highlightedWindowId === win.id;
+        const animDurMs = Math.max(90, Math.min(340, Math.round(180 * (windowAnimationIntensity / 100))));
+        const animTravel = Math.max(0.35, Math.min(1.5, windowAnimationIntensity / 100));
         const radius = isFullscreen ? 0 : customRadiusPx ? customRadiusPx + 6 : 18;
         const maxBottomReserve = dockVisible ? 104 : 20;
 
@@ -173,7 +191,9 @@ export function FloatingWindows({
           windowAnimation && qualityMode === 'quality'
             ? isClosing
               ? 'macosgl-win-anim-close'
-              : 'macosgl-win-anim-open'
+              : isMinimizing && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0
+                ? `macosgl-win-anim-minimize-${windowMinimizeAnimation}`
+                : 'macosgl-win-anim-open'
             : '',
           isHighlighted ? 'osgl-win-highlight' : '',
         ]
@@ -195,6 +215,8 @@ export function FloatingWindows({
             style={
               {
                 '--osgl-win-w': `${win.width}px`,
+                '--osgl-win-anim-dur': `${animDurMs}ms`,
+                '--osgl-win-anim-travel': String(animTravel),
                 '--osgl-win-body-h': isFullscreen
                   ? 'calc(100dvh - 44px)'
                   : `${Math.max(180, win.height - 44)}px`,
@@ -370,6 +392,21 @@ export function FloatingWindows({
                 {...sharedStudioProps}
               />
             </div>
+
+            {launchingWindowIds.includes(win.id) && (
+              <WindowLaunchPreloader
+                app={app as unknown as OSWorkspaceApp}
+                iconBgStyle={iconBgStyle}
+                primaryColor={paletteTokens.primary}
+                isDark={isDark}
+                iconColor={iconColor}
+                iconBgColor={iconBgColor}
+                iconGradColor1={iconGradColor1}
+                iconGradColor2={iconGradColor2}
+                preloaderDurMs={preloaderDurMs}
+                radius={radius}
+              />
+            )}
 
             {!isFullscreen &&
               !isMaximized &&

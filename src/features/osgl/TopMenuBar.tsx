@@ -233,6 +233,17 @@ export function TopMenuBar({
           {headerRightSlot}
           <button
             type="button"
+            data-testid="osgl-toggle-theme-mode-btn"
+            onClick={onToggleMode}
+            title={isDark ? 'Aydınlık Moda Geç' : 'Karanlık Moda Geç'}
+            aria-label={isDark ? 'Aydınlık Moda Geç' : 'Karanlık Moda Geç'}
+            style={trayIconBtnStyle()}
+          >
+            {isDark ? <Sun size={15.5} /> : <Moon size={15.5} />}
+          </button>
+
+          <button
+            type="button"
             data-testid="osgl-open-theme-studio-btn"
             onClick={() => onOpenApp(OS_THEME_STUDIO_APP_ID)}
             title="OS Tema Stüdyosu (Kabuk, Duvar Kağıdı, Simgeler & Görünüm Ayarları)"

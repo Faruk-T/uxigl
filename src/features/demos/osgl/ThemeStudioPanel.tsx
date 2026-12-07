@@ -18,6 +18,7 @@ import type {
   QualityMode,
   WindowControlsSide,
   WindowHeaderColorMode,
+  WindowMinimizeAnimation,
 } from './types';
 
 export interface ThemeStudioPanelProps {
@@ -47,6 +48,10 @@ export interface ThemeStudioPanelProps {
   setWindowControlsSide?: (side: WindowControlsSide) => void;
   windowHeaderColorMode?: WindowHeaderColorMode;
   setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
+  windowMinimizeAnimation?: WindowMinimizeAnimation;
+  setWindowMinimizeAnimation?: (anim: WindowMinimizeAnimation) => void;
+  windowAnimationIntensity?: number;
+  setWindowAnimationIntensity?: (pct: number) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor: string;
@@ -120,6 +125,10 @@ export function ThemeStudioPanel(props: ThemeStudioPanelProps) {
       setWindowControlsSide={props.setWindowControlsSide}
       windowHeaderColorMode={props.windowHeaderColorMode}
       setWindowHeaderColorMode={props.setWindowHeaderColorMode}
+      windowMinimizeAnimation={props.windowMinimizeAnimation}
+      setWindowMinimizeAnimation={props.setWindowMinimizeAnimation}
+      windowAnimationIntensity={props.windowAnimationIntensity}
+      setWindowAnimationIntensity={props.setWindowAnimationIntensity}
       iconBgStyle={props.iconBgStyle}
       setIconBgStyle={props.setIconBgStyle}
       iconBgColor={props.iconBgColor}

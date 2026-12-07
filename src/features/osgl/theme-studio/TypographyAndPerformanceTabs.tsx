@@ -1,5 +1,5 @@
-﻿import { Button } from '../../../components/primitives';
-import { Switch } from '../../../components/primitives';
+﻿import { Button, Slider, Switch } from '../../../components/primitives';
+import type { WindowMinimizeAnimation } from '../types';
 import type { UIDensity } from '../../../core/contracts/ThemeContract';
 import {
   StudioChoicePill,
@@ -70,15 +70,39 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
   );
 }
 
+const MINIMIZE_ANIMATION_OPTIONS: Array<{ id: WindowMinimizeAnimation; label: string }> = [
+  { id: 'genie', label: 'Genie (Dock’a Süzül)' },
+  { id: 'scale', label: 'Ölçekli (Scale)' },
+  { id: 'slide', label: 'Aşağı Kay (Slide)' },
+  { id: 'suck', label: 'Vakum (Suck)' },
+  { id: 'none', label: 'Animasyon Yok' },
+];
+
 export function PerformanceResetTab({
   theme,
   qualityMode,
   setQualityMode,
+  windowAnimation,
+  setWindowAnimation,
+  windowMinimizeAnimation = 'genie',
+  setWindowMinimizeAnimation,
+  windowAnimationIntensity = 100,
+  setWindowAnimationIntensity,
   onResetIcons,
   onResetWidgets,
 }: Pick<
   OSThemeStudioProps,
-  'theme' | 'qualityMode' | 'setQualityMode' | 'onResetIcons' | 'onResetWidgets'
+  | 'theme'
+  | 'qualityMode'
+  | 'setQualityMode'
+  | 'windowAnimation'
+  | 'setWindowAnimation'
+  | 'windowMinimizeAnimation'
+  | 'setWindowMinimizeAnimation'
+  | 'windowAnimationIntensity'
+  | 'setWindowAnimationIntensity'
+  | 'onResetIcons'
+  | 'onResetWidgets'
 >) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -100,14 +124,53 @@ export function PerformanceResetTab({
         </div>
       </div>
 
+      <div>
+        <StudioFieldLabel>Simge Durumuna Küçültme Animasyonu (Esc / Küçült)</StudioFieldLabel>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {MINIMIZE_ANIMATION_OPTIONS.map((opt) => (
+            <StudioChoicePill
+              key={opt.id}
+              active={windowMinimizeAnimation === opt.id}
+              data-testid={`window-minimize-anim-${opt.id}`}
+              onClick={() => setWindowMinimizeAnimation?.(opt.id)}
+            >
+              {opt.label}
+            </StudioChoicePill>
+          ))}
+        </div>
+      </div>
+
       <div
         style={{
           padding: 14,
           borderRadius: 12,
           background: 'var(--uxu-surface-tonal)',
           border: '1px solid var(--uxu-border-subtle)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
         }}
       >
+        <Switch
+          value={windowAnimation}
+          onChange={setWindowAnimation}
+          label="Pencere Açılış / Küçültme Animasyonları"
+          size="sm"
+        />
+
+        {setWindowAnimationIntensity && (
+          <div>
+            <StudioFieldLabel>Animasyon Yoğunluğu ({windowAnimationIntensity}%)</StudioFieldLabel>
+            <Slider
+              min={0}
+              max={150}
+              step={10}
+              value={windowAnimationIntensity}
+              onChange={(val) => setWindowAnimationIntensity(val)}
+            />
+          </div>
+        )}
+
         <Switch
           value={theme.preferences.reducedMotion}
           onChange={theme.setReducedMotion}

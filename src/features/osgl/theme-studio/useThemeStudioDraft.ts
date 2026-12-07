@@ -8,6 +8,7 @@ import type {
   QualityMode,
   WindowControlsSide,
   WindowHeaderColorMode,
+  WindowMinimizeAnimation,
   WindowOpenMode,
 } from '../types';
 import type { OSThemeCategory, OSThemeStudioProps } from './themeStudioTypes';
@@ -28,6 +29,8 @@ export interface ThemeStudioDraftValues {
   windowOpenMode: WindowOpenMode;
   fixedWindowSize: FixedWindowSize;
   windowHeaderColorMode: WindowHeaderColorMode;
+  windowMinimizeAnimation: WindowMinimizeAnimation;
+  windowAnimationIntensity: number;
   iconBgStyle: IconBgStyle;
   iconBgColor: string;
   iconGradColor1: string;
@@ -55,6 +58,8 @@ function buildSnapshotFromProps(props: OSThemeStudioProps): ThemeStudioDraftValu
     windowOpenMode: props.windowOpenMode ?? 'remember',
     fixedWindowSize: props.fixedWindowSize ?? { width: 1080, height: 720 },
     windowHeaderColorMode: props.windowHeaderColorMode ?? 'full',
+    windowMinimizeAnimation: props.windowMinimizeAnimation ?? 'genie',
+    windowAnimationIntensity: props.windowAnimationIntensity ?? 100,
     iconBgStyle: props.iconBgStyle,
     iconBgColor: props.iconBgColor ?? '',
     iconGradColor1: props.iconGradColor1 ?? '#0284c7',
@@ -84,6 +89,8 @@ function areSnapshotsEqual(a: ThemeStudioDraftValues, b: ThemeStudioDraftValues)
     a.fixedWindowSize.width === b.fixedWindowSize.width &&
     a.fixedWindowSize.height === b.fixedWindowSize.height &&
     a.windowHeaderColorMode === b.windowHeaderColorMode &&
+    a.windowMinimizeAnimation === b.windowMinimizeAnimation &&
+    a.windowAnimationIntensity === b.windowAnimationIntensity &&
     a.iconBgStyle === b.iconBgStyle &&
     a.iconBgColor === b.iconBgColor &&
     a.iconGradColor1 === b.iconGradColor1 &&
@@ -155,6 +162,12 @@ function applyFieldToProps<K extends keyof Omit<ThemeStudioDraftValues, 'themePr
       break;
     case 'windowHeaderColorMode':
       props.setWindowHeaderColorMode?.(value as WindowHeaderColorMode);
+      break;
+    case 'windowMinimizeAnimation':
+      props.setWindowMinimizeAnimation?.(value as WindowMinimizeAnimation);
+      break;
+    case 'windowAnimationIntensity':
+      props.setWindowAnimationIntensity?.(value as number);
       break;
     case 'iconBgStyle':
       props.setIconBgStyle(value as IconBgStyle);
@@ -252,6 +265,12 @@ function applySnapshotDiff(
   }
   if (next.windowHeaderColorMode !== prev.windowHeaderColorMode) {
     props.setWindowHeaderColorMode?.(next.windowHeaderColorMode);
+  }
+  if (next.windowMinimizeAnimation !== prev.windowMinimizeAnimation) {
+    props.setWindowMinimizeAnimation?.(next.windowMinimizeAnimation);
+  }
+  if (next.windowAnimationIntensity !== prev.windowAnimationIntensity) {
+    props.setWindowAnimationIntensity?.(next.windowAnimationIntensity);
   }
   if (next.iconBgStyle !== prev.iconBgStyle) props.setIconBgStyle(next.iconBgStyle);
   if (next.iconBgColor !== prev.iconBgColor) props.setIconBgColor?.(next.iconBgColor);
@@ -469,6 +488,8 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             ...prev,
             qualityMode: 'quality',
             windowAnimation: true,
+            windowMinimizeAnimation: 'genie',
+            windowAnimationIntensity: 100,
             themePrefs: { ...prev.themePrefs, reducedMotion: false },
           };
           break;
@@ -513,6 +534,10 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       setFixedWindowSize: props.setFixedWindowSize ? (s) => updateDraft('fixedWindowSize', s) : undefined,
       windowHeaderColorMode: draft.windowHeaderColorMode,
       setWindowHeaderColorMode: props.setWindowHeaderColorMode ? (m) => updateDraft('windowHeaderColorMode', m) : undefined,
+      windowMinimizeAnimation: draft.windowMinimizeAnimation,
+      setWindowMinimizeAnimation: props.setWindowMinimizeAnimation ? (a) => updateDraft('windowMinimizeAnimation', a) : undefined,
+      windowAnimationIntensity: draft.windowAnimationIntensity,
+      setWindowAnimationIntensity: props.setWindowAnimationIntensity ? (pct) => updateDraft('windowAnimationIntensity', pct) : undefined,
       iconBgStyle: draft.iconBgStyle,
       setIconBgStyle: (s) => updateDraft('iconBgStyle', s),
       iconBgColor: draft.iconBgColor,

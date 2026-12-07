@@ -278,6 +278,7 @@ export function TopMenuBar({
         onCustomizeWidget={onCustomizeWidget}
         onResetWidgetPositions={onResetWidgetPositions}
         isDark={isDark}
+        onToggleMode={() => sharedStudioProps.setMode(isDark ? 'light' : 'dark')}
         trayIconBtnStyle={trayIconBtnStyle}
         dropdownStyle={dropdownStyle}
       />

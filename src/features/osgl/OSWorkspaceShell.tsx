@@ -219,6 +219,8 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
       windowOpenMode={os.windowOpenMode} setWindowOpenMode={os.setWindowOpenMode}
       fixedWindowSize={os.fixedWindowSize} setFixedWindowSize={os.setFixedWindowSize}
       windowHeaderColorMode={os.windowHeaderColorMode} setWindowHeaderColorMode={os.setWindowHeaderColorMode}
+      windowMinimizeAnimation={os.windowMinimizeAnimation} setWindowMinimizeAnimation={os.setWindowMinimizeAnimation}
+      windowAnimationIntensity={os.windowAnimationIntensity} setWindowAnimationIntensity={os.setWindowAnimationIntensity}
       iconBgStyle={os.iconBgStyle} setIconBgStyle={os.setIconBgStyle}
       iconBgColor={os.iconBgColor} setIconBgColor={os.setIconBgColor} iconGradColor1={os.iconGradColor1} setIconGradColor1={os.setIconGradColor1}
       iconGradColor2={os.iconGradColor2} setIconGradColor2={os.setIconGradColor2} iconColor={os.iconColor} setIconColor={os.setIconColor}
@@ -341,8 +343,8 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
 
           <FloatingWindows
             apps={os.allApps} windows={os.windows} setWindows={os.setWindows}
-            closingWindowIds={os.closingWindowIds} highlightedWindowId={os.highlightedWindowId}
-            windowAnimation={os.windowAnimation} windowControlsSide={os.windowControlsSide}
+            closingWindowIds={os.closingWindowIds} minimizingWindowIds={os.minimizingWindowIds} highlightedWindowId={os.highlightedWindowId}
+            windowAnimation={os.windowAnimation} windowMinimizeAnimation={os.windowMinimizeAnimation} windowAnimationIntensity={os.windowAnimationIntensity} windowControlsSide={os.windowControlsSide}
             windowHeaderColorMode={os.windowHeaderColorMode} iconBgStyle={os.iconBgStyle}
             iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} isDark={os.isDark}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}

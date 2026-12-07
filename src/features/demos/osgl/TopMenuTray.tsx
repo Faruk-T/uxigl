@@ -6,11 +6,13 @@ import {
   Globe,
   LayoutGrid,
   Monitor,
+  Moon,
   Palette,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Smartphone,
+  Sun,
 } from 'lucide-react';
 import { ContextMenuItem, MenuBarClock } from './WindowChrome';
 import type { TopMenuKey } from './TopMenuDropdowns';
@@ -37,6 +39,7 @@ export function TopMenuTray({
   onCustomizeWidget,
   onResetWidgetPositions,
   isDark = false,
+  onToggleMode,
   trayIconBtnStyle,
   dropdownStyle,
 }: {
@@ -59,6 +62,7 @@ export function TopMenuTray({
   onCustomizeWidget?: (id: DesktopWidgetId, anchorX: number, anchorY: number) => void;
   onResetWidgetPositions?: () => void;
   isDark?: boolean;
+  onToggleMode?: () => void;
   trayIconBtnStyle: (active?: boolean) => React.CSSProperties;
   dropdownStyle: React.CSSProperties;
 }) {
@@ -85,6 +89,35 @@ export function TopMenuTray({
           style={trayIconBtnStyle(previewDevice === 'mobile')}
         >
           {previewDevice === 'mobile' ? <Monitor size={16} /> : <Smartphone size={16} />}
+        </button>
+      )}
+
+      {onToggleMode && (
+        <button
+          type="button"
+          data-testid="osgl-toggle-theme-mode-btn"
+          onClick={onToggleMode}
+          title={
+            isDark
+              ? isTR
+                ? 'Aydınlık Moda Geç'
+                : 'Switch to Light Mode'
+              : isTR
+                ? 'Karanlık Moda Geç'
+                : 'Switch to Dark Mode'
+          }
+          aria-label={
+            isDark
+              ? isTR
+                ? 'Aydınlık Moda Geç'
+                : 'Switch to Light Mode'
+              : isTR
+                ? 'Karanlık Moda Geç'
+                : 'Switch to Dark Mode'
+          }
+          style={trayIconBtnStyle()}
+        >
+          {isDark ? <Sun size={16} /> : <Moon size={16} />}
         </button>
       )}
 

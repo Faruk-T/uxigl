@@ -1,0 +1,189 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { GoogleIcon } from '../../components/primitives';
+import { resolveIconSurface, type FloatingWindowState, type IconBgStyle, type OSWorkspaceApp, type QualityMode } from './types';
+
+export function useWindowLaunchPreloader({
+  allWindows,
+  visibleWindows,
+  windowAnimation,
+  qualityMode,
+  windowAnimationIntensity = 100,
+}: {
+  allWindows: FloatingWindowState[];
+  visibleWindows: FloatingWindowState[];
+  windowAnimation: boolean;
+  qualityMode: QualityMode;
+  windowAnimationIntensity?: number;
+}) {
+  const seenWinIdsRef = useRef<Set<string> | null>(null);
+  if (seenWinIdsRef.current === null) {
+    seenWinIdsRef.current = new Set(visibleWindows.map((w) => w.id));
+  }
+
+  const [launchingWindowIds, setLaunchingWindowIds] = useState<string[]>([]);
+  const timersRef = useRef<number[]>([]);
+  const preloaderDurMs = Math.max(
+    240,
+    Math.min(720, Math.round(460 * (windowAnimationIntensity / 100)))
+  );
+
+  useEffect(() => {
+    return () => {
+      for (const t of timersRef.current) {
+        window.clearTimeout(t);
+      }
+      timersRef.current = [];
+    };
+  }, []);
+
+  const visibleKey = visibleWindows.map((w) => w.id).join('|');
+  const allKey = allWindows.map((w) => w.id).join('|');
+
+  useEffect(() => {
+    const allIds = new Set(allWindows.map((w) => w.id));
+    for (const id of Array.from(seenWinIdsRef.current ?? [])) {
+      if (!allIds.has(id)) {
+        seenWinIdsRef.current?.delete(id);
+      }
+    }
+  }, [allKey, allWindows]);
+
+  useEffect(() => {
+    const seen = seenWinIdsRef.current;
+    if (!seen) return;
+
+    const newlyVisible = visibleWindows.filter((w) => !seen.has(w.id));
+    if (newlyVisible.length === 0) return;
+
+    for (const w of newlyVisible) {
+      seen.add(w.id);
+    }
+
+    if (!windowAnimation || qualityMode !== 'quality' || windowAnimationIntensity <= 0) {
+      return;
+    }
+
+    const newIds = newlyVisible.map((w) => w.id);
+    setLaunchingWindowIds((prev) => Array.from(new Set([...prev, ...newIds])));
+
+    const timer = window.setTimeout(() => {
+      setLaunchingWindowIds((prev) => prev.filter((id) => !newIds.includes(id)));
+    }, preloaderDurMs);
+    timersRef.current.push(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visibleKey, windowAnimation, qualityMode, windowAnimationIntensity, preloaderDurMs]);
+
+  return { launchingWindowIds, preloaderDurMs };
+}
+
+export function WindowLaunchPreloader({
+  app,
+  iconBgStyle,
+  primaryColor,
+  isDark,
+  iconColor,
+  iconBgColor,
+  iconGradColor1,
+  iconGradColor2,
+  preloaderDurMs,
+  radius,
+}: {
+  app: OSWorkspaceApp;
+  iconBgStyle: IconBgStyle;
+  primaryColor: string;
+  isDark: boolean;
+  iconColor?: string;
+  iconBgColor?: string;
+  iconGradColor1?: string;
+  iconGradColor2?: string;
+  preloaderDurMs: number;
+  radius: number;
+}) {
+  const iconSurf = resolveIconSurface(
+    app,
+    iconBgStyle,
+    primaryColor,
+    isDark,
+    iconColor,
+    iconBgColor,
+    iconGradColor1,
+    iconGradColor2
+  );
+
+  return (
+    <div
+      data-osgl-window-preloader={app.id}
+      className="osgl-win-preloader"
+      aria-hidden="true"
+      style={
+        {
+          '--osgl-win-preloader-dur': `${preloaderDurMs}ms`,
+          position: 'absolute',
+          inset: 0,
+          zIndex: 20,
+          borderRadius: radius,
+          background: iconSurf.background,
+          color: iconSurf.color,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 14,
+          padding: 24,
+          pointerEvents: 'none',
+          userSelect: 'none',
+        } as React.CSSProperties
+      }
+    >
+      <div
+        style={{
+          width: 76,
+          height: 76,
+          borderRadius: 22,
+          background: 'rgba(255, 255, 255, 0.16)',
+          border: '1px solid rgba(255, 255, 255, 0.3)',
+          boxShadow: '0 14px 36px rgba(0, 0, 0, 0.2)',
+          backdropFilter: 'blur(8px)',
+          WebkitBackdropFilter: 'blur(8px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: iconSurf.color,
+        }}
+      >
+        {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={42} />}
+      </div>
+      <div
+        style={{
+          fontSize: 20,
+          fontWeight: 800,
+          letterSpacing: '-0.02em',
+          color: iconSurf.color,
+          textShadow: '0 2px 10px rgba(0, 0, 0, 0.22)',
+          textAlign: 'center',
+        }}
+      >
+        {app.label}
+      </div>
+      <div
+        style={{
+          width: 112,
+          height: 3,
+          borderRadius: 999,
+          background: 'rgba(255, 255, 255, 0.24)',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="osgl-win-preloader-bar"
+          style={{
+            width: '45%',
+            height: '100%',
+            borderRadius: 999,
+            background: iconSurf.color,
+          }}
+        />
+      </div>
+    </div>
+  );
+}

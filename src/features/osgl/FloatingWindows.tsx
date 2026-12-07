@@ -10,14 +10,17 @@ import {
   type QualityMode,
   type WindowControlsSide,
   type WindowHeaderColorMode,
+  type WindowMinimizeAnimation,
 } from './types';
 import { resolveWindowHeaderStyle } from './windowHeaderStyle';
+import { useWindowLaunchPreloader, WindowLaunchPreloader } from './WindowLaunchPreloader';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
 export function FloatingWindows({
-  apps, windows, setWindows, closingWindowIds, highlightedWindowId,
-  windowAnimation, windowControlsSide = 'right', windowHeaderColorMode = 'full',
+  apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
+  windowAnimation, windowMinimizeAnimation = 'genie', windowAnimationIntensity = 100,
+  windowControlsSide = 'right', windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', isDark = false,
   qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
@@ -26,8 +29,9 @@ export function FloatingWindows({
 }: {
   apps: OSWorkspaceApp[]; windows: FloatingWindowState[];
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
-  closingWindowIds: string[]; highlightedWindowId: string | null;
-  windowAnimation: boolean; windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
+  closingWindowIds: string[]; minimizingWindowIds?: string[]; highlightedWindowId: string | null;
+  windowAnimation: boolean; windowMinimizeAnimation?: WindowMinimizeAnimation; windowAnimationIntensity?: number;
+  windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
   iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; iconColor?: string; isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number; glassBlur: number; customRadiusPx?: number;
@@ -56,6 +60,13 @@ export function FloatingWindows({
   }, [windows, ptr.windowRefs]);
 
   const visibleWindows = windows.filter((w) => !w.minimized);
+  const { launchingWindowIds, preloaderDurMs } = useWindowLaunchPreloader({
+    allWindows: windows,
+    visibleWindows,
+    windowAnimation,
+    qualityMode,
+    windowAnimationIntensity,
+  });
   const topmostWinId =
     visibleWindows.length > 0
       ? visibleWindows.reduce((best, cur) => (cur.zIndex >= best.zIndex ? cur : best)).id
@@ -132,7 +143,10 @@ export function FloatingWindows({
         const isMaximized = Boolean(win.maximized) && !isFullscreen;
         const isTallOrExpanded = isFullscreen || isMaximized || win.height >= 680;
         const isClosing = closingWindowIds.includes(win.id);
+        const isMinimizing = minimizingWindowIds.includes(win.id);
         const isHighlighted = highlightedWindowId === win.id;
+        const animDurMs = Math.max(90, Math.min(340, Math.round(180 * (windowAnimationIntensity / 100))));
+        const animTravel = Math.max(0.35, Math.min(1.5, windowAnimationIntensity / 100));
         const radius = isFullscreen ? 0 : customRadiusPx ? customRadiusPx + 6 : isMaximized ? 18 : 16;
         const maxBottomReserve = dockVisible ? 102 : 20;
 
@@ -141,7 +155,9 @@ export function FloatingWindows({
           windowAnimation && qualityMode === 'quality'
             ? isClosing
               ? 'macosgl-win-anim-close'
-              : 'macosgl-win-anim-open'
+              : isMinimizing && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0
+                ? `macosgl-win-anim-minimize-${windowMinimizeAnimation}`
+                : 'macosgl-win-anim-open'
             : '',
           isHighlighted ? 'osgl-win-highlight' : '',
         ]
@@ -170,6 +186,8 @@ export function FloatingWindows({
             style={
               {
                 '--osgl-win-body-h': bodyHeightVar,
+                '--osgl-win-anim-dur': `${animDurMs}ms`,
+                '--osgl-win-anim-travel': String(animTravel),
                 position: isFullscreen ? 'fixed' : 'absolute',
                 left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
                 top: isFullscreen ? 0 : isMaximized ? 10 : win.y,
@@ -329,6 +347,21 @@ export function FloatingWindows({
             >
               {app.id === OS_THEME_STUDIO_APP_ID ? renderThemeStudio() : renderWindowContent(app.id)}
             </div>
+
+            {launchingWindowIds.includes(win.id) && (
+              <WindowLaunchPreloader
+                app={app}
+                iconBgStyle={iconBgStyle}
+                primaryColor={paletteTokens.primary}
+                isDark={isDark}
+                iconColor={iconColor}
+                iconBgColor={iconBgColor}
+                iconGradColor1={iconGradColor1}
+                iconGradColor2={iconGradColor2}
+                preloaderDurMs={preloaderDurMs}
+                radius={radius}
+              />
+            )}
 
             {!isFullscreen && !isMaximized &&
               RESIZE_HANDLE_SPECS.map((spec) => (

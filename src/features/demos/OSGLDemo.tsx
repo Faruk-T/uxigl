@@ -173,6 +173,63 @@ export function OSGLDemo({
         }
         .macosgl-win-anim-open { animation: macosglWinOpen 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
         .macosgl-win-anim-close { opacity: 0 !important; transition: opacity 0.15s ease-out !important; }
+        @keyframes macosglWinMinimizeGenie {
+          0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+          45% { opacity: 0.75; transform: translate3d(0, calc(32px * var(--osgl-win-anim-travel, 1)), 0) scaleX(0.66) scaleY(0.54); }
+          100% { opacity: 0; transform: translate3d(0, calc(96px * var(--osgl-win-anim-travel, 1)), 0) scaleX(0.28) scaleY(0.16); }
+        }
+        @keyframes macosglWinMinimizeScale {
+          0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+          100% { opacity: 0; transform: translate3d(0, calc(36px * var(--osgl-win-anim-travel, 1)), 0) scale(0.74); }
+        }
+        @keyframes macosglWinMinimizeSlide {
+          0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+          100% { opacity: 0; transform: translate3d(0, calc(120px * var(--osgl-win-anim-travel, 1)), 0) scale(0.95); }
+        }
+        @keyframes macosglWinMinimizeSuck {
+          0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) skewX(0deg); }
+          100% { opacity: 0; transform: translate3d(0, calc(104px * var(--osgl-win-anim-travel, 1)), 0) scale(0.22) skewX(-8deg); }
+        }
+        .macosgl-win-anim-minimize-genie {
+          animation: macosglWinMinimizeGenie var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+          transform-origin: center bottom;
+          pointer-events: none !important;
+          will-change: transform, opacity;
+        }
+        .macosgl-win-anim-minimize-scale {
+          animation: macosglWinMinimizeScale var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+          transform-origin: center bottom;
+          pointer-events: none !important;
+          will-change: transform, opacity;
+        }
+        .macosgl-win-anim-minimize-slide {
+          animation: macosglWinMinimizeSlide var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+          transform-origin: center bottom;
+          pointer-events: none !important;
+          will-change: transform, opacity;
+        }
+        .macosgl-win-anim-minimize-suck {
+          animation: macosglWinMinimizeSuck var(--osgl-win-anim-dur, 180ms) cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+          transform-origin: center bottom;
+          pointer-events: none !important;
+          will-change: transform, opacity;
+        }
+        @keyframes osglWinPreloaderFade {
+          0% { opacity: 1; transform: scale(1); }
+          68% { opacity: 1; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.03); }
+        }
+        @keyframes osglWinPreloaderBar {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(220%); }
+        }
+        .osgl-win-preloader {
+          animation: osglWinPreloaderFade var(--osgl-win-preloader-dur, 460ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          will-change: transform, opacity;
+        }
+        .osgl-win-preloader-bar {
+          animation: osglWinPreloaderBar 0.75s ease-in-out infinite;
+        }
         @keyframes osglWinPulse {
           0%, 100% { filter: brightness(1); }
           40% { filter: brightness(1.12); }
@@ -332,8 +389,11 @@ export function OSGLDemo({
             windows={os.windows}
             setWindows={os.setWindows}
             closingWindowIds={os.closingWindowIds}
+            minimizingWindowIds={os.minimizingWindowIds}
             highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation}
+            windowMinimizeAnimation={os.windowMinimizeAnimation}
+            windowAnimationIntensity={os.windowAnimationIntensity}
             windowControlsSide={os.windowControlsSide}
             windowHeaderColorMode={os.windowHeaderColorMode}
             iconBgStyle={os.iconBgStyle}

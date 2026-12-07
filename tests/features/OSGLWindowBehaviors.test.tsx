@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import React, { useState } from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { buildOpenedWindowList } from '../../src/features/osgl/windowStateReducers';
 import { resolveWindowHeaderStyle } from '../../src/features/osgl/windowHeaderStyle';
@@ -253,5 +253,49 @@ describe('OSGL Window Behaviors & Open Modes', () => {
     expect(screen.getByTestId('window-header-color-full')).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByTestId('window-header-color-soft-gradient'));
     expect(onHeaderModeChange).toHaveBeenCalledWith('soft-gradient');
+  });
+
+  it('useWindowManager minimizes active window on Escape with minimizingWindowIds animation state', () => {
+    vi.useFakeTimers();
+    function EscapeHarness() {
+      const mgr = useWindowManager({
+        apps: TEST_APPS,
+        savedState: null,
+        scopeKey: 'escape-test',
+        showMobileLayout: false,
+        setMobileOpenAppId: vi.fn(),
+        windowAnimation: true,
+        windowMinimizeAnimation: 'genie',
+        windowAnimationIntensity: 100,
+        qualityMode: 'quality',
+        notify: vi.fn(),
+      });
+      return (
+        <div>
+          <button type="button" onClick={() => mgr.openApp('crm')}>
+            Open CRM
+          </button>
+          <div data-testid="minimizing">{mgr.minimizingWindowIds.join(',')}</div>
+          <div data-testid="minimized">
+            {mgr.windows.map((w) => `${w.appId}:${w.minimized}`).join(',')}
+          </div>
+        </div>
+      );
+    }
+
+    render(<EscapeHarness />);
+    fireEvent.click(screen.getByText('Open CRM'));
+    expect(screen.getByTestId('minimized').textContent).toBe('crm:false');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByTestId('minimizing').textContent).not.toBe('');
+    expect(screen.getByTestId('minimized').textContent).toBe('crm:false');
+
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId('minimizing').textContent).toBe('');
+    expect(screen.getByTestId('minimized').textContent).toBe('crm:true');
+    vi.useRealTimers();
   });
 });
