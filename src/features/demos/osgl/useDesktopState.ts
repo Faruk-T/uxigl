@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../../providers/ThemeProvider';
 import { useToast } from '../../../providers/ToastProvider';
 import {
@@ -7,20 +7,35 @@ import {
   type OSWallpaperId,
 } from '../OSGLEngine';
 import {
+  createDesktopFolderState,
+  dissolveDesktopFolderState,
+  moveAppsIntoFolderState,
+  recolorDesktopFolderState,
+  removeAppFromFolderState,
+  renameDesktopFolderState,
+  sanitizePersistedFolders,
+  setFolderAppsState,
+} from '../../osgl/desktopFoldersAndDock';
+import {
   DEFAULT_ENABLED_WIDGETS,
   DEFAULT_WIDGET_SIZES,
   DOCK_APP_IDS,
   ENTERPRISE_APPS,
+  OSGL_STATE_KEY,
   getDefaultWidgetPositions,
   loadOSGLState,
   type BgMode,
+  type DesktopFolder,
   type DesktopWidgetId,
   type EnterpriseOSApp,
   type IconBgStyle,
   type QualityMode,
   type WidgetPosition,
   type WidgetSize,
+  type WindowControlsSide,
+  type WindowHeaderColorMode,
 } from './types';
+import type { WidgetUserPrefs } from './widgets/widgetCustomization';
 import { FULLBLEED_APP_IDS, useWindowManager } from './useWindowManager';
 import { computeDesktopAppearance, useOSGLPersistence } from './useDesktopPersistence';
 
@@ -41,6 +56,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setIconStyle,
     setIconFilled,
     setCustomRadiusPx,
+    setWorkspaceShell,
     resetPreferences,
   } = useTheme();
   const isDark = resolvedMode === 'dark';
@@ -115,6 +131,15 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
       return next;
     });
   };
+  const resetDockToDefault = () => {
+    setDockAppIds([...DOCK_APP_IDS]);
+    notify({
+      title: locale === 'tr' ? 'Dock Varsayılana Döndü' : 'Dock Reset to Default',
+      description: locale === 'tr' ? 'Varsayılan alt çubuk simgeleri yüklendi.' : 'Default Dock icons restored.',
+      tone: 'info',
+    });
+  };
+  const [dockCustomizerOpen, setDockCustomizerOpen] = useState(false);
   const [widgetsVisible, setWidgetsVisible] = useState<boolean>(savedState?.widgetsVisible ?? true);
   const [enabledWidgets, setEnabledWidgets] = useState<Record<DesktopWidgetId, boolean>>(() => ({
     ...DEFAULT_ENABLED_WIDGETS,
@@ -143,12 +168,36 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const updateWidgetSize = (id: DesktopWidgetId, size: WidgetSize) => {
     setWidgetSizes((prev) => ({ ...prev, [id]: size }));
   };
+  const [widgetUserPrefs, setWidgetUserPrefs] = useState<
+    Partial<Record<DesktopWidgetId, WidgetUserPrefs>>
+  >(() => savedState?.widgetUserPrefs ?? {});
+  const updateWidgetUserPrefs = (id: DesktopWidgetId, patch: Partial<WidgetUserPrefs>) => {
+    setWidgetUserPrefs((prev) => ({
+      ...prev,
+      [id]: { ...(prev[id] ?? {}), ...patch },
+    }));
+  };
+  const resetSingleWidgetPrefs = (id: DesktopWidgetId) => {
+    setWidgetUserPrefs((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+    setWidgetSizes((prev) => ({ ...prev, [id]: DEFAULT_WIDGET_SIZES[id] }));
+  };
   const resetWidgetPositions = () => {
     setWidgetPositions(getDefaultWidgetPositions(viewportSize.w));
     setWidgetSizes(DEFAULT_WIDGET_SIZES);
+    setWidgetUserPrefs({});
   };
   const [windowAnimation, setWindowAnimation] = useState<boolean>(
     savedState?.windowAnimation ?? true
+  );
+  const [windowControlsSide, setWindowControlsSide] = useState<WindowControlsSide>(
+    savedState?.windowControlsSide ?? 'left'
+  );
+  const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
+    savedState?.windowHeaderColorMode ?? 'full'
   );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(
     savedState?.iconBgStyle ?? 'vivid'
@@ -162,6 +211,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   );
   const [iconColor, setIconColor] = useState<string>(savedState?.iconColor ?? '');
   const [iconSizePx, setIconSizePx] = useState<number>(savedState?.iconSizePx ?? 62);
+  const [iconGlyphScale, setIconGlyphScale] = useState<number>(savedState?.iconGlyphScale ?? 100);
   const [iconLabelScale, setIconLabelScale] = useState<number>(savedState?.iconLabelScale ?? 100);
   const [iconSlots, setIconSlots] = useState<Record<string, number>>(() => {
     if (savedState?.iconSlots && Object.keys(savedState.iconSlots).length > 0) {
@@ -173,6 +223,74 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     });
     return initial;
   });
+
+  const allowedAppIds = useMemo(() => new Set(ENTERPRISE_APPS.map((a) => a.id)), []);
+  const [folders, setFolders] = useState<DesktopFolder[]>(() =>
+    sanitizePersistedFolders(savedState?.folders, allowedAppIds)
+  );
+  const [openFolderId, setOpenFolderId] = useState<string | null>(null);
+  const [renamingFolderId, setRenamingFolderId] = useState<string | null>(null);
+  const latestFolderRef = useRef({ folders, iconSlots });
+  latestFolderRef.current = { folders, iconSlots };
+
+  const createFolder = (opts?: { name?: string; initialAppIds?: string[]; targetSlot?: number }) => {
+    const res = createDesktopFolderState({
+      prevFolders: latestFolderRef.current.folders,
+      prevSlots: latestFolderRef.current.iconSlots,
+      name: opts?.name ?? (locale === 'tr' ? 'Yeni Klasör' : 'New Folder'),
+      initialAppIds: opts?.initialAppIds,
+      targetSlot: opts?.targetSlot,
+    });
+    latestFolderRef.current = { folders: res.folders, iconSlots: res.iconSlots };
+    setFolders(res.folders);
+    setIconSlots(res.iconSlots);
+    setRenamingFolderId(res.created.id);
+  };
+  const renameFolder = (folderId: string, nextName: string) => {
+    setFolders((prev) => renameDesktopFolderState(prev, folderId, nextName));
+    setRenamingFolderId(null);
+  };
+  const recolorFolder = (folderId: string, color: string) => {
+    setFolders((prev) => recolorDesktopFolderState(prev, folderId, color));
+  };
+  const moveAppsToFolder = (folderId: string, appIds: string[]) => {
+    const nextFolders = moveAppsIntoFolderState(latestFolderRef.current.folders, folderId, appIds);
+    const nextSlots = { ...latestFolderRef.current.iconSlots };
+    appIds.forEach((id) => delete nextSlots[id]);
+    latestFolderRef.current = { folders: nextFolders, iconSlots: nextSlots };
+    setFolders(nextFolders);
+    setIconSlots(nextSlots);
+  };
+  const setFolderApps = (folderId: string, nextAppIds: string[]) => {
+    const nextFolders = setFolderAppsState(latestFolderRef.current.folders, folderId, nextAppIds);
+    const nextSlots = { ...latestFolderRef.current.iconSlots };
+    nextAppIds.forEach((id) => delete nextSlots[id]);
+    latestFolderRef.current = { folders: nextFolders, iconSlots: nextSlots };
+    setFolders(nextFolders);
+    setIconSlots(nextSlots);
+  };
+  const removeAppFromFolder = (folderId: string, appId: string) => {
+    const res = removeAppFromFolderState({
+      prevFolders: latestFolderRef.current.folders,
+      prevSlots: latestFolderRef.current.iconSlots,
+      folderId,
+      appId,
+    });
+    latestFolderRef.current = { folders: res.folders, iconSlots: res.iconSlots };
+    setFolders(res.folders);
+    setIconSlots(res.iconSlots);
+  };
+  const dissolveFolder = (folderId: string) => {
+    const res = dissolveDesktopFolderState({
+      prevFolders: latestFolderRef.current.folders,
+      prevSlots: latestFolderRef.current.iconSlots,
+      folderId,
+    });
+    latestFolderRef.current = { folders: res.folders, iconSlots: res.iconSlots };
+    setFolders(res.folders);
+    setIconSlots(res.iconSlots);
+    if (openFolderId === folderId) setOpenFolderId(null);
+  };
 
   const [selectedAppIds, setSelectedAppIds] = useState<string[]>([]);
   const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({
@@ -198,6 +316,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setMobileOpenAppId,
     windowAnimation,
     qualityMode,
+    dockVisible,
     notify,
   });
 
@@ -224,8 +343,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     };
   }, []);
 
-  useOSGLPersistence({
-    locale,
+  const themePreviewActiveRef = useRef(false);
+  const liveThemeSnapshot = {
     wallpaper,
     bgMode,
     solidBgColor,
@@ -235,24 +354,64 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     uploadedBgDataUrl,
     qualityMode,
     dockVisible,
-    dockAppIds,
     widgetsVisible,
-    enabledWidgets,
-    widgetPositions,
-    widgetSizes,
     windowAnimation,
+    windowControlsSide,
+    windowHeaderColorMode,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,
     iconGradColor2,
     iconColor,
     iconSizePx,
+    iconGlyphScale,
     iconLabelScale,
-    iconSlots,
-    windows: windowMgr.windows,
-    windowBoundsByApp: windowMgr.windowBoundsByApp,
-    topZ: windowMgr.topZ,
-  });
+  };
+  const persistedThemeRef = useRef(liveThemeSnapshot);
+  if (!themePreviewActiveRef.current) {
+    persistedThemeRef.current = liveThemeSnapshot;
+  }
+
+  const buildPersistedPayload = (usePersistedTheme: boolean) => {
+    const themeFields = usePersistedTheme ? persistedThemeRef.current : liveThemeSnapshot;
+    return {
+      locale,
+      ...themeFields,
+      dockAppIds,
+      enabledWidgets,
+      widgetPositions,
+      widgetSizes,
+      widgetUserPrefs,
+      iconSlots,
+      folders,
+      windows: windowMgr.windows,
+      windowBoundsByApp: windowMgr.windowBoundsByApp,
+      topZ: windowMgr.topZ,
+    };
+  };
+
+  useOSGLPersistence(buildPersistedPayload(themePreviewActiveRef.current));
+
+  const onThemePreviewChange = useCallback(() => {
+    themePreviewActiveRef.current = true;
+  }, []);
+
+  const onSaveThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+    persistedThemeRef.current = liveThemeSnapshot;
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(OSGL_STATE_KEY, JSON.stringify(buildPersistedPayload(false)));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowHeaderColorMode, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+
+  const onDiscardThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+  }, []);
 
   const useWebGLAurora = bgMode === 'aurora' && qualityMode === 'quality';
 
@@ -298,8 +457,14 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setQualityMode,
     dockVisible,
     setDockVisible,
+    widgetsVisible,
+    setWidgetsVisible,
     windowAnimation,
     setWindowAnimation,
+    windowControlsSide,
+    setWindowControlsSide,
+    windowHeaderColorMode,
+    setWindowHeaderColorMode,
     iconBgStyle,
     setIconBgStyle,
     iconBgColor,
@@ -312,6 +477,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setIconColor,
     iconSizePx,
     setIconSizePx,
+    iconGlyphScale,
+    setIconGlyphScale,
     iconLabelScale,
     setIconLabelScale,
     preferences,
@@ -325,7 +492,14 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setIconStyle,
     setIconFilled,
     setCustomRadiusPx,
+    setWorkspaceShell,
+    onCreateFolder: () => createFolder(),
+    onOpenDockCustomizer: () => setDockCustomizerOpen(true),
+    onResetDock: resetDockToDefault,
     resetPreferences,
+    onThemePreviewChange,
+    onSaveThemeChanges,
+    onDiscardThemeChanges,
   };
 
   return {
@@ -351,6 +525,21 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     dockAppIds,
     togglePinToDock,
     reorderDockApps,
+    resetDockToDefault,
+    dockCustomizerOpen,
+    setDockCustomizerOpen,
+    folders,
+    openFolderId,
+    setOpenFolderId,
+    renamingFolderId,
+    setRenamingFolderId,
+    createFolder,
+    renameFolder,
+    recolorFolder,
+    moveAppsToFolder,
+    setFolderApps,
+    removeAppFromFolder,
+    dissolveFolder,
     widgetsVisible,
     setWidgetsVisible,
     enabledWidgets,
@@ -359,14 +548,23 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     updateWidgetPosition,
     widgetSizes,
     updateWidgetSize,
+    widgetUserPrefs,
+    updateWidgetUserPrefs,
+    resetSingleWidgetPrefs,
     resetWidgetPositions,
     windowAnimation,
+    windowControlsSide,
+    setWindowControlsSide,
+    windowHeaderColorMode,
+    setWindowHeaderColorMode,
     iconBgStyle,
     iconBgColor,
     iconGradColor1,
     iconGradColor2,
     iconColor,
     iconSizePx,
+    iconGlyphScale,
+    setIconGlyphScale,
     iconLabelScale,
     iconSlots,
     setIconSlots,

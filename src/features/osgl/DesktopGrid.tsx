@@ -43,7 +43,7 @@ export interface DesktopGridProps {
 
 export function DesktopGrid({
   apps, folders = [], renamingFolderId = null, isDark, barTextColor, effectiveIsLightBg,
-  primaryColor, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale = 56,
+  primaryColor, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale = 100,
   viewportSize, iconSlots, setIconSlots, selectedAppIds, setSelectedAppIds, windows,
   onOpenApp, onOpenFolder, onCommitRenameFolder, onDropAppsIntoFolder, onDropImageOnDesktop, onDropImageOnApp, onOpenItemContextMenu, children,
 }: DesktopGridProps) {
@@ -65,8 +65,7 @@ export function DesktopGrid({
   const lastHitsRef = useRef<string[]>([]);
 
   const iconBoxSize = Math.max(44, Math.min(84, iconSizePx));
-  const glyphScale = Math.max(36, Math.min(78, iconGlyphScale)) / 100;
-  const iconGlyphSize = Math.round(iconBoxSize * glyphScale);
+  const iconGlyphSize = Math.max(14, Math.min(iconBoxSize - 6, Math.round(iconBoxSize * 0.56 * (iconGlyphScale / 100))));
   const cellHeight = iconBoxSize + 52;
   const cellWidth = iconBoxSize + 40;
   const availableGridHeight = Math.max(cellHeight, viewportSize.h - 156);
@@ -282,7 +281,7 @@ export function DesktopGrid({
               isSelected={selectedAppIds.includes(app.id)}
               isDragged={isPartOfDrag}
               isDropHighlight={isDropHighlight && !isPartOfDrag}
-              iconBoxSize={iconBoxSize} iconGlyphSize={iconGlyphSize}
+              iconBoxSize={iconBoxSize} iconGlyphSize={iconGlyphSize} iconGlyphScale={iconGlyphScale}
               barTextColor={barTextColor} effectiveIsLightBg={effectiveIsLightBg}
               isDark={isDark} primaryColor={primaryColor} iconBgStyle={iconBgStyle}
               iconBgColor={iconBgColor} iconGradColor1={iconGradColor1}

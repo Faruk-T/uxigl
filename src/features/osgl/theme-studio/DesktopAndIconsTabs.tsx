@@ -225,7 +225,7 @@ export function IconsTab({
   setIconColor,
   iconSizePx,
   setIconSizePx,
-  iconGlyphScale = 56,
+  iconGlyphScale = 100,
   setIconGlyphScale,
 }: Pick<
   OSThemeStudioProps,
@@ -350,8 +350,13 @@ export function IconsTab({
 
       {setIconGlyphScale && (
         <div>
-          <StudioFieldLabel>İkon Görsel Büyüklüğü (%{iconGlyphScale})</StudioFieldLabel>
-          <Slider min={36} max={78} value={iconGlyphScale} onChange={setIconGlyphScale} />
+          <StudioFieldLabel>İkon Sembol Boyutu ({iconGlyphScale}%)</StudioFieldLabel>
+          <Slider
+            min={70}
+            max={140}
+            value={iconGlyphScale}
+            onChange={(pct) => setIconGlyphScale(Math.round(pct))}
+          />
         </div>
       )}
 

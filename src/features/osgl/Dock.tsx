@@ -21,7 +21,7 @@ export function Dock({
   iconGradColor1,
   iconGradColor2,
   iconColor,
-  iconGlyphScale = 56,
+  iconGlyphScale = 100,
   primaryColor,
   onOpenApp,
   onPinAppToDock,
@@ -116,21 +116,7 @@ export function Dock({
   ];
 
   const useDarkDockGlass = isDark;
-  const dockGlyphSize = Math.round(46 * (Math.max(36, Math.min(78, iconGlyphScale)) / 100));
-  const renderAppGlyph = (app: OSWorkspaceApp) =>
-    React.isValidElement(app.iconNode)
-      ? React.cloneElement(
-          app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
-          {
-            size: dockGlyphSize,
-            style: {
-              ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
-              width: dockGlyphSize,
-              height: dockGlyphSize,
-            },
-          }
-        )
-      : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />;
+  const dockGlyphSize = Math.max(16, Math.min(36, Math.round(27 * (iconGlyphScale / 100))));
 
   return (
     <div
@@ -237,7 +223,7 @@ export function Dock({
               className="osgl-dock-app-glyph"
               style={{ width: dockGlyphSize, height: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
-              {renderAppGlyph(app)}
+              {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
             </span>
             {isRunning && (
               <span
@@ -294,10 +280,10 @@ export function Dock({
               >
                 {mag.hoveredIdx === idx && renderDockTooltip(`${app.label} · Açık`)}
                 <span
-                  className="osgl-dock-app-glyph"
-                  style={{ width: dockGlyphSize, height: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
-                >
-                  {renderAppGlyph(app)}
+              className="osgl-dock-app-glyph"
+              style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+            >
+                  {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
                 </span>
                 <span
                   style={{

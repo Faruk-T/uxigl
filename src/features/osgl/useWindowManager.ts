@@ -40,7 +40,7 @@ export function useWindowManager({
   windowAnimation,
   qualityMode,
   dockVisible = true,
-  windowOpenMode = 'remember',
+  windowOpenMode,
   fixedWindowSize,
   windowOpenModeByApp,
   notify,
@@ -183,18 +183,28 @@ export function useWindowManager({
           appId,
           apps,
           windowBoundsByApp,
-          nextZ,
-          vw,
-          vh,
           windowOpenMode,
           fixedWindowSize,
           windowOpenModeByApp,
+          nextZ,
+          vw,
+          vh,
         })
       );
       notifyWindowReflow();
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [apps, showMobileLayout, windows, windowBoundsByApp, allocateZ, setMobileOpenAppId]
+    [
+      allowedIds,
+      apps,
+      showMobileLayout,
+      windows,
+      windowBoundsByApp,
+      windowOpenMode,
+      fixedWindowSize,
+      windowOpenModeByApp,
+      allocateZ,
+      setMobileOpenAppId,
+    ]
   );
 
   const openSideBySidePair = useCallback(

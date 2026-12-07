@@ -15,6 +15,7 @@ export type WindowArrangeMode = 'cascade' | 'grid' | 'side-by-side' | 'quadrants
 export type WindowControlsSide = 'right' | 'left';
 export type WindowOpenMode = 'maximized' | 'optimum' | 'remember' | 'fixed';
 export type AppWindowOpenMode = 'maximized' | 'optimum' | 'remember';
+export type WindowHeaderColorMode = 'default' | 'full' | 'right-gradient' | 'left-gradient' | 'soft-gradient';
 
 export interface FixedWindowSize {
   width: number;
@@ -157,6 +158,7 @@ export interface PersistedOSGLState {
   windowOpenMode?: WindowOpenMode;
   fixedWindowSize?: FixedWindowSize;
   windowOpenModeByApp?: Record<string, AppWindowOpenMode>;
+  windowHeaderColorMode?: WindowHeaderColorMode;
   iconBgStyle?: IconBgStyle;
   iconBgColor?: string;
   iconGradColor1?: string;

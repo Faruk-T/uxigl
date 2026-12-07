@@ -1,17 +1,17 @@
 import {
-  AppWindow,
   Check,
   ExternalLink,
   FolderInput,
   FolderOpen,
   FolderPlus,
   History,
+  LayoutGrid,
   Maximize2,
   Minus,
+  Monitor,
   Pencil,
   Pin,
   PinOff,
-  RotateCcw,
   SlidersHorizontal,
   Trash2,
   XCircle,
@@ -162,6 +162,30 @@ export function ItemContextMenu({
         label={isPinned ? "Alt Dock'tan Kaldır" : "Alt Dock'a Sabitle"}
         onClick={() => { onTogglePinToDock(targetApp.id); onCloseMenu(); }}
       />
+      {onSetAppWindowOpenMode && batchIds.length === 1 && (
+        <ContextSubMenu icon={<Monitor size={14} />} label="Pencere Açılış Modu" isDark={isDark}>
+          {(
+            [
+              { id: 'maximized', label: 'Daima Tam Ekran', icon: <Maximize2 size={14} /> },
+              { id: 'optimum', label: 'Optimum Ortalı', icon: <LayoutGrid size={14} /> },
+              { id: 'remember', label: 'Son Konum ve Boyutu Hatırla', icon: <History size={14} /> },
+            ] as const
+          ).map((opt) => {
+            const isCurrent = windowOpenModeByApp?.[targetApp.id] === opt.id;
+            return (
+              <ContextMenuItem
+                key={opt.id}
+                icon={isCurrent ? <Check size={14} /> : opt.icon}
+                label={opt.label}
+                onClick={() => {
+                  onSetAppWindowOpenMode(targetApp.id, isCurrent ? undefined : opt.id);
+                  onCloseMenu();
+                }}
+              />
+            );
+          })}
+        </ContextSubMenu>
+      )}
 
       {menu.kind === 'dock-app' && (
         <>
@@ -190,51 +214,6 @@ export function ItemContextMenu({
               )}
             </>
           )}
-        </>
-      )}
-
-      {onSetAppWindowOpenMode && (
-        <>
-          <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
-          <ContextSubMenu
-            icon={<AppWindow size={14} />}
-            label="Pencere Açılış Modu"
-            isDark={isDark}
-          >
-            {(
-              [
-                { id: 'maximized', label: 'Daima Tam Ekran', icon: <Maximize2 size={14} /> },
-                { id: 'optimum', label: 'Optimum Ortalı', icon: <AppWindow size={14} /> },
-                { id: 'remember', label: 'Son Konum ve Boyutu Hatırla', icon: <History size={14} /> },
-              ] as const
-            ).map((opt) => {
-              const active = windowOpenModeByApp?.[menu.targetId] === opt.id;
-              return (
-                <ContextMenuItem
-                  key={opt.id}
-                  icon={active ? <Check size={14} /> : opt.icon}
-                  label={opt.label}
-                  onClick={() => {
-                    onSetAppWindowOpenMode(menu.targetId, opt.id);
-                    onCloseMenu();
-                  }}
-                />
-              );
-            })}
-            {windowOpenModeByApp?.[menu.targetId] && (
-              <>
-                <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
-                <ContextMenuItem
-                  icon={<RotateCcw size={14} />}
-                  label="Genel Ayarı Kullan"
-                  onClick={() => {
-                    onSetAppWindowOpenMode(menu.targetId, undefined);
-                    onCloseMenu();
-                  }}
-                />
-              </>
-            )}
-          </ContextSubMenu>
         </>
       )}
 

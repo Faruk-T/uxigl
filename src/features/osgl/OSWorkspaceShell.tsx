@@ -14,8 +14,7 @@ import { ThemeStudioDrawer } from '../theme-studio/ThemeStudioDrawer';
 import type { OSWallpaperId } from './osglEngine';
 import { buildSpotlightActions, OSGL_SHELL_CSS } from './osglShellStyles';
 import { TopMenuBar } from './TopMenuBar';
-import { applyModeToOpenWindow } from './windowStateReducers';
-import type { AppWindowOpenMode, BgMode, DesktopFolder, OSDesktopWidgetDefinition, OSWorkspaceApp } from './types';
+import type { BgMode, DesktopFolder, OSDesktopWidgetDefinition, OSWorkspaceApp } from './types';
 import { useDesktopState } from './useDesktopState';
 import { WidgetCustomizePopover } from './WidgetCustomizePopover';
 import { createDefaultOSGLWidgets } from './widgets';
@@ -219,13 +218,18 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
       windowControlsSide={os.windowControlsSide} setWindowControlsSide={os.setWindowControlsSide}
       windowOpenMode={os.windowOpenMode} setWindowOpenMode={os.setWindowOpenMode}
       fixedWindowSize={os.fixedWindowSize} setFixedWindowSize={os.setFixedWindowSize}
+      windowHeaderColorMode={os.windowHeaderColorMode} setWindowHeaderColorMode={os.setWindowHeaderColorMode}
       iconBgStyle={os.iconBgStyle} setIconBgStyle={os.setIconBgStyle}
       iconBgColor={os.iconBgColor} setIconBgColor={os.setIconBgColor} iconGradColor1={os.iconGradColor1} setIconGradColor1={os.setIconGradColor1}
       iconGradColor2={os.iconGradColor2} setIconGradColor2={os.setIconGradColor2} iconColor={os.iconColor} setIconColor={os.setIconColor}
-      iconSizePx={os.iconSizePx} setIconSizePx={os.setIconSizePx} iconGlyphScale={os.iconGlyphScale} setIconGlyphScale={os.setIconGlyphScale} onResetIcons={os.resetIconSlots} onResetWidgets={os.resetWidgetPositions}
+      iconSizePx={os.iconSizePx} setIconSizePx={os.setIconSizePx} iconGlyphScale={os.iconGlyphScale} setIconGlyphScale={os.setIconGlyphScale}
+      onResetIcons={os.resetIconSlots} onResetWidgets={os.resetWidgetPositions}
       onCreateFolder={() => os.createFolder()} onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)} onResetDock={os.resetDockToDefault}
       onSwitchToClassic={onSwitchToClassic} onOpenFullThemeStudio={handleOpenGlobalThemeStudio}
       loginBgUrl={loginBgUrl}
+      onThemePreviewChange={os.onThemePreviewChange}
+      onSaveThemeChanges={os.onSaveThemeChanges}
+      onDiscardThemeChanges={os.onDiscardThemeChanges}
     />
   );
 
@@ -337,35 +341,10 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
 
           <FloatingWindows
             apps={os.allApps} windows={os.windows} setWindows={os.setWindows}
-            closingWindowIds={os.closingWindowIds} minimizingWindowIds={os.minimizingWindowIds} highlightedWindowId={os.highlightedWindowId}
+            closingWindowIds={os.closingWindowIds} highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation} windowControlsSide={os.windowControlsSide}
-            windowOpenModeByApp={os.windowOpenModeByApp}
-            onSetAppWindowOpenMode={(appId, mode: AppWindowOpenMode | undefined) => {
-              os.setWindowOpenModeByApp((prev) => {
-                const next = { ...prev };
-                if (mode) next[appId] = mode;
-                else delete next[appId];
-                return next;
-              });
-              const effectiveMode = mode ?? os.windowOpenMode;
-              const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
-              const vh = typeof window !== 'undefined' ? window.innerHeight : 820;
-              os.setWindows((prev) =>
-                prev.map((w) =>
-                  w.appId === appId
-                    ? applyModeToOpenWindow({
-                        win: w,
-                        mode: effectiveMode,
-                        apps: os.allApps,
-                        windowBoundsByApp: os.windowBoundsByApp,
-                        fixedWindowSize: os.fixedWindowSize,
-                        vw,
-                        vh,
-                      })
-                    : w
-                )
-              );
-            }}
+            windowHeaderColorMode={os.windowHeaderColorMode} iconBgStyle={os.iconBgStyle}
+            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} isDark={os.isDark}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}
             dockVisible={os.dockVisible}
@@ -402,32 +381,14 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
               onMoveAppsToFolder={(fId, ids) => { os.moveAppsToFolder(fId, ids); os.setSelectedAppIds([]); }}
               onCreateFolderWithApps={(ids) => { os.createFolder({ initialAppIds: ids }); os.setSelectedAppIds([]); }}
               windowOpenModeByApp={os.windowOpenModeByApp}
-              onSetAppWindowOpenMode={(appId, mode: AppWindowOpenMode | undefined) => {
+              onSetAppWindowOpenMode={(appId, mode) =>
                 os.setWindowOpenModeByApp((prev) => {
                   const next = { ...prev };
                   if (mode) next[appId] = mode;
                   else delete next[appId];
                   return next;
-                });
-                const effectiveMode = mode ?? os.windowOpenMode;
-                const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
-                const vh = typeof window !== 'undefined' ? window.innerHeight : 820;
-                os.setWindows((prev) =>
-                  prev.map((w) =>
-                    w.appId === appId
-                      ? applyModeToOpenWindow({
-                          win: w,
-                          mode: effectiveMode,
-                          apps: os.allApps,
-                          windowBoundsByApp: os.windowBoundsByApp,
-                          fixedWindowSize: os.fixedWindowSize,
-                          vw,
-                          vh,
-                        })
-                      : w
-                  )
-                );
-              }}
+                })
+              }
               onCloseMenu={() => os.setItemContextMenu(null)}
             />
           )}
@@ -455,7 +416,6 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         folder={activeOpenFolder} allDesktopApps={os.desktopApps} isDark={os.isDark}
         primaryColor={os.paletteTokens.primary} iconBgStyle={os.iconBgStyle} iconBgColor={os.iconBgColor}
         iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor}
-        iconSizePx={os.iconSizePx} iconGlyphScale={os.iconGlyphScale}
         onClose={() => os.setOpenFolderId(null)} onOpenApp={os.openApp}
         onRenameFolder={os.renameFolder} onRecolorFolder={os.recolorFolder}
         onSetFolderApps={os.setFolderApps} onRemoveAppFromFolder={os.removeAppFromFolder}

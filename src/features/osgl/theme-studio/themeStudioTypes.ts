@@ -1,6 +1,14 @@
 import type { ThemeContextContract } from '../../../core/contracts/ThemeContract';
 import type { OSWallpaperId } from '../osglEngine';
-import type { BgMode, FixedWindowSize, IconBgStyle, QualityMode, WindowControlsSide, WindowOpenMode } from '../types';
+import type {
+  BgMode,
+  FixedWindowSize,
+  IconBgStyle,
+  QualityMode,
+  WindowControlsSide,
+  WindowHeaderColorMode,
+  WindowOpenMode,
+} from '../types';
 
 export { StudioChoicePill, StudioFieldLabel } from './StudioPrimitives';
 
@@ -103,6 +111,8 @@ export interface OSThemeStudioProps {
   setWindowOpenMode?: (mode: WindowOpenMode) => void;
   fixedWindowSize?: FixedWindowSize;
   setFixedWindowSize?: (size: FixedWindowSize) => void;
+  windowHeaderColorMode?: WindowHeaderColorMode;
+  setWindowHeaderColorMode?: (mode: WindowHeaderColorMode) => void;
   iconBgStyle: IconBgStyle;
   setIconBgStyle: (s: IconBgStyle) => void;
   iconBgColor?: string;
@@ -125,4 +135,7 @@ export interface OSThemeStudioProps {
   onSwitchToClassic?: () => void;
   onOpenFullThemeStudio?: () => void;
   loginBgUrl?: string;
+  onThemePreviewChange?: () => void;
+  onSaveThemeChanges?: () => void;
+  onDiscardThemeChanges?: () => void;
 }

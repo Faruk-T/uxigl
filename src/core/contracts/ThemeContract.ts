@@ -209,4 +209,6 @@ export interface ThemeContextContract {
   setWebglSpeed: (speed: number) => void;
   setWebglIntensity: (intensity: number) => void;
   resetPreferences: () => void;
+  setAutoPersist?: (enabled: boolean) => void;
+  persistNow?: () => void;
 }

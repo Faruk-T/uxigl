@@ -1,4 +1,4 @@
-import { createElement, useEffect, useMemo, useRef, useState } from 'react';
+import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider';
 import { useToast } from '../../providers/ToastProvider';
 import {
@@ -14,8 +14,10 @@ import {
   loadOSGLState,
   OS_THEME_STUDIO_APP_ID,
   saveOSGLState,
+  type AppWindowOpenMode,
   type BgMode,
   type DesktopFolder,
+  type FixedWindowSize,
   type IconBgStyle,
   type OSDesktopWidgetDefinition,
   type OSWorkspaceApp,
@@ -23,9 +25,8 @@ import {
   type WidgetPosition,
   type WidgetSize,
   type WidgetUserPrefs,
-  type AppWindowOpenMode,
-  type FixedWindowSize,
   type WindowControlsSide,
+  type WindowHeaderColorMode,
   type WindowOpenMode,
 } from './types';
 import { useFoldersAndDockState } from './useFoldersAndDockState';
@@ -171,13 +172,16 @@ export function useDesktopState({
   const [windowOpenModeByApp, setWindowOpenModeByApp] = useState<Record<string, AppWindowOpenMode>>(
     savedState?.windowOpenModeByApp ?? {}
   );
+  const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
+    savedState?.windowHeaderColorMode ?? 'full'
+  );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(savedState?.iconBgStyle ?? 'vivid');
   const [iconBgColor, setIconBgColor] = useState<string>(savedState?.iconBgColor ?? '');
   const [iconGradColor1, setIconGradColor1] = useState<string>(savedState?.iconGradColor1 ?? '#0284c7');
   const [iconGradColor2, setIconGradColor2] = useState<string>(savedState?.iconGradColor2 ?? '#4f46e5');
   const [iconColor, setIconColor] = useState<string>(savedState?.iconColor ?? '');
   const [iconSizePx, setIconSizePx] = useState<number>(savedState?.iconSizePx ?? 60);
-  const [iconGlyphScale, setIconGlyphScale] = useState<number>(savedState?.iconGlyphScale ?? 56);
+  const [iconGlyphScale, setIconGlyphScale] = useState<number>(savedState?.iconGlyphScale ?? 100);
   const [iconSlots, setIconSlots] = useState<Record<string, number>>(() =>
     resolvePersistedIconSlots(savedState, allApps)
   );
@@ -206,6 +210,8 @@ export function useDesktopState({
     setWindowOpenMode(nextSaved?.windowOpenMode ?? 'remember');
     setFixedWindowSize(nextSaved?.fixedWindowSize ?? { width: 1080, height: 720 });
     setWindowOpenModeByApp(nextSaved?.windowOpenModeByApp ?? {});
+    setWindowHeaderColorMode(nextSaved?.windowHeaderColorMode ?? 'default');
+    setIconGlyphScale(nextSaved?.iconGlyphScale ?? 100);
     setEnabledWidgets({ ...buildDefaultEnabledWidgets(), ...(nextSaved?.enabledWidgets ?? {}) });
     setWidgetPositions({
       ...computeDefaultWidgetPositions(widgets, typeof window !== 'undefined' ? window.innerWidth : 1366),
@@ -295,27 +301,64 @@ export function useDesktopState({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    saveOSGLState(scopeKey, {
-      locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
-      uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets,
-      widgetPositions, widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide,
-      windowOpenMode, fixedWindowSize, windowOpenModeByApp, iconBgStyle, iconBgColor,
-      iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconSlots,
+  const themePreviewActiveRef = useRef(false);
+  const liveThemeSnapshot = {
+    wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
+    uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation,
+    windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode,
+    iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale,
+  };
+  const persistedThemeRef = useRef(liveThemeSnapshot);
+  if (!themePreviewActiveRef.current) {
+    persistedThemeRef.current = liveThemeSnapshot;
+  }
+
+  const buildPersistedPayload = (usePersistedTheme: boolean) => {
+    const themeFields = usePersistedTheme ? persistedThemeRef.current : liveThemeSnapshot;
+    return {
+      locale,
+      ...themeFields,
+      customAppIcons,
+      enabledWidgets,
+      widgetPositions,
+      widgetSizes,
+      widgetUserPrefs,
+      windowOpenModeByApp,
+      iconSlots,
       iconOrderVersion: CURRENT_ICON_ORDER_VERSION,
       windowMaxVersion: CURRENT_WINDOW_MAX_VERSION,
       folders: foldersAndDock.folders.map(({ iconNode: _iconNode, ...rest }) => rest),
       pinnedDockAppIds: foldersAndDock.pinnedDockAppIds,
-      windows: windowMgr.windows, windowBoundsByApp: windowMgr.windowBoundsByApp, topZ: windowMgr.topZ,
-    });
+      windows: windowMgr.windows,
+      windowBoundsByApp: windowMgr.windowBoundsByApp,
+      topZ: windowMgr.topZ,
+    };
+  };
+
+  useEffect(() => {
+    saveOSGLState(scopeKey, buildPersistedPayload(themePreviewActiveRef.current));
   }, [
     scopeKey, locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets, widgetPositions,
-    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide,
-    windowOpenMode, fixedWindowSize, windowOpenModeByApp, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
+    widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
     iconColor, iconSizePx, iconGlyphScale, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
     windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ,
   ]);
+
+  const onThemePreviewChange = useCallback(() => {
+    themePreviewActiveRef.current = true;
+  }, []);
+
+  const onSaveThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+    persistedThemeRef.current = liveThemeSnapshot;
+    saveOSGLState(scopeKey, buildPersistedPayload(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scopeKey, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, locale, customAppIcons, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, windowOpenModeByApp, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+
+  const onDiscardThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+  }, []);
 
   const useWebGLAurora = bgMode === 'aurora' && qualityMode === 'quality' && !theme.preferences.reducedMotion;
   const hasExpandedWindowRef = useRef(false);
@@ -404,13 +447,12 @@ export function useDesktopState({
       const def = widgets.find((w) => w.id === id);
       if (def) setWidgetSizes((prev) => ({ ...prev, [id]: def.defaultSize }));
     },
-    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide,
-    windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize,
-    windowOpenModeByApp, setWindowOpenModeByApp, iconBgStyle, setIconBgStyle,
+    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, iconBgStyle, setIconBgStyle,
     iconBgColor, setIconBgColor, iconGradColor1, setIconGradColor1, iconGradColor2, setIconGradColor2,
     iconColor, setIconColor, iconSizePx, setIconSizePx, iconGlyphScale, setIconGlyphScale, iconSlots, setIconSlots, resetIconSlots,
     selectedAppIds, setSelectedAppIds, searchQuery, setSearchQuery, arrangeMenuOpen, setArrangeMenuOpen,
     contextMenu, setContextMenu, mobileOpenAppId, setMobileOpenAppId,
+    onThemePreviewChange, onSaveThemeChanges, onDiscardThemeChanges,
     ...foldersAndDock, ...windowMgr,
   };
 }

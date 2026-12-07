@@ -1,0 +1,257 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import React, { useState } from 'react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { buildOpenedWindowList } from '../../src/features/osgl/windowStateReducers';
+import { resolveWindowHeaderStyle } from '../../src/features/osgl/windowHeaderStyle';
+import { WindowBehaviorsTab } from '../../src/features/osgl/theme-studio/WindowBehaviorsTab';
+import { useWindowManager } from '../../src/features/osgl/useWindowManager';
+import type {
+  AppWindowOpenMode,
+  FixedWindowSize,
+  OSWorkspaceApp,
+  WindowOpenMode,
+} from '../../src/features/osgl/types';
+
+const TEST_APPS: OSWorkspaceApp[] = [
+  {
+    id: 'crm',
+    label: 'CRM',
+    shortLabel: 'CRM',
+    googleIcon: 'groups',
+    gradient: 'linear-gradient(135deg,#2563eb,#1d4ed8)',
+    category: 'Sales',
+    defaultSize: { width: 800, height: 540 },
+  },
+  {
+    id: 'notes',
+    label: 'Notes',
+    shortLabel: 'Notes',
+    googleIcon: 'note',
+    gradient: 'linear-gradient(135deg,#10b981,#059669)',
+    category: 'Productivity',
+    defaultSize: { width: 640, height: 480 },
+  },
+];
+
+describe('OSGL Window Behaviors & Open Modes', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('buildOpenedWindowList respects maximized, optimum, remember, fixed, and per-app overrides', () => {
+    const base = {
+      prev: [],
+      appId: 'crm',
+      apps: TEST_APPS,
+      windowBoundsByApp: { crm: { x: 40, y: 50, width: 700, height: 500 } },
+      nextZ: 20,
+      vw: 1440,
+      vh: 900,
+    };
+
+    const maximized = buildOpenedWindowList({ ...base, windowOpenMode: 'maximized' });
+    expect(maximized[0].maximized).toBe(true);
+
+    const optimum = buildOpenedWindowList({ ...base, windowOpenMode: 'optimum' });
+    expect(optimum[0].maximized).toBe(false);
+    expect(optimum[0].width).toBe(800);
+    expect(optimum[0].height).toBe(540);
+
+    const remembered = buildOpenedWindowList({ ...base, windowOpenMode: 'remember' });
+    expect(remembered[0].x).toBe(40);
+    expect(remembered[0].y).toBe(50);
+    expect(remembered[0].width).toBe(700);
+    expect(remembered[0].height).toBe(500);
+
+    const fixed = buildOpenedWindowList({
+      ...base,
+      windowOpenMode: 'fixed',
+      fixedWindowSize: { width: 960, height: 600 },
+    });
+    expect(fixed[0].maximized).toBe(false);
+    expect(fixed[0].width).toBe(960);
+    expect(fixed[0].height).toBe(600);
+
+    const overridden = buildOpenedWindowList({
+      ...base,
+      windowOpenMode: 'fixed',
+      fixedWindowSize: { width: 960, height: 600 },
+      windowOpenModeByApp: { crm: 'maximized' },
+    });
+    expect(overridden[0].maximized).toBe(true);
+  });
+
+  it('WindowBehaviorsTab exposes aria-pressed states and clamps fixed size on blur/Enter without blocking typing', () => {
+    const onModeChange = vi.fn();
+    const onFixedSizeChange = vi.fn();
+
+    render(
+      <WindowBehaviorsTab
+        windowControlsSide="right"
+        setWindowControlsSide={vi.fn()}
+        windowOpenMode="fixed"
+        setWindowOpenMode={onModeChange}
+        fixedWindowSize={{ width: 1080, height: 720 }}
+        setFixedWindowSize={onFixedSizeChange}
+      />
+    );
+
+    expect(screen.getByTestId('window-open-mode-fixed')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('window-open-mode-optimum')).toHaveAttribute('aria-pressed', 'false');
+
+    const widthInput = screen.getByLabelText('Sabit Genişlik (px)') as HTMLInputElement;
+    fireEvent.change(widthInput, { target: { value: '8' } });
+    // Allows intermediate partial input without immediately snapping to 420
+    expect(widthInput.value).toBe('8');
+    expect(onFixedSizeChange).not.toHaveBeenCalled();
+
+    fireEvent.blur(widthInput);
+    expect(onFixedSizeChange).toHaveBeenCalledWith({ width: 420, height: 720 });
+  });
+
+  it('useWindowManager openApp uses updated windowOpenMode and fixedWindowSize without stale closure', () => {
+    function Harness() {
+      const [mode, setMode] = useState<WindowOpenMode>('optimum');
+      const [fixedSize, setFixedSize] = useState<FixedWindowSize>({ width: 900, height: 550 });
+      const [perApp, setPerApp] = useState<Record<string, AppWindowOpenMode>>({});
+
+      const mgr = useWindowManager({
+        apps: TEST_APPS,
+        savedState: null,
+        scopeKey: 'test-scope',
+        showMobileLayout: false,
+        setMobileOpenAppId: vi.fn(),
+        windowAnimation: false,
+        qualityMode: 'quality',
+        windowOpenMode: mode,
+        fixedWindowSize: fixedSize,
+        windowOpenModeByApp: perApp,
+        notify: vi.fn(),
+      });
+
+      return (
+        <div>
+          <button type="button" onClick={() => setMode('fixed')}>
+            Set Fixed
+          </button>
+          <button type="button" onClick={() => setFixedSize({ width: 920, height: 610 })}>
+            Set Size
+          </button>
+          <button type="button" onClick={() => setPerApp({ notes: 'maximized' })}>
+            Override Notes
+          </button>
+          <button type="button" onClick={() => mgr.openApp('crm')}>
+            Open CRM
+          </button>
+          <button type="button" onClick={() => mgr.openApp('notes')}>
+            Open Notes
+          </button>
+          <div data-testid="win-summary">
+            {mgr.windows
+              .map((w) => `${w.appId}:${w.width}x${w.height}:max=${w.maximized}`)
+              .join('|')}
+          </div>
+        </div>
+      );
+    }
+
+    render(<Harness />);
+    fireEvent.click(screen.getByText('Set Fixed'));
+    fireEvent.click(screen.getByText('Set Size'));
+    fireEvent.click(screen.getByText('Override Notes'));
+    fireEvent.click(screen.getByText('Open CRM'));
+    fireEvent.click(screen.getByText('Open Notes'));
+
+    const summary = screen.getByTestId('win-summary').textContent ?? '';
+    expect(summary).toContain('crm:920x610:max=false');
+    expect(summary).toContain('notes:640x480:max=true');
+  });
+
+  it('resolveWindowHeaderStyle derives full, right-gradient, left-gradient, and soft-gradient from unique app icon bg', () => {
+    const tokens = {
+      surfaceTonal: '#f8fafc',
+      borderSubtle: '#e2e8f0',
+      textPrimary: '#0f172a',
+    };
+
+    const full = resolveWindowHeaderStyle({
+      mode: 'full',
+      app: TEST_APPS[0],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(full.background).toBe(TEST_APPS[0].gradient);
+    expect(full.textColor).toBe('#ffffff');
+    expect(full.isVibrant).toBe(true);
+
+    const fullCustomIconColor = resolveWindowHeaderStyle({
+      mode: 'full',
+      app: TEST_APPS[0],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      iconColor: '#fef08a',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(fullCustomIconColor.textColor).toBe('#fef08a');
+    expect(fullCustomIconColor.mutedTextColor).toBe('#fef08a');
+
+    const rightGrad = resolveWindowHeaderStyle({
+      mode: 'right-gradient',
+      app: TEST_APPS[1],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(rightGrad.background).toContain('90deg');
+    expect(rightGrad.background).toContain('#059669');
+    expect(rightGrad.textColor).toBe(tokens.textPrimary);
+
+    const leftGrad = resolveWindowHeaderStyle({
+      mode: 'left-gradient',
+      app: TEST_APPS[1],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(leftGrad.background).toContain('90deg');
+    expect(leftGrad.background).toContain('#10b981');
+    expect(leftGrad.textColor).toBe('#ffffff');
+
+    const softGrad = resolveWindowHeaderStyle({
+      mode: 'soft-gradient',
+      app: TEST_APPS[0],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(softGrad.background).toContain('color-mix');
+    expect(softGrad.textColor).toBe(tokens.textPrimary);
+  });
+
+  it('WindowBehaviorsTab renders window header color options and calls setWindowHeaderColorMode', () => {
+    const onHeaderModeChange = vi.fn();
+    render(
+      <WindowBehaviorsTab
+        windowHeaderColorMode="full"
+        setWindowHeaderColorMode={onHeaderModeChange}
+      />
+    );
+
+    expect(screen.getByTestId('window-header-color-full')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByTestId('window-header-color-soft-gradient'));
+    expect(onHeaderModeChange).toHaveBeenCalledWith('soft-gradient');
+  });
+});
