@@ -16,12 +16,17 @@ export function useWindowLaunchPreloader({
   qualityMode: QualityMode;
   windowAnimationIntensity?: number;
 }) {
+  const shouldAnimate = windowAnimation && qualityMode === 'quality' && windowAnimationIntensity > 0;
   const seenWinIdsRef = useRef<Set<string> | null>(null);
+  const initialLaunchIdsRef = useRef<string[] | null>(null);
   if (seenWinIdsRef.current === null) {
     seenWinIdsRef.current = new Set(visibleWindows.map((w) => w.id));
+    initialLaunchIdsRef.current = shouldAnimate ? visibleWindows.map((w) => w.id) : [];
   }
 
-  const [launchingWindowIds, setLaunchingWindowIds] = useState<string[]>([]);
+  const [launchingWindowIds, setLaunchingWindowIds] = useState<string[]>(
+    () => initialLaunchIdsRef.current ?? []
+  );
   const timersRef = useRef<number[]>([]);
   const preloaderDurMs = Math.max(
     240,
@@ -29,12 +34,20 @@ export function useWindowLaunchPreloader({
   );
 
   useEffect(() => {
+    const initialIds = initialLaunchIdsRef.current ?? [];
+    if (initialIds.length > 0) {
+      const timer = window.setTimeout(() => {
+        setLaunchingWindowIds((prev) => prev.filter((id) => !initialIds.includes(id)));
+      }, preloaderDurMs);
+      timersRef.current.push(timer);
+    }
     return () => {
       for (const t of timersRef.current) {
         window.clearTimeout(t);
       }
       timersRef.current = [];
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const visibleKey = visibleWindows.map((w) => w.id).join('|');

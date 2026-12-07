@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge, GoogleIcon } from '../../../components/primitives';
+import { GoogleIcon } from '../../../components/primitives';
 import { useFloatingWindowPointer } from '../../osgl/useFloatingWindowPointer';
 import {
   computeSnapBounds,
@@ -365,41 +365,6 @@ export function FloatingWindows({
                     </div>
                     <span style={{ fontSize: 13.5, fontWeight: 800 }}>{app.label}</span>
                   </div>
-                  <Badge
-                    size="sm"
-                    variant="tonal"
-                    tone="info"
-                    style={
-                      headerStyle.isVibrant
-                        ? {
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 6,
-                          color: headerStyle.textColor,
-                          backgroundColor: 'rgba(255, 255, 255, 0.18)',
-                          borderColor: 'rgba(255, 255, 255, 0.28)',
-                        }
-                        : { display: 'inline-flex', alignItems: 'center', gap: 6 }
-                    }
-                  >
-                    <span
-                      style={{
-                        width: 18,
-                        height: 18,
-                        borderRadius: 5,
-                        background: iconSurf.background,
-                        color: iconSurf.color,
-                        border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <GoogleIcon name={app.googleIcon} size={Math.max(10, Math.round(titleGlyphSize * 0.82))} />
-                    </span>
-                    {app.category}
-                  </Badge>
                 </div>
               );
             })()}
