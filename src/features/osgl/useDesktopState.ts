@@ -77,6 +77,7 @@ export function useDesktopState({
   apps,
   dockAppIds,
   defaultFolders,
+  folderLayoutVersion,
   widgets,
   scopeKey,
   initialWallpaper = 'dijios-oxford',
@@ -85,6 +86,7 @@ export function useDesktopState({
   apps: OSWorkspaceApp[];
   dockAppIds?: string[];
   defaultFolders?: DesktopFolder[];
+  folderLayoutVersion?: number;
   widgets: OSDesktopWidgetDefinition[];
   scopeKey?: string;
   initialWallpaper?: OSWallpaperId;
@@ -200,6 +202,7 @@ export function useDesktopState({
     desktopApps: apps,
     defaultDockAppIds: dockAppIds,
     defaultFolders,
+    folderLayoutVersion,
     savedState,
     scopeKey,
     iconSlots,
@@ -339,6 +342,7 @@ export function useDesktopState({
       iconSlots,
       iconOrderVersion: CURRENT_ICON_ORDER_VERSION,
       windowMaxVersion: CURRENT_WINDOW_MAX_VERSION,
+      folderLayoutVersion,
       folders: foldersAndDock.folders.map(({ iconNode: _iconNode, ...rest }) => rest),
       pinnedDockAppIds: foldersAndDock.pinnedDockAppIds,
       windows: windowMgr.windows,
@@ -353,7 +357,7 @@ export function useDesktopState({
     scopeKey, locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, customAppIcons, qualityMode, dockVisible, widgetsVisible, enabledWidgets, widgetPositions,
     widgetSizes, widgetUserPrefs, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowOpenModeByApp, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2,
-    iconColor, iconSizePx, iconGlyphScale, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
+    iconColor, iconSizePx, iconGlyphScale, iconSlots, folderLayoutVersion, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds,
     windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ,
   ]);
 

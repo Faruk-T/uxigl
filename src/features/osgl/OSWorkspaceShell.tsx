@@ -20,7 +20,10 @@ import { WidgetCustomizePopover } from './WidgetCustomizePopover';
 import { createDefaultOSGLWidgets } from './widgets';
 
 export interface OSWorkspaceShellProps {
-  apps: OSWorkspaceApp[]; dockAppIds?: string[]; defaultFolders?: DesktopFolder[]; widgets?: OSDesktopWidgetDefinition[];
+  apps: OSWorkspaceApp[]; dockAppIds?: string[]; defaultFolders?: DesktopFolder[];
+  /** Bump to migrate persisted default `cat-*` folder labels & memberships and reset stale dock pins */
+  folderLayoutVersion?: number;
+  widgets?: OSDesktopWidgetDefinition[];
   /** Extra host-specific widgets merged alongside default/custom widgets without collision */
   extraWidgets?: OSDesktopWidgetDefinition[];
   /** When widgets prop is omitted, automatically includes the 6 built-in OSGL desktop widgets (default: true) */
@@ -63,7 +66,7 @@ export interface OSWorkspaceShellProps {
 }
 
 export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
-  apps, dockAppIds, defaultFolders, widgets, extraWidgets = [], includeDefaultWidgets = true,
+  apps, dockAppIds, defaultFolders, folderLayoutVersion, widgets, extraWidgets = [], includeDefaultWidgets = true,
   storageScopeKey, initialWallpaper = 'dijios-oxford',
   brandLogo, brandTitle = 'uxiGL', brandSubtitle, onBrandClick, headerRightSlot, topBannerSlot,
   renderWindowContent, onSwitchToClassic, onOpenGlobalThemeStudio,
@@ -96,7 +99,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
   }, [renderWindowContent, apps]);
 
   const os = useDesktopState({
-    apps, dockAppIds, defaultFolders, widgets: effectiveWidgets, scopeKey: storageScopeKey, initialWallpaper, defaultOpenAppIds,
+    apps, dockAppIds, defaultFolders, folderLayoutVersion, widgets: effectiveWidgets, scopeKey: storageScopeKey, initialWallpaper, defaultOpenAppIds,
   });
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [customizingWidget, setCustomizingWidget] = useState<{ id: string; x: number; y: number } | null>(null);

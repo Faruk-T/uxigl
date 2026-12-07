@@ -32,6 +32,7 @@ export function useFoldersAndDockState({
   desktopApps,
   defaultDockAppIds,
   defaultFolders,
+  folderLayoutVersion,
   savedState,
   scopeKey,
   iconSlots,
@@ -41,6 +42,7 @@ export function useFoldersAndDockState({
   desktopApps: OSWorkspaceApp[];
   defaultDockAppIds?: string[];
   defaultFolders?: DesktopFolder[];
+  folderLayoutVersion?: number;
   savedState: PersistedOSGLState | null;
   scopeKey?: string;
   iconSlots: Record<string, number>;
@@ -52,20 +54,38 @@ export function useFoldersAndDockState({
   }) => void;
 }) {
   const allowedSet = useMemo(() => new Set(desktopApps.map((a) => a.id)), [desktopApps]);
+  const isLayoutStale = (state: PersistedOSGLState | null) =>
+    folderLayoutVersion !== undefined &&
+    (state?.folderLayoutVersion ?? 0) < folderLayoutVersion;
+
+  const needsFolderMigration = isLayoutStale(savedState);
+
+  const mergeMigratedFolders = (
+    persistedFolders: DesktopFolder[] | undefined,
+    freshDefaults: DesktopFolder[] | undefined,
+    migrateNow: boolean
+  ): DesktopFolder[] => {
+    if (!migrateNow || !freshDefaults?.length) {
+      return persistedFolders?.length
+        ? sanitizePersistedFolders(persistedFolders, allowedSet)
+        : sanitizePersistedFolders(freshDefaults, allowedSet);
+    }
+    const userCustomFolders = (persistedFolders ?? []).filter((f) => !f.id.startsWith('cat-'));
+    return sanitizePersistedFolders([...freshDefaults, ...userCustomFolders], allowedSet);
+  };
 
   const [folders, setFolders] = useState<DesktopFolder[]>(() =>
-    savedState?.folders?.length
-      ? sanitizePersistedFolders(savedState.folders, allowedSet)
-      : sanitizePersistedFolders(defaultFolders, allowedSet)
+    mergeMigratedFolders(savedState?.folders, defaultFolders, needsFolderMigration)
   );
-  const seedFlagKey = `osgl-default-folders-seeded-${scopeKey || 'default'}`;
+  const versionSuffix = folderLayoutVersion ? `-v${folderLayoutVersion}` : '';
+  const seedFlagKey = `osgl-default-folders-seeded-${scopeKey || 'default'}${versionSuffix}`;
   const seededDefaultFoldersRef = useRef(
     typeof window !== 'undefined' && window.localStorage?.getItem(seedFlagKey) === '1'
   );
   useEffect(() => {
     if (seededDefaultFoldersRef.current) return;
     if (!defaultFolders?.length || allowedSet.size === 0) return;
-    const sanitized = sanitizePersistedFolders(defaultFolders, allowedSet);
+    const sanitized = mergeMigratedFolders(savedState?.folders, defaultFolders, needsFolderMigration);
     if (sanitized.length > 0) {
       seededDefaultFoldersRef.current = true;
       try {
@@ -74,11 +94,15 @@ export function useFoldersAndDockState({
         // ignore storage errors
       }
       setFolders(sanitized);
+      if (needsFolderMigration) {
+        setPinnedDockAppIds(undefined);
+      }
       setIconSlots(buildResetDesktopSlots(desktopApps, sanitized));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultFolders, allowedSet, desktopApps, seedFlagKey, setIconSlots]);
   const [pinnedDockAppIds, setPinnedDockAppIds] = useState<string[] | undefined>(
-    () => savedState?.pinnedDockAppIds
+    () => (needsFolderMigration ? undefined : savedState?.pinnedDockAppIds)
   );
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
   const [renamingFolderId, setRenamingFolderId] = useState<string | null>(null);
@@ -105,21 +129,24 @@ export function useFoldersAndDockState({
     prevScopeRef.current = scopeKey;
     prevAllowedKeyRef.current = nextAllowedKey;
     const nextSaved = loadOSGLState(scopeKey);
-    const hasSavedFolders = Boolean(nextSaved?.folders?.length);
+    const nextMigrate = isLayoutStale(nextSaved);
+    const hasSavedFolders = Boolean(nextSaved?.folders?.length) && !nextMigrate;
     seededDefaultFoldersRef.current = hasSavedFolders;
-    const sanitized = sanitizePersistedFolders(
-      hasSavedFolders ? nextSaved?.folders : defaultFolders,
-      allowedSet
-    );
+    const sanitized = mergeMigratedFolders(nextSaved?.folders, defaultFolders, nextMigrate);
     setFolders(sanitized);
-    if (nextSaved?.iconSlots) {
-      setIconSlots(compactDesktopSlots(nextSaved.iconSlots, desktopApps, sanitized));
+    if (nextMigrate) {
+      setIconSlots(buildResetDesktopSlots(desktopApps, sanitized));
+      setPinnedDockAppIds(undefined);
+    } else {
+      if (nextSaved?.iconSlots) {
+        setIconSlots(compactDesktopSlots(nextSaved.iconSlots, desktopApps, sanitized));
+      }
+      setPinnedDockAppIds(nextSaved?.pinnedDockAppIds);
     }
-    setPinnedDockAppIds(nextSaved?.pinnedDockAppIds);
     setOpenFolderId(null);
     setRenamingFolderId(null);
     setItemContextMenu(null);
-  }, [scopeKey, allowedSet, desktopApps, defaultFolders, setIconSlots]);
+  }, [scopeKey, allowedSet, desktopApps, defaultFolders, folderLayoutVersion, setIconSlots]);
 
   const effectiveDockIds = useMemo(
     () => resolveEffectiveDockAppIds(desktopApps, defaultDockAppIds, pinnedDockAppIds),

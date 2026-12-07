@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { Modal } from '../../src/components/composites/Modal/Modal';
 import { FloatingWindows } from '../../src/features/osgl/FloatingWindows';
 import { TopMenuBar } from '../../src/features/osgl/TopMenuBar';
-import type { FloatingWindowState, OSWorkspaceApp } from '../../src/features/osgl/types';
+import { useFoldersAndDockState } from '../../src/features/osgl/useFoldersAndDockState';
+import type { FloatingWindowState, OSWorkspaceApp, PersistedOSGLState } from '../../src/features/osgl/types';
 
 describe('uxiGL UX simplification & modal safety guards', () => {
   it('prevents backdrop and Escape dismissal on Modal when disabled', () => {
@@ -137,5 +138,40 @@ describe('uxiGL UX simplification & modal safety guards', () => {
     const classicBtn = screen.getByTestId('osgl-switch-classic-btn');
     expect(classicBtn.textContent?.trim()).toBe('');
     expect(classicBtn.getAttribute('title')).toBeTruthy();
+  });
+
+  it('migrates stale persisted cat-* folders while preserving user-created custom folders when folderLayoutVersion increases', () => {
+    const apps: OSWorkspaceApp[] = [
+      { id: 'app-students', label: 'Öğrenciler', googleIcon: 'school', category: 'Öğrenciler', gradient: '#2563eb' },
+      { id: 'app-reports', label: 'Raporlar', googleIcon: 'analytics', category: 'Raporlar', gradient: '#334155' },
+      { id: 'app-custom', label: 'Notlar', googleIcon: 'note', category: 'Araçlar', gradient: '#10b981' },
+    ];
+    const staleSavedState = {
+      folders: [
+        { id: 'cat-reports', name: 'Raporlar & Aktarım', appIds: ['app-reports'] },
+        { id: 'user-folder-1', name: 'Benim Klasörüm', appIds: ['app-custom'] },
+      ],
+      pinnedDockAppIds: ['app-reports'],
+      folderLayoutVersion: 1,
+    } as unknown as PersistedOSGLState;
+
+    const { result } = renderHook(() =>
+      useFoldersAndDockState({
+        desktopApps: apps,
+        defaultDockAppIds: ['app-students', 'app-reports'],
+        defaultFolders: [
+          { id: 'cat-reports', name: 'Raporlar', appIds: ['app-reports'] },
+        ],
+        folderLayoutVersion: 2,
+        savedState: staleSavedState,
+        scopeKey: 'test-migration-scope',
+        iconSlots: {},
+        setIconSlots: vi.fn(),
+        notify: vi.fn(),
+      })
+    );
+
+    expect(result.current.folders.map((f) => f.name)).toEqual(['Raporlar', 'Benim Klasörüm']);
+    expect(result.current.effectiveDockIds).toEqual(['app-students', 'app-reports']);
   });
 });

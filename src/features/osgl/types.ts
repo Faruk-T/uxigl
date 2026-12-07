@@ -174,6 +174,7 @@ export interface PersistedOSGLState {
   iconGlyphScale?: number;
   iconSlots?: Record<string, number>;
   iconOrderVersion?: number;
+  folderLayoutVersion?: number;
   windowMaxVersion?: number;
   folders?: DesktopFolder[];
   pinnedDockAppIds?: string[];
