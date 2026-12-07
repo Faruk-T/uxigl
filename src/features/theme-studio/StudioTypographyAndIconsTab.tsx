@@ -8,6 +8,12 @@ import type {
   UIDensity,
 } from '../../core/contracts/ThemeContract';
 
+const ICON_STYLE_LABELS: Record<GoogleIconStyle, string> = {
+  rounded: 'Yuvarlak',
+  outlined: 'Çizgisel',
+  sharp: 'Keskin',
+};
+
 export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextContract }) {
   const {
     preferences,
@@ -24,7 +30,7 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Tipografi &amp; Yazı Tipi Ailesi</span>
+          <span>Yazı Tipi Ailesi</span>
           <Badge tone="primary" size="xs">
             {availableFontPresets.find(
               (f) => f.id === (preferences.fontFamilyPreset ?? 'inter-jakarta')
@@ -52,7 +58,7 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
         </div>
 
         <Slider
-          label="Genel Yazı Boyutu (Font Ölçeği)"
+          label="Genel Yazı Boyutu"
           value={preferences.fontScale ?? 100}
           onChange={setFontScale}
           min={80}
@@ -77,7 +83,7 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Arayüz Boşluk Yoğunluğu (Apple HIG 8pt Grid)</span>
+          <span>Arayüz Yoğunluğu</span>
         </div>
         <SegmentedControl<UIDensity>
           value={preferences.density}
@@ -94,9 +100,9 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Değişken Vektör Font İkonlar</span>
+          <span>İkon Stili</span>
           <Badge tone="info" size="xs">
-            {(preferences.iconStyle ?? 'rounded').toUpperCase()} • wght: {preferences.iconWeight ?? 400}
+            {ICON_STYLE_LABELS[preferences.iconStyle ?? 'rounded']} • {preferences.iconWeight ?? 400}
           </Badge>
         </div>
         <SegmentedControl<GoogleIconStyle>
@@ -105,13 +111,13 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
           fullWidth
           size="sm"
           options={[
-            { value: 'rounded', label: 'Rounded' },
-            { value: 'outlined', label: 'Outlined' },
-            { value: 'sharp', label: 'Sharp' },
+            { value: 'rounded', label: 'Yuvarlak' },
+            { value: 'outlined', label: 'Çizgisel' },
+            { value: 'sharp', label: 'Keskin' },
           ]}
         />
         <Slider
-          label="İkon Çizgi Kalınlığı (wght: 100 – 700)"
+          label="İkon Çizgi Kalınlığı"
           value={preferences.iconWeight ?? 400}
           onChange={setIconWeight}
           min={100}
@@ -120,8 +126,8 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
           showTicks
         />
         <Switch
-          label="Dolgulu İkon Modu (FILL: 1)"
-          description="Değişken font ikonlarının FILL eksenini 0 ile 1 arasında değiştirir"
+          label="Dolgulu İkonlar"
+          description="İkonların içini dolgulu veya çizgisel gösterir"
           value={Boolean(preferences.iconFilled)}
           onChange={setIconFilled}
           size="sm"

@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
-import { GripHorizontal, Palette, RotateCcw, X } from 'lucide-react';
+import { Palette, RotateCcw, X } from 'lucide-react';
 import { Badge } from '../../components/primitives';
 import { GoogleIcon } from '../../components/primitives';
 import type { SidebarVariant } from '../../core/contracts/NavigationContract';
@@ -144,15 +144,6 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
                   <Badge tone="success" variant="tonal" size="xs">{activeUserLabel}</Badge>
                 )}
               </div>
-              <span
-                style={{
-                  fontSize: '0.72rem', color: 'var(--uxu-text-secondary)',
-                  marginTop: 2, display: 'flex', alignItems: 'center', gap: 4,
-                }}
-              >
-                <GripHorizontal size={13} style={{ opacity: 0.7 }} />
-                Apple HIG 2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin
-              </span>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

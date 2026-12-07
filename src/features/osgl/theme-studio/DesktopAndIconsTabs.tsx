@@ -184,7 +184,7 @@ export function WindowBehaviorsTab({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <StudioFieldLabel>Sabit Pencere Boyutu (Test &amp; Önizleme)</StudioFieldLabel>
+            <StudioFieldLabel>Sabit Pencere Boyutu</StudioFieldLabel>
             <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--uxu-primary)' }}>
               {fixedWindowSize.width} × {fixedWindowSize.height} px
             </span>
@@ -251,7 +251,7 @@ export function IconsTab({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
-        <StudioFieldLabel>Simge Arka Plan Stili (Icon Efektleri)</StudioFieldLabel>
+        <StudioFieldLabel>Simge Arka Plan Stili</StudioFieldLabel>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(
             [
@@ -373,13 +373,19 @@ export function IconsTab({
       <div>
         <StudioFieldLabel>İkon Stili &amp; Dolgu Tipi</StudioFieldLabel>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {(['rounded', 'outlined', 'sharp'] as GoogleIconStyle[]).map((style) => (
+          {(
+            [
+              { id: 'rounded', label: 'Yuvarlak' },
+              { id: 'outlined', label: 'Çizgisel' },
+              { id: 'sharp', label: 'Keskin' },
+            ] as Array<{ id: GoogleIconStyle; label: string }>
+          ).map((item) => (
             <StudioChoicePill
-              key={style}
-              active={theme.preferences.iconStyle === style}
-              onClick={() => theme.setIconStyle(style)}
+              key={item.id}
+              active={theme.preferences.iconStyle === item.id}
+              onClick={() => theme.setIconStyle(item.id)}
             >
-              {style}
+              {item.label}
             </StudioChoicePill>
           ))}
           <StudioChoicePill
@@ -392,7 +398,7 @@ export function IconsTab({
             active={!theme.preferences.iconFilled}
             onClick={() => theme.setIconFilled(false)}
           >
-            Boş (Outlined)
+            Boş
           </StudioChoicePill>
         </div>
       </div>

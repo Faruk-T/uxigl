@@ -29,7 +29,9 @@ describe('ThemeStudioDrawer Feature Component', () => {
 
     expect(screen.getByRole('dialog')).toBeDefined();
     expect(screen.getByText('uxiGL Tema Stüdyosu')).toBeDefined();
-    expect(screen.getByText('Aktif: DARK')).toBeDefined();
+    expect(screen.getAllByText('Karanlık').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Apple HIG 2 Sütunlu Sistem Ayarları/i)).toBeNull();
+    expect(screen.queryByText(/Başlıktan sürükleyin/i)).toBeNull();
 
     const closeBtn = screen.getByRole('button', { name: /Paneli kapat/i });
     fireEvent.click(closeBtn);

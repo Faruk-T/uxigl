@@ -1,6 +1,10 @@
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { Button, Slider, Switch } from '../../../components/primitives';
 import type { WindowMinimizeAnimation } from '../types';
 import type { UIDensity } from '../../../core/contracts/ThemeContract';
+import { generateThemeCssExport } from '../../../core/services/ThemeEngineService';
+import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard';
 import {
   StudioChoicePill,
   StudioFieldLabel,
@@ -47,7 +51,7 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
       </div>
 
       <div>
-        <StudioFieldLabel>Arayüz Boşluk Yoğunluğu (Apple HIG 8pt Grid)</StudioFieldLabel>
+        <StudioFieldLabel>Arayüz Yoğunluğu</StudioFieldLabel>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {(
             [
@@ -104,22 +108,29 @@ export function PerformanceResetTab({
   | 'onResetIcons'
   | 'onResetWidgets'
 >) {
+  const [exportFormat, setExportFormat] = useState<'css' | 'json'>('css');
+  const { copied, copy } = useCopyToClipboard();
+  const exportCode =
+    exportFormat === 'css'
+      ? generateThemeCssExport(theme.preferences, theme.resolvedMode)
+      : JSON.stringify(theme.preferences, null, 2);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
-        <StudioFieldLabel>Grafik ve Cam Efekt Modu</StudioFieldLabel>
+        <StudioFieldLabel>Grafik ve Görsel Kalite Modu</StudioFieldLabel>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <StudioChoicePill
             active={qualityMode === 'quality'}
             onClick={() => setQualityMode('quality')}
           >
-            Kalite Modu (WebGL Aurora + Liquid Glass)
+            Yüksek Kalite (Cam ve Işık Efektleri)
           </StudioChoicePill>
           <StudioChoicePill
             active={qualityMode === 'performance'}
             onClick={() => setQualityMode('performance')}
           >
-            Performans Modu (Düşük GPU Kullanımı)
+            Performans Modu (Akıcı / Düşük Donanım)
           </StudioChoicePill>
         </div>
       </div>
@@ -174,9 +185,29 @@ export function PerformanceResetTab({
         <Switch
           value={theme.preferences.reducedMotion}
           onChange={theme.setReducedMotion}
-          label="Azaltılmış Hareket (Erişilebilirlik)"
+          label="Hareketi Azalt (Erişilebilirlik)"
           size="sm"
         />
+      </div>
+
+      <div>
+        <StudioFieldLabel>Tema Kodu Dışa Aktar</StudioFieldLabel>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <StudioChoicePill active={exportFormat === 'css'} onClick={() => setExportFormat('css')}>
+            CSS Değişkenleri
+          </StudioChoicePill>
+          <StudioChoicePill active={exportFormat === 'json'} onClick={() => setExportFormat('json')}>
+            JSON Yapılandırması
+          </StudioChoicePill>
+          <Button
+            size="sm"
+            variant={copied ? 'success' : 'tonal'}
+            leadingIcon={copied ? <Check size={14} /> : <Copy size={14} />}
+            onClick={() => copy(exportCode)}
+          >
+            {copied ? 'Panoya Kopyalandı' : 'Kopyala'}
+          </Button>
+        </div>
       </div>
 
       <div>

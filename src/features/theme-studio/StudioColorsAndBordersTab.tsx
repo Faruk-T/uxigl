@@ -18,6 +18,14 @@ const BRAND_HEX_SWATCHES = [
   { hex: '#14B8A6', label: 'Teal' },
 ];
 
+const BORDER_CONTRAST_LABELS: Record<BorderContrastPreset, string> = {
+  none: 'Yok',
+  subtle: 'Yumuşak',
+  standard: 'Standart',
+  strong: 'Belirgin',
+  crisp: 'Keskin',
+};
+
 export function StudioColorsAndBordersTab({
   theme,
   onOpenInstitutionBranding,
@@ -41,7 +49,7 @@ export function StudioColorsAndBordersTab({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Tohum Renk Paleti (Seed Color Harmony)</span>
+          <span>Renk Paleti</span>
           {preferences.customPrimaryHex && (
             <Badge tone="warning" size="xs">
               Özel HEX: {preferences.customPrimaryHex.toUpperCase()}
@@ -81,8 +89,8 @@ export function StudioColorsAndBordersTab({
             <div className="uxu-custom-hex-box__label">
               <Pipette size={14} className="uxu-text-primary" />
               <div>
-                <strong>Özel Marka Rengi Sentezleyici (HEX)</strong>
-                <small>Tek bir marka renginden tüm uxiGL &amp; SheetGL tonlarını üretir</small>
+                <strong>Özel Vurgu Rengi</strong>
+                <small>Seçilen renge göre tüm arayüz tonları otomatik uyarlanır</small>
               </div>
             </div>
             <div className="uxu-custom-hex-box__picker-wrap">
@@ -136,9 +144,9 @@ export function StudioColorsAndBordersTab({
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Border Çizgileri &amp; Tablo Kılavuzu</span>
+          <span>Kenarlık ve Tablo Çizgileri</span>
           <Badge tone="primary" size="xs">
-            {(preferences.borderContrast ?? 'standard').toUpperCase()} • {preferences.borderWidthPx ?? 1}px
+            {BORDER_CONTRAST_LABELS[preferences.borderContrast ?? 'standard']} • {preferences.borderWidthPx ?? 1}px
           </Badge>
         </div>
         <SegmentedControl<BorderContrastPreset>
@@ -155,7 +163,7 @@ export function StudioColorsAndBordersTab({
           ]}
         />
         <Slider
-          label="Border Çizgi Kalınlığı (px)"
+          label="Çizgi Kalınlığı (px)"
           value={preferences.borderWidthPx ?? 1}
           onChange={setBorderWidthPx}
           min={0}
@@ -167,7 +175,7 @@ export function StudioColorsAndBordersTab({
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Köşe Yuvarlaklığı (Border Radius)</span>
+          <span>Köşe Yuvarlaklığı</span>
           <Badge tone="primary" size="xs">{preferences.customRadiusPx ?? 12}px</Badge>
         </div>
         <SegmentedControl<RadiusScale>
@@ -177,12 +185,12 @@ export function StudioColorsAndBordersTab({
           size="sm"
           options={[
             { value: 'sharp', label: 'Keskin' },
-            { value: 'squircle', label: 'Squircle' },
+            { value: 'squircle', label: 'Yumuşak' },
             { value: 'pill', label: 'Kapsül' },
           ]}
         />
         <Slider
-          label="Hassas Border Radius (px)"
+          label="Özel Köşe Yuvarlaklığı (px)"
           value={preferences.customRadiusPx ?? 12}
           onChange={setCustomRadiusPx}
           min={0}

@@ -13,6 +13,14 @@ import {
 } from '../../core/tokens/workspaceShellPresets';
 import { WorkspaceShellGallery } from './WorkspaceShellGallery';
 
+const SIDEBAR_VARIANT_LABELS: Record<SidebarVariant, string> = {
+  'stacked-vertical': 'Dikey',
+  standard: 'Açık',
+  'mini-rail': 'Kapalı',
+  'dual-column': 'Çift Kolon',
+  drawer: 'Çekmece',
+};
+
 export function StudioShellAndAppearanceTab({
   theme,
   defaultRoleShell,
@@ -31,7 +39,7 @@ export function StudioShellAndAppearanceTab({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Uygulama Tasarımı &amp; Kabuk Giydirmesi (uxiGL)</span>
+          <span>Çalışma Alanı Görünümü</span>
           <Badge tone="primary" size="xs">
             {getWorkspaceShellSpec(normalizeConcreteShellId(preferences.workspaceShell, defaultRoleShell)).name}
           </Badge>
@@ -45,8 +53,8 @@ export function StudioShellAndAppearanceTab({
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Görünüm Modu (Dark / Light / System)</span>
-          <Badge tone="primary" size="xs">Aktif: {resolvedMode.toUpperCase()}</Badge>
+          <span>Tema Modu</span>
+          <Badge tone="primary" size="xs">{resolvedMode === 'dark' ? 'Karanlık' : 'Aydınlık'}</Badge>
         </div>
         <SegmentedControl<ThemeMode>
           value={preferences.mode}
@@ -63,9 +71,9 @@ export function StudioShellAndAppearanceTab({
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Sidebar Navigasyon Düzeni (Klasik Kabuk)</span>
+          <span>Yan Menü Düzeni</span>
           <Badge tone="primary" size="xs">
-            {sidebarVariant ? sidebarVariant.toUpperCase() : 'STANDARD'}
+            {SIDEBAR_VARIANT_LABELS[sidebarVariant] ?? 'Açık'}
           </Badge>
         </div>
         <SegmentedControl<SidebarVariant>
@@ -94,7 +102,7 @@ export function StudioShellAndAppearanceTab({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.74rem', color: 'var(--uxu-text-secondary)', fontWeight: 600 }}>
-              Sidebar Genişliği
+              Yan Menü Genişliği
             </span>
             <Badge tone="primary" size="xs">
               {sidebarVariant === 'stacked-vertical'

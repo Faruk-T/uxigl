@@ -34,7 +34,7 @@ export function StudioEffectsAndExportTab({ theme }: { theme: ThemeContextContra
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="uxu-studio-section">
         <Slider
-          label="Cam Bulanıklığı (Liquid Glass Blur)"
+          label="Cam Bulanıklığı"
           value={preferences.glassIntensity}
           onChange={setGlassIntensity}
           min={0}
@@ -47,8 +47,8 @@ export function StudioEffectsAndExportTab({ theme }: { theme: ThemeContextContra
 
       <div className="uxu-studio-section">
         <Switch
-          label="Opsiyonel WebGL Ambiyansı"
-          description="Varsayılan kapalı (0% GPU yükü)"
+          label="Arka Plan Işık Efektleri"
+          description="Kapalıyken ek ekran kartı yükü oluşturmaz"
           value={preferences.webglEnabled}
           onChange={setWebglEnabled}
           size="sm"
@@ -81,8 +81,8 @@ export function StudioEffectsAndExportTab({ theme }: { theme: ThemeContextContra
 
       <div className="uxu-studio-section">
         <Switch
-          label="Hareketi Azalt (Reduced Motion)"
-          description="Yay animasyonlarını sadeleştirir (Erişilebilirlik)"
+          label="Hareketi Azalt"
+          description="Geçiş animasyonlarını sadeleştirir (Erişilebilirlik)"
           value={preferences.reducedMotion}
           onChange={setReducedMotion}
           size="sm"
@@ -93,9 +93,9 @@ export function StudioEffectsAndExportTab({ theme }: { theme: ThemeContextContra
         <div className="uxu-studio-section__header">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Code2 size={14} className="uxu-text-primary" />
-            Tema Dışa Aktarım Stüdyosu (CSS / JSON)
+            Tema Kodu Dışa Aktar
           </span>
-          <Badge tone="success" size="xs">Canlı Token Çıktısı</Badge>
+          <Badge tone="success" size="xs">CSS / JSON</Badge>
         </div>
         <SegmentedControl<'css' | 'json'>
           value={exportFormat}
