@@ -79,6 +79,9 @@ export interface ThemeStudioPanelProps {
   onOpenDockCustomizer?: () => void;
   onResetDock?: () => void;
   resetPreferences: () => void;
+  onThemePreviewChange?: () => void;
+  onSaveThemeChanges?: () => void;
+  onDiscardThemeChanges?: () => void;
 }
 
 /**
@@ -134,6 +137,9 @@ export function ThemeStudioPanel(props: ThemeStudioPanelProps) {
       onCreateFolder={props.onCreateFolder}
       onOpenDockCustomizer={props.onOpenDockCustomizer}
       onResetDock={props.onResetDock}
+      onThemePreviewChange={props.onThemePreviewChange}
+      onSaveThemeChanges={props.onSaveThemeChanges}
+      onDiscardThemeChanges={props.onDiscardThemeChanges}
     />
   );
 }

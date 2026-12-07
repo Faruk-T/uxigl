@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ThemeContextContract, ThemePreferences } from '../../../core/contracts/ThemeContract';
 import type { OSWallpaperId } from '../osglEngine';
 import type {
@@ -54,7 +54,7 @@ function buildSnapshotFromProps(props: OSThemeStudioProps): ThemeStudioDraftValu
     windowControlsSide: props.windowControlsSide ?? 'right',
     windowOpenMode: props.windowOpenMode ?? 'remember',
     fixedWindowSize: props.fixedWindowSize ?? { width: 1080, height: 720 },
-    windowHeaderColorMode: props.windowHeaderColorMode ?? 'default',
+    windowHeaderColorMode: props.windowHeaderColorMode ?? 'full',
     iconBgStyle: props.iconBgStyle,
     iconBgColor: props.iconBgColor ?? '',
     iconGradColor1: props.iconGradColor1 ?? '#0284c7',
@@ -105,38 +105,230 @@ function areSnapshotsEqual(a: ThemeStudioDraftValues, b: ThemeStudioDraftValues)
   );
 }
 
+function applyFieldToProps<K extends keyof Omit<ThemeStudioDraftValues, 'themePrefs'>>(
+  key: K,
+  value: ThemeStudioDraftValues[K],
+  props: OSThemeStudioProps
+) {
+  switch (key) {
+    case 'wallpaper':
+      props.setWallpaper(value as OSWallpaperId);
+      break;
+    case 'bgMode':
+      props.setBgMode(value as BgMode);
+      break;
+    case 'solidBgColor':
+      props.setSolidBgColor(value as string);
+      break;
+    case 'bgGradColor1':
+      props.setBgGradColor1(value as string);
+      break;
+    case 'bgGradColor2':
+      props.setBgGradColor2(value as string);
+      break;
+    case 'customBgUrl':
+      props.setCustomBgUrl(value as string);
+      break;
+    case 'uploadedBgDataUrl':
+      props.setUploadedBgDataUrl(value as string);
+      break;
+    case 'qualityMode':
+      props.setQualityMode(value as QualityMode);
+      break;
+    case 'dockVisible':
+      props.setDockVisible(value as boolean);
+      break;
+    case 'widgetsVisible':
+      props.setWidgetsVisible(value as boolean);
+      break;
+    case 'windowAnimation':
+      props.setWindowAnimation(value as boolean);
+      break;
+    case 'windowControlsSide':
+      props.setWindowControlsSide?.(value as WindowControlsSide);
+      break;
+    case 'windowOpenMode':
+      props.setWindowOpenMode?.(value as WindowOpenMode);
+      break;
+    case 'fixedWindowSize':
+      props.setFixedWindowSize?.(value as FixedWindowSize);
+      break;
+    case 'windowHeaderColorMode':
+      props.setWindowHeaderColorMode?.(value as WindowHeaderColorMode);
+      break;
+    case 'iconBgStyle':
+      props.setIconBgStyle(value as IconBgStyle);
+      break;
+    case 'iconBgColor':
+      props.setIconBgColor?.(value as string);
+      break;
+    case 'iconGradColor1':
+      props.setIconGradColor1?.(value as string);
+      break;
+    case 'iconGradColor2':
+      props.setIconGradColor2?.(value as string);
+      break;
+    case 'iconColor':
+      props.setIconColor?.(value as string);
+      break;
+    case 'iconSizePx':
+      props.setIconSizePx(value as number);
+      break;
+    case 'iconGlyphScale':
+      props.setIconGlyphScale?.(value as number);
+      break;
+  }
+}
+
+function applyThemePrefToProps<K extends keyof ThemePreferences>(
+  key: K,
+  value: ThemePreferences[K],
+  theme: ThemeContextContract
+) {
+  switch (key) {
+    case 'mode':
+      theme.setMode(value as ThemePreferences['mode']);
+      break;
+    case 'seedPalette':
+      theme.setSeedPalette(value as ThemePreferences['seedPalette']);
+      break;
+    case 'workspaceShell':
+      if (value) theme.setWorkspaceShell(value as NonNullable<ThemePreferences['workspaceShell']>);
+      break;
+    case 'customRadiusPx':
+      if (typeof value === 'number') theme.setCustomRadiusPx(value);
+      break;
+    case 'glassIntensity':
+      theme.setGlassIntensity(value as number);
+      break;
+    case 'fontScale':
+      theme.setFontScale(value as number);
+      break;
+    case 'fontFamilyPreset':
+      if (value) theme.setFontFamilyPreset(value as NonNullable<ThemePreferences['fontFamilyPreset']>);
+      break;
+    case 'iconStyle':
+      if (value) theme.setIconStyle(value as NonNullable<ThemePreferences['iconStyle']>);
+      break;
+    case 'iconFilled':
+      if (typeof value === 'boolean') theme.setIconFilled(value);
+      break;
+    case 'density':
+      theme.setDensity(value as ThemePreferences['density']);
+      break;
+    case 'reducedMotion':
+      theme.setReducedMotion(value as boolean);
+      break;
+  }
+}
+
+function applySnapshotDiff(
+  next: ThemeStudioDraftValues,
+  prev: ThemeStudioDraftValues,
+  props: OSThemeStudioProps
+) {
+  if (next.wallpaper !== prev.wallpaper) props.setWallpaper(next.wallpaper);
+  if (next.bgMode !== prev.bgMode) props.setBgMode(next.bgMode);
+  if (next.solidBgColor !== prev.solidBgColor) props.setSolidBgColor(next.solidBgColor);
+  if (next.bgGradColor1 !== prev.bgGradColor1) props.setBgGradColor1(next.bgGradColor1);
+  if (next.bgGradColor2 !== prev.bgGradColor2) props.setBgGradColor2(next.bgGradColor2);
+  if (next.customBgUrl !== prev.customBgUrl) props.setCustomBgUrl(next.customBgUrl);
+  if (next.uploadedBgDataUrl !== prev.uploadedBgDataUrl) props.setUploadedBgDataUrl(next.uploadedBgDataUrl);
+  if (next.qualityMode !== prev.qualityMode) props.setQualityMode(next.qualityMode);
+  if (next.dockVisible !== prev.dockVisible) props.setDockVisible(next.dockVisible);
+  if (next.widgetsVisible !== prev.widgetsVisible) props.setWidgetsVisible(next.widgetsVisible);
+  if (next.windowAnimation !== prev.windowAnimation) props.setWindowAnimation(next.windowAnimation);
+  if (next.windowControlsSide !== prev.windowControlsSide) {
+    props.setWindowControlsSide?.(next.windowControlsSide);
+  }
+  if (next.windowOpenMode !== prev.windowOpenMode) {
+    props.setWindowOpenMode?.(next.windowOpenMode);
+  }
+  if (
+    next.fixedWindowSize.width !== prev.fixedWindowSize.width ||
+    next.fixedWindowSize.height !== prev.fixedWindowSize.height
+  ) {
+    props.setFixedWindowSize?.(next.fixedWindowSize);
+  }
+  if (next.windowHeaderColorMode !== prev.windowHeaderColorMode) {
+    props.setWindowHeaderColorMode?.(next.windowHeaderColorMode);
+  }
+  if (next.iconBgStyle !== prev.iconBgStyle) props.setIconBgStyle(next.iconBgStyle);
+  if (next.iconBgColor !== prev.iconBgColor) props.setIconBgColor?.(next.iconBgColor);
+  if (next.iconGradColor1 !== prev.iconGradColor1) props.setIconGradColor1?.(next.iconGradColor1);
+  if (next.iconGradColor2 !== prev.iconGradColor2) props.setIconGradColor2?.(next.iconGradColor2);
+  if (next.iconColor !== prev.iconColor) props.setIconColor?.(next.iconColor);
+  if (next.iconSizePx !== prev.iconSizePx) props.setIconSizePx(next.iconSizePx);
+  if (next.iconGlyphScale !== prev.iconGlyphScale) props.setIconGlyphScale?.(next.iconGlyphScale);
+
+  const prevTp = prev.themePrefs;
+  const nextTp = next.themePrefs;
+  if (nextTp.workspaceShell !== prevTp.workspaceShell && nextTp.workspaceShell) {
+    props.theme.setWorkspaceShell(nextTp.workspaceShell);
+  }
+  if (nextTp.mode !== prevTp.mode) props.theme.setMode(nextTp.mode);
+  if (nextTp.seedPalette !== prevTp.seedPalette) props.theme.setSeedPalette(nextTp.seedPalette);
+  if (nextTp.customRadiusPx !== prevTp.customRadiusPx && typeof nextTp.customRadiusPx === 'number') {
+    props.theme.setCustomRadiusPx(nextTp.customRadiusPx);
+  }
+  if (nextTp.glassIntensity !== prevTp.glassIntensity) props.theme.setGlassIntensity(nextTp.glassIntensity);
+  if (nextTp.fontScale !== prevTp.fontScale) props.theme.setFontScale(nextTp.fontScale);
+  if (nextTp.fontFamilyPreset !== prevTp.fontFamilyPreset && nextTp.fontFamilyPreset) {
+    props.theme.setFontFamilyPreset(nextTp.fontFamilyPreset);
+  }
+  if (nextTp.iconStyle !== prevTp.iconStyle && nextTp.iconStyle) props.theme.setIconStyle(nextTp.iconStyle);
+  if (nextTp.iconFilled !== prevTp.iconFilled && typeof nextTp.iconFilled === 'boolean') {
+    props.theme.setIconFilled(nextTp.iconFilled);
+  }
+  if (nextTp.density !== prevTp.density) props.theme.setDensity(nextTp.density);
+  if (nextTp.reducedMotion !== prevTp.reducedMotion) props.theme.setReducedMotion(nextTp.reducedMotion);
+}
+
 export function useThemeStudioDraft(props: OSThemeStudioProps) {
   const liveSnapshot = useMemo(() => buildSnapshotFromProps(props), [props]);
+  const [savedSnapshot, setSavedSnapshot] = useState<ThemeStudioDraftValues>(liveSnapshot);
   const [draft, setDraft] = useState<ThemeStudioDraftValues>(liveSnapshot);
   const [savedNotice, setSavedNotice] = useState(false);
 
-  const isDirty = useMemo(() => !areSnapshotsEqual(draft, liveSnapshot), [draft, liveSnapshot]);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
 
-  // Keep draft synced when clean and external props change
+  const isDirty = useMemo(() => !areSnapshotsEqual(draft, savedSnapshot), [draft, savedSnapshot]);
+
+  // Keep draft and baseline synced when clean and external props change
   useEffect(() => {
     if (!isDirty) {
       setDraft(liveSnapshot);
+      setSavedSnapshot(liveSnapshot);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveSnapshot]);
 
   const updateDraft = useCallback(
-    <K extends keyof ThemeStudioDraftValues>(key: K, value: ThemeStudioDraftValues[K]) => {
+    <K extends keyof Omit<ThemeStudioDraftValues, 'themePrefs'>>(
+      key: K,
+      value: ThemeStudioDraftValues[K]
+    ) => {
       setSavedNotice(false);
+      props.onThemePreviewChange?.();
       setDraft((prev) => ({ ...prev, [key]: value }));
+      applyFieldToProps(key, value, props);
     },
-    []
+    [props]
   );
 
   const updateThemePref = useCallback(
     <K extends keyof ThemePreferences>(key: K, value: ThemePreferences[K]) => {
       setSavedNotice(false);
+      props.theme.setAutoPersist?.(false);
+      props.onThemePreviewChange?.();
       setDraft((prev) => ({
         ...prev,
         themePrefs: { ...prev.themePrefs, [key]: value },
       }));
+      applyThemePrefToProps(key, value, props.theme);
     },
-    []
+    [props]
   );
 
   const draftTheme: ThemeContextContract = useMemo(
@@ -157,6 +349,8 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       setReducedMotion: (reduced) => updateThemePref('reducedMotion', reduced),
       resetPreferences: () => {
         setSavedNotice(false);
+        props.theme.setAutoPersist?.(false);
+        props.onThemePreviewChange?.();
         setDraft((prev) => ({
           ...prev,
           themePrefs: {
@@ -174,80 +368,38 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             reducedMotion: false,
           },
         }));
+        props.theme.resetPreferences();
       },
     }),
-    [props.theme, draft.themePrefs, updateThemePref]
+    [props, draft.themePrefs, updateThemePref]
   );
 
   const saveChanges = useCallback(() => {
-    if (draft.wallpaper !== props.wallpaper) props.setWallpaper(draft.wallpaper);
-    if (draft.bgMode !== props.bgMode) props.setBgMode(draft.bgMode);
-    if (draft.solidBgColor !== props.solidBgColor) props.setSolidBgColor(draft.solidBgColor);
-    if (draft.bgGradColor1 !== props.bgGradColor1) props.setBgGradColor1(draft.bgGradColor1);
-    if (draft.bgGradColor2 !== props.bgGradColor2) props.setBgGradColor2(draft.bgGradColor2);
-    if (draft.customBgUrl !== props.customBgUrl) props.setCustomBgUrl(draft.customBgUrl);
-    if (draft.uploadedBgDataUrl !== props.uploadedBgDataUrl) props.setUploadedBgDataUrl(draft.uploadedBgDataUrl);
-    if (draft.qualityMode !== props.qualityMode) props.setQualityMode(draft.qualityMode);
-    if (draft.dockVisible !== props.dockVisible) props.setDockVisible(draft.dockVisible);
-    if (draft.widgetsVisible !== props.widgetsVisible) props.setWidgetsVisible(draft.widgetsVisible);
-    if (draft.windowAnimation !== props.windowAnimation) props.setWindowAnimation(draft.windowAnimation);
-    if (draft.windowControlsSide !== (props.windowControlsSide ?? 'right')) {
-      props.setWindowControlsSide?.(draft.windowControlsSide);
-    }
-    if (draft.windowOpenMode !== (props.windowOpenMode ?? 'remember')) {
-      props.setWindowOpenMode?.(draft.windowOpenMode);
-    }
-    const prevFixed = props.fixedWindowSize ?? { width: 1080, height: 720 };
-    if (draft.fixedWindowSize.width !== prevFixed.width || draft.fixedWindowSize.height !== prevFixed.height) {
-      props.setFixedWindowSize?.(draft.fixedWindowSize);
-    }
-    if (draft.windowHeaderColorMode !== (props.windowHeaderColorMode ?? 'default')) {
-      props.setWindowHeaderColorMode?.(draft.windowHeaderColorMode);
-    }
-    if (draft.iconBgStyle !== props.iconBgStyle) props.setIconBgStyle(draft.iconBgStyle);
-    if (draft.iconBgColor !== (props.iconBgColor ?? '')) props.setIconBgColor?.(draft.iconBgColor);
-    if (draft.iconGradColor1 !== (props.iconGradColor1 ?? '#0284c7')) props.setIconGradColor1?.(draft.iconGradColor1);
-    if (draft.iconGradColor2 !== (props.iconGradColor2 ?? '#4f46e5')) props.setIconGradColor2?.(draft.iconGradColor2);
-    if (draft.iconColor !== (props.iconColor ?? '')) props.setIconColor?.(draft.iconColor);
-    if (draft.iconSizePx !== props.iconSizePx) props.setIconSizePx(draft.iconSizePx);
-    if (draft.iconGlyphScale !== (props.iconGlyphScale ?? 100)) props.setIconGlyphScale?.(draft.iconGlyphScale);
-
-    const prevTp = props.theme.preferences;
-    const nextTp = draft.themePrefs;
-    if (nextTp.workspaceShell !== prevTp.workspaceShell && nextTp.workspaceShell) {
-      props.theme.setWorkspaceShell(nextTp.workspaceShell);
-    }
-    if (nextTp.mode !== prevTp.mode) props.theme.setMode(nextTp.mode);
-    if (nextTp.seedPalette !== prevTp.seedPalette) props.theme.setSeedPalette(nextTp.seedPalette);
-    if (nextTp.customRadiusPx !== prevTp.customRadiusPx && typeof nextTp.customRadiusPx === 'number') {
-      props.theme.setCustomRadiusPx(nextTp.customRadiusPx);
-    }
-    if (nextTp.glassIntensity !== prevTp.glassIntensity) props.theme.setGlassIntensity(nextTp.glassIntensity);
-    if (nextTp.fontScale !== prevTp.fontScale) props.theme.setFontScale(nextTp.fontScale);
-    if (nextTp.fontFamilyPreset !== prevTp.fontFamilyPreset && nextTp.fontFamilyPreset) {
-      props.theme.setFontFamilyPreset(nextTp.fontFamilyPreset);
-    }
-    if (nextTp.iconStyle !== prevTp.iconStyle && nextTp.iconStyle) props.theme.setIconStyle(nextTp.iconStyle);
-    if (nextTp.iconFilled !== prevTp.iconFilled && typeof nextTp.iconFilled === 'boolean') {
-      props.theme.setIconFilled(nextTp.iconFilled);
-    }
-    if (nextTp.density !== prevTp.density) props.theme.setDensity(nextTp.density);
-    if (nextTp.reducedMotion !== prevTp.reducedMotion) props.theme.setReducedMotion(nextTp.reducedMotion);
-
+    setSavedSnapshot(draftRef.current);
+    props.onSaveThemeChanges?.();
+    props.theme.persistNow?.();
+    props.theme.setAutoPersist?.(true);
     setSavedNotice(true);
-  }, [draft, props]);
+  }, [props]);
 
   const discardChanges = useCallback(() => {
     setSavedNotice(false);
-    setDraft(liveSnapshot);
-  }, [liveSnapshot]);
+    applySnapshotDiff(savedSnapshot, draftRef.current, props);
+    setDraft(savedSnapshot);
+    props.onDiscardThemeChanges?.();
+    props.theme.setAutoPersist?.(true);
+  }, [savedSnapshot, props]);
 
-  const resetTabToDefaults = useCallback((category: OSThemeCategory) => {
-    setSavedNotice(false);
-    setDraft((prev) => {
+  const resetTabToDefaults = useCallback(
+    (category: OSThemeCategory) => {
+      setSavedNotice(false);
+      props.onThemePreviewChange?.();
+      props.theme.setAutoPersist?.(false);
+      const prev = draftRef.current;
+      let next = prev;
       switch (category) {
         case 'appearance':
-          return {
+          next = {
             ...prev,
             themePrefs: {
               ...prev.themePrefs,
@@ -258,8 +410,9 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
               glassIntensity: 84,
             },
           };
+          break;
         case 'wallpaper':
-          return {
+          next = {
             ...prev,
             wallpaper: 'dijios-oxford',
             bgMode: 'aurora',
@@ -269,18 +422,21 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             customBgUrl: '',
             uploadedBgDataUrl: '',
           };
+          break;
         case 'desktop':
-          return { ...prev, dockVisible: true, widgetsVisible: true };
+          next = { ...prev, dockVisible: true, widgetsVisible: true };
+          break;
         case 'windows':
-          return {
+          next = {
             ...prev,
             windowControlsSide: 'right',
             windowOpenMode: 'remember',
             fixedWindowSize: { width: 1080, height: 720 },
-            windowHeaderColorMode: 'default',
+            windowHeaderColorMode: 'full',
           };
+          break;
         case 'icons':
-          return {
+          next = {
             ...prev,
             iconBgStyle: 'vivid',
             iconBgColor: '',
@@ -296,8 +452,9 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
               iconFilled: false,
             },
           };
+          break;
         case 'typography':
-          return {
+          next = {
             ...prev,
             themePrefs: {
               ...prev.themePrefs,
@@ -306,18 +463,21 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
               density: 'comfortable',
             },
           };
+          break;
         case 'performance':
-          return {
+          next = {
             ...prev,
             qualityMode: 'quality',
             windowAnimation: true,
             themePrefs: { ...prev.themePrefs, reducedMotion: false },
           };
-        default:
-          return prev;
+          break;
       }
-    });
-  }, []);
+      setDraft(next);
+      applySnapshotDiff(next, prev, props);
+    },
+    [props]
+  );
 
   const draftProps: OSThemeStudioProps = useMemo(
     () => ({

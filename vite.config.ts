@@ -8,7 +8,7 @@ export default defineConfig({
     __UXIGL_VERSION__: JSON.stringify(pkg.version),
   },
   server: {
-    port: 5173,
+    port: 5273,
     open: false,
   },
   build: {

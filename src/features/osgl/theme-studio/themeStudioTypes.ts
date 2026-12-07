@@ -135,4 +135,7 @@ export interface OSThemeStudioProps {
   onSwitchToClassic?: () => void;
   onOpenFullThemeStudio?: () => void;
   loginBgUrl?: string;
+  onThemePreviewChange?: () => void;
+  onSaveThemeChanges?: () => void;
+  onDiscardThemeChanges?: () => void;
 }

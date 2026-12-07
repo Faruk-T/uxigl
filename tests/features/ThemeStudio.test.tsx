@@ -287,12 +287,16 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(panel).toHaveAttribute('aria-labelledby', tabs[6].getAttribute('id'));
   });
 
-  it('OSThemeStudioPanel: stages edits in draft until Değişiklikleri Kaydet is clicked, and shows Varsayılanlara Dön footer in every tab', async () => {
+  it('OSThemeStudioPanel: applies edits live on screen immediately, defers localStorage persistence until Değişiklikleri Kaydet, and supports Vazgeç & Varsayılanlara Dön', async () => {
+    window.localStorage.clear();
     const user = userEvent.setup();
     const setIconBgStyle = vi.fn();
     const setWindowHeaderColorMode = vi.fn();
     const setIconGlyphScale = vi.fn();
     const setIconSizePx = vi.fn();
+    const onThemePreviewChange = vi.fn();
+    const onSaveThemeChanges = vi.fn();
+    const onDiscardThemeChanges = vi.fn();
 
     function ControlledHarness() {
       const theme = useTheme();
@@ -331,6 +335,9 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
           setIconSizePx={setIconSizePx}
           iconGlyphScale={100}
           setIconGlyphScale={setIconGlyphScale}
+          onThemePreviewChange={onThemePreviewChange}
+          onSaveThemeChanges={onSaveThemeChanges}
+          onDiscardThemeChanges={onDiscardThemeChanges}
         />
       );
     }
@@ -351,27 +358,51 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(screen.getByTestId('os-theme-studio-footer')).toBeInTheDocument();
     await user.click(screen.getByTestId('window-header-color-full'));
 
-    // Must NOT apply before clicking Değişiklikleri Kaydet
-    expect(setWindowHeaderColorMode).not.toHaveBeenCalled();
+    // Applies live immediately on screen, without saving yet
+    expect(setWindowHeaderColorMode).toHaveBeenCalledWith('full');
+    expect(onThemePreviewChange).toHaveBeenCalled();
+    expect(onSaveThemeChanges).not.toHaveBeenCalled();
     expect(saveBtn).toBeEnabled();
 
-    await user.click(saveBtn);
-    expect(setWindowHeaderColorMode).toHaveBeenCalledWith('full');
+    // Clicking Vazgeç reverts back to 'default'
+    await user.click(screen.getByTestId('os-theme-discard-changes'));
+    expect(setWindowHeaderColorMode).toHaveBeenLastCalledWith('default');
+    expect(onDiscardThemeChanges).toHaveBeenCalled();
+    expect(saveBtn).toBeDisabled();
 
-    // Switch to Simgeler tab and verify İkon Sembol Boyutu + Varsayılanlara Dön
+    // Change again and save
+    await user.click(screen.getByTestId('window-header-color-full'));
+    await user.click(saveBtn);
+    expect(onSaveThemeChanges).toHaveBeenCalledTimes(1);
+
+    // Switch to Simgeler tab and verify İkon Sembol Boyutu + live preview + deferred localStorage save
     await user.click(screen.getByTestId('os-theme-tab-icons'));
     expect(screen.getByText(/İkon Sembol Boyutu \(100%\)/)).toBeInTheDocument();
 
     await user.click(screen.getByText('Liquid Glass'));
-    expect(setIconBgStyle).not.toHaveBeenCalled();
-
-    // Reset tab defaults stages vivid back without applying immediately
-    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
-    expect(setIconBgStyle).not.toHaveBeenCalled();
-
-    // Change again and save
-    await user.click(screen.getByText('Liquid Glass'));
-    await user.click(screen.getByTestId('os-theme-save-changes'));
     expect(setIconBgStyle).toHaveBeenCalledWith('glass');
+    expect(onSaveThemeChanges).toHaveBeenCalledTimes(1);
+
+    // Change iconFilled (ThemeProvider preference) -> updates live without writing to localStorage yet
+    await user.click(screen.getByText('Dolgulu'));
+    const storedBeforeSave = JSON.parse(
+      window.localStorage.getItem('uxu.theme.preferences') ?? '{}'
+    );
+    expect(storedBeforeSave.iconFilled).toBe(false);
+
+    // Reset tab defaults applies vivid + iconFilled=false live without saving to localStorage
+    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    expect(setIconBgStyle).toHaveBeenLastCalledWith('vivid');
+    expect(onSaveThemeChanges).toHaveBeenCalledTimes(1);
+
+    // Change again and save -> now persists to localStorage and calls onSaveThemeChanges
+    await user.click(screen.getByText('Liquid Glass'));
+    await user.click(screen.getByText('Dolgulu'));
+    await user.click(screen.getByTestId('os-theme-save-changes'));
+    expect(onSaveThemeChanges).toHaveBeenCalledTimes(2);
+    const storedAfterSave = JSON.parse(
+      window.localStorage.getItem('uxu.theme.preferences') ?? '{}'
+    );
+    expect(storedAfterSave.iconFilled).toBe(true);
   });
 });

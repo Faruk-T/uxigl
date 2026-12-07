@@ -65,7 +65,7 @@ export function WindowBehaviorsTab({
   setWindowOpenMode,
   fixedWindowSize = { width: 1080, height: 720 },
   setFixedWindowSize,
-  windowHeaderColorMode = 'default',
+  windowHeaderColorMode = 'full',
   setWindowHeaderColorMode,
 }: {
   windowControlsSide?: WindowControlsSide;

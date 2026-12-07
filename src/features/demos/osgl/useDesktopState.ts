@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../../providers/ThemeProvider';
 import { useToast } from '../../../providers/ToastProvider';
 import {
@@ -21,6 +21,7 @@ import {
   DEFAULT_WIDGET_SIZES,
   DOCK_APP_IDS,
   ENTERPRISE_APPS,
+  OSGL_STATE_KEY,
   getDefaultWidgetPositions,
   loadOSGLState,
   type BgMode,
@@ -196,7 +197,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     savedState?.windowControlsSide ?? 'left'
   );
   const [windowHeaderColorMode, setWindowHeaderColorMode] = useState<WindowHeaderColorMode>(
-    savedState?.windowHeaderColorMode ?? 'default'
+    savedState?.windowHeaderColorMode ?? 'full'
   );
   const [iconBgStyle, setIconBgStyle] = useState<IconBgStyle>(
     savedState?.iconBgStyle ?? 'vivid'
@@ -342,8 +343,8 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     };
   }, []);
 
-  useOSGLPersistence({
-    locale,
+  const themePreviewActiveRef = useRef(false);
+  const liveThemeSnapshot = {
     wallpaper,
     bgMode,
     solidBgColor,
@@ -353,12 +354,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     uploadedBgDataUrl,
     qualityMode,
     dockVisible,
-    dockAppIds,
     widgetsVisible,
-    enabledWidgets,
-    widgetPositions,
-    widgetSizes,
-    widgetUserPrefs,
     windowAnimation,
     windowControlsSide,
     windowHeaderColorMode,
@@ -370,12 +366,52 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     iconSizePx,
     iconGlyphScale,
     iconLabelScale,
-    iconSlots,
-    folders,
-    windows: windowMgr.windows,
-    windowBoundsByApp: windowMgr.windowBoundsByApp,
-    topZ: windowMgr.topZ,
-  });
+  };
+  const persistedThemeRef = useRef(liveThemeSnapshot);
+  if (!themePreviewActiveRef.current) {
+    persistedThemeRef.current = liveThemeSnapshot;
+  }
+
+  const buildPersistedPayload = (usePersistedTheme: boolean) => {
+    const themeFields = usePersistedTheme ? persistedThemeRef.current : liveThemeSnapshot;
+    return {
+      locale,
+      ...themeFields,
+      dockAppIds,
+      enabledWidgets,
+      widgetPositions,
+      widgetSizes,
+      widgetUserPrefs,
+      iconSlots,
+      folders,
+      windows: windowMgr.windows,
+      windowBoundsByApp: windowMgr.windowBoundsByApp,
+      topZ: windowMgr.topZ,
+    };
+  };
+
+  useOSGLPersistence(buildPersistedPayload(themePreviewActiveRef.current));
+
+  const onThemePreviewChange = useCallback(() => {
+    themePreviewActiveRef.current = true;
+  }, []);
+
+  const onSaveThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+    persistedThemeRef.current = liveThemeSnapshot;
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(OSGL_STATE_KEY, JSON.stringify(buildPersistedPayload(false)));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowHeaderColorMode, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, iconLabelScale, dockAppIds, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, iconSlots, folders, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);
+
+  const onDiscardThemeChanges = useCallback(() => {
+    themePreviewActiveRef.current = false;
+  }, []);
 
   const useWebGLAurora = bgMode === 'aurora' && qualityMode === 'quality';
 
@@ -461,6 +497,9 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     onOpenDockCustomizer: () => setDockCustomizerOpen(true),
     onResetDock: resetDockToDefault,
     resetPreferences,
+    onThemePreviewChange,
+    onSaveThemeChanges,
+    onDiscardThemeChanges,
   };
 
   return {

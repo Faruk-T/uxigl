@@ -69,7 +69,7 @@ function resolveAccentSource({
 }
 
 export function resolveWindowHeaderStyle({
-  mode = 'default',
+  mode = 'full',
   app,
   iconBgStyle,
   primaryColor,
@@ -77,6 +77,7 @@ export function resolveWindowHeaderStyle({
   iconBgColor,
   iconGradColor1,
   iconGradColor2,
+  iconColor,
   isFocused,
   paletteTokens,
 }: {
@@ -88,6 +89,7 @@ export function resolveWindowHeaderStyle({
   iconBgColor?: string;
   iconGradColor1?: string;
   iconGradColor2?: string;
+  iconColor?: string;
   isFocused: boolean;
   paletteTokens: {
     surfaceTonal: string;
@@ -118,11 +120,15 @@ export function resolveWindowHeaderStyle({
     iconGradColor2,
   });
 
+  const vibrantTextColor = iconColor?.trim() || '#ffffff';
+  const vibrantMutedColor =
+    vibrantTextColor === '#ffffff' ? 'rgba(255, 255, 255, 0.85)' : vibrantTextColor;
+
   if (mode === 'full') {
     return {
       background: fullBackground,
-      textColor: '#ffffff',
-      mutedTextColor: 'rgba(255, 255, 255, 0.8)',
+      textColor: vibrantTextColor,
+      mutedTextColor: vibrantMutedColor,
       borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
       textShadow: '0 1px 2px rgba(0, 0, 0, 0.24)',
       isVibrant: true,
@@ -142,8 +148,8 @@ export function resolveWindowHeaderStyle({
   if (mode === 'left-gradient') {
     return {
       background: `linear-gradient(90deg, ${stop1} 0%, color-mix(in srgb, ${stop2} ${isDark ? 44 : 34}%, transparent) 54%, ${neutralBg} 100%)`,
-      textColor: '#ffffff',
-      mutedTextColor: 'rgba(255, 255, 255, 0.82)',
+      textColor: vibrantTextColor,
+      mutedTextColor: vibrantMutedColor,
       borderBottom: `1px solid ${paletteTokens.borderSubtle}`,
       textShadow: '0 1px 2px rgba(0, 0, 0, 0.28)',
       isVibrant: true,

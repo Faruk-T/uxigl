@@ -17,8 +17,8 @@ import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowG
 
 export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, highlightedWindowId,
-  windowAnimation, windowControlsSide = 'right', windowHeaderColorMode = 'default',
-  iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', isDark = false,
+  windowAnimation, windowControlsSide = 'right', windowHeaderColorMode = 'full',
+  iconBgStyle = 'vivid', iconBgColor = '', iconGradColor1 = '', iconGradColor2 = '', iconColor = '', isDark = false,
   qualityMode, glassOpacity, glassBlur,
   customRadiusPx, paletteTokens, dockVisible = true,
   onFocus, onClose, onMinimize, onMaximize, onFullscreen, onSnapWindow,
@@ -28,7 +28,7 @@ export function FloatingWindows({
   setWindows: React.Dispatch<React.SetStateAction<FloatingWindowState[]>>;
   closingWindowIds: string[]; highlightedWindowId: string | null;
   windowAnimation: boolean; windowControlsSide?: WindowControlsSide; windowHeaderColorMode?: WindowHeaderColorMode;
-  iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; isDark?: boolean;
+  iconBgStyle?: IconBgStyle; iconBgColor?: string; iconGradColor1?: string; iconGradColor2?: string; iconColor?: string; isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number; glassBlur: number; customRadiusPx?: number;
   paletteTokens: {
@@ -226,6 +226,7 @@ export function FloatingWindows({
                 iconBgColor,
                 iconGradColor1,
                 iconGradColor2,
+                iconColor,
                 isFocused,
                 paletteTokens,
               });

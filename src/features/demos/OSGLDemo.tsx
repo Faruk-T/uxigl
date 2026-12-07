@@ -340,6 +340,7 @@ export function OSGLDemo({
             iconBgColor={os.iconBgColor}
             iconGradColor1={os.iconGradColor1}
             iconGradColor2={os.iconGradColor2}
+            iconColor={os.iconColor}
             isDark={os.isDark}
             qualityMode={os.qualityMode}
             glassOpacity={os.glassOpacity}

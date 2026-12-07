@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type {
@@ -159,14 +160,29 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     return merged;
   });
 
+  const autoPersistRef = useRef<boolean>(true);
+  const preferencesRef = useRef<ThemePreferences>(preferences);
+  preferencesRef.current = preferences;
+
+  const setAutoPersist = useCallback((enabled: boolean) => {
+    autoPersistRef.current = enabled;
+  }, []);
+
+  const persistNow = useCallback(() => {
+    storageAdapter.savePreferences(preferencesRef.current, userScopeKey);
+  }, [storageAdapter, userScopeKey]);
+
   const updatePrefs = useCallback(
     (updater: (prev: ThemePreferences) => ThemePreferences) => {
       setPreferences((prev) => {
         const next = updater(prev);
+        preferencesRef.current = next;
         const nextResolved: ResolvedThemeMode =
           next.mode === 'system' ? systemMode : next.mode;
         activeEngine.applyTheme(next, nextResolved);
-        storageAdapter.savePreferences(next, userScopeKey);
+        if (autoPersistRef.current) {
+          storageAdapter.savePreferences(next, userScopeKey);
+        }
         return next;
       });
     },
@@ -205,7 +221,9 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   useEffect(() => {
     activeEngine.applyTheme(preferences, resolvedMode);
-    storageAdapter.savePreferences(preferences, userScopeKey);
+    if (autoPersistRef.current) {
+      storageAdapter.savePreferences(preferences, userScopeKey);
+    }
   }, [preferences, resolvedMode, activeEngine, storageAdapter, userScopeKey]);
 
   const setMode = useCallback(
@@ -440,16 +458,21 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   );
 
   const resetPreferences = useCallback(() => {
-    storageAdapter.clearPreferences(userScopeKey);
+    if (autoPersistRef.current) {
+      storageAdapter.clearPreferences(userScopeKey);
+    }
     const nextPrefs: ThemePreferences = {
       ...DEFAULT_THEME_PREFERENCES,
       ...initialPreferences,
     };
+    preferencesRef.current = nextPrefs;
     setPreferences(nextPrefs);
     const nextResolved: ResolvedThemeMode =
       nextPrefs.mode === 'system' ? systemMode : nextPrefs.mode;
     themeEngine.applyTheme(nextPrefs, nextResolved);
-    storageAdapter.savePreferences(nextPrefs, userScopeKey);
+    if (autoPersistRef.current) {
+      storageAdapter.savePreferences(nextPrefs, userScopeKey);
+    }
   }, [storageAdapter, userScopeKey, initialPreferences, systemMode, themeEngine]);
 
   const availablePalettes = useMemo(() => {
@@ -514,6 +537,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       setWebglSpeed,
       setWebglIntensity,
       resetPreferences,
+      setAutoPersist,
+      persistNow,
     }),
     [
       preferences,
@@ -550,6 +575,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       setWebglSpeed,
       setWebglIntensity,
       resetPreferences,
+      setAutoPersist,
+      persistNow,
     ]
   );
 

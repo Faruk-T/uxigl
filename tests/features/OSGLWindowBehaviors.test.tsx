@@ -18,6 +18,7 @@ const TEST_APPS: OSWorkspaceApp[] = [
   {
     id: 'crm',
     label: 'CRM',
+    shortLabel: 'CRM',
     googleIcon: 'groups',
     gradient: 'linear-gradient(135deg,#2563eb,#1d4ed8)',
     category: 'Sales',
@@ -26,6 +27,7 @@ const TEST_APPS: OSWorkspaceApp[] = [
   {
     id: 'notes',
     label: 'Notes',
+    shortLabel: 'Notes',
     googleIcon: 'note',
     gradient: 'linear-gradient(135deg,#10b981,#059669)',
     category: 'Productivity',
@@ -186,6 +188,19 @@ describe('OSGL Window Behaviors & Open Modes', () => {
     expect(full.background).toBe(TEST_APPS[0].gradient);
     expect(full.textColor).toBe('#ffffff');
     expect(full.isVibrant).toBe(true);
+
+    const fullCustomIconColor = resolveWindowHeaderStyle({
+      mode: 'full',
+      app: TEST_APPS[0],
+      iconBgStyle: 'vivid',
+      primaryColor: '#3b82f6',
+      iconColor: '#fef08a',
+      isDark: false,
+      isFocused: true,
+      paletteTokens: tokens,
+    });
+    expect(fullCustomIconColor.textColor).toBe('#fef08a');
+    expect(fullCustomIconColor.mutedTextColor).toBe('#fef08a');
 
     const rightGrad = resolveWindowHeaderStyle({
       mode: 'right-gradient',

@@ -27,11 +27,12 @@ export function FloatingWindows({
   highlightedWindowId,
   windowAnimation,
   windowControlsSide = 'left',
-  windowHeaderColorMode = 'default',
+  windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid',
   iconBgColor = '',
   iconGradColor1 = '',
   iconGradColor2 = '',
+  iconColor = '',
   isDark = false,
   qualityMode,
   glassOpacity,
@@ -59,6 +60,7 @@ export function FloatingWindows({
   iconBgColor?: string;
   iconGradColor1?: string;
   iconGradColor2?: string;
+  iconColor?: string;
   isDark?: boolean;
   qualityMode: QualityMode;
   glassOpacity: number;
@@ -251,6 +253,7 @@ export function FloatingWindows({
                 iconBgColor,
                 iconGradColor1,
                 iconGradColor2,
+                iconColor,
                 isFocused: visibleWindows.length === 0 || win.zIndex >= Math.max(...visibleWindows.map((w) => w.zIndex)),
                 paletteTokens,
               });
@@ -318,7 +321,20 @@ export function FloatingWindows({
                 </div>
                 <span style={{ fontSize: 13.5, fontWeight: 800 }}>{app.label}</span>
               </div>
-              <Badge size="sm" variant="tonal" tone="info">
+              <Badge
+                size="sm"
+                variant="tonal"
+                tone="info"
+                style={
+                  headerStyle.isVibrant
+                    ? {
+                        color: headerStyle.textColor,
+                        backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                        borderColor: 'rgba(255, 255, 255, 0.28)',
+                      }
+                    : undefined
+                }
+              >
                 {app.category}
               </Badge>
             </div>

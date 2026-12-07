@@ -227,6 +227,9 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
       onCreateFolder={() => os.createFolder()} onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)} onResetDock={os.resetDockToDefault}
       onSwitchToClassic={onSwitchToClassic} onOpenFullThemeStudio={handleOpenGlobalThemeStudio}
       loginBgUrl={loginBgUrl}
+      onThemePreviewChange={os.onThemePreviewChange}
+      onSaveThemeChanges={os.onSaveThemeChanges}
+      onDiscardThemeChanges={os.onDiscardThemeChanges}
     />
   );
 
@@ -341,7 +344,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
             closingWindowIds={os.closingWindowIds} highlightedWindowId={os.highlightedWindowId}
             windowAnimation={os.windowAnimation} windowControlsSide={os.windowControlsSide}
             windowHeaderColorMode={os.windowHeaderColorMode} iconBgStyle={os.iconBgStyle}
-            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} isDark={os.isDark}
+            iconBgColor={os.iconBgColor} iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor} isDark={os.isDark}
             qualityMode={os.qualityMode} glassOpacity={os.glassOpacity} glassBlur={os.glassBlur}
             customRadiusPx={os.theme.preferences.customRadiusPx} paletteTokens={os.paletteTokens}
             dockVisible={os.dockVisible}
