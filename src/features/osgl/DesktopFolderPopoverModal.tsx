@@ -322,31 +322,20 @@ export function DesktopFolderPopoverModal({
                             >
                               {React.isValidElement(app.iconNode)
                                 ? React.cloneElement(
-                                    app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
-                                    {
-                                      size: glyphSize,
-                                      style: {
-                                        ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
-                                        width: glyphSize,
-                                        height: glyphSize,
-                                      },
-                                    }
-                                  )
+                                  app.iconNode as React.ReactElement<{ size?: number; style?: React.CSSProperties }>,
+                                  {
+                                    size: glyphSize,
+                                    style: {
+                                      ...((app.iconNode as React.ReactElement<{ style?: React.CSSProperties }>).props?.style),
+                                      width: glyphSize,
+                                      height: glyphSize,
+                                    },
+                                  }
+                                )
                                 : app.iconNode ?? <GoogleIcon name={app.googleIcon} size={glyphSize} />}
                             </span>
                           );
                         })()}
-                      </button>
-                      <button
-                        type="button" title="Masaüstüne Çıkar" aria-label={`${app.label} modülünü masaüstüne çıkar`}
-                        onClick={() => onRemoveAppFromFolder(folder.id, app.id)}
-                        style={{
-                          position: 'absolute', top: -4, right: 14, width: 20, height: 20, borderRadius: '50%',
-                          border: 'none', background: 'rgba(15,23,42,0.78)', color: '#ffffff',
-                          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
-                        }}
-                      >
-                        <FolderOutput size={11} />
                       </button>
                       <span style={{ fontSize: 11.5, fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}>
                         {app.shortLabel || app.label}

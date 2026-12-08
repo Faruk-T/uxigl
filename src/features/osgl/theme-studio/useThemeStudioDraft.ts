@@ -212,7 +212,7 @@ function applyThemePrefToProps<K extends keyof ThemePreferences>(
       theme.setSeedPalette(value as ThemePreferences['seedPalette']);
       break;
     case 'workspaceShell':
-      if (value) theme.setWorkspaceShell(value as NonNullable<ThemePreferences['workspaceShell']>);
+      // Workspace shell changes are deferred until "Değişiklikleri Kaydet" is clicked.
       break;
     case 'customRadiusPx':
       if (typeof value === 'number') theme.setCustomRadiusPx(value);
