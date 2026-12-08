@@ -303,7 +303,7 @@ export function useWindowManager({
       if (e.key !== 'Escape' || e.defaultPrevented) return;
       if (
         document.querySelector(
-          '[role="dialog"][aria-modal="true"], [role="alertdialog"], .sheetgl-container--fullscreen, [data-osgl-modal="true"]'
+          '[role="dialog"][aria-modal="true"], [role="alertdialog"], .sheetgl-container--fullscreen, [data-osgl-modal="true"], [data-macos-context="true"]'
         )
       ) {
         return;

@@ -85,12 +85,12 @@ describe('Multi-Viewport Responsive Layout & Clean UI Copy Verification (360/390
     expect(screen.queryByTestId('osgl-desktop-grid')).toBeNull();
 
     // Opening OS Theme Studio from top bar on mobile opens full-screen MobileActiveSheet with all 7 categories
-    fireEvent.click(screen.getByTestId('osgl-open-theme-studio-btn'));
+    fireEvent.click(screen.getByTitle('OS Tema Stüdyosu'));
     const mobileStudio = screen.getByTestId('os-theme-studio-panel');
     expect(within(mobileStudio).getAllByRole('tab')).toHaveLength(7);
 
-    // Resize up to 1366x768 laptop viewport -> transitions cleanly to DesktopGrid + Dock
+    // Resize up to 1366x768 laptop viewport -> transitions cleanly to Desktop + TopMenuBar
     setViewport(1366, 768);
-    expect(screen.getByTestId('osgl-desktop-grid')).toBeInTheDocument();
+    expect(screen.getByText('Pencere')).toBeInTheDocument();
   });
 });

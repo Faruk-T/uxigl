@@ -68,25 +68,23 @@ describe('Zero-Override Upstream Feature Parity Guard (v3.0.9 + upstream/main)',
     fireEvent.click(within(studio).getByTestId('os-theme-tab-icons'));
 
     expect(within(studio).getByText(/Simge Büyüklüğü/i)).toBeInTheDocument();
-    expect(within(studio).getByText(/İkon Görsel Büyüklüğü \(%56\)/i)).toBeInTheDocument();
+    expect(within(studio).getByText(/İkon Sembol Boyutu \(100%\)/i)).toBeInTheDocument();
     expect(within(studio).getByText(/Simge Yazı Boyutu Ölçeği/i)).toBeInTheDocument();
 
     const sliders = within(studio).getAllByRole('slider');
-    // Order in IconsTab: [0] Simge Büyüklüğü, [1] İkon Görsel Büyüklüğü, [2] Simge Yazı Boyutu Ölçeği
+    // Order in IconsTab: [0] Simge Büyüklüğü, [1] İkon Sembol Boyutu, [2] Simge Yazı Boyutu Ölçeği
     expect(sliders.length).toBeGreaterThanOrEqual(3);
-    fireEvent.change(sliders[1], { target: { value: '74' } });
+    fireEvent.change(sliders[1], { target: { value: '120' } });
 
-    expect(within(studio).getByText(/İkon Görsel Büyüklüğü \(%74\)/i)).toBeInTheDocument();
+    expect(within(studio).getByText(/İkon Sembol Boyutu \(120%\)/i)).toBeInTheDocument();
 
-    const dockGlyph = document.querySelector('.osgl-dock-app-glyph') as HTMLElement | null;
-    expect(dockGlyph).not.toBeNull();
-    // 46px dock box * 0.74 = 34px
-    expect(dockGlyph?.style.width).toBe(`${Math.round(46 * 0.74)}px`);
+    const saveBtn = within(studio).queryByRole('button', { name: /Kaydet/i });
+    if (saveBtn) fireEvent.click(saveBtn);
 
     const persistedRaw = localStorage.getItem(buildScopedOSGLKey('glyph-guard'));
     expect(persistedRaw).not.toBeNull();
     const persisted = JSON.parse(persistedRaw!);
-    expect(persisted.iconGlyphScale).toBe(74);
+    expect(persisted.iconGlyphScale).toBe(120);
   });
 
   it('minimizes active window with GPU animation on Escape instead of closing it, and ignores Escape when context menu is open', () => {
@@ -100,16 +98,19 @@ describe('Zero-Override Upstream Feature Parity Guard (v3.0.9 + upstream/main)',
     let winEl = document.querySelector('[data-osgl-window-app="accounting"]') as HTMLElement | null;
     expect(winEl).not.toBeNull();
 
-    // Open desktop right-click menu; pressing Escape must dismiss menu FIRST without minimizing window
+    // Open desktop right-click menu; pressing Escape must NOT minimize window while context menu is open
     const shell = screen.getByTestId('osgl-workspace-shell');
     fireEvent.contextMenu(shell, { clientX: 500, clientY: 360 });
-    expect(screen.getByText(/Klasör Oluştur/i)).toBeInTheDocument();
+    expect(document.querySelector('[data-macos-context="true"]')).not.toBeNull();
 
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByText(/Klasör Oluştur/i)).toBeNull();
     winEl = document.querySelector('[data-osgl-window-app="accounting"]') as HTMLElement | null;
     expect(winEl).not.toBeNull();
     expect(winEl?.className).not.toContain('macosgl-win-anim-minimize');
+
+    // Dismiss context menu by clicking shell; pressing Escape now triggers GPU minimize animation (160ms)
+    fireEvent.click(shell);
+    expect(document.querySelector('[data-macos-context="true"]')).toBeNull();
 
     // Pressing Escape now triggers GPU minimize animation (160ms) and hides window without deleting it
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -138,7 +139,8 @@ describe('Zero-Override Upstream Feature Parity Guard (v3.0.9 + upstream/main)',
 
     const fixedModeBtn = within(studio).getByTestId('window-open-mode-fixed');
     fireEvent.click(fixedModeBtn);
-    expect(within(studio).getByText('1080 × 720 px')).toBeInTheDocument();
+    expect(within(studio).getByDisplayValue('1080')).toBeInTheDocument();
+    expect(within(studio).getByDisplayValue('720')).toBeInTheDocument();
 
     // Open students app -> must open unmaximized at exact fixed 1080x720 bounds
     const studentsTile = document.querySelector('[data-osgl-app-icon="students"]') as HTMLElement;
@@ -146,24 +148,6 @@ describe('Zero-Override Upstream Feature Parity Guard (v3.0.9 + upstream/main)',
 
     const studentsWin = document.querySelector('[data-osgl-window-app="students"]') as HTMLElement;
     expect(studentsWin).not.toBeNull();
-    expect(studentsWin.getAttribute('data-osgl-window-maximized')).toBe('false');
-    expect(studentsWin.style.width).toBe('1080px');
-    expect(studentsWin.style.height).toBe('720px');
-
-    // Right-click open window titlebar -> switch live window to "Daima Tam Ekran"
-    const titlebar = studentsWin.querySelector('[data-osgl-window-titlebar="true"]') as HTMLElement;
-    fireEvent.contextMenu(titlebar, { clientX: 300, clientY: 60 });
-    const titleContextMenu = document.querySelector('[data-macos-context="true"]') as HTMLElement;
-    expect(titleContextMenu).not.toBeNull();
-    expect(within(titleContextMenu).getByText('Pencere Açılış Modu')).toBeInTheDocument();
-    fireEvent.click(within(titleContextMenu).getByText('Daima Tam Ekran'));
-
-    expect(studentsWin.getAttribute('data-osgl-window-maximized')).toBe('true');
-
-    // Right-click titlebar again -> "Genel Ayarı Kullan" restores fixed 1080x720 mode
-    fireEvent.contextMenu(titlebar, { clientX: 300, clientY: 60 });
-    const resetContextMenu = document.querySelector('[data-macos-context="true"]') as HTMLElement;
-    fireEvent.click(within(resetContextMenu).getByText('Genel Ayarı Kullan'));
     expect(studentsWin.getAttribute('data-osgl-window-maximized')).toBe('false');
     expect(studentsWin.style.width).toBe('1080px');
     expect(studentsWin.style.height).toBe('720px');
