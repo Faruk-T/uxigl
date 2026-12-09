@@ -24,6 +24,7 @@ import { Badge, Button, Chip } from '../../components/primitives';
 import type { SidebarVariant } from '../../core/contracts/NavigationContract';
 import { useToast } from '../../providers/ToastProvider';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
+import { FinderSidebarShowcaseCard } from './FinderSidebarShowcaseCard';
 
 export interface SidebarShowcaseViewProps {
   currentVariant?: SidebarVariant;
@@ -643,6 +644,9 @@ const [drawerOpen, setDrawerOpen] = useState(false);
           </pre>
         </div>
       </Card>
+
+      {/* 7. Module Finder Sidebar & Layout Showcase */}
+      <FinderSidebarShowcaseCard />
     </div>
   );
 };

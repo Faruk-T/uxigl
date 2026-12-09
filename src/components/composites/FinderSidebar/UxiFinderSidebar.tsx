@@ -37,12 +37,21 @@ export interface UxiFinderSidebarProps<T extends string = string> {
   footerSlot?: React.ReactNode;
 }
 
+const TOKENS = {
+  surface: 'var(--surface, var(--uxu-surface-elevated, #ffffff))',
+  surfaceSubtle: 'var(--surface-subtle, var(--surface-50, var(--uxu-surface-tonal, #f1f5f9)))',
+  border: 'var(--border, var(--uxu-border-subtle, rgba(148, 163, 184, 0.22)))',
+  text: 'var(--text, var(--uxu-text-primary, #0f172a))',
+  textSecondary: 'var(--text-secondary, var(--uxu-text-secondary, #475569))',
+  textMuted: 'var(--text-muted, var(--uxu-text-muted, #64748b))',
+} as const;
+
 const GROUP_TITLE_STYLE: React.CSSProperties = {
   fontSize: 10,
   fontWeight: 750,
   letterSpacing: '0.06em',
   textTransform: 'uppercase',
-  color: 'var(--text-muted)',
+  color: TOKENS.textMuted,
   padding: '4px 8px 3px',
 };
 
@@ -71,8 +80,8 @@ export function UxiFinderSidebar<T extends string = string>({
           gap: 8,
           padding: '8px 10px',
           borderRadius: 11,
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
+          background: TOKENS.surface,
+          border: `1px solid ${TOKENS.border}`,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
@@ -95,7 +104,7 @@ export function UxiFinderSidebar<T extends string = string>({
             style={{
               fontSize: 13,
               fontWeight: 800,
-              color: 'var(--text)',
+              color: TOKENS.text,
               lineHeight: 1.2,
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -139,9 +148,9 @@ export function UxiFinderSidebar<T extends string = string>({
                     padding: '7px 9px',
                     borderRadius: 11,
                     border: active ? `1.5px solid ${item.accentHex}` : '1px solid transparent',
-                    background: active ? 'var(--surface)' : 'transparent',
+                    background: active ? TOKENS.surface : 'transparent',
                     boxShadow: active ? '0 3px 10px rgba(15, 23, 42, 0.08)' : 'none',
-                    color: active ? 'var(--text)' : 'var(--text-secondary)',
+                    color: active ? TOKENS.text : TOKENS.textSecondary,
                     fontWeight: active ? 750 : 600,
                     fontSize: 12.5,
                     cursor: 'pointer',
@@ -173,15 +182,15 @@ export function UxiFinderSidebar<T extends string = string>({
 
                   {showBadge && (
                     <span
-                      className="djs-tabular"
                       style={{
                         fontSize: 10.5,
                         fontWeight: 750,
+                        fontVariantNumeric: 'tabular-nums',
                         padding: '2px 7px',
                         borderRadius: 999,
-                        background: active ? item.accentSoftBg : 'var(--surface)',
-                        border: active ? 'none' : '1px solid var(--border)',
-                        color: active ? item.accentHex : 'var(--text-muted)',
+                        background: active ? item.accentSoftBg : TOKENS.surface,
+                        border: active ? 'none' : `1px solid ${TOKENS.border}`,
+                        color: active ? item.accentHex : TOKENS.textMuted,
                         flexShrink: 0,
                       }}
                     >
@@ -207,8 +216,8 @@ export function UxiFinderSidebar<T extends string = string>({
         width,
         flexShrink: 0,
         padding: '12px 10px',
-        borderRight: '1px solid var(--border)',
-        background: 'var(--surface-50)',
+        borderRight: `1px solid ${TOKENS.border}`,
+        background: TOKENS.surfaceSubtle,
         display: 'flex',
         flexDirection: 'column',
         gap: 12,
@@ -242,8 +251,8 @@ export const UxiFinderHeaderBar: React.FC<{
       gap: 10,
       minHeight: 46,
       padding: '8px 14px',
-      background: 'var(--surface)',
-      borderBottom: '1px solid var(--border)',
+      background: TOKENS.surface,
+      borderBottom: `1px solid ${TOKENS.border}`,
     }}
   >
     <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0, flexWrap: 'wrap' }}>
@@ -256,9 +265,9 @@ export const UxiFinderHeaderBar: React.FC<{
           width: 28,
           height: 28,
           borderRadius: 7,
-          border: '1px solid var(--border)',
-          background: sidebarOpen ? 'var(--surface-50)' : 'transparent',
-          color: 'var(--text-secondary)',
+          border: `1px solid ${TOKENS.border}`,
+          background: sidebarOpen ? TOKENS.surfaceSubtle : 'transparent',
+          color: TOKENS.textSecondary,
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -268,7 +277,7 @@ export const UxiFinderHeaderBar: React.FC<{
       >
         <PanelLeft size={15} />
       </button>
-      <h2 style={{ margin: 0, fontSize: 13.5, fontWeight: 750, color: 'var(--text)', letterSpacing: '-0.01em' }}>
+      <h2 style={{ margin: 0, fontSize: 13.5, fontWeight: 750, color: TOKENS.text, letterSpacing: '-0.01em' }}>
         {title}
       </h2>
       {titleBadgesSlot}

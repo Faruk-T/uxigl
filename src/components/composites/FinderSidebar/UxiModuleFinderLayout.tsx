@@ -106,15 +106,16 @@ export function UxiModuleFinderLayout<T extends string = string>({
 
   return (
     <article
-      className="djs-card osgl-finder-grid-host"
+      className="uxu-finder-layout osgl-finder-grid-host"
       style={{
         padding: 0,
-        border: '1px solid var(--border)',
+        border: '1px solid var(--border, var(--uxu-border-subtle, rgba(148, 163, 184, 0.22)))',
         borderRadius: 15,
         overflow: 'hidden',
         display: 'grid',
         gridTemplateColumns: sidebarCollapsed ? 'minmax(0, 1fr)' : `${sidebarWidth}px minmax(0, 1fr)`,
-        minHeight: 'max(540px, calc(var(--osgl-win-body-h, 680px) - 28px))',
+        minHeight: 'max(460px, calc(var(--osgl-win-body-h, 540px) - 28px))',
+        background: 'var(--surface, var(--uxu-surface-elevated, #ffffff))',
       }}
     >
       {!sidebarCollapsed && (
@@ -131,7 +132,14 @@ export function UxiModuleFinderLayout<T extends string = string>({
         />
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0, background: 'var(--canvas)' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
+          background: 'var(--canvas, var(--uxu-bg-canvas, #f4f6fb))',
+        }}
+      >
         <UxiFinderHeaderBar
           title={resolvedActiveTitle}
           sidebarOpen={!sidebarCollapsed}
