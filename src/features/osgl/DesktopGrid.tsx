@@ -130,9 +130,22 @@ export function DesktopGrid({
     marqueeRef.current = { startX: pt.x, startY: pt.y, active: true };
   };
 
+  const clearMarquee = () => {
+    if (marqueeRef.current) {
+      marqueeRef.current.active = false;
+      marqueeRef.current = null;
+    }
+    cachedIconRectsRef.current = [];
+    setSelectionBox(null);
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const m = marqueeRef.current;
     if (!m || !m.active) return;
+    if ((e.buttons & 1) === 0) {
+      clearMarquee();
+      return;
+    }
     const pt = toLogicalPoint(e.clientX, e.clientY);
     const left = Math.min(m.startX, pt.x);
     const top = Math.min(m.startY, pt.y);
@@ -155,9 +168,7 @@ export function DesktopGrid({
   };
 
   const handlePointerUp = () => {
-    if (marqueeRef.current) { marqueeRef.current.active = false; marqueeRef.current = null; }
-    cachedIconRectsRef.current = [];
-    setSelectionBox(null);
+    clearMarquee();
   };
 
   return (
@@ -166,12 +177,18 @@ export function DesktopGrid({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={clearMarquee}
+      onLostPointerCapture={clearMarquee}
+      onDragStart={clearMarquee}
+      onDragEnd={clearMarquee}
       onDragOver={(e) => {
+        if (marqueeRef.current?.active) clearMarquee();
         if (e.dataTransfer?.types?.includes('Files')) {
           e.preventDefault();
         }
       }}
       onDrop={(e) => {
+        clearMarquee();
         const imgFile = extractDroppedImageFile(e);
         if (imgFile && onDropImageOnDesktop) {
           e.preventDefault();

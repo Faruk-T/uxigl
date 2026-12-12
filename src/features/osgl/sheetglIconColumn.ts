@@ -21,7 +21,7 @@ export const IconColumnPlugin: IColumnTypePlugin<string> = {
 
     const cx = x + width / 2;
     const cy = y + height / 2;
-    const iconSize = Math.min(24, Math.max(16, Math.floor(height * 0.56)));
+    const iconSize = Math.max(16, Math.floor(Math.min(width, height) * 0.78));
 
     ctx.save();
     ctx.font = `400 ${iconSize}px "Material Symbols Rounded", "Material Symbols Outlined", sans-serif`;
@@ -56,9 +56,7 @@ export const IconColumnPlugin: IColumnTypePlugin<string> = {
 export function ensureSheetGLIconColumnRegistered(): void {
   if (iconColumnRegistered) return;
   if (typeof ColumnTypeRegistry?.register === 'function') {
-    if (!ColumnTypeRegistry.has?.('icon')) {
-      ColumnTypeRegistry.register(IconColumnPlugin);
-    }
+    ColumnTypeRegistry.register(IconColumnPlugin);
     iconColumnRegistered = true;
   }
 }

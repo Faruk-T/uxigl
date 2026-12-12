@@ -7,6 +7,7 @@ import { useTheme } from '../../providers/ThemeProvider';
 import { buildInheritedSheetGLTheme } from '../../core/services/ThemeEngineService';
 import { FOLDER_COLOR_PRESETS, type DesktopFolderIconPatch } from './desktopFoldersAndDock';
 import { ICON_CATALOG_ROWS, type IconCatalogRow } from './iconCatalog';
+import { normalizeSearchText } from './iconLocalization';
 import { ensureSheetGLIconColumnRegistered } from './sheetglIconColumn';
 import {
   resolveIconSurface,
@@ -40,7 +41,14 @@ const ICON_GRID_COLUMNS: ColumnDef[] = [
     id: 'name',
     title: 'İkon Adı',
     type: 'text',
-    width: 280,
+    width: 190,
+    readonly: true,
+  },
+  {
+    id: 'termsTr',
+    title: 'Anahtar Kelimeler (TR)',
+    type: 'text',
+    width: 240,
     readonly: true,
   },
 ];
@@ -94,9 +102,9 @@ export function FolderIconPickerModal({
   }, [folder, primaryColor]);
 
   const filteredRows = useMemo<IconCatalogRow[]>(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeSearchText(searchQuery);
     if (!q) return ICON_CATALOG_ROWS;
-    return ICON_CATALOG_ROWS.filter((row) => row.name.includes(q));
+    return ICON_CATALOG_ROWS.filter((row) => row.searchIndex.includes(q));
   }, [searchQuery]);
 
   if (!folder) return null;
@@ -448,7 +456,7 @@ export function FolderIconPickerModal({
           <input
             type="text"
             aria-label="İkon ara"
-            placeholder="İkon ara (örn: folder, star, work, home)..."
+            placeholder="İkon veya anahtar kelime ara (örn: saat, kol saati, watch, klasör)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{

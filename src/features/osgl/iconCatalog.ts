@@ -1,7 +1,12 @@
-﻿export interface IconCatalogRow {
+import { buildLocalizedIconMeta } from './iconLocalization';
+
+export interface IconCatalogRow {
   id: string;
   icon: string;
   name: string;
+  termsTr: string;
+  termsEn: string;
+  searchIndex: string;
 }
 
 export const ALL_ICON_NAMES: readonly string[] = [
@@ -4311,8 +4316,14 @@ export const ALL_ICON_NAMES: readonly string[] = [
   'zoom_out_map',
 ];
 
-export const ICON_CATALOG_ROWS: IconCatalogRow[] = ALL_ICON_NAMES.map((name) => ({
-  id: name,
-  icon: name,
-  name,
-}));
+export const ICON_CATALOG_ROWS: IconCatalogRow[] = ALL_ICON_NAMES.map((name) => {
+  const meta = buildLocalizedIconMeta(name);
+  return {
+    id: name,
+    icon: name,
+    name,
+    termsTr: meta.termsTr,
+    termsEn: meta.termsEn,
+    searchIndex: meta.searchIndex,
+  };
+});

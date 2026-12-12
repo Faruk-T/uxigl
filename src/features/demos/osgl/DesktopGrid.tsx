@@ -257,12 +257,21 @@ export function DesktopGrid({
     setDropInsertSide(null);
   };
 
+  const clearMarquee = () => {
+    if (marqueeRef.current) {
+      marqueeRef.current.active = false;
+      marqueeRef.current = null;
+    }
+    setSelectionBox(null);
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement;
     if (
       target.closest('button') ||
       target.closest('input') ||
+      target.closest('[data-osgl-folder-id]') ||
       target.closest('[data-macos-window="true"]') ||
       target.closest('[data-macos-dock="true"]') ||
       target.closest('[data-macos-context="true"]')
@@ -276,6 +285,10 @@ export function DesktopGrid({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const m = marqueeRef.current;
     if (!m || !m.active) return;
+    if ((e.buttons & 1) === 0) {
+      clearMarquee();
+      return;
+    }
     const left = Math.min(m.startX, e.clientX);
     const top = Math.min(m.startY, e.clientY);
     const width = Math.abs(e.clientX - m.startX);
@@ -297,11 +310,7 @@ export function DesktopGrid({
   };
 
   const handlePointerUp = () => {
-    if (marqueeRef.current) {
-      marqueeRef.current.active = false;
-      marqueeRef.current = null;
-    }
-    setSelectionBox(null);
+    clearMarquee();
   };
 
   return (
@@ -309,6 +318,11 @@ export function DesktopGrid({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={clearMarquee}
+      onLostPointerCapture={clearMarquee}
+      onDragStart={clearMarquee}
+      onDragEnd={clearMarquee}
+      onDrop={clearMarquee}
       style={{
         position: 'relative',
         flex: 1,

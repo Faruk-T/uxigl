@@ -206,6 +206,9 @@ describe('OSGL Folder Icon & Color Picker', () => {
     expect(Number(grid.getAttribute('data-rows'))).toBe(ALL_ICON_NAMES.length);
 
     const searchInput = screen.getByLabelText('İkon ara');
+    fireEvent.change(searchInput, { target: { value: 'kol saati' } });
+    expect(screen.getByRole('button', { name: 'watch' })).toBeDefined();
+
     fireEvent.change(searchInput, { target: { value: 'rocket' } });
     expect(Number(grid.getAttribute('data-rows'))).toBeGreaterThan(0);
     expect(Number(grid.getAttribute('data-rows'))).toBeLessThan(ALL_ICON_NAMES.length);
