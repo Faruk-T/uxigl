@@ -283,9 +283,14 @@ export function DesktopFolderTile({
         <span
           style={{
             fontSize: (() => {
-              const raw = (useOptionalTheme()?.preferences as { fontScale?: number } | undefined)?.fontScale ?? 1;
-              const f = raw > 3 ? raw / 100 : raw;
-              return Math.max(9, Math.min(20, Math.round(12 * f)));
+              try {
+                const saved = localStorage.getItem('osgl-icon-label-scale');
+                const parsed = saved ? Number(saved) : 100;
+                const pct = Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
+                return Math.max(9, Math.min(20, Math.round(12 * (pct / 100))));
+              } catch {
+                return 12;
+              }
             })(),
             fontWeight: 700,
             letterSpacing: '-0.01em',

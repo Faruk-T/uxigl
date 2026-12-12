@@ -297,11 +297,18 @@ export function useDesktopState({
   const isDarkRef = useRef<boolean>(isDark);
   isDarkRef.current = isDark;
 
+  const prevDisplayScaleRef = useRef(displayScaleFactor);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onResize = () => {
       setIsMobileViewport(window.innerWidth < 768);
-      setViewportSize(getLogicalViewportSize(displayScaleFactor));
+      const nextViewport = getLogicalViewportSize(displayScaleFactor);
+      setViewportSize(nextViewport);
+      if (prevDisplayScaleRef.current !== displayScaleFactor) {
+        prevDisplayScaleRef.current = displayScaleFactor;
+        setWidgetPositions(computeDefaultWidgetPositions(widgets, nextViewport.w));
+      }
     };
     onResize();
     const onGlobalClick = () => {

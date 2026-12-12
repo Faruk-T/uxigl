@@ -245,8 +245,26 @@ export function IconsTab({
   | 'iconGlyphScale'
   | 'setIconGlyphScale'
 >) {
-  const rawFontScale = theme.preferences.fontScale || 100;
-  const fontScalePct = rawFontScale <= 5 ? Math.round(rawFontScale * 100) : Math.round(rawFontScale);
+  const [iconLabelScale, setIconLabelScale] = React.useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('osgl-icon-label-scale');
+      const parsed = saved ? Number(saved) : 100;
+      return Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
+    } catch {
+      return 100;
+    }
+  });
+
+  const updateIconLabelScale = React.useCallback((pct: number) => {
+    const next = Math.max(80, Math.min(125, Math.round(pct)));
+    setIconLabelScale(next);
+    try {
+      localStorage.setItem('osgl-icon-label-scale', String(next));
+      window.dispatchEvent(new CustomEvent('osgl:icon-label-scale', { detail: next }));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -343,31 +361,40 @@ export function IconsTab({
         </div>
       )}
 
-      <div>
-        <StudioFieldLabel>Simge Büyüklüğü ({iconSizePx}px)</StudioFieldLabel>
-        <Slider min={46} max={80} value={iconSizePx} onChange={setIconSizePx} />
-      </div>
-
-      {setIconGlyphScale && (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+          gap: 12,
+          alignItems: 'end',
+        }}
+      >
         <div>
-          <StudioFieldLabel>İkon Sembol Boyutu ({iconGlyphScale}%)</StudioFieldLabel>
+          <StudioFieldLabel>Simge Büyüklüğü</StudioFieldLabel>
+          <Slider min={46} max={80} value={iconSizePx} onChange={setIconSizePx} />
+        </div>
+
+        {setIconGlyphScale && (
+          <div>
+            <StudioFieldLabel>İkon Sembol Boyutu</StudioFieldLabel>
+            <Slider
+              min={70}
+              max={140}
+              value={iconGlyphScale}
+              onChange={(pct) => setIconGlyphScale(Math.round(pct))}
+            />
+          </div>
+        )}
+
+        <div>
+          <StudioFieldLabel>Simge Yazı Boyutu Ölçeği</StudioFieldLabel>
           <Slider
-            min={70}
-            max={140}
-            value={iconGlyphScale}
-            onChange={(pct) => setIconGlyphScale(Math.round(pct))}
+            min={80}
+            max={125}
+            value={iconLabelScale}
+            onChange={(pct) => updateIconLabelScale(Math.round(pct))}
           />
         </div>
-      )}
-
-      <div>
-        <StudioFieldLabel>Simge Yazı Boyutu Ölçeği ({fontScalePct}%)</StudioFieldLabel>
-        <Slider
-          min={80}
-          max={125}
-          value={fontScalePct}
-          onChange={(pct) => theme.setFontScale(Math.round(pct))}
-        />
       </div>
 
       <div>
