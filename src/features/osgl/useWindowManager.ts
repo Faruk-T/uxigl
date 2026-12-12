@@ -438,8 +438,8 @@ export function useWindowManager({
     const studioWin = windows.find((w) => w.appId === OS_THEME_STUDIO_APP_ID);
     if (!studioWin || studioWin.maximized || studioWin.fullscreen || studioWin.minimized) return;
 
-    const w = Math.max(420, Math.min(2400, Math.round(studioWin.bounds.width)));
-    const h = Math.max(320, Math.min(1600, Math.round(studioWin.bounds.height)));
+    const w = Math.max(420, Math.min(2400, Math.round(studioWin.width)));
+    const h = Math.max(320, Math.min(1600, Math.round(studioWin.height)));
 
     if (
       lastAppliedStudioSizeRef.current &&
