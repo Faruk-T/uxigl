@@ -1,6 +1,13 @@
-import React, { useMemo, useRef } from 'react';
+import React, { Suspense, lazy, useMemo, useRef } from 'react';
 import type { FormControlContract } from '../../../core/contracts/ComponentContracts';
 import { RouteService } from '../../../core/services/RouteService';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassSegmentedControlBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassSegmentedControlBridge').then((m) => ({
+    default: m.GlassSegmentedControlBridge,
+  }))
+);
 
 /**
  * ============================================================================
@@ -62,6 +69,29 @@ export function SegmentedControl<T extends string = string>({
   label,
 }: SegmentedControlProps<T>) {
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  const isLiquidGlassActive = useLiquidGlassActive();
+
+  if (
+    isLiquidGlassActive &&
+    !disabled &&
+    options.every((o) => !o.href && !o.disabled)
+  ) {
+    return (
+      <Suspense fallback={null}>
+        <LazyGlassSegmentedControlBridge
+          id={id}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange as (nextValue: string) => void}
+          options={options}
+          size={size}
+          fullWidth={fullWidth}
+          label={label}
+        />
+      </Suspense>
+    );
+  }
 
   const activeIndex = Math.max(
     0,

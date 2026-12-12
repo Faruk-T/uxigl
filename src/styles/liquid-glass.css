@@ -1,0 +1,8 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Scope utility generation strictly to upstream liquid-glass components */
+@source "../components/liquid-glass";
+
+/* Sync Tailwind dark: variant with uxiGL [data-theme="dark"] and .dark */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));

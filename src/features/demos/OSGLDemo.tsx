@@ -4,6 +4,7 @@ import {
   type CommandActionItem,
 } from '../../components/composites/CommandPalette/CommandPalette';
 import { GoogleIcon } from '../../components/primitives';
+import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
 import type { OSWallpaperId } from './OSGLEngine';
 import {
   DEFAULT_WIDGET_SIZES,
@@ -118,6 +119,7 @@ export function OSGLDemo({
   }, [os]);
 
   return (
+    <LiquidGlassProvider active={os.qualityMode === 'quality'}>
     <div
       data-osgl-root="true"
       onContextMenu={(e) => {
@@ -646,6 +648,7 @@ export function OSGLDemo({
         }
       />
     </div>
+    </LiquidGlassProvider>
   );
 }
 

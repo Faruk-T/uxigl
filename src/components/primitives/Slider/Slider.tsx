@@ -1,4 +1,11 @@
-import React, { useId } from 'react';
+import React, { Suspense, lazy, useId } from 'react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassSliderBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassSliderBridge').then((m) => ({
+    default: m.GlassSliderBridge,
+  }))
+);
 import type {
   FormControlContract,
   IconSlotProps,
@@ -49,6 +56,7 @@ export const Slider: React.FC<SliderProps> = ({
 }) => {
   const generatedId = useId();
   const sliderId = id ?? generatedId;
+  const isLiquidGlassActive = useLiquidGlassActive();
 
   const percentage = Math.max(
     0,
@@ -58,7 +66,7 @@ export const Slider: React.FC<SliderProps> = ({
   const tickCount =
     showTicks && step > 0 ? Math.min(20, Math.floor((max - min) / step) + 1) : 0;
 
-  return (
+  const standardSlider = (
     <div
       className={`uxu-slider-group uxu-slider-group--${size} ${
         disabled ? 'uxu-slider-group--disabled' : ''
@@ -128,4 +136,33 @@ export const Slider: React.FC<SliderProps> = ({
       )}
     </div>
   );
+
+  if (isLiquidGlassActive) {
+    return (
+      <Suspense fallback={standardSlider}>
+        <LazyGlassSliderBridge
+          id={id}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange}
+          min={min}
+          max={max}
+          step={step}
+          label={label}
+          helperText={helperText}
+          disabled={disabled}
+          size={size}
+          tone={tone}
+          showValue={showValue}
+          valueSuffix={valueSuffix}
+          showTicks={showTicks}
+          leadingIcon={leadingIcon}
+          trailingIcon={trailingIcon}
+        />
+      </Suspense>
+    );
+  }
+
+  return standardSlider;
 };

@@ -63,6 +63,8 @@
     "cli": "node ./bin/cli.mjs",
     "doctor": "node ./bin/cli.mjs doctor",
     "pack:check": "npm pack --dry-run",
+    "update:liquid-glass": "node ./scripts/update-liquid-glass.mjs",
+    "update:liquid-glass:all": "node ./scripts/update-liquid-glass.mjs --with-deps",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -73,11 +75,15 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
     "filemangl": "^1.0.9",
     "lucide-react": "^1.16.0",
     "sheetgl": "^2.4.4"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.12",
@@ -88,6 +94,7 @@
     "jsdom": "^31.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.7.2",
     "vite": "^6.2.0",
     "vitest": "^5.1.0"

@@ -1,5 +1,12 @@
-import React, { useId } from 'react';
+import React, { Suspense, lazy, useId } from 'react';
 import { Check, Minus } from 'lucide-react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassCheckboxBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassCheckboxBridge').then((m) => ({
+    default: m.GlassCheckboxBridge,
+  }))
+);
 import type {
   FormControlContract,
   TonalProps,
@@ -39,6 +46,27 @@ export const Checkbox: React.FC<CheckboxProps> = ({
 }) => {
   const generatedId = useId();
   const checkboxId = id ?? generatedId;
+  const isLiquidGlassActive = useLiquidGlassActive();
+
+  if (isLiquidGlassActive && variant === 'box' && !indeterminate) {
+    return (
+      <Suspense fallback={null}>
+        <LazyGlassCheckboxBridge
+          id={id}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange}
+          label={label}
+          description={description}
+          helperText={helperText}
+          disabled={disabled}
+          size={size}
+          tone={tone}
+        />
+      </Suspense>
+    );
+  }
 
   const isActive = value || indeterminate;
   const isChecked = Boolean(value) && !indeterminate;

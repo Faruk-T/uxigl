@@ -1,4 +1,11 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassBadgeBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassBadgeBridge').then((m) => ({
+    default: m.GlassBadgeBridge,
+  }))
+);
 import type {
   IconSlotProps,
   IdentifiableProps,
@@ -50,7 +57,9 @@ export const Badge: React.FC<BadgeProps> = ({
     .filter(Boolean)
     .join(' ');
 
-  return (
+  const isLiquidGlassActive = useLiquidGlassActive();
+
+  const standardBadge = (
     <span id={id} className={classes} style={style}>
       {pulse && <span className="uxu-badge__pulse-dot" aria-hidden="true" />}
       {leadingIcon && (
@@ -62,4 +71,24 @@ export const Badge: React.FC<BadgeProps> = ({
       )}
     </span>
   );
+
+  if (isLiquidGlassActive && !pulse && !leadingIcon && !trailingIcon) {
+    return (
+      <Suspense fallback={standardBadge}>
+        <LazyGlassBadgeBridge
+          id={id}
+          className={className}
+          style={style}
+          variant={variant}
+          tone={tone}
+          size={size}
+          pill={pill}
+        >
+          {children}
+        </LazyGlassBadgeBridge>
+      </Suspense>
+    );
+  }
+
+  return standardBadge;
 };

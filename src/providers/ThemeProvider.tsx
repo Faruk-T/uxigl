@@ -38,6 +38,7 @@ import {
   defaultThemeEngine,
   resolveEffectiveModeTokens,
 } from '../core/services/ThemeEngineService';
+import { LiquidGlassProvider } from './LiquidGlassContext';
 
 /**
  * ============================================================================
@@ -601,7 +602,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   );
 
   return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>
+      <LiquidGlassProvider
+        active={Boolean(preferences.webglEnabled && !preferences.reducedMotion)}
+      >
+        {children}
+      </LiquidGlassProvider>
+    </ThemeContext.Provider>
   );
 };
 

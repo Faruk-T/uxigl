@@ -1,5 +1,12 @@
-import React, { useId } from 'react';
+import React, { Suspense, lazy, useId } from 'react';
 import { Check, X } from 'lucide-react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassSwitchBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassSwitchBridge').then((m) => ({
+    default: m.GlassSwitchBridge,
+  }))
+);
 import type {
   FormControlContract,
   TonalProps,
@@ -40,6 +47,7 @@ export const Switch: React.FC<SwitchProps> = ({
 }) => {
   const generatedId = useId();
   const switchId = id ?? generatedId;
+  const isLiquidGlassActive = useLiquidGlassActive();
 
   const rootClasses = [
     'uxu-switch-row',
@@ -59,7 +67,7 @@ export const Switch: React.FC<SwitchProps> = ({
     .filter(Boolean)
     .join(' ');
 
-  return (
+  const standardSwitch = (
     <div className={rootClasses} style={style}>
       {(label || description || helperText || errorText) && (
         <div className="uxu-switch-row__text">
@@ -96,4 +104,28 @@ export const Switch: React.FC<SwitchProps> = ({
       </button>
     </div>
   );
+
+  if (isLiquidGlassActive) {
+    return (
+      <Suspense fallback={standardSwitch}>
+        <LazyGlassSwitchBridge
+          id={id}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange}
+          label={label}
+          description={description}
+          helperText={helperText}
+          errorText={errorText}
+          disabled={disabled}
+          size={size}
+          tone={tone}
+          showThumbIcon={showThumbIcon}
+        />
+      </Suspense>
+    );
+  }
+
+  return standardSwitch;
 };

@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import pkg from './package.json';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
+  },
   define: {
     __UXIGL_VERSION__: JSON.stringify(pkg.version),
   },
@@ -18,6 +24,7 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             if (id.includes('sheetgl')) return 'vendor-sheetgl';
             if (id.includes('filemangl')) return 'vendor-filemangl';
+            if (id.includes('@ui-sdk')) return 'vendor-ui-sdk';
             if (id.includes('lucide-react')) return 'vendor-icons';
             if (id.includes('react')) return 'vendor-react';
           }

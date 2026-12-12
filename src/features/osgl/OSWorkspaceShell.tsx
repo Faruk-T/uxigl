@@ -11,6 +11,7 @@ import { FloatingWindows } from './FloatingWindows';
 import { ItemContextMenu } from './ItemContextMenu';
 import { MobileLauncher } from './MobileLauncher';
 import { OSThemeStudioPanel } from './OSThemeStudioPanel';
+import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
 import { ThemeStudioDrawer } from '../theme-studio/ThemeStudioDrawer';
 import { getLogicalViewportSize, toLogicalPoint } from './displayScaleUtils';
 import type { OSWallpaperId } from './osglEngine';
@@ -245,6 +246,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
   );
 
   return (
+    <LiquidGlassProvider active={os.qualityMode === 'quality' && !os.theme.preferences.reducedMotion}>
     <div
       data-testid="osgl-workspace-shell"
       data-osgl-root="true"
@@ -517,5 +519,6 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         />
       )}
     </div>
+    </LiquidGlassProvider>
   );
 };

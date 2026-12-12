@@ -4,6 +4,7 @@
  * ============================================================================
  */
 import './styles/uxu-tokens.css';
+import './styles/liquid-glass.css';
 
 // 1. Brand Emblems
 export { UXILogo, type UXILogoProps } from './components/brand/UXILogo';
@@ -12,6 +13,7 @@ export { GithubIcon, type GithubIconProps } from './components/brand/GithubIcon'
 // 2. Primitives & Composites
 export * from './components/primitives';
 export * from './components/composites';
+export * from './components/liquid-glass';
 
 // 3. Showcase & Demo Templates
 export { SidebarShowcaseView } from './features/showcase/SidebarShowcaseView';
@@ -90,6 +92,12 @@ export {
   useOptionalTheme,
   type ThemeProviderProps,
 } from './providers/ThemeProvider';
+export {
+  LiquidGlassProvider,
+  useLiquidGlassActive,
+  supportsWebGL2,
+  type LiquidGlassProviderProps,
+} from './providers/LiquidGlassContext';
 export {
   ToastProvider,
   useToast,

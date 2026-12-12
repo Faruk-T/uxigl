@@ -4,6 +4,7 @@ import { ThemeProvider } from './providers/ThemeProvider';
 import { ToastProvider } from './providers/ToastProvider';
 import { App } from './App';
 import './styles/uxu-tokens.css';
+import './styles/liquid-glass.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

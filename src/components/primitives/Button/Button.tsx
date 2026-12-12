@@ -1,5 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
+
+const LazyGlassButtonBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassButtonBridge').then((m) => ({
+    default: m.GlassButtonBridge,
+  }))
+);
 import type {
   DisableableProps,
   IconSlotProps,
@@ -75,6 +82,8 @@ export interface ButtonProps
   onSplitSelect?: (itemId: string) => void;
   /** Optional counter or status badge inside the button */
   badgeCount?: number | string;
+  /** Opt out of automatic WebGL2 Liquid Glass mode even when Kalite Modu is active */
+  disableLiquidGlass?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -106,6 +115,7 @@ export const Button: React.FC<ButtonProps> = ({
   splitItems,
   onSplitSelect,
   badgeCount,
+  disableLiquidGlass = false,
   type = 'button',
   onClick,
   children,
@@ -115,6 +125,14 @@ export const Button: React.FC<ButtonProps> = ({
   const [internalExpanded, setInternalExpanded] = useState<boolean>(defaultExpanded);
   const [splitMenuOpen, setSplitMenuOpen] = useState<boolean>(false);
   const splitContainerRef = useRef<HTMLDivElement>(null);
+  const isLiquidGlassActive = useLiquidGlassActive();
+
+  const shouldUseLiquidGlass =
+    isLiquidGlassActive &&
+    !disableLiquidGlass &&
+    !splitAction &&
+    !toggleable &&
+    !collapsible;
 
   const isPressed =
     controlledPressed !== undefined ? controlledPressed : internalPressed;
@@ -268,6 +286,33 @@ export const Button: React.FC<ButtonProps> = ({
   );
 
   if (!splitAction) {
+    if (shouldUseLiquidGlass) {
+      return (
+        <Suspense fallback={mainButton}>
+          <LazyGlassButtonBridge
+            id={id}
+            className={className}
+            style={style}
+            variant={variant}
+            size={size}
+            disabled={disabled}
+            loading={loading}
+            loadingText={loadingText}
+            leadingIcon={leadingIcon}
+            trailingIcon={trailingIcon}
+            fullWidth={fullWidth}
+            iconOnly={iconOnly}
+            pill={pill}
+            badgeCount={badgeCount}
+            type={type}
+            onClick={onClick}
+            {...rest}
+          >
+            {children}
+          </LazyGlassButtonBridge>
+        </Suspense>
+      );
+    }
     return mainButton;
   }
 
