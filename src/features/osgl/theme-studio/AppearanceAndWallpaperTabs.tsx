@@ -51,10 +51,10 @@ export function AppearanceTab({
       <div>
         <Slider
           label="Ekran Ölçeği"
-          min={75}
+          min={100}
           max={150}
           step={5}
-          value={preferences.displayScale ?? 100}
+          value={Math.max(100, preferences.displayScale ?? 100)}
           valueSuffix="%"
           showTicks
           onChange={(val) => theme.setDisplayScale?.(val)}
@@ -62,8 +62,6 @@ export function AppearanceTab({
         />
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
           {[
-            { value: 75, label: '%75' },
-            { value: 90, label: '%90' },
             { value: 100, label: '%100 (Önerilen)' },
             { value: 110, label: '%110' },
             { value: 125, label: '%125' },

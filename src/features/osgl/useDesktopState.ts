@@ -238,7 +238,7 @@ export function useDesktopState({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey]);
 
-  const displayScaleFactor = Math.max(0.75, Math.min(1.5, (theme.preferences.displayScale ?? 100) / 100));
+  const displayScaleFactor = Math.max(1, Math.min(1.5, (theme.preferences.displayScale ?? 100) / 100));
   const [selectedAppIds, setSelectedAppIds] = useState<string[]>([]);
   const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() =>
     getLogicalViewportSize(displayScaleFactor)

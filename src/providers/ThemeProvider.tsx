@@ -304,7 +304,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
   const setDisplayScale = useCallback(
     (scale: number) => {
-      const clamped = Math.max(75, Math.min(150, Math.round(scale)));
+      const clamped = Math.max(100, Math.min(150, Math.round(scale)));
       updatePrefs((prev) => ({
         ...prev,
         displayScale: clamped,

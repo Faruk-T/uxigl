@@ -3,7 +3,7 @@ export function getDisplayScale(): number {
   const raw = document.documentElement.style.getPropertyValue('--uxu-display-scale');
   const parsed = parseFloat(raw);
   if (!Number.isFinite(parsed) || parsed <= 0) return 1;
-  return Math.max(0.75, Math.min(1.5, parsed));
+  return Math.max(1, Math.min(1.5, parsed));
 }
 
 export function getLogicalViewportSize(scale = getDisplayScale()): { w: number; h: number } {
