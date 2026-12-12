@@ -1,3 +1,4 @@
+import React from 'react';
 import { Button, Slider } from '../../../components/primitives';
 import { Switch } from '../../../components/primitives';
 import type { GoogleIconStyle } from '../../../core/contracts/ThemeContract';

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Input } from '../../../components/primitives';
 import { OS_WALLPAPERS, type OSWallpaperId } from '../OSGLEngine';
+import { UXIGL_WALLPAPERS } from './useDesktopPersistence';
 import type { BgMode } from './types';
 
 export function BackgroundSettingsSection({
@@ -41,6 +42,7 @@ export function BackgroundSettingsSection({
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {(
             [
+              { id: 'uxigl', label: 'uxiGL' },
               { id: 'aurora', label: 'Aurora (WebGL)' },
               { id: 'gradient', label: 'Gradyan' },
               { id: 'solid', label: 'Düz Renk' },
@@ -58,6 +60,107 @@ export function BackgroundSettingsSection({
           ))}
         </div>
       </div>
+
+      {bgMode === 'uxigl' && (
+        <div>
+          <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>
+            uxiGL Duvar Kağıtları (2 Koyu · 2 Aydınlık)
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            {UXIGL_WALLPAPERS.map((item, idx) => {
+              const active =
+                customBgUrl.trim() === item.image ||
+                (!UXIGL_WALLPAPERS.some((w) => w.image === customBgUrl.trim()) && idx === 0);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setCustomBgUrl(item.image);
+                    setUploadedBgDataUrl('');
+                  }}
+                  style={{
+                    padding: 8,
+                    borderRadius: 14,
+                    border: active ? '2px solid #7c3aed' : '1px solid rgba(148,163,184,0.28)',
+                    background: active ? 'rgba(124,58,237,0.06)' : 'transparent',
+                    color: 'inherit',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'relative',
+                      height: 76,
+                      borderRadius: 10,
+                      overflow: 'hidden',
+                      backgroundColor: item.isLight ? '#f1f5f9' : '#0f172a',
+                    }}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 6,
+                        left: 6,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        background: item.isLight ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.78)',
+                        color: item.isLight ? '#0f172a' : '#f8fafc',
+                        backdropFilter: 'blur(6px)',
+                      }}
+                    >
+                      {item.isLight ? 'Aydınlık' : 'Koyu'}
+                    </span>
+                    {active && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: 6,
+                          right: 6,
+                          width: 18,
+                          height: 18,
+                          borderRadius: 999,
+                          background: '#7c3aed',
+                          color: '#ffffff',
+                          fontSize: 11,
+                          fontWeight: 800,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.25 }}>{item.name}</div>
+                    <div style={{ fontSize: 10.5, opacity: 0.72, lineHeight: 1.3, marginTop: 2 }}>
+                      {item.description}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {bgMode === 'aurora' && (
         <div>

@@ -17,7 +17,7 @@ export type {
 };
 
 export type IconBgStyle = 'vivid' | 'gradient' | 'soft' | 'glass' | 'sun' | 'mono';
-export type BgMode = 'aurora' | 'gradient' | 'solid' | 'image';
+export type BgMode = 'uxigl' | 'aurora' | 'gradient' | 'solid' | 'image';
 export type QualityMode = 'quality' | 'performance';
 export type WindowArrangeMode = 'cascade' | 'grid' | 'side-by-side' | 'quadrants';
 export type WindowControlsSide = 'left' | 'right';

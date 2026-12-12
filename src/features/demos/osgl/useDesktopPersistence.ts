@@ -11,6 +11,45 @@ export function isLightHex(hex: string): boolean {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
 }
 
+export interface UxiGLWallpaperItem {
+  id: string;
+  name: string;
+  description: string;
+  image: string;
+  isLight: boolean;
+}
+
+export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
+  {
+    id: 'uxigl-dark-obsidian',
+    name: 'Obsidyen Cam',
+    description: 'Derin obsidyen ve elektrik mavisi 3D cam dalgalar',
+    image: '/wallpapers/uxigl-dark-obsidian.jpg',
+    isLight: false,
+  },
+  {
+    id: 'uxigl-dark-nebula',
+    name: 'Zümrüt Nebula',
+    description: 'Koyu antrasit-mor ve zümrüt yeşili akışkan şeritler',
+    image: '/wallpapers/uxigl-dark-nebula.jpg',
+    isLight: false,
+  },
+  {
+    id: 'uxigl-light-porcelain',
+    name: 'Porselen Buz',
+    description: 'Aydınlık porselen beyazı ve buz mavisi cam kıvrımlar',
+    image: '/wallpapers/uxigl-light-porcelain.jpg',
+    isLight: true,
+  },
+  {
+    id: 'uxigl-light-sunrise',
+    name: 'Şafak İnci',
+    description: 'Sıcak inci kremi ve kehribar-gül kuvarsı dalgalar',
+    image: '/wallpapers/uxigl-light-sunrise.jpg',
+    isLight: true,
+  },
+];
+
 export function computeDesktopAppearance({
   wallpaper,
   bgMode,
@@ -38,8 +77,12 @@ export function computeDesktopAppearance({
 }) {
   const wp = OS_WALLPAPERS[wallpaper];
   const activeImageSrc = uploadedBgDataUrl || customBgUrl.trim();
+  const activeUxiglWp =
+    UXIGL_WALLPAPERS.find((item) => item.image === customBgUrl.trim()) ?? UXIGL_WALLPAPERS[0];
   const effectiveIsLightBg =
-    bgMode === 'solid'
+    bgMode === 'uxigl'
+      ? activeUxiglWp.isLight
+      : bgMode === 'solid'
       ? isLightHex(solidBgColor)
       : bgMode === 'gradient'
       ? isLightHex(bgGradColor1) && isLightHex(bgGradColor2)
@@ -47,7 +90,9 @@ export function computeDesktopAppearance({
       ? wp.isLight && (useWebGLAurora || !isDark)
       : false;
   const desktopBackground =
-    bgMode === 'solid'
+    bgMode === 'uxigl'
+      ? `url("${activeUxiglWp.image}") center / cover no-repeat`
+      : bgMode === 'solid'
       ? solidBgColor
       : bgMode === 'gradient'
       ? `linear-gradient(135deg, ${bgGradColor1} 0%, ${bgGradColor2} 100%)`

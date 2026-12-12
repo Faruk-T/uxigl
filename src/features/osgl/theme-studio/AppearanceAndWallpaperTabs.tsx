@@ -4,6 +4,7 @@ import type { ThemeMode } from '../../../core/contracts/ThemeContract';
 import { WorkspaceShellGallery } from '../../theme-studio/WorkspaceShellGallery';
 import { OS_WALLPAPERS, type OSWallpaperId } from '../osglEngine';
 import type { BgMode } from '../types';
+import { UXIGL_WALLPAPERS } from '../../demos/osgl/useDesktopPersistence';
 import {
   StudioChoicePill,
   StudioFieldLabel,
@@ -247,6 +248,7 @@ export function WallpaperTab({
           )}
           {(
             [
+              { id: 'uxigl', label: 'uxiGL' },
               { id: 'aurora', label: 'Aurora (WebGL)' },
               { id: 'gradient', label: 'Gradyan' },
               { id: 'solid', label: 'Düz Renk' },
@@ -310,6 +312,114 @@ export function WallpaperTab({
               </div>
             </div>
           </button>
+        </div>
+      )}
+
+      {bgMode === 'uxigl' && (
+        <div>
+          <StudioFieldLabel>uxiGL Duvar Kağıtları (2 Koyu · 2 Aydınlık)</StudioFieldLabel>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            {UXIGL_WALLPAPERS.map((item, idx) => {
+              const active =
+                customBgUrl.trim() === item.image ||
+                (!UXIGL_WALLPAPERS.some((w) => w.image === customBgUrl.trim()) && idx === 0);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setUploadedBgDataUrl('');
+                    setCustomBgUrl(item.image);
+                  }}
+                  style={{
+                    padding: 8,
+                    borderRadius: 14,
+                    border: active
+                      ? '2px solid var(--uxu-primary)'
+                      : '1px solid var(--uxu-border-subtle)',
+                    background: 'var(--uxu-bg-elevated)',
+                    color: 'var(--uxu-text-primary)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'relative',
+                      height: 82,
+                      borderRadius: 10,
+                      overflow: 'hidden',
+                      backgroundColor: item.isLight ? '#f1f5f9' : '#0f172a',
+                    }}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 6,
+                        left: 6,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        background: item.isLight ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.78)',
+                        color: item.isLight ? '#0f172a' : '#f8fafc',
+                        backdropFilter: 'blur(6px)',
+                      }}
+                    >
+                      {item.isLight ? 'Aydınlık' : 'Koyu'}
+                    </span>
+                    {active && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: 6,
+                          right: 6,
+                          width: 18,
+                          height: 18,
+                          borderRadius: 999,
+                          background: 'var(--uxu-primary)',
+                          color: '#ffffff',
+                          fontSize: 11,
+                          fontWeight: 800,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.25 }}>{item.name}</div>
+                    <div
+                      style={{
+                        fontSize: 10.5,
+                        color: 'var(--uxu-text-muted)',
+                        lineHeight: 1.3,
+                        marginTop: 2,
+                      }}
+                    >
+                      {item.description}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 

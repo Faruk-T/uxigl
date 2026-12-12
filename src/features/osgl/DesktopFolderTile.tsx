@@ -67,6 +67,26 @@ export function DesktopFolderTile({
   tileRef?: (el: HTMLDivElement | null) => void;
 }) {
   const [draftName, setDraftName] = useState(folder.name);
+  const [iconLabelScale, setIconLabelScale] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('osgl-icon-label-scale');
+      const parsed = saved ? Number(saved) : 100;
+      return Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
+    } catch {
+      return 100;
+    }
+  });
+  useEffect(() => {
+    const onScale = (e: Event) => {
+      const detail = (e as CustomEvent<number>).detail;
+      if (typeof detail === 'number' && Number.isFinite(detail)) {
+        setIconLabelScale(detail);
+      }
+    };
+    window.addEventListener('osgl:icon-label-scale', onScale);
+    return () => window.removeEventListener('osgl:icon-label-scale', onScale);
+  }, []);
+  const labelFontSize = Math.max(9, Math.min(20, Number((12 * (iconLabelScale / 100)).toFixed(1))));
   const inputRef = useRef<HTMLInputElement | null>(null);
   const accent = folder.color || primaryColor;
 
@@ -282,17 +302,8 @@ export function DesktopFolderTile({
       ) : (
         <span
           style={{
-            fontSize: (() => {
-              try {
-                const saved = localStorage.getItem('osgl-icon-label-scale');
-                const parsed = saved ? Number(saved) : 100;
-                const pct = Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
-                return Math.max(9, Math.min(20, Math.round(12 * (pct / 100))));
-              } catch {
-                return 12;
-              }
-            })(),
-            fontWeight: 700,
+            fontSize: labelFontSize,
+            fontWeight: 600,
             letterSpacing: '-0.01em',
             color: barTextColor,
             WebkitFontSmoothing: 'antialiased',

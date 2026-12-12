@@ -77,7 +77,7 @@ export function DesktopIconTile({
     window.addEventListener('osgl:icon-label-scale', onScale);
     return () => window.removeEventListener('osgl:icon-label-scale', onScale);
   }, []);
-  const labelFontSize = Math.max(9, Math.min(20, Math.round(12 * (iconLabelScale / 100))));
+  const labelFontSize = Math.max(9, Math.min(20, Number((12 * (iconLabelScale / 100)).toFixed(1))));
   const hasBadge = Boolean(app.badge && String(app.badge).trim() !== '0');
   const iconSurf = resolveIconSurface(
     app,
