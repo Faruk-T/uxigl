@@ -75,7 +75,7 @@
   "dependencies": {
     "filemangl": "^1.0.9",
     "lucide-react": "^1.16.0",
-    "sheetgl": "^2.2.7"
+    "sheetgl": "^2.4.4"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",

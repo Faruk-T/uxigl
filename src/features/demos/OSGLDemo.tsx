@@ -129,7 +129,7 @@ export function OSGLDemo({
       style={{
         position: 'relative',
         width: 'calc(100vw / var(--uxu-display-scale, 1))',
-        minWidth: '100%',
+        maxWidth: 'calc(100vw / var(--uxu-display-scale, 1))',
         height: 'calc(100dvh / var(--uxu-display-scale, 1))',
         maxHeight: 'calc(100dvh / var(--uxu-display-scale, 1))',
         background: os.desktopBackground,
