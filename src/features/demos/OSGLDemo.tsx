@@ -128,9 +128,10 @@ export function OSGLDemo({
       }}
       style={{
         position: 'relative',
-        width: '100%',
-        height: '100vh',
-        maxHeight: '100vh',
+        width: 'calc(100vw / var(--uxu-display-scale, 1))',
+        minWidth: '100%',
+        height: 'calc(100dvh / var(--uxu-display-scale, 1))',
+        maxHeight: 'calc(100dvh / var(--uxu-display-scale, 1))',
         background: os.desktopBackground,
         color: os.barTextColor,
         fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif",
