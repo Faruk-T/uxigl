@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from '../../components/composites';
 import { ContextMenu } from './ContextMenu';
 import { DesktopFolderPopoverModal } from './DesktopFolderPopoverModal';
+import { FolderIconPickerModal } from './FolderIconPickerModal';
 import { DesktopGrid } from './DesktopGrid';
 import { DesktopWidgetsHost } from './DesktopWidgetsHost';
 import { Dock } from './Dock';
@@ -247,7 +248,13 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
     <div
       data-testid="osgl-workspace-shell"
       onContextMenu={(e) => {
-        if (os.showMobileLayout || (e.target as HTMLElement).closest('[data-macos-window="true"]')) return;
+        const target = e.target as HTMLElement | null;
+        if (
+          os.showMobileLayout ||
+          target?.closest('[data-macos-window="true"], [data-osgl-folder-id], [data-osgl-app-id]')
+        ) {
+          return;
+        }
         e.preventDefault(); os.setArrangeMenuOpen(false); os.setItemContextMenu(null);
         const { w: vw, h: vh } = getLogicalViewportSize();
         const pt = toLogicalPoint(e.clientX, e.clientY);
@@ -390,6 +397,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
               onOpenApp={os.openApp} onMinimizeWindow={os.toggleMinimize} onCloseWindow={os.closeWindow}
               onOpenFolder={(folderId) => os.setOpenFolderId(folderId)}
               onStartRenameFolder={(folderId) => os.setRenamingFolderId(folderId)}
+              onOpenFolderIconPicker={(folderId) => os.setIconPickerFolderId(folderId)}
               onDissolveFolder={os.dissolveFolder} onTogglePinToDock={os.togglePinToDock}
               onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}
               onMoveAppsToFolder={(fId, ids) => { os.moveAppsToFolder(fId, ids); os.setSelectedAppIds([]); }}
@@ -433,9 +441,39 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         iconGradColor1={os.iconGradColor1} iconGradColor2={os.iconGradColor2} iconColor={os.iconColor}
         onClose={() => os.setOpenFolderId(null)} onOpenApp={os.openApp}
         onRenameFolder={os.renameFolder} onRecolorFolder={os.recolorFolder}
+        onOpenIconPicker={(folderId) => {
+          os.setOpenFolderId(null);
+          os.setIconPickerFolderId(folderId);
+        }}
         onSetFolderApps={os.setFolderApps} onRemoveAppFromFolder={os.removeAppFromFolder}
         onDissolveFolder={os.dissolveFolder}
       />
+
+      {(() => {
+        const iconPickerFolder = os.iconPickerFolderId
+          ? os.folders.find((f) => f.id === os.iconPickerFolderId) ?? null
+          : null;
+        const iconPickerApps = iconPickerFolder
+          ? iconPickerFolder.appIds
+              .map((id) => os.desktopApps.find((a) => a.id === id))
+              .filter((a): a is (typeof os.desktopApps)[number] => Boolean(a))
+          : [];
+        return (
+          <FolderIconPickerModal
+            folder={iconPickerFolder}
+            folderApps={iconPickerApps}
+            isDark={os.isDark}
+            primaryColor={os.paletteTokens.primary}
+            iconBgStyle={os.iconBgStyle}
+            iconBgColor={os.iconBgColor}
+            iconGradColor1={os.iconGradColor1}
+            iconGradColor2={os.iconGradColor2}
+            iconColor={os.iconColor}
+            onSave={os.updateFolderIcon}
+            onClose={() => os.setIconPickerFolderId(null)}
+          />
+        );
+      })()}
 
       <DockCustomizerPopover
         open={os.dockCustomizerOpen} allDesktopApps={os.desktopApps}

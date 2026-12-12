@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FolderOutput, Plus, Settings, Trash2, X } from 'lucide-react';
+import { FolderOutput, Palette, Plus, Settings, Trash2, X } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
 import { FOLDER_COLOR_PRESETS } from './desktopFoldersAndDock';
 import { computeIconLabelFontSize, useIconLabelScale } from './useIconLabelScale';
@@ -16,7 +16,7 @@ export function DesktopFolderPopoverModal({
   folder, allDesktopApps, isDark, primaryColor, iconBgStyle, iconBgColor,
   iconGradColor1, iconGradColor2, iconColor, iconSizePx = 56, iconGlyphScale = 56,
   onClose, onOpenApp,
-  onRenameFolder, onRecolorFolder, onSetFolderApps, onRemoveAppFromFolder, onDissolveFolder,
+  onRenameFolder, onRecolorFolder, onOpenIconPicker, onSetFolderApps, onRemoveAppFromFolder, onDissolveFolder,
 }: {
   folder: DesktopFolder | null; allDesktopApps: OSWorkspaceApp[]; isDark: boolean;
   primaryColor: string; iconBgStyle: IconBgStyle; iconBgColor: string;
@@ -25,6 +25,7 @@ export function DesktopFolderPopoverModal({
   onClose: () => void; onOpenApp: (appId: string) => void;
   onRenameFolder: (folderId: string, nextName: string) => void;
   onRecolorFolder: (folderId: string, color: string) => void;
+  onOpenIconPicker?: (folderId: string) => void;
   onSetFolderApps: (folderId: string, nextAppIds: string[]) => void;
   onRemoveAppFromFolder: (folderId: string, appId: string) => void;
   onDissolveFolder: (folderId: string) => void;
@@ -238,6 +239,19 @@ export function DesktopFolderPopoverModal({
               ))}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              {onOpenIconPicker && (
+                <button
+                  type="button"
+                  onClick={() => onOpenIconPicker(folder.id)}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 9px', borderRadius: 999, border: 'none',
+                    background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.08)',
+                    color: 'inherit', fontSize: 11, fontWeight: 700, cursor: 'pointer',
+                  }}
+                >
+                  <Palette size={12} /> İkon Seç
+                </button>
+              )}
               <button
                 type="button" onClick={() => setEditingApps((v) => !v)}
                 style={{

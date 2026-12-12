@@ -57,6 +57,13 @@ export function sanitizePersistedFolders(
       color: raw.color || FOLDER_COLOR_PRESETS[cleaned.length % FOLDER_COLOR_PRESETS.length],
       ...(raw.gradient ? { gradient: raw.gradient } : {}),
       ...(raw.iconNode ? { iconNode: raw.iconNode } : {}),
+      ...(raw.iconMode === 'grid' || raw.iconMode === 'icon' ? { iconMode: raw.iconMode } : {}),
+      ...(typeof raw.googleIcon === 'string' && raw.googleIcon.trim()
+        ? { googleIcon: raw.googleIcon.trim() }
+        : {}),
+      ...(typeof raw.iconColor === 'string' && raw.iconColor.trim()
+        ? { iconColor: raw.iconColor.trim() }
+        : {}),
     });
   }
   return cleaned;
@@ -159,6 +166,37 @@ export function recolorDesktopFolderState(
   color: string
 ): DesktopFolder[] {
   return prevFolders.map((f) => (f.id === folderId ? { ...f, color } : f));
+}
+
+export interface DesktopFolderIconPatch {
+  iconMode?: 'grid' | 'icon';
+  googleIcon?: string;
+  color?: string;
+  iconColor?: string;
+}
+
+export function updateDesktopFolderIconState(
+  prevFolders: DesktopFolder[],
+  folderId: string,
+  patch: DesktopFolderIconPatch
+): DesktopFolder[] {
+  return prevFolders.map((f) => {
+    if (f.id !== folderId) return f;
+    const next: DesktopFolder = { ...f };
+    if (patch.iconMode !== undefined) next.iconMode = patch.iconMode;
+    if (patch.googleIcon !== undefined) {
+      const trimmed = patch.googleIcon.trim();
+      if (trimmed) next.googleIcon = trimmed;
+      else delete next.googleIcon;
+    }
+    if (patch.color !== undefined) next.color = patch.color;
+    if (patch.iconColor !== undefined) {
+      const trimmed = patch.iconColor.trim();
+      if (trimmed) next.iconColor = trimmed;
+      else delete next.iconColor;
+    }
+    return next;
+  });
 }
 
 export function moveAppsIntoFolderState(

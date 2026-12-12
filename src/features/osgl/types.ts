@@ -144,6 +144,9 @@ export interface DesktopFolder {
   color?: string;
   gradient?: string;
   iconNode?: React.ReactNode;
+  iconMode?: 'grid' | 'icon';
+  googleIcon?: string;
+  iconColor?: string;
 }
 
 export interface PersistedOSGLState {

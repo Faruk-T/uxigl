@@ -13,6 +13,8 @@ import {
   sanitizePersistedFolders,
   setFolderAppsState,
   toggleDockPinnedApp,
+  updateDesktopFolderIconState,
+  type DesktopFolderIconPatch,
 } from './desktopFoldersAndDock';
 import {
   loadOSGLState,
@@ -84,6 +86,7 @@ export function useFoldersAndDockState({
   const [renamingFolderId, setRenamingFolderId] = useState<string | null>(null);
   const [itemContextMenu, setItemContextMenu] = useState<ItemContextMenuState | null>(null);
   const [dockCustomizerOpen, setDockCustomizerOpen] = useState(false);
+  const [iconPickerFolderId, setIconPickerFolderId] = useState<string | null>(null);
 
   // Senkron referans: StrictMode altında iç içe setState çağrısını önler ve tekil klasör üretir
   const latestRef = useRef({ folders, iconSlots });
@@ -162,6 +165,10 @@ export function useFoldersAndDockState({
 
   const recolorFolder = (folderId: string, color: string) => {
     setFolders((prev) => recolorDesktopFolderState(prev, folderId, color));
+  };
+
+  const updateFolderIcon = (folderId: string, patch: DesktopFolderIconPatch) => {
+    setFolders((prev) => updateDesktopFolderIconState(prev, folderId, patch));
   };
 
   const moveAppsToFolder = (folderId: string, appIds: string[]) => {
@@ -279,7 +286,8 @@ export function useFoldersAndDockState({
     resetFoldersToDefault, setFolders, pinnedDockAppIds, effectiveDockIds, effectiveDockApps,
     openFolderId, setOpenFolderId, renamingFolderId, setRenamingFolderId,
     itemContextMenu, setItemContextMenu, dockCustomizerOpen, setDockCustomizerOpen,
-    createFolder, renameFolder, recolorFolder, moveAppsToFolder, setFolderApps,
+    iconPickerFolderId, setIconPickerFolderId,
+    createFolder, renameFolder, recolorFolder, updateFolderIcon, moveAppsToFolder, setFolderApps,
     removeAppFromFolder, dissolveFolder, togglePinToDock, pinAppToDock,
     reorderDock, resetDockToDefault,
   };

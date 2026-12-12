@@ -87,7 +87,10 @@ export function DesktopFolderTile({
   const miniSize = Math.max(16, Math.floor((iconBoxSize - 18) / 2));
   const glyphRatio = Math.max(36, Math.min(78, iconGlyphScale)) / 100;
   const miniGlyphSize = Math.max(8, Math.round(miniSize * glyphRatio));
-  const folderIconSurf = folder.iconNode
+  const hasCustomIcon =
+    Boolean(folder.iconNode) ||
+    (folder.iconMode === 'icon' && Boolean(folder.googleIcon));
+  const folderIconSurf = hasCustomIcon
     ? resolveIconSurface(
         {
           gradient:
@@ -169,13 +172,13 @@ export function DesktopFolderTile({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: folder.iconNode ? 0 : 6,
+          padding: hasCustomIcon ? 0 : 6,
           boxShadow:
             '0 12px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.45)',
           color: folderIconSurf?.color,
         }}
       >
-        {folder.iconNode ? (
+        {hasCustomIcon ? (
           <span
             style={{
               display: 'inline-flex',
@@ -183,10 +186,17 @@ export function DesktopFolderTile({
               justifyContent: 'center',
               width: Math.round(iconBoxSize * 0.58),
               height: Math.round(iconBoxSize * 0.58),
-              color: folderIconSurf?.color ?? '#ffffff',
+              color: folder.iconColor || folderIconSurf?.color || '#ffffff',
             }}
           >
-            {folder.iconNode}
+            {folder.iconMode === 'icon' && folder.googleIcon ? (
+              <GoogleIcon
+                name={folder.googleIcon}
+                size={Math.round(iconBoxSize * 0.58)}
+              />
+            ) : (
+              folder.iconNode
+            )}
           </span>
         ) : previewApps.length === 0 ? (
           <FolderOpen size={Math.round(iconBoxSize * 0.46)} style={{ color: accent }} />

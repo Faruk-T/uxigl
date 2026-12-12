@@ -404,6 +404,10 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
   );
 
   const saveChanges = useCallback(() => {
+    const nextShell = draftRef.current.themePrefs.workspaceShell;
+    if (nextShell && nextShell !== props.theme.preferences.workspaceShell) {
+      props.theme.setWorkspaceShell(nextShell);
+    }
     setSavedSnapshot(draftRef.current);
     props.onSaveThemeChanges?.();
     props.theme.persistNow?.();

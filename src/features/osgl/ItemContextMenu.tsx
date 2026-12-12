@@ -9,6 +9,7 @@ import {
   Maximize2,
   Minus,
   Monitor,
+  Palette,
   Pencil,
   Pin,
   PinOff,
@@ -33,6 +34,7 @@ export function ItemContextMenu({
   onCloseWindow,
   onOpenFolder,
   onStartRenameFolder,
+  onOpenFolderIconPicker,
   onDissolveFolder,
   onTogglePinToDock,
   onOpenDockCustomizer,
@@ -54,6 +56,7 @@ export function ItemContextMenu({
   onCloseWindow?: (winId: string) => void;
   onOpenFolder: (folderId: string) => void;
   onStartRenameFolder: (folderId: string) => void;
+  onOpenFolderIconPicker?: (folderId: string) => void;
   onDissolveFolder: (folderId: string) => void;
   onTogglePinToDock: (appId: string) => void;
   onOpenDockCustomizer: () => void;
@@ -100,6 +103,13 @@ export function ItemContextMenu({
           label="Adını Değiştir"
           onClick={() => { onStartRenameFolder(folder.id); onCloseMenu(); }}
         />
+        {onOpenFolderIconPicker && (
+          <ContextMenuItem
+            icon={<Palette size={14} />}
+            label="İkon ve Renk Seç..."
+            onClick={() => { onOpenFolderIconPicker(folder.id); onCloseMenu(); }}
+          />
+        )}
         <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
         <ContextMenuItem
           icon={<Trash2 size={14} />}
