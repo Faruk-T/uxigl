@@ -57,6 +57,7 @@ export function AppearanceTab({
           step={5}
           value={Math.max(100, preferences.displayScale ?? 100)}
           valueSuffix="%"
+          showValue={false}
           showTicks
           onChange={(val) => theme.setDisplayScale?.(val)}
           helperText="Pencere başlıkları dahil tüm arayüzü bulanıklaşmadan Windows ölçeği gibi büyütür veya küçültür."
@@ -121,28 +122,38 @@ export function AppearanceTab({
         </div>
       </div>
 
-      <div>
-        <StudioFieldLabel>
-          Pencere Köşe Yuvarlaklığı ({preferences.customRadiusPx ?? 14}px)
-        </StudioFieldLabel>
-        <Slider
-          min={4}
-          max={26}
-          value={preferences.customRadiusPx ?? 14}
-          onChange={theme.setCustomRadiusPx}
-        />
-      </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: 16,
+        }}
+      >
+        <div>
+          <StudioFieldLabel>
+            Pencere Köşe Yuvarlaklığı ({preferences.customRadiusPx ?? 14}px)
+          </StudioFieldLabel>
+          <Slider
+            min={4}
+            max={26}
+            value={preferences.customRadiusPx ?? 14}
+            onChange={theme.setCustomRadiusPx}
+            showValue={false}
+          />
+        </div>
 
-      <div>
-        <StudioFieldLabel>
-          Liquid Glass Saydamlık Yoğunluğu (%{preferences.glassIntensity})
-        </StudioFieldLabel>
-        <Slider
-          min={20}
-          max={100}
-          value={preferences.glassIntensity}
-          onChange={theme.setGlassIntensity}
-        />
+        <div>
+          <StudioFieldLabel>
+            Liquid Glass Saydamlık Yoğunluğu (%{preferences.glassIntensity})
+          </StudioFieldLabel>
+          <Slider
+            min={20}
+            max={100}
+            value={preferences.glassIntensity}
+            onChange={theme.setGlassIntensity}
+            showValue={false}
+          />
+        </div>
       </div>
     </div>
   );

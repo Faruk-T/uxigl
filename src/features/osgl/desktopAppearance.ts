@@ -157,12 +157,15 @@ export function computeDesktopAppearance({
 
   const barTextColor = effectiveIsLightBg ? '#0f172a' : '#ffffff';
   const glassFactor = glassIntensity / 100;
+  // GlassCard methodology: light default tint ~0.85, dark default tint ~0.62 (#282828)
   const glassOpacity =
     qualityMode === 'performance'
       ? 0.96
-      : Math.max(0.72, Math.min(0.98, 0.72 + glassFactor * 0.25));
+      : isDark
+        ? Math.max(0.28, Math.min(0.76, 0.28 + glassFactor * 0.44))
+        : Math.max(0.35, Math.min(0.92, 0.35 + glassFactor * 0.55));
   const glassBlur =
-    qualityMode === 'performance' ? 0 : Math.min(20, Math.round(10 + glassFactor * 10));
+    qualityMode === 'performance' ? 0 : Math.min(20, Math.round(3 + glassFactor * 15));
 
   const chromeBarBg = isDark
     ? `rgba(10, 15, 28, ${(0.38 + glassFactor * 0.36).toFixed(2)})`

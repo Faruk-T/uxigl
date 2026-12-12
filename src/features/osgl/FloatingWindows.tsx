@@ -1,6 +1,7 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useLayoutEffect, useMemo } from 'react';
 import { Badge } from '../../components/primitives';
 import { GoogleIcon } from '../../components/primitives';
+import { GlassLayer, type GlassOptics } from '../../components/liquid-glass';
 import { TrafficLights } from './WindowChrome';
 import {
   OS_THEME_STUDIO_APP_ID,
@@ -78,6 +79,38 @@ export function FloatingWindows({
 
   const { w: vwNow, h: vhNow } = getLogicalViewportSize();
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
+
+  const windowGlassOptics = useMemo<GlassOptics>(
+    () => ({
+      bendMode: 'radial',
+      borderColor: '#000000',
+      borderAlpha: 0,
+      borderWidth: 0.95,
+      outlineColor: '#000000',
+      outlineAlpha: 0,
+      outlineWidth: 0.1,
+      frostMix: 1,
+      frostEdge: 1,
+      saturation: 1.5,
+      refraction: 1,
+      bendDepth: 0.7,
+      bendCurve: 12,
+      dispersion: 0,
+      magnify: 0,
+      light: 0,
+      cursorLight: false,
+      shadow: 0,
+      dark: {
+        tintColor: '#282828',
+        tint: glassOpacity,
+        borderColor: '#ffffff',
+        borderAlpha: 0.45,
+        outlineColor: '#000000',
+        outlineAlpha: 0.17,
+      },
+    }),
+    [glassOpacity]
+  );
 
   return (
     <>
@@ -192,6 +225,7 @@ export function FloatingWindows({
             data-osgl-window-focused={isFocused ? 'true' : 'false'}
             data-osgl-window-maximized={isMaximized ? 'true' : 'false'}
             data-osgl-window-fullscreen={isFullscreen ? 'true' : 'false'}
+            data-glass-host={qualityMode !== 'performance' ? '' : undefined}
             className={winClasses}
             ref={(el) => {
               ptr.windowRefs.current[win.id] = el;
@@ -235,20 +269,31 @@ export function FloatingWindows({
               } as React.CSSProperties
             }
           >
-            {/* Isolated frosted-glass backdrop layer so ancestor has NO backdrop-filter/transform trap */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: radius,
-                backgroundColor: `color-mix(in srgb, ${paletteTokens.bgElevated} ${Math.round(glassOpacity * 100)}%, transparent)`,
-                backdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(160%)` : undefined,
-                WebkitBackdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(160%)` : undefined,
-                pointerEvents: 'none',
-                zIndex: 0,
-              }}
-            />
+            {/* GlassCard methodology: WebGL2 GlassLayer as the host's first child */}
+            {qualityMode !== 'performance' ? (
+              <GlassLayer
+                material="clear"
+                tint={glassOpacity}
+                blur={glassBlur}
+                live={false}
+                swell={false}
+                optics={windowGlassOptics}
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: radius,
+                  backgroundColor: isDark
+                    ? `rgba(40, 40, 40, ${glassOpacity.toFixed(2)})`
+                    : `rgba(255, 255, 255, ${glassOpacity.toFixed(2)})`,
+                  pointerEvents: 'none',
+                  zIndex: 0,
+                }}
+              />
+            )}
 
             {(() => {
               const iconSurf = resolveIconSurface(

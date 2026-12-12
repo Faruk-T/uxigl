@@ -169,6 +169,7 @@ export function PerformanceResetTab({
               max={150}
               step={10}
               value={windowAnimationIntensity}
+              showValue={false}
               onChange={(val) => setWindowAnimationIntensity(val)}
             />
           </div>

@@ -197,6 +197,7 @@ export function WindowBehaviorsTab({
             max={1920}
             step={20}
             value={fixedWindowSize.width}
+            showValue={false}
             onChange={(w) => setFixedWindowSize({ ...fixedWindowSize, width: w })}
           />
           <Slider
@@ -205,6 +206,7 @@ export function WindowBehaviorsTab({
             max={1200}
             step={20}
             value={fixedWindowSize.height}
+            showValue={false}
             onChange={(h) => setFixedWindowSize({ ...fixedWindowSize, height: h })}
           />
         </div>
@@ -354,7 +356,7 @@ export function IconsTab({
       >
         <div>
           <StudioFieldLabel>Simge Büyüklüğü</StudioFieldLabel>
-          <Slider min={46} max={80} value={iconSizePx} onChange={setIconSizePx} />
+          <Slider min={46} max={80} value={iconSizePx} showValue={false} onChange={setIconSizePx} />
         </div>
 
         {setIconGlyphScale && (
@@ -364,6 +366,7 @@ export function IconsTab({
               min={70}
               max={140}
               value={iconGlyphScale}
+              showValue={false}
               onChange={(pct) => setIconGlyphScale(Math.round(pct))}
             />
           </div>
@@ -375,6 +378,7 @@ export function IconsTab({
             min={80}
             max={125}
             value={iconLabelScale}
+            showValue={false}
             onChange={(pct) => updateIconLabelScale(Math.round(pct))}
           />
         </div>
