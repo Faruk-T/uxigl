@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type {
   FixedWindowSize,
   WindowControlsSide,
@@ -83,6 +84,28 @@ export function WindowBehaviorsTab({
 }) {
   const [widthDraft, setWidthDraft] = useState(String(fixedWindowSize.width));
   const [heightDraft, setHeightDraft] = useState(String(fixedWindowSize.height));
+  const headerTrackRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateHeaderScrollButtons = useCallback(() => {
+    const el = headerTrackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateHeaderScrollButtons();
+    window.addEventListener('resize', updateHeaderScrollButtons);
+    return () => window.removeEventListener('resize', updateHeaderScrollButtons);
+  }, [updateHeaderScrollButtons]);
+
+  const scrollHeaderByCard = (direction: -1 | 1) => {
+    const el = headerTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 232, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     setWidthDraft(String(fixedWindowSize.width));
@@ -270,9 +293,62 @@ export function WindowBehaviorsTab({
       {setWindowHeaderColorMode && (
         <div>
           <StudioFieldLabel>Pencere Üst Başlık Rengi (Simge Rengi Uyumu)</StudioFieldLabel>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 8 }}>
+          <div style={{ position: 'relative' }}>
+            {canScrollLeft && (
+              <button
+                type="button"
+                aria-label="Önceki üst başlık stilleri"
+                onClick={() => scrollHeaderByCard(-1)}
+                style={{
+                  position: 'absolute',
+                  left: 6,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  zIndex: 2,
+                  width: 30,
+                  height: 30,
+                  borderRadius: 999,
+                  border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
+                  background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
+                  color: 'var(--uxu-text-primary, var(--text))',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
+                }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+            )}
+            <div
+              ref={headerTrackRef}
+              onScroll={updateHeaderScrollButtons}
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                gap: 12,
+                overflowX: 'auto',
+                scrollSnapType: 'x mandatory',
+                WebkitOverflowScrolling: 'touch',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                paddingBottom: 4,
+              }}
+            >
             {WINDOW_HEADER_COLOR_MODES.map((opt) => {
               const active = windowHeaderColorMode === opt.id;
+              const headerBg =
+                opt.id === 'full'
+                  ? 'var(--uxu-primary)'
+                  : opt.id === 'right-gradient'
+                    ? 'linear-gradient(90deg, var(--uxu-surface-elevated) 15%, var(--uxu-primary) 100%)'
+                    : opt.id === 'left-gradient'
+                      ? 'linear-gradient(90deg, var(--uxu-primary) 0%, var(--uxu-surface-elevated) 85%)'
+                      : opt.id === 'soft-gradient'
+                        ? 'linear-gradient(90deg, color-mix(in srgb, var(--uxu-primary) 24%, var(--uxu-surface-elevated)) 0%, color-mix(in srgb, var(--uxu-primary) 10%, var(--uxu-surface-elevated)) 100%)'
+                        : 'var(--uxu-surface-variant, var(--uxu-surface-elevated))';
+              const isDarkHeader = opt.id === 'full';
               return (
                 <button
                   key={opt.id}
@@ -281,11 +357,13 @@ export function WindowBehaviorsTab({
                   data-testid={`window-header-color-${opt.id}`}
                   onClick={() => setWindowHeaderColorMode(opt.id)}
                   style={{
+                    flex: '0 0 220px',
+                    scrollSnapAlign: 'start',
                     display: 'flex',
                     flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: 4,
-                    padding: '10px 12px',
+                    alignItems: 'stretch',
+                    padding: 0,
+                    overflow: 'hidden',
                     borderRadius: 12,
                     border: active
                       ? '1.5px solid var(--uxu-primary)'
@@ -296,15 +374,76 @@ export function WindowBehaviorsTab({
                     cursor: 'pointer',
                   }}
                 >
-                  <span style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)' }}>
-                    {opt.label}
-                  </span>
-                  <span style={{ fontSize: 11.5, lineHeight: 1.4, color: 'var(--uxu-text-secondary)' }}>
-                    {opt.desc}
-                  </span>
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      height: 26,
+                      width: '100%',
+                      background: headerBg,
+                      borderBottom: '1px solid var(--uxu-border-default)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: windowControlsSide === 'left' ? 'flex-start' : 'space-between',
+                      flexDirection: windowControlsSide === 'left' ? 'row-reverse' : 'row',
+                      padding: '0 8px',
+                      gap: 6,
+                      boxSizing: 'border-box',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 28,
+                        height: 5,
+                        borderRadius: 999,
+                        background: isDarkHeader ? 'rgba(255,255,255,0.75)' : 'var(--uxu-text-secondary)',
+                        opacity: 0.65,
+                      }}
+                    />
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: isDarkHeader ? 'rgba(255,255,255,0.6)' : 'var(--uxu-text-secondary)', opacity: 0.55 }} />
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: isDarkHeader ? 'rgba(255,255,255,0.6)' : 'var(--uxu-text-secondary)', opacity: 0.55 }} />
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: isDarkHeader ? 'rgba(255,255,255,0.85)' : 'var(--uxu-primary)', opacity: 0.85 }} />
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 3, padding: '8px 10px 10px' }}>
+                    <span style={{ fontSize: 12.5, fontWeight: 700, color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)' }}>
+                      {opt.label}
+                    </span>
+                    <span style={{ fontSize: 11, lineHeight: 1.35, color: 'var(--uxu-text-secondary)' }}>
+                      {opt.desc}
+                    </span>
+                  </div>
                 </button>
               );
             })}
+            </div>
+            {canScrollRight && (
+              <button
+                type="button"
+                aria-label="Sonraki üst başlık stilleri"
+                onClick={() => scrollHeaderByCard(1)}
+                style={{
+                  position: 'absolute',
+                  right: 6,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  zIndex: 2,
+                  width: 30,
+                  height: 30,
+                  borderRadius: 999,
+                  border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
+                  background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
+                  color: 'var(--uxu-text-primary, var(--text))',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
+                }}
+              >
+                <ChevronRight size={16} />
+              </button>
+            )}
           </div>
         </div>
       )}
