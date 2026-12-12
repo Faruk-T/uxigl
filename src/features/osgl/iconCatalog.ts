@@ -1,11 +1,11 @@
-import { buildLocalizedIconMeta } from './iconLocalization';
+import { buildLocalizedIconMeta, getIconPopularityRank } from './iconLocalization';
 
 export interface IconCatalogRow {
   id: string;
   icon: string;
   name: string;
-  termsTr: string;
-  termsEn: string;
+  termsTr: string[];
+  termsEn: string[];
   searchIndex: string;
 }
 
@@ -4326,4 +4326,9 @@ export const ICON_CATALOG_ROWS: IconCatalogRow[] = ALL_ICON_NAMES.map((name) => 
     termsEn: meta.termsEn,
     searchIndex: meta.searchIndex,
   };
+}).sort((a, b) => {
+  const rankA = getIconPopularityRank(a.name, a.termsTr.length > 0);
+  const rankB = getIconPopularityRank(b.name, b.termsTr.length > 0);
+  if (rankA !== rankB) return rankA - rankB;
+  return a.name.localeCompare(b.name);
 });

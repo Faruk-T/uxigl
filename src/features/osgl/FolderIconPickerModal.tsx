@@ -47,7 +47,7 @@ const ICON_GRID_COLUMNS: ColumnDef[] = [
   {
     id: 'termsTr',
     title: 'Anahtar Kelimeler (TR)',
-    type: 'text',
+    type: 'multiselect',
     width: 240,
     readonly: true,
   },

@@ -5,6 +5,88 @@ export interface LocalizedIconTerms {
   en: string[];
 }
 
+export const POPULAR_ICON_ORDER: readonly string[] = [
+  'folder',
+  'folder_open',
+  'folder_special',
+  'home',
+  'star',
+  'favorite',
+  'work',
+  'dashboard',
+  'settings',
+  'person',
+  'group',
+  'mail',
+  'chat',
+  'call',
+  'notifications',
+  'calendar_month',
+  'schedule',
+  'watch',
+  'alarm',
+  'timer',
+  'search',
+  'shopping_cart',
+  'shopping_bag',
+  'payments',
+  'account_balance',
+  'account_balance_wallet',
+  'credit_card',
+  'receipt_long',
+  'local_shipping',
+  'inventory_2',
+  'analytics',
+  'bar_chart',
+  'pie_chart',
+  'trending_up',
+  'description',
+  'cloud',
+  'lock',
+  'shield',
+  'key',
+  'palette',
+  'auto_awesome',
+  'rocket_launch',
+  'bolt',
+  'code',
+  'terminal',
+  'database',
+  'school',
+  'photo_camera',
+  'music_note',
+  'movie',
+  'map',
+  'location_on',
+  'flight',
+  'directions_car',
+  'restaurant',
+  'coffee',
+  'fitness_center',
+  'medical_services',
+  'pets',
+  'eco',
+  'edit',
+  'delete',
+];
+
+const POPULAR_RANK_MAP = new Map<string, number>(
+  POPULAR_ICON_ORDER.map((name, idx) => [name, idx])
+);
+
+export function getIconPopularityRank(iconName: string, hasLocalizedTerms: boolean): number {
+  const direct = POPULAR_RANK_MAP.get(iconName);
+  if (direct !== undefined) return direct;
+  if (EXACT_ICON_TERMS[iconName]) return 1000;
+  const startsWithDigit = /^\d/.test(iconName);
+  if (startsWithDigit) return 9000;
+  if (hasLocalizedTerms) {
+    const wordCount = iconName.split('_').length;
+    return 2000 + wordCount * 100;
+  }
+  return 5000 + iconName.split('_').length * 100;
+}
+
 /**
  * Exact icon name localization entries (TR / EN).
  */
@@ -321,8 +403,8 @@ export function normalizeSearchText(input: string): string {
 }
 
 export function buildLocalizedIconMeta(iconName: string): {
-  termsTr: string;
-  termsEn: string;
+  termsTr: string[];
+  termsEn: string[];
   searchIndex: string;
 } {
   const exact = EXACT_ICON_TERMS[iconName];
@@ -347,12 +429,9 @@ export function buildLocalizedIconMeta(iconName: string): {
   const readableEn = tokens.join(' ');
   if (readableEn) enSet.add(readableEn);
 
-  const trList = Array.from(trSet);
-  const enList = Array.from(enSet);
-
-  const termsTr = trList.join(', ');
-  const termsEn = enList.join(', ');
-  const searchIndex = normalizeSearchText(`${iconName} ${termsEn} ${termsTr}`);
+  const termsTr = Array.from(trSet);
+  const termsEn = Array.from(enSet);
+  const searchIndex = normalizeSearchText(`${iconName} ${termsEn.join(' ')} ${termsTr.join(' ')}`);
 
   return { termsTr, termsEn, searchIndex };
 }
