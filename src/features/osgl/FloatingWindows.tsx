@@ -326,7 +326,7 @@ export function FloatingWindows({
                         background: iconSurf.background,
                         color: iconSurf.color,
                         border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
-                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.22)',
+                        boxShadow: 'none',
                         flexShrink: 0,
                         overflow: 'hidden',
                       }}
@@ -383,7 +383,7 @@ export function FloatingWindows({
                 padding: isFullBleed ? 0 : 12,
                 overflowY: isFullBleed ? 'hidden' : 'auto',
                 overflowX: 'hidden',
-                background: 'var(--canvas)',
+                background: 'transparent',
                 color: 'var(--text)',
               }}
             >

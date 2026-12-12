@@ -7,6 +7,7 @@ import { buildOpenedWindowList } from '../../src/features/osgl/windowStateReduce
 import { resolveWindowHeaderStyle, shouldUseTrafficLightPill } from '../../src/features/osgl/windowHeaderStyle';
 import { WindowBehaviorsTab } from '../../src/features/osgl/theme-studio/WindowBehaviorsTab';
 import { useWindowManager } from '../../src/features/osgl/useWindowManager';
+import { TrafficLights } from '../../src/features/osgl/WindowChrome';
 import type {
   AppWindowOpenMode,
   FixedWindowSize,
@@ -313,5 +314,37 @@ describe('OSGL Window Behaviors & Open Modes', () => {
     expect(screen.getByTestId('minimizing').textContent).toBe('');
     expect(screen.getByTestId('minimized').textContent).toBe('crm:true');
     vi.useRealTimers();
+  });
+
+  it('TrafficLights hides button icons at rest and reveals them on hover/focus', () => {
+    const { container } = render(
+      <TrafficLights
+        maximized={false}
+        side="right"
+        onClose={vi.fn()}
+        onMinimize={vi.fn()}
+        onMaximize={vi.fn()}
+        onFullscreen={vi.fn()}
+      />
+    );
+
+    const group = container.querySelector('[data-osgl-window-controls="right"]') as HTMLElement;
+    expect(group).toBeTruthy();
+
+    const svgs = Array.from(group.querySelectorAll('svg'));
+    expect(svgs.length).toBe(4);
+    for (const svg of svgs) {
+      expect(svg).toHaveStyle({ opacity: '0' });
+    }
+
+    fireEvent.mouseEnter(group);
+    for (const svg of svgs) {
+      expect(svg).toHaveStyle({ opacity: '1' });
+    }
+
+    fireEvent.mouseLeave(group);
+    for (const svg of svgs) {
+      expect(svg).toHaveStyle({ opacity: '0' });
+    }
   });
 });

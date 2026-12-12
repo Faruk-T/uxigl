@@ -34,7 +34,7 @@ export function FloatingWindows({
   windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
   windowSnapEnabled = true,
-  windowControlsSide = 'left',
+  windowControlsSide = 'right',
   windowHeaderColorMode = 'full',
   iconBgStyle = 'vivid',
   iconBgColor = '',
@@ -297,6 +297,7 @@ export function FloatingWindows({
                 iconGradColor2
               );
               const titleGlyphSize = Math.max(11, Math.min(20, Math.round(14 * (iconGlyphScale / 100))));
+              const isFocused = visibleWindows.length === 0 || win.zIndex >= Math.max(...visibleWindows.map((w) => w.zIndex));
               const headerStyle = resolveWindowHeaderStyle({
                 mode: windowHeaderColorMode,
                 app: app as unknown as OSWorkspaceApp,
@@ -307,7 +308,7 @@ export function FloatingWindows({
                 iconGradColor1,
                 iconGradColor2,
                 iconColor,
-                isFocused: visibleWindows.length === 0 || win.zIndex >= Math.max(...visibleWindows.map((w) => w.zIndex)),
+                isFocused,
                 paletteTokens,
               });
               return (
@@ -330,9 +331,9 @@ export function FloatingWindows({
                     borderTopLeftRadius: radius,
                     borderTopRightRadius: radius,
                     display: 'flex',
-                    flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: 8,
                     ...(headerStyle.background
                       ? { background: headerStyle.background }
                       : { backgroundColor: headerStyle.backgroundColor }),
@@ -343,24 +344,28 @@ export function FloatingWindows({
                     flexShrink: 0,
                   }}
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: windowControlsSide === 'right' ? 'row-reverse' : 'row',
-                      alignItems: 'center',
-                      gap: 8,
-                    }}
-                  >
+                  {windowControlsSide === 'left' && (
                     <TrafficLights
                       maximized={isMaximized}
                       fullscreen={isFullscreen}
-                      controlsSide={windowControlsSide}
-                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, windowControlsSide)}
+                      focused={isFocused}
+                      controlsSide="left"
+                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, 'left')}
                       onClose={() => onClose(win.id)}
                       onMinimize={() => onMinimize(win.id)}
                       onMaximize={() => onMaximize(win.id)}
                       onFullscreen={onFullscreen ? () => onFullscreen(win.id) : undefined}
                     />
+                  )}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      minWidth: 0,
+                      flex: 1,
+                    }}
+                  >
                     <div
                       style={{
                         margin: '0 4px',
@@ -370,7 +375,7 @@ export function FloatingWindows({
                         background: iconSurf.background,
                         color: iconSurf.color,
                         border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
-                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.22)',
+                        boxShadow: 'none',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -379,8 +384,21 @@ export function FloatingWindows({
                     >
                       <GoogleIcon name={app.googleIcon} size={titleGlyphSize} />
                     </div>
-                    <span style={{ fontSize: 13.5, fontWeight: 800 }}>{app.label}</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{app.label}</span>
                   </div>
+                  {windowControlsSide !== 'left' && (
+                    <TrafficLights
+                      maximized={isMaximized}
+                      fullscreen={isFullscreen}
+                      focused={isFocused}
+                      controlsSide="right"
+                      pill={shouldUseTrafficLightPill(windowHeaderColorMode, 'right')}
+                      onClose={() => onClose(win.id)}
+                      onMinimize={() => onMinimize(win.id)}
+                      onMaximize={() => onMaximize(win.id)}
+                      onFullscreen={onFullscreen ? () => onFullscreen(win.id) : undefined}
+                    />
+                  )}
                 </div>
               );
             })()}

@@ -25,6 +25,13 @@ export function TrafficLights({
   onFullscreen?: () => void;
 }) {
   const [activeHint, setActiveHint] = useState<string | null>(null);
+  const [groupHovered, setGroupHovered] = useState(false);
+  const showIcons = groupHovered || activeHint !== null;
+  const iconStyle: React.CSSProperties = {
+    opacity: showIcons ? 1 : 0,
+    transition: 'opacity 0.14s ease',
+    pointerEvents: 'none',
+  };
 
   const btnStyle = (vividBg: string, isHovered: boolean): React.CSSProperties => ({
     width: 17,
@@ -69,7 +76,7 @@ export function TrafficLights({
       onClick={(e) => { e.stopPropagation(); onClose(); }}
       style={btnStyle('#ff5f57', activeHint === closeHint)}
     >
-      <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={iconStyle}>
         <path d="M2.5 2.5L7.5 7.5M7.5 2.5L2.5 7.5" />
       </svg>
     </button>
@@ -88,7 +95,7 @@ export function TrafficLights({
         onClick={(e) => { e.stopPropagation(); onMinimize(); }}
         style={btnStyle('#febc2e', activeHint === minHint)}
       >
-        <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={iconStyle}>
           <path d="M2.2 5H7.8" />
         </svg>
       </button>
@@ -109,12 +116,12 @@ export function TrafficLights({
         style={btnStyle('#28c840', activeHint === maxHint)}
       >
         {isExpanded ? (
-          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" style={iconStyle}>
             <rect x="1.8" y="3.2" width="5" height="5" rx="1" />
             <path d="M3.4 3.2V2.1C3.4 1.8 3.6 1.6 3.9 1.6H7.9C8.2 1.6 8.4 1.8 8.4 2.1V6.1C8.4 6.4 8.2 6.6 7.9 6.6H6.8" />
           </svg>
         ) : (
-          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" style={iconStyle}>
             <rect x="2.2" y="2.2" width="5.6" height="5.6" rx="1.1" />
           </svg>
         )}
@@ -132,7 +139,7 @@ export function TrafficLights({
           onClick={(e) => { e.stopPropagation(); onFullscreen(); }}
           style={btnStyle('#5ac8fa', activeHint === fullHint)}
         >
-          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="8.5" height="8.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={iconStyle}>
             <path d="M6.1 1.9H8.1V3.9M3.9 8.1H1.9V6.1M8.1 1.9L5.8 4.2M1.9 8.1L4.2 5.8" />
           </svg>
         </button>
@@ -143,7 +150,11 @@ export function TrafficLights({
   return (
     <div
       data-osgl-window-controls={side}
-      onMouseLeave={() => setActiveHint(null)}
+      onMouseEnter={() => setGroupHovered(true)}
+      onMouseLeave={() => {
+        setGroupHovered(false);
+        setActiveHint(null);
+      }}
       onPointerDown={(e) => e.stopPropagation()}
       style={
         pill

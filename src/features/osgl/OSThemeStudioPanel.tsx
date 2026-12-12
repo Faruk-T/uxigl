@@ -186,7 +186,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
         style={{
           padding: '12px 10px',
           borderRight: '1px solid var(--uxu-border-subtle)',
-          background: 'var(--uxu-surface-tonal)',
+          background: 'transparent',
           display: 'flex',
           flexDirection: 'column',
           gap: 4,
@@ -338,7 +338,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
             flexWrap: 'wrap',
             padding: '12px 22px',
             borderTop: '1px solid var(--uxu-border-subtle)',
-            background: 'var(--uxu-surface-elevated)',
+            background: 'transparent',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

@@ -106,9 +106,9 @@ export function resolveWindowHeaderStyle({
     textPrimary: string;
   };
 }): ResolvedWindowHeaderStyle {
-  const neutralBg = isFocused
-    ? `color-mix(in srgb, ${paletteTokens.surfaceTonal} 72%, transparent)`
-    : `color-mix(in srgb, ${paletteTokens.surfaceTonal} 42%, transparent)`;
+  // Pencere kabuğu tüm alanı (başlık + içerik) kapsayan tek bir frosted-glass katmanına sahip olduğu için
+  // nötr başlık arka planı şeffaf kalır ve pencere geçirgenliğini birebir korur.
+  const neutralBg = 'transparent';
 
   if (mode === 'default') {
     return {
@@ -167,7 +167,7 @@ export function resolveWindowHeaderStyle({
   const mixStart = isDark ? 28 : 18;
   const mixEnd = isDark ? 20 : 12;
   return {
-    background: `linear-gradient(135deg, color-mix(in srgb, ${stop1} ${mixStart}%, ${paletteTokens.surfaceTonal}) 0%, color-mix(in srgb, ${stop2} ${mixEnd}%, ${paletteTokens.surfaceTonal}) 100%)`,
+    background: `linear-gradient(135deg, color-mix(in srgb, ${stop1} ${mixStart}%, transparent) 0%, color-mix(in srgb, ${stop2} ${mixEnd}%, transparent) 100%)`,
     textColor: paletteTokens.textPrimary,
     mutedTextColor: paletteTokens.textPrimary,
     borderBottom: `1px solid color-mix(in srgb, ${stop1} 26%, ${paletteTokens.borderSubtle})`,

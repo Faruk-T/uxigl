@@ -1,10 +1,12 @@
 import React, { memo, useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
+import { TrafficLights as CanonicalTrafficLights } from '../../osgl/WindowChrome';
 
 export function TrafficLights({
   maximized,
   fullscreen = false,
-  controlsSide = 'left',
+  focused = true,
+  controlsSide = 'right',
   pill = false,
   onClose,
   onMinimize,
@@ -13,6 +15,7 @@ export function TrafficLights({
 }: {
   maximized: boolean;
   fullscreen?: boolean;
+  focused?: boolean;
   controlsSide?: 'left' | 'right';
   pill?: boolean;
   onClose: () => void;
@@ -20,128 +23,18 @@ export function TrafficLights({
   onMaximize: () => void;
   onFullscreen?: () => void;
 }) {
-  const [hovered, setHovered] = useState(false);
-
-  const btnStyle = (bg: string): React.CSSProperties => ({
-    width: 16,
-    height: 16,
-    borderRadius: 999,
-    border: pill ? '1px solid rgba(255, 255, 255, 0.72)' : 'none',
-    backgroundColor: bg,
-    cursor: 'pointer',
-    padding: 0,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: '#0f172a',
-    lineHeight: 1,
-    boxShadow: pill
-      ? '0 1px 2px rgba(0, 0, 0, 0.26), inset 0 0 0 0.5px rgba(0, 0, 0, 0.2)'
-      : 'inset 0 0 0 0.5px rgba(0, 0, 0, 0.16)',
-    transition: 'transform 0.12s ease, box-shadow 0.14s ease',
-  });
-
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onPointerDown={(e) => e.stopPropagation()}
-      style={
-        pill
-          ? {
-              display: 'flex',
-              flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
-              alignItems: 'center',
-              gap: 6,
-              padding: 4,
-              borderRadius: 999,
-              backgroundColor: 'rgba(15, 23, 42, 0.24)',
-              border: '1px solid rgba(255, 255, 255, 0.24)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)',
-              boxShadow: 'inset 0 1px 1px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.14)',
-            }
-          : {
-              display: 'flex',
-              flexDirection: controlsSide === 'right' ? 'row-reverse' : 'row',
-              alignItems: 'center',
-              gap: 7,
-            }
-      }
-    >
-      <button
-        type="button"
-        aria-label="Kapat"
-        title="Kapat"
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-        style={btnStyle('#ff5f57')}
-      >
-        {hovered ? (
-          <svg width="7" height="7" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <path d="M1.5 1.5L6.5 6.5M6.5 1.5L1.5 6.5" />
-          </svg>
-        ) : null}
-      </button>
-      <button
-        type="button"
-        aria-label="Küçült"
-        title="Küçült"
-        onClick={(e) => {
-          e.stopPropagation();
-          onMinimize();
-        }}
-        style={btnStyle('#febc2e')}
-      >
-        {hovered ? (
-          <svg width="7" height="7" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <path d="M1.5 4H6.5" />
-          </svg>
-        ) : null}
-      </button>
-      <button
-        type="button"
-        aria-label="Büyüt"
-        title={maximized ? 'Önceki Boyut' : 'Ekranı Kapla'}
-        onClick={(e) => {
-          e.stopPropagation();
-          onMaximize();
-        }}
-        style={btnStyle('#28c840')}
-      >
-        {hovered ? (
-          maximized ? (
-            <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor">
-              <path d="M1.5 6.5H4.8L1.5 3.2V6.5ZM6.5 1.5H3.2L6.5 4.8V1.5Z" />
-            </svg>
-          ) : (
-            <svg width="7" height="7" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M4 1.5V6.5M1.5 4H6.5" />
-            </svg>
-          )
-        ) : null}
-      </button>
-      {onFullscreen && (
-        <button
-          type="button"
-          aria-label={fullscreen ? 'Tam Ekrandan Çık' : 'Tam Ekran'}
-          title={fullscreen ? 'Tam Ekrandan Çık (Esc)' : 'Tam Ekran'}
-          onClick={(e) => {
-            e.stopPropagation();
-            onFullscreen();
-          }}
-          style={btnStyle('#38bdf8')}
-        >
-          {hovered ? (
-            <svg width="7" height="7" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-              <path d="M1.5 3V1.5H3M5 1.5H6.5V3M6.5 5V6.5H5M3 6.5H1.5V5" />
-            </svg>
-          ) : null}
-        </button>
-      )}
-    </div>
+    <CanonicalTrafficLights
+      maximized={maximized}
+      fullscreen={fullscreen}
+      focused={focused}
+      side={controlsSide}
+      pill={pill}
+      onClose={onClose}
+      onMinimize={onMinimize}
+      onMaximize={onMaximize}
+      onFullscreen={onFullscreen}
+    />
   );
 }
 

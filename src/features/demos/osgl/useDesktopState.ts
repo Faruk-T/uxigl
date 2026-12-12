@@ -200,7 +200,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     savedState?.windowAnimation ?? true
   );
   const [windowControlsSide, setWindowControlsSide] = useState<WindowControlsSide>(
-    savedState?.windowControlsSide ?? 'left'
+    savedState?.windowControlsSide ?? 'right'
   );
   const [windowOpenMode, setWindowOpenMode] = useState<WindowOpenMode>(
     savedState?.windowOpenMode ?? 'remember'
