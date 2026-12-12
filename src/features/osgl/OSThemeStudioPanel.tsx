@@ -406,8 +406,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
             </Button>
             <Button
               size="sm"
-              variant="filled"
-              tone="danger"
+              variant="danger"
               data-testid="os-theme-reset-confirm"
               onClick={handleConfirmResetAll}
             >

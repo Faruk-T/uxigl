@@ -9,7 +9,7 @@ import type {
 export type { WidgetCustomField, WidgetSizePreset, WidgetUserPrefs };
 
 export type IconBgStyle = 'vivid' | 'gradient' | 'soft' | 'glass' | 'sun' | 'mono';
-export type BgMode = 'aurora' | 'gradient' | 'solid' | 'image';
+export type BgMode = 'uxigl' | 'aurora' | 'gradient' | 'solid' | 'image';
 export type QualityMode = 'quality' | 'performance';
 
 export interface OSWallpaperGalleryItem {
