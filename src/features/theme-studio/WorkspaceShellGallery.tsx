@@ -53,7 +53,17 @@ export const WorkspaceShellGallery: React.FC<{
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 10 }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'nowrap',
+          gap: 10,
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          WebkitOverflowScrolling: 'touch',
+          paddingBottom: 4,
+        }}
+      >
         {WORKSPACE_SHELL_CATALOG.map((item) => {
           const isSelected = !isAuto && effectiveConcrete === item.id;
           const isEffectiveViaAuto = isAuto && effectiveConcrete === item.id;
@@ -67,6 +77,7 @@ export const WorkspaceShellGallery: React.FC<{
               onClick={() => onChange(item.id)}
               style={{
                 position: 'relative', display: 'flex', flexDirection: 'column',
+                flex: '0 0 185px', scrollSnapAlign: 'start',
                 minWidth: 0, overflow: 'hidden',
                 gap: 7, padding: 10, borderRadius: 12,
                 border: isActive ? '2px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
