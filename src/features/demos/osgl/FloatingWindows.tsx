@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { GlassLayer, type GlassOptics } from '../../../components/liquid-glass';
 import { GoogleIcon } from '../../../components/primitives';
 import { useFloatingWindowPointer } from '../../osgl/useFloatingWindowPointer';
 import {
@@ -120,6 +121,32 @@ export function FloatingWindows({
   });
   const vwNow = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vhNow = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const bgElevated = paletteTokens.bgElevated;
+  const windowGlassOptics = useMemo<GlassOptics>(
+    () => ({
+      bendMode: 'radial',
+      tintColor: bgElevated,
+      borderColor: '#000000',
+      borderAlpha: 0,
+      borderWidth: 0.95,
+      outlineColor: '#000000',
+      outlineAlpha: 0,
+      outlineWidth: 0.1,
+      frostMix: 1,
+      frostEdge: 1,
+      saturation: 1.5,
+      refraction: 1,
+      bendDepth: 0.7,
+      bendCurve: 12,
+      dispersion: 0,
+      magnify: 0,
+      light: 0,
+      cursorLight: false,
+      shadow: 0,
+      dark: { tintColor: bgElevated, tint: glassOpacity, borderColor: '#ffffff', borderAlpha: 0.45, outlineColor: '#000000', outlineAlpha: 0.17 },
+    }),
+    [glassOpacity, bgElevated]
+  );
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
 
   return (
@@ -225,6 +252,7 @@ export function FloatingWindows({
             data-osgl-window-app={app.id}
             data-osgl-window-maximized={isMaximized ? 'true' : 'false'}
             data-osgl-window-fullscreen={isFullscreen ? 'true' : 'false'}
+            data-glass-host={qualityMode !== 'performance' ? '' : undefined}
             className={winAnimClass}
             ref={(el) => {
               ptr.windowRefs.current[win.id] = el;
@@ -270,21 +298,23 @@ export function FloatingWindows({
               } as React.CSSProperties
             }
           >
-            {/* Isolated frosted glass layer so portals inside windows are not trapped by backdrop-filter */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: radius,
-                backgroundColor: `color-mix(in srgb, ${paletteTokens.bgElevated} ${Math.round(glassOpacity * 100)}%, transparent)`,
-                backdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(160%)` : undefined,
-                WebkitBackdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(160%)` : undefined,
-                pointerEvents: 'none',
-                zIndex: 0,
-              }}
-            />
-
+            {/* While dragged/resized the glass is swapped for a flat tint: re-reading the page behind it every frame made it stutter. */}
+            {/* GlassCard methodology: WebGL2 GlassLayer (first child of the data-glass-host) in quality mode; CSS frost fallback otherwise */}
+            {qualityMode !== 'performance' && ptr.movingWinId !== win.id ? (
+              <GlassLayer material="clear" tint={glassOpacity} blur={glassBlur} live={false} swell={false} optics={windowGlassOptics} />
+            ) : (
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: radius,
+                  backgroundColor: `color-mix(in srgb, ${paletteTokens.bgElevated} ${Math.round(glassOpacity * 100)}%, transparent)`,
+                  pointerEvents: 'none',
+                  zIndex: 0,
+                }}
+              />
+            )}
             {(() => {
               const iconSurf = resolveIconSurface(
                 app as unknown as OSWorkspaceApp,

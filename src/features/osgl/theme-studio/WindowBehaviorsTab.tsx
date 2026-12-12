@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Slider } from '../../../components/primitives';
 import type {
   FixedWindowSize,
   WindowControlsSide,
@@ -7,6 +8,7 @@ import type {
   WindowOpenMode,
 } from '../types';
 import { StudioChoicePill, StudioFieldLabel } from './StudioPrimitives';
+import type { OSThemeStudioProps } from './themeStudioTypes';
 
 const WINDOW_HEADER_COLOR_MODES: Array<{ id: WindowHeaderColorMode; label: string; desc: string }> = [
   {
@@ -60,6 +62,7 @@ const WINDOW_OPEN_MODES: Array<{ id: WindowOpenMode; label: string; desc: string
 ];
 
 export function WindowBehaviorsTab({
+  theme,
   windowControlsSide = 'right',
   setWindowControlsSide,
   windowOpenMode = 'remember',
@@ -71,6 +74,7 @@ export function WindowBehaviorsTab({
   windowSnapEnabled = true,
   setWindowSnapEnabled,
 }: {
+  theme?: OSThemeStudioProps['theme'];
   windowControlsSide?: WindowControlsSide;
   setWindowControlsSide?: (side: WindowControlsSide) => void;
   windowOpenMode?: WindowOpenMode;
@@ -444,6 +448,42 @@ export function WindowBehaviorsTab({
                 <ChevronRight size={16} />
               </button>
             )}
+          </div>
+        </div>
+      )}
+
+      {theme && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: 16,
+          }}
+        >
+          <div>
+            <StudioFieldLabel>
+              Pencere Köşe Yuvarlaklığı ({theme.preferences.customRadiusPx ?? 14}px)
+            </StudioFieldLabel>
+            <Slider
+              min={4}
+              max={26}
+              value={theme.preferences.customRadiusPx ?? 14}
+              onChange={theme.setCustomRadiusPx}
+              showValue={false}
+            />
+          </div>
+
+          <div>
+            <StudioFieldLabel>
+              Liquid Glass Saydamlık Yoğunluğu (%{theme.preferences.glassIntensity})
+            </StudioFieldLabel>
+            <Slider
+              min={20}
+              max={100}
+              value={theme.preferences.glassIntensity}
+              onChange={theme.setGlassIntensity}
+              showValue={false}
+            />
           </div>
         </div>
       )}

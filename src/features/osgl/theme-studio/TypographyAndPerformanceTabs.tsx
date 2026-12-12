@@ -6,6 +6,12 @@ import {
   StudioFieldLabel,
   type OSThemeStudioProps,
 } from './themeStudioTypes';
+import {
+  MinimizeAnimationPreview,
+  QualityModePreview,
+  StudioPreviewCarousel,
+  type StudioPreviewOption,
+} from './StudioPreviewCarousel';
 
 export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
   const { preferences } = theme;
@@ -70,12 +76,64 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
   );
 }
 
-const MINIMIZE_ANIMATION_OPTIONS: Array<{ id: WindowMinimizeAnimation; label: string }> = [
-  { id: 'genie', label: 'Genie (Dock’a Süzül)' },
-  { id: 'scale', label: 'Ölçekli (Scale)' },
-  { id: 'slide', label: 'Aşağı Kay (Slide)' },
-  { id: 'suck', label: 'Vakum (Suck)' },
-  { id: 'none', label: 'Animasyon Yok' },
+const QUALITY_MODE_OPTIONS: Array<StudioPreviewOption<'quality' | 'performance'>> = [
+  {
+    id: 'quality',
+    title: 'Kalite Modu',
+    badge: 'WebGL + Glass',
+    description: 'WebGL Aurora arka plan ve Liquid Glass bulanıklık efektleri',
+    preview: <QualityModePreview mode="quality" />,
+  },
+  {
+    id: 'performance',
+    title: 'Performans Modu',
+    badge: 'Düşük GPU',
+    description: 'Hafif gölgelendirme ile akıcı ve düşük GPU kullanımı',
+    preview: <QualityModePreview mode="performance" />,
+  },
+];
+
+const MINIMIZE_ANIMATION_OPTIONS: Array<StudioPreviewOption<WindowMinimizeAnimation>> = [
+  {
+    id: 'genie',
+    title: 'Genie',
+    badge: 'Dock’a Süzül',
+    description: 'Pencere alt dock simgesine doğru kıvrılarak süzülür',
+    preview: <MinimizeAnimationPreview variant="genie" />,
+    testId: 'window-minimize-anim-genie',
+  },
+  {
+    id: 'scale',
+    title: 'Ölçekli',
+    badge: 'Scale',
+    description: 'Pencere merkeze doğru yumuşakça küçülerek kapanır',
+    preview: <MinimizeAnimationPreview variant="scale" />,
+    testId: 'window-minimize-anim-scale',
+  },
+  {
+    id: 'slide',
+    title: 'Aşağı Kay',
+    badge: 'Slide',
+    description: 'Pencere aşağı doğru kayarak simge durumuna geçer',
+    preview: <MinimizeAnimationPreview variant="slide" />,
+    testId: 'window-minimize-anim-slide',
+  },
+  {
+    id: 'suck',
+    title: 'Vakum',
+    badge: 'Suck',
+    description: 'Pencere köşeye doğru hızla çekilerek küçülür',
+    preview: <MinimizeAnimationPreview variant="suck" />,
+    testId: 'window-minimize-anim-suck',
+  },
+  {
+    id: 'none',
+    title: 'Animasyon Yok',
+    badge: 'Anlık',
+    description: 'Geçiş animasyonu olmadan anında simge durumuna geçer',
+    preview: <MinimizeAnimationPreview variant="none" />,
+    testId: 'window-minimize-anim-none',
+  },
 ];
 
 export function PerformanceResetTab({
@@ -111,36 +169,22 @@ export function PerformanceResetTab({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
         <StudioFieldLabel>Grafik ve Cam Efekt Modu</StudioFieldLabel>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <StudioChoicePill
-            active={qualityMode === 'quality'}
-            onClick={() => setQualityMode('quality')}
-          >
-            Kalite Modu (WebGL Aurora + Liquid Glass)
-          </StudioChoicePill>
-          <StudioChoicePill
-            active={qualityMode === 'performance'}
-            onClick={() => setQualityMode('performance')}
-          >
-            Performans Modu (Düşük GPU Kullanımı)
-          </StudioChoicePill>
-        </div>
+        <StudioPreviewCarousel
+          options={QUALITY_MODE_OPTIONS}
+          value={qualityMode}
+          onChange={setQualityMode}
+          cardWidth={245}
+        />
       </div>
 
       <div>
         <StudioFieldLabel>Simge Durumuna Küçültme Animasyonu (Esc / Küçült)</StudioFieldLabel>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {MINIMIZE_ANIMATION_OPTIONS.map((opt) => (
-            <StudioChoicePill
-              key={opt.id}
-              active={windowMinimizeAnimation === opt.id}
-              data-testid={`window-minimize-anim-${opt.id}`}
-              onClick={() => setWindowMinimizeAnimation?.(opt.id)}
-            >
-              {opt.label}
-            </StudioChoicePill>
-          ))}
-        </div>
+        <StudioPreviewCarousel
+          options={MINIMIZE_ANIMATION_OPTIONS}
+          value={windowMinimizeAnimation}
+          onChange={(next) => setWindowMinimizeAnimation?.(next)}
+          cardWidth={228}
+        />
       </div>
 
       <div
@@ -170,6 +214,7 @@ export function PerformanceResetTab({
               step={10}
               value={windowAnimationIntensity}
               showValue={false}
+              style={{ width: '100%' }}
               onChange={(val) => setWindowAnimationIntensity(val)}
             />
           </div>

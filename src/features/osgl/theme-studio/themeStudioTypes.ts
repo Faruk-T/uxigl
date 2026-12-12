@@ -55,7 +55,7 @@ export const OS_THEME_CATEGORIES: OSThemeCategoryItem[] = [
   },
   {
     id: 'windows',
-    label: 'Pencere Davranışları',
+    label: 'Pencereler',
     subtitle: 'Pencere kontrol düğmeleri, açılış modu ve sabit boyut ayarları',
     googleIcon: 'web_asset',
     badgeBg: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',

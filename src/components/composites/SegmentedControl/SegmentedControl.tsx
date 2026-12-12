@@ -71,6 +71,19 @@ export function SegmentedControl<T extends string = string>({
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const isLiquidGlassActive = useLiquidGlassActive();
 
+  const activeIndex = Math.max(
+    0,
+    options.findIndex((opt) => opt.value === value)
+  );
+  const trackStyle = useMemo<React.CSSProperties>(
+    () =>
+      ({
+        '--segment-count': options.length,
+        '--active-index': activeIndex,
+      }) as React.CSSProperties,
+    [options.length, activeIndex]
+  );
+
   if (
     isLiquidGlassActive &&
     !disabled &&
@@ -93,22 +106,9 @@ export function SegmentedControl<T extends string = string>({
     );
   }
 
-  const activeIndex = Math.max(
-    0,
-    options.findIndex((opt) => opt.value === value)
-  );
   const firstEnabledIndex = options.findIndex((opt) => !(disabled || opt.disabled));
   const hasFocusableSelected = options.some(
     (opt) => opt.value === value && !(disabled || opt.disabled)
-  );
-
-  const trackStyle = useMemo<React.CSSProperties>(
-    () =>
-      ({
-        '--segment-count': options.length,
-        '--active-index': activeIndex,
-      }) as React.CSSProperties,
-    [options.length, activeIndex]
   );
 
   const handleKeyDown = (

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
+import { GlassLayer } from '../../components/liquid-glass';
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext';
 import {
   resolveIconSurface,
   type FloatingWindowState,
@@ -73,6 +75,9 @@ export function Dock({
   const mag = useDockMagnification(
     visibleDockApps.length + visibleRunningUnpinned.length + (overflowApps.length > 0 ? 1 : 0)
   );
+  const liquidGlassActive = useLiquidGlassActive();
+  const isClearGlass = iconBgStyle === 'glass';
+  const isAutoIconColor = !iconColor?.trim();
   const [dragOverDock, setDragOverDock] = useState(false);
   const [dragOverAppId, setDragOverAppId] = useState<string | null>(null);
   const draggedAppIdRef = React.useRef<string | null>(null);
@@ -179,6 +184,8 @@ export function Dock({
           <button
             key={app.id}
             data-osgl-dock-app={app.id}
+            data-glass-host={liquidGlassActive ? '' : undefined}
+            data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
             ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
             type="button"
             draggable
@@ -226,8 +233,9 @@ export function Dock({
             onClick={() => onOpenApp(app.id)}
             onDoubleClick={() => handleDockItemDoubleClick(app.id)}
             style={{
-              position: 'relative', width: 46, height: 46, padding: 0, borderRadius: 13,
+              position: 'relative', isolation: liquidGlassActive ? 'isolate' : undefined, width: 46, height: 46, padding: 0, borderRadius: 13,
               border: dockSurf.border ?? 'none', background: dockSurf.background,
+              backgroundColor: dockSurf.backgroundColor,
               backdropFilter: dockSurf.backdropFilter,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer', color: dockSurf.color,
@@ -238,6 +246,13 @@ export function Dock({
               flexShrink: 0,
             }}
           >
+            {liquidGlassActive && (
+              <GlassLayer
+                key={`${iconBgStyle}-${dockSurf.backgroundColor ?? ''}`}
+                material={isClearGlass ? 'clear' : 'tinted'}
+                pull
+              />
+            )}
             {mag.hoveredIdx === idx && renderDockTooltip(app.label)}
             <span
               className="osgl-dock-app-glyph"
@@ -282,6 +297,8 @@ export function Dock({
               <button
                 key={`running-${app.id}`}
                 data-osgl-dock-app={app.id}
+                data-glass-host={liquidGlassActive ? '' : undefined}
+                data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
                 ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
                 type="button"
                 aria-label={`${app.label} (Açık — sağ tıkla sabitle)`}
@@ -298,8 +315,9 @@ export function Dock({
                 onClick={() => onOpenApp(app.id)}
             onDoubleClick={() => handleDockItemDoubleClick(app.id)}
                 style={{
-                  position: 'relative', width: 46, height: 46, padding: 0, borderRadius: 13,
+                  position: 'relative', isolation: liquidGlassActive ? 'isolate' : undefined, width: 46, height: 46, padding: 0, borderRadius: 13,
                   border: dockSurf.border ?? 'none', background: dockSurf.background,
+                  backgroundColor: dockSurf.backgroundColor,
                   backdropFilter: dockSurf.backdropFilter,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   cursor: 'pointer', color: dockSurf.color,
@@ -308,6 +326,13 @@ export function Dock({
                   flexShrink: 0,
                 }}
               >
+                {liquidGlassActive && (
+                  <GlassLayer
+                    key={`${iconBgStyle}-${dockSurf.backgroundColor ?? ''}`}
+                    material={isClearGlass ? 'clear' : 'tinted'}
+                    pull
+                  />
+                )}
                 {mag.hoveredIdx === idx && renderDockTooltip(`${app.label} · Açık`)}
                 <span
               className="osgl-dock-app-glyph"

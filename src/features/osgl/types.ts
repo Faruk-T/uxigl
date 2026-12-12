@@ -275,6 +275,12 @@ export function computeDefaultWidgetPositions(
   return result;
 }
 
+function extractFirstColor(cssValue: string | undefined, fallback: string): string {
+  if (!cssValue) return fallback;
+  const match = cssValue.match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|hsla?\([^)]+\)/);
+  return match ? match[0] : fallback;
+}
+
 export function resolveIconSurface(
   app: OSWorkspaceApp,
   style: IconBgStyle,
@@ -284,7 +290,7 @@ export function resolveIconSurface(
   customBgColor?: string,
   gradColor1?: string,
   gradColor2?: string
-): { background: string; color: string; border?: string; backdropFilter?: string } {
+): { background: string; backgroundColor?: string; color: string; border?: string; backdropFilter?: string } {
   const override = customIconColor?.trim() || undefined;
   const monoBg = customBgColor?.trim() || primaryColor;
   const g1 = gradColor1?.trim() || '#3b82f6';
@@ -294,14 +300,18 @@ export function resolveIconSurface(
     case 'gradient':
       return {
         background: `linear-gradient(135deg, ${g1}, ${g2})`,
+        backgroundColor: g1,
         color: override ?? '#ffffff',
       };
-    case 'soft':
+    case 'soft': {
+      const softBg = `color-mix(in srgb, ${monoBg} 18%, ${isDark ? '#1e293b' : '#ffffff'})`;
       return {
-        background: `color-mix(in srgb, ${monoBg} 18%, ${isDark ? '#1e293b' : '#ffffff'})`,
+        background: softBg,
+        backgroundColor: softBg,
         color: override ?? (isDark ? '#f8fafc' : monoBg),
         border: `1px solid color-mix(in srgb, ${monoBg} 32%, transparent)`,
       };
+    }
     case 'glass':
       return {
         background: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.48)',
@@ -315,18 +325,21 @@ export function resolveIconSurface(
       return {
         background:
           'linear-gradient(135deg, rgba(251, 191, 36, 0.92), rgba(249, 115, 22, 0.9), rgba(244, 63, 94, 0.88))',
+        backgroundColor: '#f97316',
         color: override ?? '#ffffff',
         border: '1px solid rgba(255, 255, 255, 0.36)',
       };
     case 'mono':
       return {
         background: monoBg,
+        backgroundColor: monoBg,
         color: override ?? '#ffffff',
       };
     case 'vivid':
     default:
       return {
         background: app.gradient,
+        backgroundColor: extractFirstColor(app.gradient, primaryColor),
         color: override ?? '#ffffff',
       };
   }

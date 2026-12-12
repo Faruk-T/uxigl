@@ -20,9 +20,11 @@ export const OSGL_SHELL_CSS = `
   .macosgl-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   .macosgl-scroll:hover::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.42); }
   .macosgl-app-btn { outline: none; }
-  .macosgl-app-icon-box { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease; }
-  .macosgl-app-btn:hover .macosgl-app-icon-box { transform: translateY(-3px) scale(1.05); }
-  .macosgl-app-btn:active .macosgl-app-icon-box { transform: translateY(0) scale(0.96); }
+  .macosgl-app-icon-box:not([data-glass-host]) { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease; }
+  .macosgl-app-btn:hover .macosgl-app-icon-box:not([data-glass-host]) { transform: translateY(-3px) scale(1.05); }
+  .macosgl-app-btn:active .macosgl-app-icon-box:not([data-glass-host]) { transform: translateY(0) scale(0.96); }
+  [data-glass-host][data-osgl-auto-color="true"][data-glass-tone="dark"] { color: #ffffff !important; }
+  [data-glass-host][data-osgl-auto-color="true"][data-glass-tone="light"] { color: #0f172a !important; }
   .macosgl-resize-handle { opacity: 0.25; transition: opacity 0.15s ease; }
   .macosgl-resize-handle:hover { opacity: 0.75; }
   @keyframes macosglWinOpen {

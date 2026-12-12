@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { computeIconLabelFontSize, useIconLabelScale } from './useIconLabelScale';
 import { FolderOpen } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
+import { GlassLayer } from '../../components/liquid-glass';
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext';
 import {
   resolveIconSurface,
   type DesktopFolder,
@@ -90,6 +92,9 @@ export function DesktopFolderTile({
   const hasCustomIcon =
     Boolean(folder.iconNode) ||
     (folder.iconMode === 'icon' && Boolean(folder.googleIcon));
+  const liquidGlassActive = useLiquidGlassActive();
+  const isClearGlass = iconBgStyle === 'glass' || !hasCustomIcon;
+  const isAutoIconColor = !iconColor?.trim();
   const folderIconSurf = hasCustomIcon
     ? resolveIconSurface(
         {
@@ -152,8 +157,11 @@ export function DesktopFolderTile({
     >
       <div
         className="macosgl-app-icon-box"
+        data-glass-host={liquidGlassActive ? '' : undefined}
+        data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
         style={{
           position: 'relative',
+          isolation: liquidGlassActive ? 'isolate' : undefined,
           width: iconBoxSize,
           height: iconBoxSize,
           borderRadius: Math.round(iconBoxSize * 0.26),
@@ -162,6 +170,7 @@ export function DesktopFolderTile({
             : isDark
               ? `linear-gradient(145deg, color-mix(in srgb, ${accent} 28%, rgba(30,41,59,0.78)), rgba(15,23,42,0.72))`
               : `linear-gradient(145deg, color-mix(in srgb, ${accent} 22%, rgba(255,255,255,0.82)), rgba(255,255,255,0.62))`,
+          backgroundColor: folderIconSurf?.backgroundColor,
           border: folderIconSurf?.border
             ? folderIconSurf.border
             : isDark
@@ -178,6 +187,13 @@ export function DesktopFolderTile({
           color: folderIconSurf?.color,
         }}
       >
+        {liquidGlassActive && (
+          <GlassLayer
+            key={`${iconBgStyle}-${folderIconSurf?.backgroundColor ?? ''}`}
+            material={isClearGlass ? 'clear' : 'tinted'}
+            pull
+          />
+        )}
         {hasCustomIcon ? (
           <span
             style={{

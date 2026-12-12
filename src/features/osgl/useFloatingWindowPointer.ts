@@ -29,6 +29,7 @@ export function useFloatingWindowPointer({
   onSnapWindow: (id: string, zone: Exclude<SnapZone, null>) => void;
 }) {
   const windowRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [movingWinId, setMovingWinId] = useState<string | null>(null);
   const [snapPreview, setSnapPreview] = useState<SnapZone>(null);
   const [magneticGuides, setMagneticGuides] = useState<MagneticGuideLine[]>([]);
 
@@ -95,6 +96,7 @@ export function useFloatingWindowPointer({
       snapZone: null,
       rafId: null,
     };
+    setMovingWinId(win.id);
     setMagneticGuides([]);
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -197,6 +199,7 @@ export function useFloatingWindowPointer({
     if (drag.rafId !== null) cancelAnimationFrame(drag.rafId);
     const { winId, curX, curY, moved, snapZone } = drag;
     dragRef.current = null;
+    setMovingWinId(null);
     setSnapPreview(null);
     setMagneticGuides([]);
     if (!moved) return;
@@ -227,6 +230,7 @@ export function useFloatingWindowPointer({
       cur: { ...orig },
       rafId: null,
     };
+    setMovingWinId(win.id);
     setMagneticGuides([]);
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -284,6 +288,7 @@ export function useFloatingWindowPointer({
     if (res.rafId !== null) cancelAnimationFrame(res.rafId);
     const { winId, cur } = res;
     resizeRef.current = null;
+    setMovingWinId(null);
     setMagneticGuides([]);
     setWindows((prev) =>
       prev.map((w) => (w.id === winId ? { ...w, ...cur, restoreBounds: undefined } : w))
@@ -318,6 +323,7 @@ export function useFloatingWindowPointer({
 
   return {
     windowRefs,
+    movingWinId,
     snapPreview,
     magneticGuides,
     handlePointerDownTitle,

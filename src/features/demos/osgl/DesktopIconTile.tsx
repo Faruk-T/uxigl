@@ -1,5 +1,7 @@
 import React from 'react';
 import { GoogleIcon } from '../../../components/primitives';
+import { GlassLayer } from '../../../components/liquid-glass';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
 import { computeIconLabelFontSize, useIconLabelScale } from '../../osgl/useIconLabelScale';
 import { resolveIconSurface, type EnterpriseOSApp, type IconBgStyle } from './types';
 
@@ -64,6 +66,9 @@ export function DesktopIconTile({
   const effectiveLabelScale = iconLabelScale !== 100 ? iconLabelScale : sharedLabelScale;
   const labelFontSize = computeIconLabelFontSize(12, effectiveLabelScale);
   const isNumericBadge = Boolean(app.badge && /^\d+$/.test(app.badge));
+  const liquidGlassActive = useLiquidGlassActive();
+  const isClearGlass = iconBgStyle === 'glass';
+  const isAutoIconColor = !iconColor?.trim();
   const iconSurf = resolveIconSurface(
     app,
     iconBgStyle,
@@ -132,12 +137,16 @@ export function DesktopIconTile({
       )}
       <div
         className="macosgl-app-icon-box"
+        data-glass-host={liquidGlassActive ? '' : undefined}
+        data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
         style={{
           position: 'relative',
+          isolation: liquidGlassActive ? 'isolate' : undefined,
           width: iconBoxSize,
           height: iconBoxSize,
           borderRadius: Math.round(iconBoxSize * 0.26),
           background: iconSurf.background,
+          backgroundColor: iconSurf.backgroundColor,
           border: iconSurf.border,
           backdropFilter: iconSurf.backdropFilter,
           display: 'flex',
@@ -148,6 +157,13 @@ export function DesktopIconTile({
           color: iconSurf.color,
         }}
       >
+        {liquidGlassActive && (
+          <GlassLayer
+            key={`${iconBgStyle}-${iconSurf.backgroundColor ?? ''}`}
+            material={isClearGlass ? 'clear' : 'tinted'}
+            pull
+          />
+        )}
         <GoogleIcon name={app.googleIcon} size={iconGlyphSize} />
         {isNumericBadge && (
           <span

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Pin, PinOff, X } from 'lucide-react';
 import { GoogleIcon } from '../../../components/primitives';
+import { GlassLayer } from '../../../components/liquid-glass';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
 import {
   ENTERPRISE_APPS,
   resolveIconSurface,
@@ -57,6 +59,9 @@ export function Dock({
   const dockItemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dockRestingCenters = useRef<number[]>([]);
   const dockRafRef = useRef<number | null>(null);
+  const liquidGlassActive = useLiquidGlassActive();
+  const isClearGlass = iconBgStyle === 'glass';
+  const isAutoIconColor = !iconColor?.trim();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [dockContext, setDockContext] = useState<{ appId: string; x: number; y: number } | null>(null);
   const [draggedDockId, setDraggedDockId] = useState<string | null>(null);
@@ -222,6 +227,8 @@ export function Dock({
             <button
               ref={(el) => { dockItemRefs.current[idx] = el; }}
               data-osgl-dock-app={id}
+              data-glass-host={liquidGlassActive ? '' : undefined}
+              data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
               type="button"
               draggable
               aria-label={app.label}
@@ -283,12 +290,14 @@ export function Dock({
               }}
               style={{
                 position: 'relative',
+                isolation: liquidGlassActive ? 'isolate' : undefined,
                 width: 46,
                 height: 46,
                 padding: 0,
                 borderRadius: 13,
                 border: dockSurf.border ?? 'none',
                 background: dockSurf.background,
+                backgroundColor: dockSurf.backgroundColor,
                 backdropFilter: dockSurf.backdropFilter,
                 display: 'flex',
                 alignItems: 'center',
@@ -301,6 +310,13 @@ export function Dock({
                 flexShrink: 0,
               }}
             >
+              {liquidGlassActive && (
+                <GlassLayer
+                  key={`${iconBgStyle}-${dockSurf.backgroundColor ?? ''}`}
+                  material={isClearGlass ? 'clear' : 'tinted'}
+                  pull
+                />
+              )}
               {hoveredIdx === idx && renderDockTooltip(app.label)}
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}>
                 <GoogleIcon name={app.googleIcon} size={28} />
@@ -387,6 +403,8 @@ export function Dock({
           <button
             key={action.id}
             ref={(el) => { dockItemRefs.current[idx] = el; }}
+            data-glass-host={liquidGlassActive ? '' : undefined}
+            data-osgl-auto-color={liquidGlassActive && isClearGlass && isAutoIconColor ? 'true' : undefined}
             type="button"
             aria-label={action.label}
             onMouseEnter={() => setHoveredIdx(idx)}
@@ -396,12 +414,14 @@ export function Dock({
             onClick={action.onClick}
             style={{
               position: 'relative',
+              isolation: liquidGlassActive ? 'isolate' : undefined,
               width: 46,
               height: 46,
               padding: 0,
               borderRadius: 13,
               border: dockSurf.border ?? 'none',
               background: dockSurf.background,
+              backgroundColor: dockSurf.backgroundColor,
               backdropFilter: dockSurf.backdropFilter,
               display: 'flex',
               alignItems: 'center',
@@ -413,6 +433,13 @@ export function Dock({
               flexShrink: 0,
             }}
           >
+            {liquidGlassActive && (
+              <GlassLayer
+                key={`${iconBgStyle}-${dockSurf.backgroundColor ?? ''}`}
+                material={isClearGlass ? 'clear' : 'tinted'}
+                pull
+              />
+            )}
             {hoveredIdx === idx && renderDockTooltip(action.label)}
             <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}>
               <GoogleIcon name={action.googleIcon} size={26} />
