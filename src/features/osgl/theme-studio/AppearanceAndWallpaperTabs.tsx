@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { Button, GoogleIcon, Input, Slider } from '../../../components/primitives';
+import { Badge, Button, GoogleIcon, Input } from '../../../components/primitives';
 import type { ThemeMode } from '../../../core/contracts/ThemeContract';
 import { WorkspaceShellGallery } from '../../theme-studio/WorkspaceShellGallery';
 import { OS_WALLPAPERS, type OSWallpaperId } from '../osglEngine';
@@ -50,33 +50,158 @@ export function AppearanceTab({
       </div>
 
       <div>
-        <Slider
-          label="Ekran Ölçeği"
-          min={100}
-          max={150}
-          step={5}
-          value={Math.max(100, preferences.displayScale ?? 100)}
-          valueSuffix="%"
-          showValue={false}
-          showTicks
-          onChange={(val) => theme.setDisplayScale?.(val)}
-          helperText="Pencere başlıkları dahil tüm arayüzü bulanıklaşmadan Windows ölçeği gibi büyütür veya küçültür."
-        />
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+        <StudioFieldLabel>Ekran Ölçeği</StudioFieldLabel>
+        <p
+          style={{
+            margin: '0 0 10px 0',
+            fontSize: 12,
+            color: 'var(--uxu-text-secondary)',
+            lineHeight: 1.45,
+          }}
+        >
+          Pencere başlıkları dahil tüm arayüzü bulanıklaşmadan Windows ölçeği gibi büyütür veya küçültür.
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
+            gap: 10,
+          }}
+        >
           {[
-            { value: 100, label: '%100 (Önerilen)' },
-            { value: 110, label: '%110' },
-            { value: 125, label: '%125' },
-            { value: 150, label: '%150' },
-          ].map((preset) => (
-            <StudioChoicePill
-              key={preset.value}
-              active={(preferences.displayScale ?? 100) === preset.value}
-              onClick={() => theme.setDisplayScale?.(preset.value)}
-            >
-              {preset.label}
-            </StudioChoicePill>
-          ))}
+            { value: 100, label: '%100', badge: 'Önerilen', previewScale: 0.82 },
+            { value: 110, label: '%110', previewScale: 0.92 },
+            { value: 125, label: '%125', previewScale: 1.04 },
+            { value: 135, label: '%135', previewScale: 1.14 },
+            { value: 150, label: '%150', previewScale: 1.26 },
+          ].map((preset) => {
+            const active = (preferences.displayScale ?? 100) === preset.value;
+            return (
+              <button
+                key={preset.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => theme.setDisplayScale?.(preset.value)}
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8,
+                  padding: 10,
+                  borderRadius: 12,
+                  border: active
+                    ? '2px solid var(--uxu-primary)'
+                    : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
+                  background: active
+                    ? 'color-mix(in srgb, var(--uxu-primary) 10%, var(--uxu-bg-elevated, var(--surface)))'
+                    : 'var(--uxu-surface-tonal, rgba(148,163,184,0.06))',
+                  color: 'var(--uxu-text-primary, var(--text))',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  transition: 'border-color 0.14s ease, box-shadow 0.14s ease',
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  style={{
+                    height: 54,
+                    borderRadius: 8,
+                    border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.22))',
+                    background: 'var(--uxu-bg-elevated, var(--surface))',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    overflow: 'hidden',
+                    padding: 6,
+                  }}
+                >
+                  <div
+                    style={{
+                      transform: `scale(${preset.previewScale})`,
+                      transformOrigin: 'center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 4,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 800,
+                        lineHeight: 1,
+                        color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
+                      }}
+                    >
+                      Aa
+                    </span>
+                    <div style={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+                      <span
+                        style={{
+                          width: 18,
+                          height: 4,
+                          borderRadius: 999,
+                          background: active
+                            ? 'var(--uxu-primary)'
+                            : 'var(--uxu-text-secondary, rgba(148,163,184,0.5))',
+                          opacity: active ? 0.85 : 0.45,
+                        }}
+                      />
+                      <span
+                        style={{
+                          width: 8,
+                          height: 4,
+                          borderRadius: 999,
+                          background: 'var(--uxu-text-secondary, rgba(148,163,184,0.5))',
+                          opacity: 0.3,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 4,
+                    minWidth: 0,
+                  }}
+                >
+                  <strong style={{ fontSize: 12, fontWeight: 800 }}>{preset.label}</strong>
+                  {preset.badge && (
+                    <Badge size="xs" variant="tonal" tone={active ? 'primary' : 'neutral'}>
+                      {preset.badge}
+                    </Badge>
+                  )}
+                </div>
+
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      top: 12,
+                      right: 12,
+                      width: 18,
+                      height: 18,
+                      borderRadius: 999,
+                      background: 'var(--uxu-primary)',
+                      color: 'var(--uxu-on-primary)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
+                    }}
+                  >
+                    <GoogleIcon name="check" size={12} />
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 

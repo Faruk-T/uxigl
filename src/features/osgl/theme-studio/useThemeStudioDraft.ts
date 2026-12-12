@@ -224,6 +224,9 @@ function applyThemePrefToProps<K extends keyof ThemePreferences>(
     case 'fontScale':
       theme.setFontScale(value as number);
       break;
+    case 'displayScale':
+      if (typeof value === 'number') theme.setDisplayScale?.(value);
+      break;
     case 'fontFamilyPreset':
       if (value) theme.setFontFamilyPreset(value as NonNullable<ThemePreferences['fontFamilyPreset']>);
       break;
@@ -370,6 +373,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       setCustomRadiusPx: (px) => updateThemePref('customRadiusPx', px),
       setDensity: (density) => updateThemePref('density', density),
       setFontScale: (scale) => updateThemePref('fontScale', scale),
+      setDisplayScale: (scale) => updateThemePref('displayScale', scale),
       setFontFamilyPreset: (preset) => updateThemePref('fontFamilyPreset', preset),
       setIconStyle: (style) => updateThemePref('iconStyle', style),
       setIconFilled: (filled) => updateThemePref('iconFilled', filled),
@@ -390,6 +394,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             customRadiusPx: 12,
             glassIntensity: 84,
             fontScale: 100,
+            displayScale: 100,
             fontFamilyPreset: 'inter-jakarta',
             iconStyle: 'rounded',
             iconFilled: false,
@@ -482,6 +487,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             themePrefs: {
               ...prev.themePrefs,
               fontScale: 100,
+            displayScale: 100,
               iconStyle: 'rounded',
               iconFilled: false,
             },
@@ -494,6 +500,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
               ...prev.themePrefs,
               fontFamilyPreset: 'inter-jakarta',
               fontScale: 100,
+            displayScale: 100,
               density: 'comfortable',
             },
           };

@@ -24,12 +24,33 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
     variant === 'filled' ||
     variant === 'danger' ||
     variant === 'success' ||
-    variant === 'warning'
+    variant === 'warning' ||
+    variant === 'outlined' ||
+    variant === 'tonal'
       ? 'tinted'
       : 'clear';
 
   const mappedSize =
     size === 'xs' || size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md';
+
+  const variantStyle: React.CSSProperties | undefined =
+    variant === 'filled'
+      ? {
+          backgroundColor: 'color-mix(in srgb, var(--uxu-primary) 70%, #09090b)',
+          color: '#ffffff',
+        }
+      : variant === 'danger'
+        ? { backgroundColor: 'var(--uxu-danger, #ef4444)', color: '#ffffff' }
+        : variant === 'success'
+          ? { backgroundColor: 'var(--uxu-success, #10b981)', color: '#ffffff' }
+          : variant === 'warning'
+            ? { backgroundColor: 'var(--uxu-warning, #f59e0b)', color: '#ffffff' }
+            : variant === 'outlined' || variant === 'tonal'
+              ? {
+                  backgroundColor: 'var(--uxu-surface-elevated)',
+                  color: 'var(--uxu-text-primary)',
+                }
+              : undefined;
 
   return (
     <GlassButton
@@ -41,6 +62,7 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
       aria-label={ariaLabel}
       onClick={(e) => onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement>)}
       style={{
+        ...variantStyle,
         ...(fullWidth ? { width: '100%' } : null),
         ...style,
       }}

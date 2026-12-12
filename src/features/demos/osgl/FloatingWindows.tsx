@@ -122,30 +122,36 @@ export function FloatingWindows({
   const vwNow = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vhNow = typeof window !== 'undefined' ? window.innerHeight : 800;
   const bgElevated = paletteTokens.bgElevated;
+  // Large window glass: a frosted, theme-tinted face so the content stays readable over anything
+  // (a clear face shows other windows through it), with the slider thumb's water-drop rim: a thin
+  // bevel that bends and splits colour at the very edge, lit by a white rim shine.
+  const windowTint = Math.min(0.92, Math.max(0.55, glassOpacity));
+  const windowBlur = Math.max(14, glassBlur);
   const windowGlassOptics = useMemo<GlassOptics>(
     () => ({
-      bendMode: 'radial',
+      bendMode: 'bezel',
       tintColor: bgElevated,
-      borderColor: '#000000',
-      borderAlpha: 0,
-      borderWidth: 0.95,
-      outlineColor: '#000000',
-      outlineAlpha: 0,
-      outlineWidth: 0.1,
-      frostMix: 1,
-      frostEdge: 1,
-      saturation: 1.5,
-      refraction: 1,
-      bendDepth: 0.7,
-      bendCurve: 12,
+      bendDepth: 0.08,
+      refraction: 0,
       dispersion: 0,
-      magnify: 0,
+      zoom: 1,
+      rimShine: 0,
+      frostMix: 1,
+      frostEdge: 0.6,
+      saturation: 1.4,
+      borderColor: '#ffffff',
+      borderAlpha: 0.4,
+      borderWidth: 1,
+      outlineColor: '#000000',
+      outlineAlpha: 0.1,
+      outlineWidth: 0.5,
       light: 0,
+      mirror: 0,
       cursorLight: false,
       shadow: 0,
-      dark: { tintColor: bgElevated, tint: glassOpacity, borderColor: '#ffffff', borderAlpha: 0.45, outlineColor: '#000000', outlineAlpha: 0.17 },
+      dark: { tintColor: bgElevated, tint: windowTint, borderColor: '#ffffff', borderAlpha: 0.28, outlineColor: '#000000', outlineAlpha: 0.22 },
     }),
-    [glassOpacity, bgElevated]
+    [windowTint, bgElevated]
   );
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
 
@@ -301,7 +307,7 @@ export function FloatingWindows({
             {/* While dragged/resized the glass is swapped for a flat tint: re-reading the page behind it every frame made it stutter. */}
             {/* GlassCard methodology: WebGL2 GlassLayer (first child of the data-glass-host) in quality mode; CSS frost fallback otherwise */}
             {qualityMode !== 'performance' && ptr.movingWinId !== win.id ? (
-              <GlassLayer material="clear" tint={glassOpacity} blur={glassBlur} live={false} swell={false} optics={windowGlassOptics} />
+              <GlassLayer material="clear" tint={windowTint} blur={windowBlur} live={false} swell={false} optics={windowGlassOptics} />
             ) : (
               <div
                 aria-hidden="true"

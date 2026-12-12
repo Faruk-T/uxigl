@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Slider } from '../../../components/primitives';
 import type {
   FixedWindowSize,
@@ -119,6 +119,126 @@ export function WindowBehaviorsTab({
     setHeightDraft(String(fixedWindowSize.height));
   }, [fixedWindowSize.height]);
 
+  const openModeTrackRef = useRef<HTMLDivElement>(null);
+  const [canScrollOpenLeft, setCanScrollOpenLeft] = useState(false);
+  const [canScrollOpenRight, setCanScrollOpenRight] = useState(false);
+
+  const updateOpenModeScrollButtons = useCallback(() => {
+    const el = openModeTrackRef.current;
+    if (!el) return;
+    setCanScrollOpenLeft(el.scrollLeft > 4);
+    setCanScrollOpenRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateOpenModeScrollButtons();
+    window.addEventListener('resize', updateOpenModeScrollButtons);
+    return () => window.removeEventListener('resize', updateOpenModeScrollButtons);
+  }, [updateOpenModeScrollButtons]);
+
+  const scrollOpenModeByCard = (direction: -1 | 1) => {
+    const el = openModeTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 252, behavior: 'smooth' });
+  };
+
+  const renderWindowOpenPreview = (mode: WindowOpenMode, active: boolean) => {
+    const accent = active ? 'var(--uxu-primary)' : 'var(--uxu-text-secondary, rgba(148,163,184,0.75))';
+    const windowStyle: React.CSSProperties = {
+      position: 'absolute',
+      borderRadius: 5,
+      border: `1.5px solid ${accent}`,
+      background: active
+        ? 'color-mix(in srgb, var(--uxu-primary) 16%, var(--uxu-bg-elevated, #ffffff))'
+        : 'var(--uxu-bg-elevated, #ffffff)',
+      boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
+      display: 'flex',
+      flexDirection: 'column',
+      overflow: 'hidden',
+    };
+
+    const titleBar = (
+      <div
+        style={{
+          height: 8,
+          background: active
+            ? 'color-mix(in srgb, var(--uxu-primary) 28%, transparent)'
+            : 'rgba(148,163,184,0.22)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 2,
+          padding: '0 4px',
+        }}
+      >
+        <span style={{ width: 3, height: 3, borderRadius: '50%', background: accent }} />
+        <span style={{ width: 3, height: 3, borderRadius: '50%', background: accent, opacity: 0.6 }} />
+      </div>
+    );
+
+    return (
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'relative',
+          height: 64,
+          borderRadius: 8,
+          border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.22))',
+          background: 'var(--uxu-surface-tonal, rgba(148,163,184,0.08))',
+          overflow: 'hidden',
+        }}
+      >
+        {mode === 'maximized' && (
+          <div style={{ ...windowStyle, inset: 4 }}>
+            {titleBar}
+          </div>
+        )}
+        {mode === 'optimum' && (
+          <div style={{ ...windowStyle, width: '58%', height: '66%', top: '17%', left: '21%' }}>
+            {titleBar}
+          </div>
+        )}
+        {mode === 'remember' && (
+          <>
+            <div
+              style={{
+                position: 'absolute',
+                width: '48%',
+                height: '54%',
+                top: 8,
+                left: 12,
+                borderRadius: 5,
+                border: `1px dashed ${accent}`,
+                opacity: 0.45,
+              }}
+            />
+            <div style={{ ...windowStyle, width: '48%', height: '54%', bottom: 8, right: 12 }}>
+              {titleBar}
+            </div>
+          </>
+        )}
+        {mode === 'fixed' && (
+          <div style={{ ...windowStyle, width: '52%', height: '58%', top: '21%', left: '24%' }}>
+            {titleBar}
+            <div
+              style={{
+                flex: 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 9,
+                fontWeight: 700,
+                color: accent,
+                letterSpacing: '0.02em',
+              }}
+            >
+              W × H
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   const commitDimension = (axis: 'width' | 'height', raw: string) => {
     if (!setFixedWindowSize) return;
     const min = axis === 'width' ? 420 : 320;
@@ -176,41 +296,164 @@ export function WindowBehaviorsTab({
       {setWindowOpenMode && (
         <div>
           <StudioFieldLabel>Pencereler Nasıl Açılsın?</StudioFieldLabel>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
-            {WINDOW_OPEN_MODES.map((opt) => {
-              const active = windowOpenMode === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  data-testid={`window-open-mode-${opt.id}`}
-                  onClick={() => setWindowOpenMode(opt.id)}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    gap: 4,
-                    padding: '10px 12px',
-                    borderRadius: 12,
-                    border: active
-                      ? '1.5px solid var(--uxu-primary)'
-                      : '1px solid var(--uxu-border-default)',
-                    background: active ? 'var(--uxu-primary-container)' : 'var(--uxu-surface-elevated)',
-                    color: 'var(--uxu-text-primary)',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <span style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)' }}>
-                    {opt.label}
-                  </span>
-                  <span style={{ fontSize: 11.5, lineHeight: 1.4, color: 'var(--uxu-text-secondary)' }}>
-                    {opt.desc}
-                  </span>
-                </button>
-              );
-            })}
+          <div style={{ position: 'relative' }}>
+            {canScrollOpenLeft && (
+              <button
+                type="button"
+                aria-label="Önceki açılış modları"
+                onClick={() => scrollOpenModeByCard(-1)}
+                style={{
+                  position: 'absolute',
+                  left: 6,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  zIndex: 2,
+                  width: 30,
+                  height: 30,
+                  borderRadius: 999,
+                  border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
+                  background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
+                  color: 'var(--uxu-text-primary, var(--text))',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
+                }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+            )}
+
+            <div
+              ref={openModeTrackRef}
+              onScroll={updateOpenModeScrollButtons}
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                gap: 12,
+                overflowX: 'auto',
+                scrollSnapType: 'x mandatory',
+                WebkitOverflowScrolling: 'touch',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                paddingBottom: 4,
+              }}
+            >
+              {WINDOW_OPEN_MODES.map((opt) => {
+                const active = windowOpenMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    data-testid={`window-open-mode-${opt.id}`}
+                    onClick={() => setWindowOpenMode(opt.id)}
+                    style={{
+                      position: 'relative',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      flex: '0 0 240px',
+                      scrollSnapAlign: 'start',
+                      minWidth: 0,
+                      overflow: 'hidden',
+                      gap: 8,
+                      padding: 11,
+                      borderRadius: 12,
+                      border: active
+                        ? '2px solid var(--uxu-primary)'
+                        : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
+                      background: active
+                        ? 'color-mix(in srgb, var(--uxu-primary) 10%, var(--uxu-bg-elevated, var(--surface)))'
+                        : 'var(--uxu-surface-tonal, rgba(148,163,184,0.06))',
+                      color: 'var(--uxu-text-primary, var(--text))',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      transition: 'border-color 0.14s ease, box-shadow 0.14s ease',
+                    }}
+                  >
+                    {renderWindowOpenPreview(opt.id, active)}
+
+                    <strong
+                      style={{
+                        fontSize: 12.5,
+                        fontWeight: 800,
+                        color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {opt.label}
+                    </strong>
+
+                    <span
+                      style={{
+                        fontSize: 11,
+                        lineHeight: 1.35,
+                        color: 'var(--uxu-text-secondary)',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {opt.desc}
+                    </span>
+
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          top: 13,
+                          right: 13,
+                          width: 18,
+                          height: 18,
+                          borderRadius: 999,
+                          background: 'var(--uxu-primary)',
+                          color: 'var(--uxu-on-primary)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
+                        }}
+                      >
+                        <Check size={11} strokeWidth={3} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {canScrollOpenRight && (
+              <button
+                type="button"
+                aria-label="Sonraki açılış modları"
+                onClick={() => scrollOpenModeByCard(1)}
+                style={{
+                  position: 'absolute',
+                  right: 6,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  zIndex: 2,
+                  width: 30,
+                  height: 30,
+                  borderRadius: 999,
+                  border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
+                  background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
+                  color: 'var(--uxu-text-primary, var(--text))',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
+                }}
+              >
+                <ChevronRight size={16} />
+              </button>
+            )}
           </div>
         </div>
       )}

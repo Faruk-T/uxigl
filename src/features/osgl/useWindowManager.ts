@@ -355,6 +355,73 @@ export function useWindowManager({
     });
   };
 
+  const prevOpenModeRef = useRef<WindowOpenMode | undefined>(windowOpenMode);
+  const prevFixedSizeRef = useRef<FixedWindowSize | undefined>(fixedWindowSize);
+
+  useEffect(() => {
+    const modeChanged = prevOpenModeRef.current !== windowOpenMode;
+    const sizeChanged =
+      prevFixedSizeRef.current?.width !== fixedWindowSize?.width ||
+      prevFixedSizeRef.current?.height !== fixedWindowSize?.height;
+    prevOpenModeRef.current = windowOpenMode;
+    prevFixedSizeRef.current = fixedWindowSize;
+
+    if (!modeChanged && !sizeChanged) return;
+    if (sizeChanged && windowOpenMode !== 'fixed') return;
+
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+
+    setWindows((prev) => {
+      const studioWin = prev.find((w) => w.appId === OS_THEME_STUDIO_APP_ID);
+      if (!studioWin) return prev;
+
+      return prev.map((w) => {
+        if (w.appId !== OS_THEME_STUDIO_APP_ID) return w;
+
+        if (windowOpenMode === 'maximized') {
+          return { ...w, minimized: false, maximized: true };
+        }
+
+        const targetW =
+          windowOpenMode === 'fixed' && fixedWindowSize
+            ? Math.min(vw - 32, Math.max(420, fixedWindowSize.width))
+            : windowOpenMode === 'remember' && windowBoundsByApp[OS_THEME_STUDIO_APP_ID]
+              ? Math.max(760, windowBoundsByApp[OS_THEME_STUDIO_APP_ID].width)
+              : 820;
+
+        const targetH =
+          windowOpenMode === 'fixed' && fixedWindowSize
+            ? Math.min(vh - 80, Math.max(320, fixedWindowSize.height))
+            : windowOpenMode === 'remember' && windowBoundsByApp[OS_THEME_STUDIO_APP_ID]
+              ? Math.max(540, windowBoundsByApp[OS_THEME_STUDIO_APP_ID].height)
+              : 600;
+
+        const nextBounds: WindowBounds =
+          windowOpenMode === 'remember' && windowBoundsByApp[OS_THEME_STUDIO_APP_ID]
+            ? {
+                ...windowBoundsByApp[OS_THEME_STUDIO_APP_ID],
+                width: targetW,
+                height: targetH,
+              }
+            : {
+                x: Math.max(24, Math.round((vw - targetW) / 2)),
+                y: Math.max(16, Math.round((vh - 48 - targetH) / 2)),
+                width: targetW,
+                height: targetH,
+              };
+
+        return {
+          ...w,
+          minimized: false,
+          maximized: false,
+          bounds: nextBounds,
+        };
+      });
+    });
+    notifyWindowReflow();
+  }, [windowOpenMode, fixedWindowSize, windowBoundsByApp]);
+
   return {
     windows, setWindows, windowBoundsByApp, topZ, closingWindowIds, minimizingWindowIds, highlightedWindowId,
     openApp, openSideBySidePair, focusWindow, closeWindow,
