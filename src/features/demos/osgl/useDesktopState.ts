@@ -15,7 +15,10 @@ import {
   renameDesktopFolderState,
   sanitizePersistedFolders,
   setFolderAppsState,
+  updateDesktopFolderIconState,
+  type DesktopFolderIconPatch,
 } from '../../osgl/desktopFoldersAndDock';
+import type { ItemContextMenuState } from '../../osgl/useFoldersAndDockState';
 import {
   DEFAULT_ENABLED_WIDGETS,
   DEFAULT_WIDGET_SIZES,
@@ -270,6 +273,13 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   };
   const recolorFolder = (folderId: string, color: string) => {
     setFolders((prev) => recolorDesktopFolderState(prev, folderId, color));
+  };
+
+  const [iconPickerFolderId, setIconPickerFolderId] = useState<string | null>(null);
+  const [itemContextMenu, setItemContextMenu] = useState<ItemContextMenuState | null>(null);
+
+  const updateFolderIcon = (folderId: string, patch: DesktopFolderIconPatch) => {
+    setFolders((prev) => updateDesktopFolderIconState(prev, folderId, patch));
   };
   const moveAppsToFolder = (folderId: string, appIds: string[]) => {
     const nextFolders = moveAppsIntoFolderState(latestFolderRef.current.folders, folderId, appIds);
@@ -625,6 +635,11 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setArrangeMenuOpen,
     contextMenu,
     setContextMenu,
+    itemContextMenu,
+    setItemContextMenu,
+    iconPickerFolderId,
+    setIconPickerFolderId,
+    updateFolderIcon,
     mobileOpenAppId,
     setMobileOpenAppId,
     sharedStudioProps,

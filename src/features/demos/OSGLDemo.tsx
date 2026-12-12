@@ -20,6 +20,8 @@ import { ContextMenu } from './osgl/ContextMenu';
 import { DesktopWidgets } from './osgl/DesktopWidgets';
 import { Dock } from './osgl/Dock';
 import { DesktopFolderPopoverModal } from '../osgl/DesktopFolderPopoverModal';
+import { FolderIconPickerModal } from '../osgl/FolderIconPickerModal';
+import { ItemContextMenu } from '../osgl/ItemContextMenu';
 import { DockCustomizerPopover } from '../osgl/DockCustomizerPopover';
 import { OSGLApp } from '../osgl/OSGLApp';
 import type { OSWorkspaceApp } from '../osgl/types';
@@ -118,13 +120,23 @@ export function OSGLDemo({
   return (
     <div
       onContextMenu={(e) => {
-        if (os.showMobileLayout) return;
+        const target = e.target as HTMLElement | null;
+        if (
+          os.showMobileLayout ||
+          target?.closest('[data-macos-window="true"], [data-osgl-folder-id], [data-osgl-app-id]')
+        ) {
+          return;
+        }
         e.preventDefault();
         os.setArrangeMenuOpen(false);
+        os.setItemContextMenu(null);
         os.setContextMenu({
           x: Math.min(e.clientX, (typeof window !== 'undefined' ? window.innerWidth : 1200) - 240),
           y: Math.min(e.clientY, (typeof window !== 'undefined' ? window.innerHeight : 800) - 310),
         });
+      }}
+      onClick={() => {
+        if (os.itemContextMenu) os.setItemContextMenu(null);
       }}
       style={{
         position: 'relative',
@@ -363,6 +375,11 @@ export function OSGLDemo({
           onOpenFolder={(folderId) => os.setOpenFolderId(folderId)}
           onCommitRenameFolder={os.renameFolder}
           onDropAppsIntoFolder={os.moveAppsToFolder}
+          onOpenItemContextMenu={(e, kind, targetId) => {
+            os.setContextMenu(null);
+            os.setArrangeMenuOpen(false);
+            os.setItemContextMenu({ x: e.clientX, y: e.clientY, kind, targetId });
+          }}
         >
           {os.widgetsVisible && (
             <DesktopWidgets
@@ -420,6 +437,36 @@ export function OSGLDemo({
             renderWindowContent={renderWindowContent}
             sharedStudioProps={os.sharedStudioProps}
           />
+
+          {os.itemContextMenu && (
+            <ItemContextMenu
+              menu={os.itemContextMenu}
+              isDark={os.isDark}
+              allApps={ENTERPRISE_APPS}
+              folders={os.folders}
+              windows={os.windows}
+              effectiveDockIds={os.dockAppIds}
+              selectedAppIds={os.selectedAppIds}
+              onOpenApp={os.openApp}
+              onMinimizeWindow={os.toggleMinimize}
+              onCloseWindow={os.closeWindow}
+              onOpenFolder={(folderId) => os.setOpenFolderId(folderId)}
+              onStartRenameFolder={(folderId) => os.setRenamingFolderId(folderId)}
+              onOpenFolderIconPicker={(folderId) => os.setIconPickerFolderId(folderId)}
+              onDissolveFolder={os.dissolveFolder}
+              onTogglePinToDock={os.togglePinToDock}
+              onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}
+              onMoveAppsToFolder={(fId, ids) => {
+                os.moveAppsToFolder(fId, ids);
+                os.setSelectedAppIds([]);
+              }}
+              onCreateFolderWithApps={(ids) => {
+                os.createFolder({ initialAppIds: ids });
+                os.setSelectedAppIds([]);
+              }}
+              onCloseMenu={() => os.setItemContextMenu(null)}
+            />
+          )}
 
           {os.contextMenu && (
             <ContextMenu
@@ -510,10 +557,40 @@ export function OSGLDemo({
         onOpenApp={os.openApp}
         onRenameFolder={os.renameFolder}
         onRecolorFolder={os.recolorFolder}
+        onOpenIconPicker={(folderId) => {
+          os.setOpenFolderId(null);
+          os.setIconPickerFolderId(folderId);
+        }}
         onSetFolderApps={os.setFolderApps}
         onRemoveAppFromFolder={os.removeAppFromFolder}
         onDissolveFolder={os.dissolveFolder}
       />
+
+      {(() => {
+        const iconPickerFolder = os.iconPickerFolderId
+          ? os.folders.find((f) => f.id === os.iconPickerFolderId) ?? null
+          : null;
+        const iconPickerApps = iconPickerFolder
+          ? iconPickerFolder.appIds
+              .map((id) => ENTERPRISE_APPS.find((a) => a.id === id))
+              .filter((a): a is (typeof ENTERPRISE_APPS)[number] => Boolean(a))
+          : [];
+        return (
+          <FolderIconPickerModal
+            folder={iconPickerFolder}
+            folderApps={iconPickerApps}
+            isDark={os.isDark}
+            primaryColor={os.paletteTokens.primary}
+            iconBgStyle={os.iconBgStyle}
+            iconBgColor={os.iconBgColor}
+            iconGradColor1={os.iconGradColor1}
+            iconGradColor2={os.iconGradColor2}
+            iconColor={os.iconColor}
+            onSave={os.updateFolderIcon}
+            onClose={() => os.setIconPickerFolderId(null)}
+          />
+        );
+      })()}
 
       <DockCustomizerPopover
         open={os.dockCustomizerOpen}

@@ -39,6 +39,7 @@ export function DesktopGrid({
   onOpenFolder,
   onCommitRenameFolder,
   onDropAppsIntoFolder,
+  onOpenItemContextMenu,
   children,
 }: {
   isDark: boolean;
@@ -65,6 +66,7 @@ export function DesktopGrid({
   onOpenFolder?: (folderId: string) => void;
   onCommitRenameFolder?: (folderId: string, nextName: string) => void;
   onDropAppsIntoFolder?: (folderId: string, appIds: string[]) => void;
+  onOpenItemContextMenu?: (e: React.MouseEvent, kind: 'app' | 'folder', targetId: string) => void;
   children?: React.ReactNode;
 }) {
   const [draggedAppId, setDraggedAppId] = useState<string | null>(null);
@@ -362,7 +364,11 @@ export function DesktopGrid({
                 iconColor={iconColor}
                 onOpenFolder={() => onOpenFolder?.(folder.id)}
                 onCommitRename={(nextName) => onCommitRenameFolder?.(folder.id, nextName)}
-                onContextMenu={() => {}}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onOpenItemContextMenu?.(e, 'folder', folder.id);
+                }}
                 onDragStart={() => setDraggedAppId(folderKey)}
                 onDragOver={(e) => {
                   if (!draggedAppId) return;
@@ -471,10 +477,13 @@ export function DesktopGrid({
                 setDragOverSlot(null);
                 setDropInsertSide(null);
               }}
-              onContextMenu={() => {
+              onContextMenu={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 if (!selectedAppIds.includes(app.id)) {
                   setSelectedAppIds([app.id]);
                 }
+                onOpenItemContextMenu?.(e, 'app', app.id);
               }}
               onClick={(e) => {
                 if (e.ctrlKey || e.metaKey || e.shiftKey) {
