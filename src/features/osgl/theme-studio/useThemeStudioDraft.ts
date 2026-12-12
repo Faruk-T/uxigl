@@ -336,6 +336,19 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveSnapshot]);
 
+  // Sync external fixedWindowSize updates (e.g., resizing Theme Studio window in fixed mode)
+  useEffect(() => {
+    const ext = props.fixedWindowSize;
+    if (!ext) return;
+    setDraft((prev) => {
+      if (prev.windowOpenMode !== 'fixed') return prev;
+      if (prev.fixedWindowSize.width === ext.width && prev.fixedWindowSize.height === ext.height) {
+        return prev;
+      }
+      return { ...prev, fixedWindowSize: { width: ext.width, height: ext.height } };
+    });
+  }, [props.fixedWindowSize?.width, props.fixedWindowSize?.height]);
+
   const updateDraft = useCallback(
     <K extends keyof Omit<ThemeStudioDraftValues, 'themePrefs'>>(
       key: K,

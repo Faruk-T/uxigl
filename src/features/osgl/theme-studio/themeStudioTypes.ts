@@ -76,7 +76,7 @@ export const OS_THEME_CATEGORIES: OSThemeCategoryItem[] = [
   },
   {
     id: 'performance',
-    label: 'Performans & Sıfırla',
+    label: 'Performans',
     subtitle: 'WebGL grafik kalitesi, animasyon tercihleri ve fabrika ayarlarına dönüş',
     googleIcon: 'tune',
     badgeBg: 'linear-gradient(135deg, #10b981, #059669)',

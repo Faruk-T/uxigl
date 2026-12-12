@@ -345,6 +345,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     windowAnimation,
     windowOpenMode,
     fixedWindowSize,
+    onSyncFixedWindowSize: setFixedWindowSize,
     windowMinimizeAnimation,
     windowAnimationIntensity,
     qualityMode,
@@ -436,6 +437,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const onSaveThemeChanges = useCallback(() => {
     themePreviewActiveRef.current = false;
     persistedThemeRef.current = liveThemeSnapshot;
+    windowMgr.applyWindowOpenModeToAll();
     if (typeof window !== 'undefined') {
       try {
         window.localStorage.setItem(OSGL_STATE_KEY, JSON.stringify(buildPersistedPayload(false)));

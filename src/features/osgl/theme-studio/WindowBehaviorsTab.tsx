@@ -7,7 +7,7 @@ import type {
   WindowHeaderColorMode,
   WindowOpenMode,
 } from '../types';
-import { StudioChoicePill, StudioFieldLabel } from './StudioPrimitives';
+import { StudioFieldLabel } from './StudioPrimitives';
 import type { OSThemeStudioProps } from './themeStudioTypes';
 
 const WINDOW_HEADER_COLOR_MODES: Array<{ id: WindowHeaderColorMode; label: string; desc: string }> = [
@@ -257,39 +257,328 @@ export function WindowBehaviorsTab({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      {setWindowControlsSide && (
-        <div>
-          <StudioFieldLabel>Pencere Kontrol Düğmeleri Konumu</StudioFieldLabel>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <StudioChoicePill active={windowControlsSide === 'left'} onClick={() => setWindowControlsSide('left')}>
-              Sol Taraf (macOS)
-            </StudioChoicePill>
-            <StudioChoicePill active={windowControlsSide === 'right'} onClick={() => setWindowControlsSide('right')}>
-              Sağ Taraf (Varsayılan)
-            </StudioChoicePill>
-          </div>
-        </div>
-      )}
+      {(setWindowControlsSide || setWindowSnapEnabled) && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: 16,
+            alignItems: 'start',
+          }}
+        >
+          {setWindowControlsSide && (
+            <div>
+              <StudioFieldLabel>Pencere Kontrol Düğmeleri Konumu</StudioFieldLabel>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: 10,
+                }}
+              >
+                {(
+                  [
+                    { id: 'left', label: 'Sol Taraf', sub: 'macOS' },
+                    { id: 'right', label: 'Sağ Taraf', sub: 'Varsayılan' },
+                  ] as Array<{ id: WindowControlsSide; label: string; sub: string }>
+                ).map((opt) => {
+                  const active = windowControlsSide === opt.id;
+                  const accent = active
+                    ? 'var(--uxu-primary)'
+                    : 'var(--uxu-text-secondary, rgba(148,163,184,0.75))';
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setWindowControlsSide(opt.id)}
+                      style={{
+                        position: 'relative',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                        padding: 10,
+                        borderRadius: 12,
+                        border: active
+                          ? '2px solid var(--uxu-primary)'
+                          : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
+                        background: active
+                          ? 'color-mix(in srgb, var(--uxu-primary) 10%, var(--uxu-bg-elevated, var(--surface)))'
+                          : 'var(--uxu-surface-tonal, rgba(148,163,184,0.06))',
+                        color: 'var(--uxu-text-primary, var(--text))',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        transition: 'border-color 0.14s ease, box-shadow 0.14s ease',
+                      }}
+                    >
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          height: 48,
+                          borderRadius: 8,
+                          border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.22))',
+                          background: 'var(--uxu-bg-elevated, var(--surface))',
+                          overflow: 'hidden',
+                          display: 'flex',
+                          flexDirection: 'column',
+                        }}
+                      >
+                        <div
+                          style={{
+                            height: 15,
+                            padding: '0 7px',
+                            background: active
+                              ? 'color-mix(in srgb, var(--uxu-primary) 18%, transparent)'
+                              : 'rgba(148,163,184,0.16)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: opt.id === 'left' ? 'flex-start' : 'flex-end',
+                            gap: 4,
+                            borderBottom: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.18))',
+                          }}
+                        >
+                          {opt.id === 'left' ? (
+                            <>
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#ef4444' }} />
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#f59e0b' }} />
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e' }} />
+                            </>
+                          ) : (
+                            <>
+                              <span style={{ width: 6, height: 2, borderRadius: 2, background: accent, opacity: 0.7 }} />
+                              <span style={{ width: 6, height: 6, borderRadius: 1.5, border: `1.2px solid ${accent}`, opacity: 0.75 }} />
+                              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#ef4444' }} />
+                            </>
+                          )}
+                        </div>
+                        <div style={{ flex: 1, padding: '6px 8px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <span style={{ width: '58%', height: 4, borderRadius: 999, background: accent, opacity: 0.25 }} />
+                          <span style={{ width: '38%', height: 4, borderRadius: 999, background: accent, opacity: 0.16 }} />
+                        </div>
+                      </div>
 
-      {setWindowSnapEnabled && (
-        <div>
-          <StudioFieldLabel>Pencere Hizalama &amp; Snap Sistemi</StudioFieldLabel>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <StudioChoicePill
-              active={windowSnapEnabled}
-              data-testid="window-snap-enabled-on"
-              onClick={() => setWindowSnapEnabled(true)}
-            >
-              Açık (Kenar &amp; Manyetik Hizalama)
-            </StudioChoicePill>
-            <StudioChoicePill
-              active={!windowSnapEnabled}
-              data-testid="window-snap-enabled-off"
-              onClick={() => setWindowSnapEnabled(false)}
-            >
-              Kapalı (Serbest Sürükleme)
-            </StudioChoicePill>
-          </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                        <strong
+                          style={{
+                            fontSize: 12,
+                            fontWeight: 800,
+                            color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {opt.label}
+                        </strong>
+                        <span style={{ fontSize: 10.5, color: 'var(--uxu-text-secondary)' }}>
+                          {opt.sub}
+                        </span>
+                      </div>
+
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            position: 'absolute',
+                            top: 12,
+                            right: 12,
+                            width: 17,
+                            height: 17,
+                            borderRadius: 999,
+                            background: 'var(--uxu-primary)',
+                            color: 'var(--uxu-on-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 2px 6px rgba(0,0,0,0.22)',
+                          }}
+                        >
+                          <Check size={10} strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {setWindowSnapEnabled && (
+            <div>
+              <StudioFieldLabel>Pencere Hizalama &amp; Snap Sistemi</StudioFieldLabel>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: 10,
+                }}
+              >
+                {(
+                  [
+                    {
+                      enabled: true,
+                      testId: 'window-snap-enabled-on',
+                      label: 'Açık',
+                      sub: 'Kenar & Manyetik',
+                    },
+                    {
+                      enabled: false,
+                      testId: 'window-snap-enabled-off',
+                      label: 'Kapalı',
+                      sub: 'Serbest Sürükleme',
+                    },
+                  ] as const
+                ).map((opt) => {
+                  const active = windowSnapEnabled === opt.enabled;
+                  const accent = active
+                    ? 'var(--uxu-primary)'
+                    : 'var(--uxu-text-secondary, rgba(148,163,184,0.75))';
+                  return (
+                    <button
+                      key={opt.testId}
+                      type="button"
+                      aria-pressed={active}
+                      data-testid={opt.testId}
+                      onClick={() => setWindowSnapEnabled(opt.enabled)}
+                      style={{
+                        position: 'relative',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                        padding: 10,
+                        borderRadius: 12,
+                        border: active
+                          ? '2px solid var(--uxu-primary)'
+                          : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
+                        background: active
+                          ? 'color-mix(in srgb, var(--uxu-primary) 10%, var(--uxu-bg-elevated, var(--surface)))'
+                          : 'var(--uxu-surface-tonal, rgba(148,163,184,0.06))',
+                        color: 'var(--uxu-text-primary, var(--text))',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        transition: 'border-color 0.14s ease, box-shadow 0.14s ease',
+                      }}
+                    >
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: 'relative',
+                          height: 48,
+                          borderRadius: 8,
+                          border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.22))',
+                          background: 'var(--uxu-surface-tonal, rgba(148,163,184,0.08))',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        {opt.enabled ? (
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: 4,
+                              display: 'grid',
+                              gridTemplateColumns: '1fr 1fr',
+                              gap: 4,
+                            }}
+                          >
+                            <div
+                              style={{
+                                borderRadius: 4,
+                                border: `1.5px solid ${accent}`,
+                                background: active
+                                  ? 'color-mix(in srgb, var(--uxu-primary) 18%, var(--uxu-bg-elevated, #ffffff))'
+                                  : 'var(--uxu-bg-elevated, #ffffff)',
+                              }}
+                            />
+                            <div
+                              style={{
+                                borderRadius: 4,
+                                border: `1.5px dashed ${accent}`,
+                                background: active
+                                  ? 'color-mix(in srgb, var(--uxu-primary) 8%, transparent)'
+                                  : 'transparent',
+                                opacity: 0.75,
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <>
+                            <div
+                              style={{
+                                position: 'absolute',
+                                top: 6,
+                                left: 8,
+                                width: '48%',
+                                height: '62%',
+                                borderRadius: 4,
+                                border: `1.2px solid ${accent}`,
+                                background: 'var(--uxu-bg-elevated, #ffffff)',
+                                opacity: 0.7,
+                              }}
+                            />
+                            <div
+                              style={{
+                                position: 'absolute',
+                                bottom: 5,
+                                right: 10,
+                                width: '48%',
+                                height: '62%',
+                                borderRadius: 4,
+                                border: `1.5px solid ${accent}`,
+                                background: active
+                                  ? 'color-mix(in srgb, var(--uxu-primary) 16%, var(--uxu-bg-elevated, #ffffff))'
+                                  : 'var(--uxu-bg-elevated, #ffffff)',
+                                boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
+                              }}
+                            />
+                          </>
+                        )}
+                      </div>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                        <strong
+                          style={{
+                            fontSize: 12,
+                            fontWeight: 800,
+                            color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {opt.label}
+                        </strong>
+                        <span style={{ fontSize: 10.5, color: 'var(--uxu-text-secondary)' }}>
+                          {opt.sub}
+                        </span>
+                      </div>
+
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            position: 'absolute',
+                            top: 12,
+                            right: 12,
+                            width: 17,
+                            height: 17,
+                            borderRadius: 999,
+                            background: 'var(--uxu-primary)',
+                            color: 'var(--uxu-on-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 2px 6px rgba(0,0,0,0.22)',
+                          }}
+                        >
+                          <Check size={10} strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

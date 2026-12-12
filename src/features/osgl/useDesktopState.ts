@@ -257,7 +257,7 @@ export function useDesktopState({
   const windowMgr = useWindowManager({
     apps: allApps, savedState, scopeKey, showMobileLayout, setMobileOpenAppId,
     windowAnimation, windowMinimizeAnimation, windowAnimationIntensity,
-    qualityMode, dockVisible, windowOpenMode, fixedWindowSize, windowOpenModeByApp, notify,
+    qualityMode, dockVisible, windowOpenMode, fixedWindowSize, onSyncFixedWindowSize: setFixedWindowSize, windowOpenModeByApp, notify,
   });
 
   // Open defaultOpenAppIds on first visit when no persisted windows exist
@@ -377,6 +377,7 @@ export function useDesktopState({
   const onSaveThemeChanges = useCallback(() => {
     themePreviewActiveRef.current = false;
     persistedThemeRef.current = liveThemeSnapshot;
+    windowMgr.applyWindowOpenModeToAll();
     saveOSGLState(scopeKey, buildPersistedPayload(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey, wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl, uploadedBgDataUrl, qualityMode, dockVisible, widgetsVisible, windowAnimation, windowControlsSide, windowOpenMode, fixedWindowSize, windowHeaderColorMode, windowMinimizeAnimation, windowAnimationIntensity, windowSnapEnabled, iconBgStyle, iconBgColor, iconGradColor1, iconGradColor2, iconColor, iconSizePx, iconGlyphScale, locale, customAppIcons, enabledWidgets, widgetPositions, widgetSizes, widgetUserPrefs, windowOpenModeByApp, iconSlots, foldersAndDock.folders, foldersAndDock.pinnedDockAppIds, windowMgr.windows, windowMgr.windowBoundsByApp, windowMgr.topZ]);

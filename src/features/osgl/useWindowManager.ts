@@ -44,6 +44,7 @@ export function useWindowManager({
   dockVisible = true,
   windowOpenMode,
   fixedWindowSize,
+  onSyncFixedWindowSize,
   windowOpenModeByApp,
   notify,
 }: {
@@ -59,6 +60,7 @@ export function useWindowManager({
   dockVisible?: boolean;
   windowOpenMode?: WindowOpenMode;
   fixedWindowSize?: FixedWindowSize;
+  onSyncFixedWindowSize?: (size: FixedWindowSize) => void;
   windowOpenModeByApp?: Record<string, AppWindowOpenMode>;
   notify: (input: {
     title: string;
@@ -357,6 +359,7 @@ export function useWindowManager({
 
   const prevOpenModeRef = useRef<WindowOpenMode | undefined>(windowOpenMode);
   const prevFixedSizeRef = useRef<FixedWindowSize | undefined>(fixedWindowSize);
+  const lastAppliedStudioSizeRef = useRef<{ width: number; height: number } | null>(null);
 
   useEffect(() => {
     const modeChanged = prevOpenModeRef.current !== windowOpenMode;
@@ -380,6 +383,7 @@ export function useWindowManager({
         if (w.appId !== OS_THEME_STUDIO_APP_ID) return w;
 
         if (windowOpenMode === 'maximized') {
+          lastAppliedStudioSizeRef.current = null;
           return { ...w, minimized: false, maximized: true };
         }
 
@@ -411,6 +415,12 @@ export function useWindowManager({
                 height: targetH,
               };
 
+        if (windowOpenMode === 'fixed') {
+          lastAppliedStudioSizeRef.current = { width: nextBounds.width, height: nextBounds.height };
+        } else {
+          lastAppliedStudioSizeRef.current = null;
+        }
+
         return {
           ...w,
           minimized: false,
@@ -422,9 +432,85 @@ export function useWindowManager({
     notifyWindowReflow();
   }, [windowOpenMode, fixedWindowSize, windowBoundsByApp]);
 
+  // When in 'fixed' mode, resizing the Theme Studio window updates fixedWindowSize live
+  useEffect(() => {
+    if (windowOpenMode !== 'fixed' || !onSyncFixedWindowSize || !fixedWindowSize) return;
+    const studioWin = windows.find((w) => w.appId === OS_THEME_STUDIO_APP_ID);
+    if (!studioWin || studioWin.maximized || studioWin.fullscreen || studioWin.minimized) return;
+
+    const w = Math.max(420, Math.min(2400, Math.round(studioWin.bounds.width)));
+    const h = Math.max(320, Math.min(1600, Math.round(studioWin.bounds.height)));
+
+    if (
+      lastAppliedStudioSizeRef.current &&
+      lastAppliedStudioSizeRef.current.width === w &&
+      lastAppliedStudioSizeRef.current.height === h
+    ) {
+      return;
+    }
+
+    if (fixedWindowSize.width === w && fixedWindowSize.height === h) return;
+
+    lastAppliedStudioSizeRef.current = { width: w, height: h };
+    prevFixedSizeRef.current = { width: w, height: h };
+    onSyncFixedWindowSize({ width: w, height: h });
+  }, [windows, windowOpenMode, fixedWindowSize, onSyncFixedWindowSize]);
+
+  const applyWindowOpenModeToAll = useCallback(() => {
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+
+    setWindows((prev) =>
+      prev.map((w, idx) => {
+        if (windowOpenMode === 'maximized') {
+          return { ...w, maximized: true, fullscreen: false };
+        }
+        if (windowOpenMode === 'fixed' && fixedWindowSize) {
+          const targetW = Math.min(vw - 32, Math.max(420, fixedWindowSize.width));
+          const targetH = Math.min(vh - 80, Math.max(320, fixedWindowSize.height));
+          const offset = (idx % 5) * 20;
+          return {
+            ...w,
+            maximized: false,
+            fullscreen: false,
+            bounds: {
+              x: Math.max(24, Math.round((vw - targetW) / 2) + offset),
+              y: Math.max(16, Math.round((vh - 48 - targetH) / 2) + offset),
+              width: targetW,
+              height: targetH,
+            },
+          };
+        }
+        if (windowOpenMode === 'optimum') {
+          const isStudio = w.appId === OS_THEME_STUDIO_APP_ID;
+          const appMeta = apps.find((a) => a.id === w.appId);
+          const targetW = isStudio
+            ? 820
+            : appMeta?.defaultSize?.width ?? Math.min(1920, Math.round(vw * 0.84));
+          const targetH = isStudio
+            ? 600
+            : appMeta?.defaultSize?.height ?? Math.min(1080, Math.round((vh - 48) * 0.86));
+          return {
+            ...w,
+            maximized: false,
+            fullscreen: false,
+            bounds: {
+              x: Math.max(24, Math.round((vw - targetW) / 2)),
+              y: Math.max(16, Math.round((vh - 48 - targetH) / 2)),
+              width: targetW,
+              height: targetH,
+            },
+          };
+        }
+        return w;
+      })
+    );
+    notifyWindowReflow();
+  }, [apps, windowOpenMode, fixedWindowSize]);
+
   return {
     windows, setWindows, windowBoundsByApp, topZ, closingWindowIds, minimizingWindowIds, highlightedWindowId,
     openApp, openSideBySidePair, focusWindow, closeWindow,
-    toggleMinimize, toggleMaximize, toggleFullscreen, snapWindow, arrangeWindows,
+    toggleMinimize, toggleMaximize, toggleFullscreen, snapWindow, arrangeWindows, applyWindowOpenModeToAll,
   };
 }

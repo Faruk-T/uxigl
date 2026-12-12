@@ -58,6 +58,7 @@ export function useWindowManager({
   windowAnimation,
   windowOpenMode = 'remember',
   fixedWindowSize = { width: 1080, height: 720 },
+  onSyncFixedWindowSize,
   windowMinimizeAnimation = 'scale',
   windowAnimationIntensity = 100,
   qualityMode,
@@ -70,6 +71,7 @@ export function useWindowManager({
   windowAnimation: boolean;
   windowOpenMode?: import('./types').WindowOpenMode;
   fixedWindowSize?: import('./types').FixedWindowSize;
+  onSyncFixedWindowSize?: (size: import('./types').FixedWindowSize) => void;
   windowMinimizeAnimation?: import('./types').WindowMinimizeAnimation;
   windowAnimationIntensity?: number;
   qualityMode: QualityMode;
@@ -369,6 +371,172 @@ export function useWindowManager({
     });
   };
 
+  const prevOpenModeRef = useRef<import('./types').WindowOpenMode>(windowOpenMode);
+  const prevFixedSizeRef = useRef<import('./types').FixedWindowSize>(fixedWindowSize);
+  const lastAppliedStudioSizeRef = useRef<{ width: number; height: number } | null>(null);
+
+  useEffect(() => {
+    const modeChanged = prevOpenModeRef.current !== windowOpenMode;
+    const sizeChanged =
+      prevFixedSizeRef.current.width !== fixedWindowSize.width ||
+      prevFixedSizeRef.current.height !== fixedWindowSize.height;
+    prevOpenModeRef.current = windowOpenMode;
+    prevFixedSizeRef.current = fixedWindowSize;
+
+    if (!modeChanged && !sizeChanged) return;
+    if (sizeChanged && windowOpenMode !== 'fixed') return;
+
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 820;
+
+    setWindows((prev) => {
+      const studioWin = prev.find((w) => w.appId === 'os-theme-studio');
+      if (!studioWin) return prev;
+
+      return prev.map((w) => {
+        if (w.appId !== 'os-theme-studio') return w;
+
+        if (windowOpenMode === 'maximized') {
+          lastAppliedStudioSizeRef.current = null;
+          return { ...w, minimized: false, maximized: true, fullscreen: false };
+        }
+
+        const savedBounds = windowBoundsByApp['os-theme-studio'];
+        const targetW =
+          windowOpenMode === 'fixed'
+            ? fixedWindowSize.width
+            : windowOpenMode === 'remember'
+              ? (savedBounds?.width ?? 780)
+              : 780;
+        const targetH =
+          windowOpenMode === 'fixed'
+            ? fixedWindowSize.height
+            : windowOpenMode === 'remember'
+              ? (savedBounds?.height ?? 560)
+              : 560;
+        const centeredX = Math.max(20, Math.round((vw - targetW) / 2));
+        const centeredY = Math.max(12, Math.round((vh - targetH - (dockVisible ? 88 : 20)) / 2));
+        const targetX =
+          windowOpenMode === 'remember' && savedBounds ? savedBounds.x : centeredX;
+        const targetY =
+          windowOpenMode === 'remember' && savedBounds ? savedBounds.y : centeredY;
+
+        const nextWin = clampWindowToViewport(
+          {
+            ...w,
+            minimized: false,
+            maximized: false,
+            fullscreen: false,
+            x: targetX,
+            y: targetY,
+            width: targetW,
+            height: targetH,
+          },
+          vw,
+          vh
+        );
+        if (windowOpenMode === 'fixed') {
+          lastAppliedStudioSizeRef.current = { width: nextWin.width, height: nextWin.height };
+        } else {
+          lastAppliedStudioSizeRef.current = null;
+        }
+        return nextWin;
+      });
+    });
+  }, [windowOpenMode, fixedWindowSize, windowBoundsByApp, dockVisible]);
+
+  // When in 'fixed' mode, resizing the Theme Studio window updates fixedWindowSize live
+  useEffect(() => {
+    if (windowOpenMode !== 'fixed' || !onSyncFixedWindowSize) return;
+    const studioWin = windows.find((w) => w.appId === 'os-theme-studio');
+    if (!studioWin || studioWin.maximized || studioWin.fullscreen || studioWin.minimized) return;
+
+    const w = Math.max(420, Math.min(2400, Math.round(studioWin.width)));
+    const h = Math.max(320, Math.min(1600, Math.round(studioWin.height)));
+
+    if (
+      lastAppliedStudioSizeRef.current &&
+      lastAppliedStudioSizeRef.current.width === w &&
+      lastAppliedStudioSizeRef.current.height === h
+    ) {
+      return;
+    }
+
+    if (fixedWindowSize.width === w && fixedWindowSize.height === h) return;
+
+    lastAppliedStudioSizeRef.current = { width: w, height: h };
+    prevFixedSizeRef.current = { width: w, height: h };
+    onSyncFixedWindowSize({ width: w, height: h });
+  }, [windows, windowOpenMode, fixedWindowSize.width, fixedWindowSize.height, onSyncFixedWindowSize]);
+
+  const applyWindowOpenModeToAll = () => {
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 820;
+
+    setWindows((prev) =>
+      prev.map((w, idx) => {
+        if (windowOpenMode === 'maximized') {
+          return { ...w, maximized: true, fullscreen: false };
+        }
+        if (windowOpenMode === 'fixed') {
+          const targetW = fixedWindowSize.width;
+          const targetH = fixedWindowSize.height;
+          const offset = (idx % 5) * 20;
+          const centeredX = Math.max(20, Math.round((vw - targetW) / 2) + offset);
+          const centeredY = Math.max(12, Math.round((vh - targetH - (dockVisible ? 88 : 20)) / 2) + offset);
+          return clampWindowToViewport(
+            {
+              ...w,
+              maximized: false,
+              fullscreen: false,
+              x: centeredX,
+              y: centeredY,
+              width: targetW,
+              height: targetH,
+            },
+            vw,
+            vh
+          );
+        }
+        if (windowOpenMode === 'optimum') {
+          const isLargeApp = w.appId === 'docs' || w.appId === 'components' || w.appId === 'forms';
+          const defaultW =
+            w.appId === 'docs'
+              ? Math.min(vw - 80, 1080)
+              : w.appId === 'os-theme-studio'
+                ? 780
+                : isLargeApp
+                  ? 760
+                  : 680;
+          const defaultH =
+            w.appId === 'docs'
+              ? Math.min(vh - 140, 700)
+              : w.appId === 'forms' || w.appId === 'os-theme-studio'
+                ? 560
+                : isLargeApp
+                  ? 520
+                  : 460;
+          const centeredX = Math.max(20, Math.round((vw - defaultW) / 2));
+          const centeredY = Math.max(12, Math.round((vh - defaultH - (dockVisible ? 88 : 20)) / 2));
+          return clampWindowToViewport(
+            {
+              ...w,
+              maximized: false,
+              fullscreen: false,
+              x: centeredX,
+              y: centeredY,
+              width: defaultW,
+              height: defaultH,
+            },
+            vw,
+            vh
+          );
+        }
+        return w;
+      })
+    );
+  };
+
   return {
     windows,
     setWindows,
@@ -385,5 +553,6 @@ export function useWindowManager({
     toggleFullscreen,
     snapWindow,
     arrangeWindows,
+    applyWindowOpenModeToAll,
   };
 }
