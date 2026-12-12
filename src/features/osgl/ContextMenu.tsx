@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   Columns2,
   FolderPlus,
@@ -180,7 +180,7 @@ export function ContextMenu({
 
       <ContextMenuItem
         icon={<Palette size={14} />}
-        label="OS Tema Stüdyosu"
+        label="Tema Ayarları"
         onClick={() => { onOpenApp(OS_THEME_STUDIO_APP_ID); onCloseMenu(); }}
       />
       {onSwitchToClassic && (

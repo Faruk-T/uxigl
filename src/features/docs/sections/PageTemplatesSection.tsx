@@ -57,7 +57,7 @@ const FULL_APP_TEMPLATES = [
     name: 'OSGLTemplate / OSWorkspaceShell',
     subtitleTr: 'Tam Masaüstü İşletim Sistemi Kabuğu',
     subtitleEn: 'Full Desktop OS Shell',
-    descTr: 'WASM pencere yöneticisi, Dock, klasörler, FocusTimer widget’ı, 7 WebGL duvar kağıdı ve OS Tema Stüdyosu (Bölüm 9’da detaylı).',
+    descTr: 'WASM pencere yöneticisi, Dock, klasörler, FocusTimer widget’ı, 7 WebGL duvar kağıdı ve Tema Ayarları (Bölüm 9’da detaylı).',
     descEn: 'WASM window manager, Dock, folders, FocusTimer widget, 7 WebGL wallpapers, and OS Theme Studio (detailed in Chapter 9).',
   },
   {

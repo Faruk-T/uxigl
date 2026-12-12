@@ -174,7 +174,7 @@ export function ContextMenu({
       <ContextMenuItem icon={<Layers size={14} />} label="Kademeli Diz (Cascade)" onClick={() => { onArrange('cascade'); onCloseMenu(); }} />
       <ContextMenuItem icon={<Columns2 size={14} />} label="Yan Yana Diz" onClick={() => { onArrange('side-by-side'); onCloseMenu(); }} />
       <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
-      <ContextMenuItem icon={<Palette size={14} />} label="OS Tema Stüdyosu" onClick={() => { onOpenApp('os-theme-studio'); onCloseMenu(); }} />
+      <ContextMenuItem icon={<Palette size={14} />} label="Tema Ayarları" onClick={() => { onOpenApp('os-theme-studio'); onCloseMenu(); }} />
       <ContextMenuItem icon={<Layers size={14} />} label={dockVisible ? "Dock'u Gizle" : "Dock'u Göster"} onClick={() => { onToggleDock(); onCloseMenu(); }} />
       <ContextMenuItem icon={<RotateCcw size={14} />} label="Simge Sıralamasını Sıfırla" onClick={() => { onResetIcons(); onCloseMenu(); }} />
       <ContextMenuItem icon={<Trash2 size={14} />} label="Tüm Pencereleri Kapat" onClick={() => { onCloseAll(); onCloseMenu(); }} />

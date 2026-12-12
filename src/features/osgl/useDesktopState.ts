@@ -108,7 +108,7 @@ export function useDesktopState({
       ...apps,
       {
         id: OS_THEME_STUDIO_APP_ID,
-        label: 'OS Tema Stüdyosu',
+        label: 'Tema Ayarları',
         shortLabel: 'Tema',
         googleIcon: 'palette',
         category: 'Sistem',

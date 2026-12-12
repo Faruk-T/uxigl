@@ -439,7 +439,7 @@ export const OSGL_FEATURE_PILLARS: OsglFeatureCardItem[] = [
   },
   {
     id: 'wallpapers-studio',
-    titleTr: '7 WebGL Duvar Kağıdı & OS Tema Stüdyosu',
+    titleTr: '7 WebGL Duvar Kağıdı & Tema Ayarları',
     titleEn: '7 WebGL Wallpapers & OS Theme Studio',
     badge: 'os-theme-studio',
     summaryTr:

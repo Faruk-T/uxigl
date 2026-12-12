@@ -332,7 +332,7 @@ export const OSGLWorkspaceSection: React.FC<OSGLWorkspaceSectionProps> = ({
         eyebrow={isTR ? 'GÖRÜNÜM & WEBGPU' : 'APPEARANCE & WEBGL'}
         title={
           isTR
-            ? 'Duvar Kağıtları, Simge Stilleri & OS Tema Stüdyosu'
+            ? 'Duvar Kağıtları, Simge Stilleri & Tema Ayarları'
             : 'Wallpapers, Icon Styles & Built-in OS Theme Studio'
         }
         subtitle={

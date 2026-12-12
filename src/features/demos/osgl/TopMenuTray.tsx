@@ -124,7 +124,7 @@ export function TopMenuTray({
       <button
         type="button"
         onClick={onOpenThemeStudio}
-        title={isTR ? 'OS Tema Stüdyosu' : 'OS Theme Studio'}
+        title={isTR ? 'Tema Ayarları' : 'Theme Settings'}
         style={trayIconBtnStyle()}
       >
         <Palette size={16} />

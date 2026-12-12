@@ -182,7 +182,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
         className="osgl-theme-studio-aside macosgl-scroll"
         role="tablist"
         aria-orientation="vertical"
-        aria-label="OS Tema Stüdyosu Kategorileri"
+        aria-label="Tema Ayarları Kategorileri"
         style={{
           padding: '12px 10px',
           borderRight: '1px solid var(--uxu-border-subtle)',

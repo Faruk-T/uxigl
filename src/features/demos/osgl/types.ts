@@ -271,7 +271,7 @@ export const ENTERPRISE_APPS: EnterpriseOSApp[] = [
   { id: 'settings', label: 'Settings', shortLabel: 'Settings', googleIcon: 'settings', category: 'Apps', gradient: 'linear-gradient(135deg, #475569, #1e293b)' },
   { id: 'security', label: 'Security', shortLabel: 'Security', googleIcon: 'shield', badge: '1', category: 'Apps', gradient: 'linear-gradient(135deg, #0d9488, #115e59)' },
   { id: 'docs', label: 'Dokümantasyon', shortLabel: 'Docs', googleIcon: 'menu_book', category: 'Apps', gradient: 'linear-gradient(135deg, #0ea5e9, #2563eb)' },
-  { id: 'os-theme-studio', label: 'OS Tema Stüdyosu', shortLabel: 'Tema', googleIcon: 'palette', category: 'Apps', gradient: 'linear-gradient(135deg, #d946ef, #7c3aed)' },
+  { id: 'os-theme-studio', label: 'Tema Ayarları', shortLabel: 'Tema', googleIcon: 'palette', category: 'Apps', gradient: 'linear-gradient(135deg, #d946ef, #7c3aed)' },
 ];
 
 export const DOCK_APP_IDS = [

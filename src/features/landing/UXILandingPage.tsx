@@ -1624,7 +1624,7 @@ export default function App() {
                 </div>
                 <p style={{ margin: 0, fontSize: 13.5, color: colors.muted, lineHeight: 1.6, flex: 1 }}>
                   {isTR
-                    ? 'WebGL Aurora duvar kağıtları, sağ tık menüsü, çoklu simge seçimi, yeniden boyutlandırılıp düzenlenebilen yüzen pencereler ve OS Tema Stüdyosu.'
+                    ? 'WebGL Aurora duvar kağıtları, sağ tık menüsü, çoklu simge seçimi, yeniden boyutlandırılıp düzenlenebilen yüzen pencereler ve Tema Ayarları.'
                     : 'OS-style desktop & mobile launcher with WebGL Aurora wallpapers, right-click menu, multi-select, resizable/arrangeable floating windows, and OS Theme Studio.'}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 6 }}>

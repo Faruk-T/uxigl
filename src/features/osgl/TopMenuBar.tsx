@@ -242,8 +242,8 @@ export function TopMenuBar({
             type="button"
             data-testid="osgl-open-theme-studio-btn"
             onClick={() => onOpenApp(OS_THEME_STUDIO_APP_ID)}
-            title="OS Tema Stüdyosu (Kabuk, Duvar Kağıdı, Simgeler & Görünüm Ayarları)"
-            aria-label="OS Tema Stüdyosu"
+            title="Tema Ayarları (Kabuk, Duvar Kağıdı, Simgeler & Görünüm Ayarları)"
+            aria-label="Tema Ayarları"
             style={trayIconBtnStyle()}
           >
             <Palette size={15.5} />
