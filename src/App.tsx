@@ -55,6 +55,8 @@ import type {
   SidebarNavGroup,
   SidebarVariant,
 } from './core/contracts/NavigationContract';
+import type { ConcreteWorkspaceShellId } from './core/contracts/ThemeContract';
+import { normalizeConcreteShellId } from './core/tokens/workspaceShellPresets';
 import { COMPONENT_CATALOG } from './features/catalog/componentCatalog';
 import { InteractivePlayground } from './features/playground/InteractivePlayground';
 import {
@@ -87,8 +89,21 @@ export type MainSectionId =
   | 'components-surfaces'
   | 'components-feedback';
 
+const SHELL_TO_SECTION: Record<
+  ConcreteWorkspaceShellId,
+  { sectionId: MainSectionId; subItemId: string }
+> = {
+  osgl: { sectionId: 'demo-macos', subItemId: 'overview' },
+  enterprisegl: { sectionId: 'dashboard', subItemId: 'overview' },
+  flowgl: { sectionId: 'demo-flow', subItemId: 'overview' },
+  tesseragl: { sectionId: 'demo-tessera', subItemId: 'overview' },
+  cargogl: { sectionId: 'demo-cargo', subItemId: 'overview' },
+  synthgl: { sectionId: 'demo-synth', subItemId: 'overview' },
+};
+
 export const App: React.FC = () => {
   const {
+    preferences,
     resolvedMode,
     availablePalettes,
     toggleMode,
@@ -115,6 +130,7 @@ export const App: React.FC = () => {
     return Boolean(saved?.sidebarCollapsed);
   });
   const [sidebarVariant, setSidebarVariant] = useState<SidebarVariant>(() => {
+    if (preferences.sidebarVariant) return preferences.sidebarVariant;
     const saved = defaultThemeStorageAdapter.loadNavState();
     return (saved?.sidebarVariant as SidebarVariant) || 'stacked-vertical';
   });
@@ -125,6 +141,38 @@ export const App: React.FC = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [cmdPaletteOpen, setCmdPaletteOpen] = useState(false);
   const [themeDrawerOpen, setThemeDrawerOpen] = useState(false);
+
+  // Sync sidebarVariant from ThemeProvider preferences (e.g. when workspaceShell preset changes)
+  useEffect(() => {
+    if (!preferences.sidebarVariant) return;
+    setSidebarVariant(preferences.sidebarVariant);
+    if (preferences.sidebarVariant === 'mini-rail') setSidebarCollapsed(true);
+    if (preferences.sidebarVariant === 'standard') setSidebarCollapsed(false);
+  }, [preferences.sidebarVariant]);
+
+  // Activate selected workspaceShell template across the app when changed in Theme Studio / OS Tema Stüdyosu
+  useEffect(() => {
+    const activateShellTemplate = (shell?: string) => {
+      if (!shell || shell === 'auto') return;
+      const concreteId = normalizeConcreteShellId(
+        shell as ConcreteWorkspaceShellId,
+        'enterprisegl'
+      );
+      const target = SHELL_TO_SECTION[concreteId];
+      if (!target) return;
+      setActiveSectionId(target.sectionId);
+      setActiveSubItemId(target.subItemId);
+    };
+
+    const onShellActivate = (e: Event) => {
+      const custom = e as CustomEvent<{ shell?: string }>;
+      activateShellTemplate(custom.detail?.shell);
+    };
+
+    window.addEventListener('uxu:workspace-shell-activate', onShellActivate);
+    return () =>
+      window.removeEventListener('uxu:workspace-shell-activate', onShellActivate);
+  }, []);
 
   // Listen to sidebar variant changes triggered from demo or header
   useEffect(() => {
@@ -175,7 +223,7 @@ export const App: React.FC = () => {
         );
       }
     }
-  }, [activeSectionId, activeSubItemId, sidebarCollapsed, activeRoutePath]);
+  }, [activeSectionId, activeSubItemId, sidebarCollapsed, sidebarVariant, sidebarAccent, activeRoutePath]);
 
   // Listen to browser Back / Forward buttons (popstate)
   useEffect(() => {

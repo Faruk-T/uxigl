@@ -326,8 +326,9 @@ export function DesktopGrid({
       style={{
         position: 'relative',
         flex: 1,
+        minHeight: 0,
         padding: '14px 24px 96px',
-        overflow: 'hidden',
+        overflow: 'clip',
         userSelect: selectionBox ? 'none' : undefined,
       }}
     >
@@ -342,7 +343,7 @@ export function DesktopGrid({
           padding: '6px 4px',
           width: '100%',
           height: availableGridHeight + 12,
-          overflow: 'hidden',
+          overflow: 'clip',
           transform: 'translateZ(0)',
         }}
       >

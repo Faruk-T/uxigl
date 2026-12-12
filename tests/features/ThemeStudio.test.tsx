@@ -390,10 +390,32 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     );
     expect(storedBeforeSave.iconFilled).toBe(false);
 
-    // Reset tab defaults applies vivid + iconFilled=false live without saving to localStorage
+    // Seed uxiGL, OSGL, and an unrelated third-party localStorage key
+    window.localStorage.setItem('uxu.macosgl.state.v1', '{"folders":["test"]}');
+    window.localStorage.setItem('uxigl.osgl.calendar.v1', '[{"id":"1"}]');
+    window.localStorage.setItem('osgl-icon-label-scale', '1.2');
+    window.localStorage.setItem('unrelated.app.key', 'keep-me');
+
+    // Clicking Varsayılanlara Dön opens the uxiGL confirm Modal instead of resetting immediately
     await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    expect(screen.getByTestId('os-theme-reset-confirm')).toBeInTheDocument();
+    expect(window.localStorage.getItem('uxu.macosgl.state.v1')).toBe('{"folders":["test"]}');
+
+    // Cancelling closes the modal without clearing localStorage
+    await user.click(screen.getByTestId('os-theme-reset-cancel'));
+    expect(screen.queryByTestId('os-theme-reset-confirm')).not.toBeInTheDocument();
+    expect(window.localStorage.getItem('uxu.macosgl.state.v1')).toBe('{"folders":["test"]}');
+
+    // Confirming resets defaults and clears all uxiGL / OSGL localStorage state
+    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    await user.click(screen.getByTestId('os-theme-reset-confirm'));
     expect(setIconBgStyle).toHaveBeenLastCalledWith('vivid');
     expect(onSaveThemeChanges).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem('uxu.macosgl.state.v1')).toBeNull();
+    expect(window.localStorage.getItem('uxigl.osgl.calendar.v1')).toBeNull();
+    expect(window.localStorage.getItem('osgl-icon-label-scale')).toBeNull();
+    expect(window.localStorage.getItem('uxu.theme.preferences')).toBeNull();
+    expect(window.localStorage.getItem('unrelated.app.key')).toBe('keep-me');
 
     // Change again and save -> now persists to localStorage and calls onSaveThemeChanges
     await user.click(screen.getByText('Liquid Glass'));
@@ -404,5 +426,80 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
       window.localStorage.getItem('uxu.theme.preferences') ?? '{}'
     );
     expect(storedAfterSave.iconFilled).toBe(true);
+  });
+
+  it('OSThemeStudioPanel: Varsayılanlara Dön opens uxiGL confirm Modal and clears all uxiGL/OSGL localStorage state on confirm', async () => {
+    window.localStorage.clear();
+    window.localStorage.setItem('uxu.macosgl.state.v1', '{"folders":["test"]}');
+    window.localStorage.setItem('uxu.theme.preferences', '{"mode":"dark"}');
+    window.localStorage.setItem('uxigl.osgl.calendar.v1', '[{"id":"1"}]');
+    window.localStorage.setItem('osgl-icon-label-scale', '1.2');
+    window.localStorage.setItem('unrelated.app.key', 'keep-me');
+
+    const user = userEvent.setup();
+    const onResetIcons = vi.fn();
+    const onResetWidgets = vi.fn();
+
+    function ResetHarness() {
+      const theme = useTheme();
+      return (
+        <OSThemeStudioPanel
+          theme={theme}
+          wallpaper="sequoia"
+          setWallpaper={vi.fn()}
+          bgMode="aurora"
+          setBgMode={vi.fn()}
+          solidBgColor="#0f172a"
+          setSolidBgColor={vi.fn()}
+          bgGradColor1="#1d4ed8"
+          setBgGradColor1={vi.fn()}
+          bgGradColor2="#06b6d4"
+          setBgGradColor2={vi.fn()}
+          customBgUrl=""
+          setCustomBgUrl={vi.fn()}
+          uploadedBgDataUrl=""
+          setUploadedBgDataUrl={vi.fn()}
+          qualityMode="quality"
+          setQualityMode={vi.fn()}
+          dockVisible={true}
+          setDockVisible={vi.fn()}
+          widgetsVisible={true}
+          setWidgetsVisible={vi.fn()}
+          windowAnimation={true}
+          setWindowAnimation={vi.fn()}
+          iconBgStyle="vivid"
+          setIconBgStyle={vi.fn()}
+          iconSizePx={60}
+          setIconSizePx={vi.fn()}
+          onResetIcons={onResetIcons}
+          onResetWidgets={onResetWidgets}
+        />
+      );
+    }
+
+    render(
+      <ThemeProvider>
+        <ResetHarness />
+      </ThemeProvider>
+    );
+
+    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    expect(screen.getByTestId('os-theme-reset-confirm')).toBeInTheDocument();
+
+    // Cancel keeps all localStorage intact
+    await user.click(screen.getByTestId('os-theme-reset-cancel'));
+    expect(screen.queryByTestId('os-theme-reset-confirm')).not.toBeInTheDocument();
+    expect(window.localStorage.getItem('uxu.macosgl.state.v1')).toBe('{"folders":["test"]}');
+
+    // Confirm clears all uxiGL/OSGL localStorage keys and invokes reset callbacks
+    await user.click(screen.getByTestId('os-theme-reset-tab-defaults'));
+    await user.click(screen.getByTestId('os-theme-reset-confirm'));
+    expect(onResetIcons).toHaveBeenCalledTimes(1);
+    expect(onResetWidgets).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem('uxu.macosgl.state.v1')).toBeNull();
+    expect(window.localStorage.getItem('uxu.theme.preferences')).toBeNull();
+    expect(window.localStorage.getItem('uxigl.osgl.calendar.v1')).toBeNull();
+    expect(window.localStorage.getItem('osgl-icon-label-scale')).toBeNull();
+    expect(window.localStorage.getItem('unrelated.app.key')).toBe('keep-me');
   });
 });

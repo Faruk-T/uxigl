@@ -266,7 +266,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         inset: 0,
         isolation: 'isolate',
         background: os.desktopBackground, color: os.barTextColor, fontFamily: 'var(--uxu-font-sans)',
-        WebkitFontSmoothing: 'antialiased', overflow: 'hidden', display: 'flex', flexDirection: 'column',
+        WebkitFontSmoothing: 'antialiased', overflow: 'clip', display: 'flex', flexDirection: 'column',
       }}
     >
       <style>{OSGL_SHELL_CSS}</style>

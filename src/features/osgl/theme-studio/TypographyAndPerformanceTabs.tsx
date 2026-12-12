@@ -90,6 +90,7 @@ export function PerformanceResetTab({
   setWindowAnimationIntensity,
   onResetIcons,
   onResetWidgets,
+  onRequestFactoryReset,
 }: Pick<
   OSThemeStudioProps,
   | 'theme'
@@ -103,7 +104,9 @@ export function PerformanceResetTab({
   | 'setWindowAnimationIntensity'
   | 'onResetIcons'
   | 'onResetWidgets'
->) {
+> & {
+  onRequestFactoryReset?: () => void;
+}) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
@@ -186,9 +189,13 @@ export function PerformanceResetTab({
             size="sm"
             variant="outlined"
             onClick={() => {
-              theme.resetPreferences();
-              onResetIcons?.();
-              onResetWidgets?.();
+              if (onRequestFactoryReset) {
+                onRequestFactoryReset();
+              } else {
+                theme.resetPreferences();
+                onResetIcons?.();
+                onResetWidgets?.();
+              }
             }}
           >
             Tüm Tema ve Masaüstü Ayarlarını Sıfırla

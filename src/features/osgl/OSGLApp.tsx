@@ -75,6 +75,8 @@ const OSGLAppInner: React.FC<OSGLAppProps> = ({
   useEffect(() => {
     if (theme.preferences.sidebarVariant) {
       setSidebarVariant(theme.preferences.sidebarVariant);
+      if (theme.preferences.sidebarVariant === 'mini-rail') setSidebarCollapsed(true);
+      if (theme.preferences.sidebarVariant === 'standard') setSidebarCollapsed(false);
     }
   }, [theme.preferences.sidebarVariant]);
 

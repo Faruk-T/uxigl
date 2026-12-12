@@ -197,8 +197,8 @@ export function DesktopGrid({
         }
       }}
       style={{
-        position: 'relative', flex: 1, padding: '14px 24px 96px',
-        overflow: 'hidden', userSelect: selectionBox ? 'none' : undefined,
+        position: 'relative', flex: 1, minHeight: 0, padding: '14px 24px 96px',
+        overflow: 'clip', userSelect: selectionBox ? 'none' : undefined,
       }}
     >
       <div
@@ -209,7 +209,7 @@ export function DesktopGrid({
           gridTemplateColumns: `repeat(${colsCount}, minmax(0, 1fr))`,
           justifyItems: 'center',
           gap: '8px 12px', padding: '6px 4px', width: '100%',
-          height: availableGridHeight + 12, overflow: 'hidden',
+          height: availableGridHeight + 12, overflow: 'clip',
         }}
       >
         {Array.from({ length: rowsPerColumn * colsCount }, (_, slotIdx) => {

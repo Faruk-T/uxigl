@@ -416,6 +416,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   const setWorkspaceShell = useCallback(
     (workspaceShell: WorkspaceShellPreset) => {
       updatePrefs((prev) => applyWorkspaceShellPresetToPreferences(prev, workspaceShell));
+      if (typeof window !== 'undefined' && workspaceShell !== 'auto') {
+        window.dispatchEvent(
+          new CustomEvent('uxu:workspace-shell-activate', {
+            detail: { shell: workspaceShell },
+          })
+        );
+      }
     },
     [updatePrefs]
   );

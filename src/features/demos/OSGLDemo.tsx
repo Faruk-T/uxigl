@@ -148,7 +148,7 @@ export function OSGLDemo({
         WebkitFontSmoothing: 'antialiased',
         MozOsxFontSmoothing: 'grayscale',
         textRendering: 'optimizeLegibility',
-        overflow: 'hidden',
+        overflow: 'clip',
         display: 'flex',
         flexDirection: 'column',
       }}

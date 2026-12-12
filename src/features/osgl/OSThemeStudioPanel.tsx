@@ -1,6 +1,8 @@
 import type React from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button, GoogleIcon } from '../../components/primitives';
+import { Modal } from '../../components/composites/Modal/Modal';
+import { clearUxiGLOSGLStorage } from './clearUxiGLOSGLStorage';
 import { AppearanceTab, WallpaperTab } from './theme-studio/AppearanceAndWallpaperTabs';
 import { DesktopDockTab, IconsTab } from './theme-studio/DesktopAndIconsTabs';
 import { WindowBehaviorsTab } from './theme-studio/WindowBehaviorsTab';
@@ -37,6 +39,7 @@ function loadSavedCategory(): OSThemeCategory {
 
 export function OSThemeStudioPanel(props: OSThemeStudioProps) {
   const [activeCategory, setActiveCategory] = useState<OSThemeCategory>(loadSavedCategory);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
   const contentScrollRef = useRef<HTMLDivElement | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
 
@@ -70,7 +73,24 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
   }, [activeCategory]);
 
   useEffect(() => {
-    return () => {
+    const handleConfirmResetAll = () => {
+    setResetConfirmOpen(false);
+    resetTabToDefaults(activeCategory);
+    props.theme.resetPreferences();
+    props.onResetIcons?.();
+    props.onResetWidgets?.();
+    clearUxiGLOSGLStorage();
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.location?.reload === 'function' &&
+      typeof navigator !== 'undefined' &&
+      !navigator.userAgent.includes('jsdom')
+    ) {
+      window.location.reload();
+    }
+  };
+
+  return () => {
       if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
     };
   }, []);
@@ -126,6 +146,23 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
     }
   };
 
+  const handleConfirmResetAll = () => {
+    setResetConfirmOpen(false);
+    resetTabToDefaults(activeCategory);
+    props.theme.resetPreferences();
+    props.onResetIcons?.();
+    props.onResetWidgets?.();
+    clearUxiGLOSGLStorage();
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.location?.reload === 'function' &&
+      typeof navigator !== 'undefined' &&
+      !navigator.userAgent.includes('jsdom')
+    ) {
+      window.location.reload();
+    }
+  };
+
   return (
     <div
       data-testid="os-theme-studio-panel"
@@ -157,7 +194,24 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
       >
         {OS_THEME_CATEGORIES.map((cat, idx) => {
           const active = cat.id === activeCategory;
-          return (
+          const handleConfirmResetAll = () => {
+    setResetConfirmOpen(false);
+    resetTabToDefaults(activeCategory);
+    props.theme.resetPreferences();
+    props.onResetIcons?.();
+    props.onResetWidgets?.();
+    clearUxiGLOSGLStorage();
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.location?.reload === 'function' &&
+      typeof navigator !== 'undefined' &&
+      !navigator.userAgent.includes('jsdom')
+    ) {
+      window.location.reload();
+    }
+  };
+
+  return (
             <button
               key={cat.id}
               ref={(el) => {
@@ -264,7 +318,12 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
           {activeCategory === 'windows' && <WindowBehaviorsTab {...draftProps} />}
           {activeCategory === 'icons' && <IconsTab {...draftProps} />}
           {activeCategory === 'typography' && <TypographyTab {...draftProps} />}
-          {activeCategory === 'performance' && <PerformanceResetTab {...draftProps} />}
+          {activeCategory === 'performance' && (
+            <PerformanceResetTab
+              {...draftProps}
+              onRequestFactoryReset={() => setResetConfirmOpen(true)}
+            />
+          )}
         </div>
 
         {/* SABİT ALT FOOTER: VARSAYILANLARA DÖN & DEĞİŞİKLİKLERİ KAYDET */}
@@ -287,7 +346,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
               size="sm"
               variant="outlined"
               data-testid="os-theme-reset-tab-defaults"
-              onClick={() => resetTabToDefaults(activeCategory)}
+              onClick={() => setResetConfirmOpen(true)}
             >
               Varsayılanlara Dön
             </Button>
@@ -324,6 +383,45 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
           </div>
         </footer>
       </section>
+
+      <Modal
+        open={resetConfirmOpen}
+        onClose={() => setResetConfirmOpen(false)}
+        variant="confirm"
+        tone="danger"
+        size="sm"
+        closeOnBackdrop
+        closeOnEscape
+        title="Varsayılanlara Dön"
+        subtitle="Tüm uxiGL ve OSGL yerel ayarları sıfırlanacak."
+        footer={
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+            <Button
+              size="sm"
+              variant="ghost"
+              data-testid="os-theme-reset-cancel"
+              onClick={() => setResetConfirmOpen(false)}
+            >
+              Vazgeç
+            </Button>
+            <Button
+              size="sm"
+              variant="filled"
+              tone="danger"
+              data-testid="os-theme-reset-confirm"
+              onClick={handleConfirmResetAll}
+            >
+              Tümünü Sıfırla
+            </Button>
+          </div>
+        }
+      >
+        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: 'var(--uxu-text-secondary)' }}>
+          Tema tercihleri, masaüstü düzeni, klasörler, dock, pencere konumları ve widget verileri dahil
+          olmak üzere tüm <strong>uxiGL</strong> ve <strong>OSGL</strong> localStorage durumu
+          temizlenecek. Devam etmek istiyor musunuz?
+        </p>
+      </Modal>
     </div>
   );
 }
