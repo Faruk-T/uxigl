@@ -302,6 +302,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
           if (!os.widgetsVisible) os.setWidgetsVisible(true);
           setCustomizingWidget({ id, x, y });
         }}
+        onOptimizeWidgets={os.optimizeWidgetLayout}
         onResetWidgetPositions={os.resetWidgetPositions} onResetIcons={os.resetIconSlots}
         onCreateFolder={() => os.createFolder()}
         onOpenDockCustomizer={() => os.setDockCustomizerOpen(true)}

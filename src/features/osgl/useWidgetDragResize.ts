@@ -31,6 +31,7 @@ export function useWidgetDragResize({
     origY: number;
     width: number;
     height: number;
+    lastPos: WidgetPosition;
   } | null>(null);
 
   const [resizingId, setResizingId] = useState<string | null>(null);
@@ -43,6 +44,7 @@ export function useWidgetDragResize({
     origH: number;
     posX: number;
     posY: number;
+    lastSize: WidgetSize;
   } | null>(null);
 
   const handlePointerDown = (
@@ -72,6 +74,7 @@ export function useWidgetDragResize({
       origY: curPos.y,
       width: curSize.width,
       height: curSize.height,
+      lastPos: curPos,
     };
     setDraggingId(def.id);
     setDragPreviewPos(curPos);
@@ -82,31 +85,29 @@ export function useWidgetDragResize({
     const d = dragRef.current;
     if (!d) return;
     const pt = toLogicalPoint(e.clientX, e.clientY);
-    setDragPreviewPos(
-      clampWidgetPosition(
-        d.origX + (pt.x - d.startX),
-        d.origY + (pt.y - d.startY),
-        d.width,
-        d.height,
-        viewportSize.w,
-        viewportSize.h
-      )
+    const nextPos = clampWidgetPosition(
+      d.origX + (pt.x - d.startX),
+      d.origY + (pt.y - d.startY),
+      d.width,
+      d.height,
+      viewportSize.w,
+      viewportSize.h
     );
+    d.lastPos = nextPos;
+    setDragPreviewPos(nextPos);
   };
 
   const handlePointerUp = () => {
     const d = dragRef.current;
     if (!d) return;
-    const finalPos = dragPreviewPos
-      ? clampWidgetPosition(
-          snapWidgetToGrid(dragPreviewPos.x),
-          snapWidgetToGrid(dragPreviewPos.y),
-          d.width,
-          d.height,
-          viewportSize.w,
-          viewportSize.h
-        )
-      : { x: d.origX, y: d.origY };
+    const finalPos = clampWidgetPosition(
+      snapWidgetToGrid(d.lastPos.x),
+      snapWidgetToGrid(d.lastPos.y),
+      d.width,
+      d.height,
+      viewportSize.w,
+      viewportSize.h
+    );
     dragRef.current = null;
     setDraggingId(null);
     setDragPreviewPos(null);
@@ -120,14 +121,16 @@ export function useWidgetDragResize({
     size: WidgetSize
   ) => {
     e.stopPropagation();
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     resizeRef.current = {
       id,
-      startX: e.clientX,
-      startY: e.clientY,
+      startX: pt.x,
+      startY: pt.y,
       origW: size.width,
       origH: size.height,
       posX: pos.x,
       posY: pos.y,
+      lastSize: size,
     };
     setResizingId(id);
     setResizePreviewSize(size);
@@ -137,31 +140,30 @@ export function useWidgetDragResize({
   const handleResizeMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = resizeRef.current;
     if (!r) return;
-    setResizePreviewSize(
-      clampWidgetSize(
-        r.origW + (e.clientX - r.startX),
-        r.origH + (e.clientY - r.startY),
-        r.posX,
-        r.posY,
-        viewportSize.w,
-        viewportSize.h
-      )
+    const pt = toLogicalPoint(e.clientX, e.clientY);
+    const nextSize = clampWidgetSize(
+      r.origW + (pt.x - r.startX),
+      r.origH + (pt.y - r.startY),
+      r.posX,
+      r.posY,
+      viewportSize.w,
+      viewportSize.h
     );
+    r.lastSize = nextSize;
+    setResizePreviewSize(nextSize);
   };
 
   const handleResizeUp = () => {
     const r = resizeRef.current;
     if (!r) return;
-    const finalSize = resizePreviewSize
-      ? clampWidgetSize(
-          snapWidgetToGrid(resizePreviewSize.width),
-          snapWidgetToGrid(resizePreviewSize.height),
-          r.posX,
-          r.posY,
-          viewportSize.w,
-          viewportSize.h
-        )
-      : { width: r.origW, height: r.origH };
+    const finalSize = clampWidgetSize(
+      snapWidgetToGrid(r.lastSize.width),
+      snapWidgetToGrid(r.lastSize.height),
+      r.posX,
+      r.posY,
+      viewportSize.w,
+      viewportSize.h
+    );
     resizeRef.current = null;
     setResizingId(null);
     setResizePreviewSize(null);

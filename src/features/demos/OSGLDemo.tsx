@@ -310,6 +310,7 @@ export function OSGLDemo({
           if (!os.widgetsVisible) os.setWidgetsVisible(true);
           setCustomizingWidget({ id, x, y });
         }}
+        onOptimizeWidgets={os.optimizeWidgetLayout}
         onResetWidgetPositions={os.resetWidgetPositions}
         onResetIcons={() => {
           const reset: Record<string, number> = {};

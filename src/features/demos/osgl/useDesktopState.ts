@@ -19,6 +19,12 @@ import {
   type DesktopFolderIconPatch,
 } from '../../osgl/desktopFoldersAndDock';
 import type { ItemContextMenuState } from '../../osgl/useFoldersAndDockState';
+import { getLogicalViewportSize } from '../../osgl/displayScaleUtils';
+import {
+  computeOptimizedWidgetLayout,
+  type WidgetOptimizeLayoutMode,
+} from '../../osgl/widgetLayout';
+import { DESKTOP_WIDGET_ORDER } from './widgets/renderWidgetCard';
 import {
   DEFAULT_ENABLED_WIDGETS,
   DEFAULT_WIDGET_SIZES,
@@ -154,12 +160,14 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const toggleWidgetItem = (id: DesktopWidgetId) => {
     setEnabledWidgets((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+  const displayScaleFactor = Math.max(
+    1,
+    Math.min(1.5, (preferences.displayScale ?? 100) / 100)
+  );
   const [widgetPositions, setWidgetPositions] = useState<
     Record<DesktopWidgetId, WidgetPosition>
   >(() => ({
-    ...getDefaultWidgetPositions(
-      typeof window !== 'undefined' ? window.innerWidth : 1366
-    ),
+    ...getDefaultWidgetPositions(getLogicalViewportSize(displayScaleFactor).w),
     ...(savedState?.widgetPositions ?? {}),
   }));
   const updateWidgetPosition = (id: DesktopWidgetId, pos: WidgetPosition) => {
@@ -195,6 +203,28 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setWidgetPositions(getDefaultWidgetPositions(viewportSize.w));
     setWidgetSizes(DEFAULT_WIDGET_SIZES);
     setWidgetUserPrefs({});
+  };
+  const optimizeWidgetLayout = (mode: WidgetOptimizeLayoutMode) => {
+    const activeItems = DESKTOP_WIDGET_ORDER.filter((id) => enabledWidgets[id]).map((id) => ({
+      id,
+      defaultSize: DEFAULT_WIDGET_SIZES[id],
+    }));
+    if (activeItems.length === 0) return;
+    const optimized = computeOptimizedWidgetLayout({
+      items: activeItems,
+      viewportW: viewportSize.w,
+      viewportH: viewportSize.h,
+      mode,
+    });
+    setWidgetPositions((prev) => ({
+      ...prev,
+      ...(optimized.positions as Partial<Record<DesktopWidgetId, WidgetPosition>>),
+    }));
+    setWidgetSizes((prev) => ({
+      ...prev,
+      ...(optimized.sizes as Partial<Record<DesktopWidgetId, WidgetSize>>),
+    }));
+    if (!widgetsVisible) setWidgetsVisible(true);
   };
   const [windowAnimation, setWindowAnimation] = useState<boolean>(
     savedState?.windowAnimation ?? true
@@ -321,10 +351,9 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   };
 
   const [selectedAppIds, setSelectedAppIds] = useState<string[]>([]);
-  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({
-    w: typeof window !== 'undefined' ? window.innerWidth : 1280,
-    h: typeof window !== 'undefined' ? window.innerHeight : 900,
-  });
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() =>
+    getLogicalViewportSize(displayScaleFactor)
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'Tümü' | EnterpriseOSApp['category']>('Tümü');
   const [previewDevice, setPreviewDevice] = useState<'auto' | 'desktop' | 'mobile'>('auto');
@@ -362,8 +391,9 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   useEffect(() => {
     const onResize = () => {
       setIsMobileViewport(window.innerWidth < 768);
-      setViewportSize({ w: window.innerWidth, h: window.innerHeight });
+      setViewportSize(getLogicalViewportSize(displayScaleFactor));
     };
+    onResize();
     const onGlobalClick = () => {
       setContextMenu(null);
       setArrangeMenuOpen(false);
@@ -374,7 +404,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('click', onGlobalClick);
     };
-  }, []);
+  }, [displayScaleFactor]);
 
   const themePreviewActiveRef = useRef(false);
   const liveThemeSnapshot = {
@@ -601,6 +631,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     updateWidgetUserPrefs,
     resetSingleWidgetPrefs,
     resetWidgetPositions,
+    optimizeWidgetLayout,
     windowAnimation,
     windowControlsSide,
     setWindowControlsSide,

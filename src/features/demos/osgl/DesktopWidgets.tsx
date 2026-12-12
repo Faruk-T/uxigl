@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { GripHorizontal } from 'lucide-react';
+import { toLogicalPoint } from '../../osgl/displayScaleUtils';
 import {
   DEFAULT_WIDGET_SIZES,
   type DesktopWidgetId,
@@ -22,6 +23,7 @@ import {
   clampWidgetSize,
   computeWidgetMagneticSnap,
   computeWidgetResizeMagneticSnap,
+  findNearestFreeWidgetPosition,
   resolveWidgetOverlaps,
   snapWidgetToGrid,
   type MagneticGuideLine,
@@ -65,9 +67,32 @@ export function DesktopWidgets({
   viewportSize: { w: number; h: number };
   onOpenApp: (id: string) => void;
 }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [containerSize, setContainerSize] = useState<{ w: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const syncSize = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        setContainerSize((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+      }
+    };
+    syncSize();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const effectiveViewport = containerSize ?? viewportSize;
+
   const latestNeighborRectsRef = useRef<WidgetNeighborRect[]>([]);
   const [draggingId, setDraggingId] = useState<DesktopWidgetId | null>(null);
   const [dragPreviewPos, setDragPreviewPos] = useState<WidgetPosition | null>(null);
+  const [dragDropPos, setDragDropPos] = useState<WidgetPosition | null>(null);
   const [magneticGuides, setMagneticGuides] = useState<MagneticGuideLine[]>([]);
 
   const dragRef = useRef<{
@@ -78,8 +103,8 @@ export function DesktopWidgets({
     origY: number;
     width: number;
     height: number;
-    snappedX: boolean;
-    snappedY: boolean;
+    neighbors: WidgetNeighborRect[];
+    dropPos: WidgetPosition;
   } | null>(null);
 
   const [resizingId, setResizingId] = useState<DesktopWidgetId | null>(null);
@@ -94,6 +119,8 @@ export function DesktopWidgets({
     posY: number;
     snappedW: boolean;
     snappedH: boolean;
+    neighbors: WidgetNeighborRect[];
+    lastSize: WidgetSize;
   } | null>(null);
 
   const baseTheme = createWidgetBaseTheme({
@@ -105,10 +132,10 @@ export function DesktopWidgets({
   });
 
   const clampSize = (rawW: number, rawH: number, posX: number, posY: number): WidgetSize =>
-    clampWidgetSize(rawW, rawH, posX, posY, viewportSize.w, viewportSize.h);
+    clampWidgetSize(rawW, rawH, posX, posY, effectiveViewport.w, effectiveViewport.h);
 
   const clampPos = (rawX: number, rawY: number, width: number, height: number): WidgetPosition =>
-    clampWidgetPosition(rawX, rawY, width, height, viewportSize.w, viewportSize.h);
+    clampWidgetPosition(rawX, rawY, width, height, effectiveViewport.w, effectiveViewport.h);
 
   const getNeighbors = (excludeId: DesktopWidgetId) =>
     latestNeighborRectsRef.current.filter((r) => r.id !== excludeId);
@@ -125,19 +152,22 @@ export function DesktopWidgets({
     const currentPos = currentResolved
       ? { x: currentResolved.x, y: currentResolved.y }
       : clampPos(widgetPositions[id]?.x ?? 20, widgetPositions[id]?.y ?? 20, size.width, size.height);
+    const snapshotNeighbors = getNeighbors(id);
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     dragRef.current = {
       id,
-      startX: e.clientX,
-      startY: e.clientY,
+      startX: pt.x,
+      startY: pt.y,
       origX: currentPos.x,
       origY: currentPos.y,
       width: size.width,
       height: size.height,
-      snappedX: false,
-      snappedY: false,
+      neighbors: snapshotNeighbors,
+      dropPos: currentPos,
     };
     setDraggingId(id);
     setDragPreviewPos(currentPos);
+    setDragDropPos(currentPos);
     setMagneticGuides([]);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
@@ -145,59 +175,39 @@ export function DesktopWidgets({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
     if (!d) return;
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     const snapped = computeWidgetMagneticSnap({
-      rawX: d.origX + (e.clientX - d.startX),
-      rawY: d.origY + (e.clientY - d.startY),
+      rawX: d.origX + (pt.x - d.startX),
+      rawY: d.origY + (pt.y - d.startY),
       width: d.width,
       height: d.height,
-      neighbors: getNeighbors(d.id),
-      viewportW: viewportSize.w,
-      viewportH: viewportSize.h,
+      neighbors: d.neighbors,
+      viewportW: effectiveViewport.w,
+      viewportH: effectiveViewport.h,
     });
-    d.snappedX = snapped.snappedX;
-    d.snappedY = snapped.snappedY;
+    const resolvedDrop = findNearestFreeWidgetPosition({
+      x: snapped.x,
+      y: snapped.y,
+      width: d.width,
+      height: d.height,
+      neighbors: d.neighbors,
+      viewportW: effectiveViewport.w,
+      viewportH: effectiveViewport.h,
+    });
+    d.dropPos = resolvedDrop;
     setDragPreviewPos({ x: snapped.x, y: snapped.y });
+    setDragDropPos(resolvedDrop);
     setMagneticGuides(snapped.guides);
   };
 
   const handlePointerUp = () => {
     const d = dragRef.current;
     if (!d) return;
-    const neighbors = getNeighbors(d.id);
-    const finalRaw = dragPreviewPos ?? { x: d.origX, y: d.origY };
-    const candX = d.snappedX ? finalRaw.x : snapWidgetToGrid(finalRaw.x);
-    const candY = d.snappedY ? finalRaw.y : snapWidgetToGrid(finalRaw.y);
-    const postSnap = computeWidgetMagneticSnap({
-      rawX: candX,
-      rawY: candY,
-      width: d.width,
-      height: d.height,
-      neighbors,
-      viewportW: viewportSize.w,
-      viewportH: viewportSize.h,
-    });
-    const clamped = clampPos(
-      postSnap.snappedX ? postSnap.x : candX,
-      postSnap.snappedY ? postSnap.y : candY,
-      d.width,
-      d.height
-    );
-    const resolved = resolveWidgetOverlaps(
-      [
-        ...neighbors.map((n) => ({
-          id: n.id,
-          pos: { x: n.x, y: n.y },
-          size: { width: n.width, height: n.height },
-          locked: true,
-        })),
-        { id: d.id, pos: clamped, size: { width: d.width, height: d.height }, locked: false },
-      ],
-      viewportSize.h
-    );
-    onMoveWidget(d.id, resolved[d.id] ?? clamped);
+    onMoveWidget(d.id, d.dropPos);
     dragRef.current = null;
     setDraggingId(null);
     setDragPreviewPos(null);
+    setDragDropPos(null);
     setMagneticGuides([]);
   };
 
@@ -209,16 +219,20 @@ export function DesktopWidgets({
   ) => {
     e.stopPropagation();
     e.preventDefault();
+    const snapshotNeighbors = getNeighbors(id);
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     resizeRef.current = {
       id,
-      startX: e.clientX,
-      startY: e.clientY,
+      startX: pt.x,
+      startY: pt.y,
       origW: size.width,
       origH: size.height,
       posX: pos.x,
       posY: pos.y,
       snappedW: false,
       snappedH: false,
+      neighbors: snapshotNeighbors,
+      lastSize: size,
     };
     setResizingId(id);
     setResizePreviewSize(size);
@@ -229,25 +243,27 @@ export function DesktopWidgets({
   const handleResizePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = resizeRef.current;
     if (!r) return;
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     const snapped = computeWidgetResizeMagneticSnap({
       posX: r.posX,
       posY: r.posY,
-      rawW: r.origW + (e.clientX - r.startX),
-      rawH: r.origH + (e.clientY - r.startY),
-      neighbors: getNeighbors(r.id),
-      viewportW: viewportSize.w,
-      viewportH: viewportSize.h,
+      rawW: r.origW + (pt.x - r.startX),
+      rawH: r.origH + (pt.y - r.startY),
+      neighbors: r.neighbors,
+      viewportW: effectiveViewport.w,
+      viewportH: effectiveViewport.h,
     });
     r.snappedW = snapped.snappedW;
     r.snappedH = snapped.snappedH;
-    setResizePreviewSize({ width: snapped.width, height: snapped.height });
+    r.lastSize = { width: snapped.width, height: snapped.height };
+    setResizePreviewSize(r.lastSize);
     setMagneticGuides(snapped.guides);
   };
 
   const handleResizePointerUp = () => {
     const r = resizeRef.current;
     if (!r) return;
-    const raw = resizePreviewSize ?? { width: r.origW, height: r.origH };
+    const raw = r.lastSize;
     const snapped = clampSize(
       r.snappedW ? raw.width : snapWidgetToGrid(raw.width),
       r.snappedH ? raw.height : snapWidgetToGrid(raw.height),
@@ -279,18 +295,23 @@ export function DesktopWidgets({
     return { id, isDragging, isResizing, defSize, rawSize, pos, size };
   });
 
+  // Sürükleme sırasında diğer widget'lar yerinden oynamasın (stabil komşu hedefleri).
   const resolvedPositions = resolveWidgetOverlaps(
-    visibleItems.map((item) => ({
-      id: item.id,
-      pos: item.pos,
-      size: item.size,
-      locked: item.isDragging || item.isResizing,
-    })),
-    viewportSize.h
+    visibleItems
+      .filter((item) => !item.isDragging)
+      .map((item) => ({
+        id: item.id,
+        pos: item.pos,
+        size: item.size,
+        locked: item.isResizing,
+      })),
+    effectiveViewport.h,
+    undefined,
+    effectiveViewport.w
   );
 
   latestNeighborRectsRef.current = visibleItems.map((item) => {
-    const rPos = resolvedPositions[item.id] ?? item.pos;
+    const rPos = item.isDragging ? item.pos : (resolvedPositions[item.id] ?? item.pos);
     return {
       id: item.id,
       x: rPos.x,
@@ -302,6 +323,7 @@ export function DesktopWidgets({
 
   return (
     <div
+      ref={containerRef}
       aria-label="Desktop Widgets Layer"
       style={{
         position: 'absolute',
@@ -346,7 +368,7 @@ export function DesktopWidgets({
         />
       ))}
 
-      {draggingId && dragPreviewPos && (() => {
+      {draggingId && dragDropPos && (() => {
         const dragSize = widgetSizes[draggingId] ?? DEFAULT_WIDGET_SIZES[draggingId];
         return (
           <div
@@ -360,7 +382,7 @@ export function DesktopWidgets({
               borderRadius: 16,
               border: `2px dashed ${primaryColor}`,
               backgroundColor: isDark ? 'rgba(59,130,246,0.10)' : 'rgba(59,130,246,0.08)',
-              transform: `translate3d(${dragPreviewPos.x}px, ${dragPreviewPos.y}px, 0)`,
+              transform: `translate3d(${dragDropPos.x}px, ${dragDropPos.y}px, 0)`,
               transition: 'transform 60ms ease-out',
               pointerEvents: 'none',
             }}
@@ -390,8 +412,8 @@ export function DesktopWidgets({
         );
       })()}
 
-      {visibleItems.map(({ id, isDragging, isResizing, defSize, rawSize }) => {
-        const basePos = resolvedPositions[id] ?? { x: 20, y: 20 };
+      {visibleItems.map(({ id, isDragging, isResizing, defSize, rawSize, pos }) => {
+        const basePos = isDragging ? pos : (resolvedPositions[id] ?? { x: 20, y: 20 });
         const size = clampSize(rawSize.width, rawSize.height, basePos.x, basePos.y);
         const scale = Math.max(
           0.85,
@@ -426,6 +448,7 @@ export function DesktopWidgets({
             onPointerDown={(e) => handlePointerDown(e, id)}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
             style={{
               position: 'absolute',
               left: 0,
@@ -433,6 +456,7 @@ export function DesktopWidgets({
               width: size.width,
               height: size.height,
               transform: `translate3d(${basePos.x}px, ${basePos.y}px, 0)`,
+              zIndex: isDragging ? 10 : isResizing ? 8 : undefined,
               pointerEvents: 'auto',
               cursor: isDragging ? 'grabbing' : 'grab',
               userSelect: isDragging || isResizing ? 'none' : undefined,

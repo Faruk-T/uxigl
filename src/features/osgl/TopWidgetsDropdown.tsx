@@ -1,7 +1,8 @@
 import React from 'react';
-import { Check, Eye, EyeOff, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { Check, Columns2, Eye, EyeOff, PanelRight, RotateCcw, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { ContextMenuItem } from './WindowChrome';
 import { resolveWidgetLabel, type OSDesktopWidgetDefinition } from './types';
+import type { WidgetOptimizeLayoutMode } from './widgetLayout';
 
 export function TopWidgetsDropdown({
   dropdownStyle,
@@ -13,6 +14,7 @@ export function TopWidgetsDropdown({
   onToggleWidgets,
   onToggleWidgetItem,
   onCustomizeWidget,
+  onOptimizeWidgets,
   onResetWidgetPositions,
   closeAllMenus,
 }: {
@@ -25,6 +27,7 @@ export function TopWidgetsDropdown({
   onToggleWidgets: () => void;
   onToggleWidgetItem: (id: string) => void;
   onCustomizeWidget?: (id: string, anchorX: number, anchorY: number) => void;
+  onOptimizeWidgets?: (mode: WidgetOptimizeLayoutMode) => void;
   onResetWidgetPositions: () => void;
   closeAllMenus: () => void;
 }) {
@@ -34,6 +37,11 @@ export function TopWidgetsDropdown({
         hideAll: 'Hide All Widgets',
         showAll: 'Show Widgets',
         settingsSuffix: 'Settings',
+        optimizeHeading: 'Optimize Layout',
+        optimizeAuto: 'Auto-Optimize to Screen',
+        optimizeSingle: 'Optimize in Single Grid',
+        optimizeTwo: 'Optimize in Two Grids',
+        resetPositions: 'Reset Widget Positions',
       }
     : locale === 'ru'
       ? {
@@ -41,12 +49,22 @@ export function TopWidgetsDropdown({
           hideAll: 'Скрыть все виджеты',
           showAll: 'Показать виджеты',
           settingsSuffix: 'Настройки',
+          optimizeHeading: 'Оптимизация сетки',
+          optimizeAuto: 'Оптимизировать под экран',
+          optimizeSingle: 'В одну колонку',
+          optimizeTwo: 'В две колонки',
+          resetPositions: 'Сбросить расположение',
         }
       : {
           heading: "Masaüstü Widget'ları",
           hideAll: "Tüm Widget'ları Gizle",
           showAll: "Widget'ları Göster",
           settingsSuffix: 'Ayarları',
+          optimizeHeading: 'Ekrana Göre Düzenle',
+          optimizeAuto: 'Ekrana Göre Optimize Et',
+          optimizeSingle: 'Tek Izgarada Optimize Et',
+          optimizeTwo: 'İki Izgarada Optimize Et',
+          resetPositions: 'Widget Konumlarını Sıfırla',
         };
   return (
     <div
@@ -167,10 +185,34 @@ export function TopWidgetsDropdown({
         })}
       </div>
 
+      {onOptimizeWidgets && (
+        <>
+          <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
+          <div style={{ padding: '4px 10px 2px', fontSize: 10.5, fontWeight: 700, opacity: 0.58, letterSpacing: '0.03em', textTransform: 'uppercase', textShadow: 'none' }}>
+            {txt.optimizeHeading}
+          </div>
+          <ContextMenuItem
+            icon={<Sparkles size={14} />}
+            label={txt.optimizeAuto}
+            onClick={() => { onOptimizeWidgets('auto'); closeAllMenus(); }}
+          />
+          <ContextMenuItem
+            icon={<PanelRight size={14} />}
+            label={txt.optimizeSingle}
+            onClick={() => { onOptimizeWidgets('single-grid'); closeAllMenus(); }}
+          />
+          <ContextMenuItem
+            icon={<Columns2 size={14} />}
+            label={txt.optimizeTwo}
+            onClick={() => { onOptimizeWidgets('two-grid'); closeAllMenus(); }}
+          />
+        </>
+      )}
+
       <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
       <ContextMenuItem
         icon={<RotateCcw size={14} />}
-        label="Widget Konumlarını Sıfırla"
+        label={txt.resetPositions}
         onClick={() => { onResetWidgetPositions(); closeAllMenus(); }}
       />
     </div>

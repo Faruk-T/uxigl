@@ -9,6 +9,7 @@ import {
   type WindowArrangeMode, type WindowControlsSide,
 } from './types';
 import type { SnapZone } from './windowGeometry';
+import type { WidgetOptimizeLayoutMode } from './widgetLayout';
 
 export interface TopMenuBarProps {
   brandLogo?: React.ReactNode; brandTitle?: string; brandSubtitle?: string; onBrandClick?: () => void;
@@ -26,6 +27,7 @@ export interface TopMenuBarProps {
   widgetsVisible: boolean; onToggleWidgets: () => void;
   enabledWidgets: Record<string, boolean>; onToggleWidgetItem: (id: string) => void;
   onCustomizeWidget?: (id: string, anchorX: number, anchorY: number) => void;
+  onOptimizeWidgets?: (mode: WidgetOptimizeLayoutMode) => void;
   onResetWidgetPositions: () => void; onResetIcons: () => void;
   onCreateFolder?: () => void; onOpenDockCustomizer?: () => void;
   onOpenApp: (id: string) => void; onOpenGlobalThemeStudio?: () => void;
@@ -42,7 +44,7 @@ export function TopMenuBar({
   onMaximizeActive, onFullscreenActive, onSnapActiveWindow,
   windowControlsSide = 'right', onToggleWindowControlsSide,
   dockVisible, onToggleDock, widgetsVisible, onToggleWidgets, enabledWidgets, onToggleWidgetItem,
-  onCustomizeWidget, onResetWidgetPositions, onResetIcons, onCreateFolder, onOpenDockCustomizer, onOpenApp,
+  onCustomizeWidget, onOptimizeWidgets, onResetWidgetPositions, onResetIcons, onCreateFolder, onOpenDockCustomizer, onOpenApp,
   onOpenSpotlight, onToggleMode, onSwitchToClassic, isDark, effectiveIsLightBg = false, locale = 'tr',
 }: TopMenuBarProps) {
   const labels =
@@ -72,6 +74,7 @@ export function TopMenuBar({
     position: 'absolute', top: 36, left: 0, width: 248, padding: 6, borderRadius: 13,
     backgroundColor: isDark ? '#0f172a' : '#ffffff',
     color: isDark ? '#f8fafc' : '#0f172a',
+    textShadow: 'none',
     backdropFilter: 'blur(30px) saturate(190%)',
     WebkitBackdropFilter: 'blur(30px) saturate(190%)',
     border: isDark ? '1px solid rgba(255,255,255,0.20)' : '1px solid rgba(15,23,42,0.14)',
@@ -294,6 +297,7 @@ export function TopMenuBar({
                   dropdownStyle={dropdownStyle} isDark={isDark} locale={locale} widgets={widgets} widgetsVisible={widgetsVisible}
                   enabledWidgets={enabledWidgets} onToggleWidgets={onToggleWidgets}
                   onToggleWidgetItem={onToggleWidgetItem} onCustomizeWidget={onCustomizeWidget}
+                  onOptimizeWidgets={onOptimizeWidgets}
                   onResetWidgetPositions={onResetWidgetPositions} closeAllMenus={closeAllMenus}
                 />
               )}

@@ -7,6 +7,7 @@ import {
   useImageLuminance,
 } from './desktopAppearance';
 import { getLogicalViewportSize } from './displayScaleUtils';
+import { computeOptimizedWidgetLayout, type WidgetOptimizeLayoutMode } from './widgetLayout';
 import { buildResetDesktopSlots } from './desktopGridUtils';
 import { OS_WALLPAPERS, startOSWebGLWallpaper, type OSWallpaperId } from './osglEngine';
 import {
@@ -413,6 +414,21 @@ export function useDesktopState({
     setWidgetPositions(computeDefaultWidgetPositions(widgets, viewportSize.w));
     setWidgetSizes(buildDefaultWidgetSizes());
   };
+  const optimizeWidgetLayout = (mode: WidgetOptimizeLayoutMode) => {
+    const activeItems = widgets
+      .filter((w) => enabledWidgets[w.id] !== false)
+      .map((w) => ({ id: w.id, defaultSize: w.defaultSize }));
+    if (activeItems.length === 0) return;
+    const optimized = computeOptimizedWidgetLayout({
+      items: activeItems,
+      viewportW: viewportSize.w,
+      viewportH: viewportSize.h,
+      mode,
+    });
+    setWidgetPositions((prev) => ({ ...prev, ...optimized.positions }));
+    setWidgetSizes((prev) => ({ ...prev, ...optimized.sizes }));
+    if (!widgetsVisible) setWidgetsVisible(true);
+  };
   const resetIconSlots = () => {
     const nextFolders = foldersAndDock.resetFoldersToDefault();
     setIconSlots(buildResetDesktopSlots(apps, nextFolders));
@@ -477,7 +493,7 @@ export function useDesktopState({
       const def = widgets.find((w) => w.id === id);
       if (def) setWidgetSizes((prev) => ({ ...prev, [id]: def.defaultSize }));
     },
-    resetWidgetPositions, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, windowMinimizeAnimation, setWindowMinimizeAnimation, windowAnimationIntensity, setWindowAnimationIntensity, windowSnapEnabled, setWindowSnapEnabled, iconBgStyle, setIconBgStyle,
+    resetWidgetPositions, optimizeWidgetLayout, windowAnimation, setWindowAnimation, windowControlsSide, setWindowControlsSide, windowOpenMode, setWindowOpenMode, fixedWindowSize, setFixedWindowSize, windowOpenModeByApp, setWindowOpenModeByApp, windowHeaderColorMode, setWindowHeaderColorMode, windowMinimizeAnimation, setWindowMinimizeAnimation, windowAnimationIntensity, setWindowAnimationIntensity, windowSnapEnabled, setWindowSnapEnabled, iconBgStyle, setIconBgStyle,
     iconBgColor, setIconBgColor, iconGradColor1, setIconGradColor1, iconGradColor2, setIconGradColor2,
     iconColor, setIconColor, iconSizePx, setIconSizePx, iconGlyphScale, setIconGlyphScale, iconSlots, setIconSlots, resetIconSlots,
     selectedAppIds, setSelectedAppIds, searchQuery, setSearchQuery, arrangeMenuOpen, setArrangeMenuOpen,

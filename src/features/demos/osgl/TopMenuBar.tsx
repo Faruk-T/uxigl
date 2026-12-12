@@ -3,6 +3,7 @@ import { UXILogo } from '../../../components/brand/UXILogo';
 import uxiNoBgPng from '../../../assets/logo/uxi_no_bg.png';
 import type { ThemeStudioPanelProps } from './ThemeStudioPanel';
 import type { SnapZone } from '../../osgl/windowGeometry';
+import type { WidgetOptimizeLayoutMode } from '../../osgl/widgetLayout';
 import type { DesktopWidgetId, WindowArrangeMode } from './types';
 import { TopMenuDropdowns, type TopMenuKey } from './TopMenuDropdowns';
 import { TopMenuTray } from './TopMenuTray';
@@ -28,6 +29,7 @@ export function TopMenuBar({
   enabledWidgets,
   onToggleWidgetItem,
   onCustomizeWidget,
+  onOptimizeWidgets,
   onResetWidgetPositions,
   onResetIcons,
   onOpenApp,
@@ -57,6 +59,7 @@ export function TopMenuBar({
   enabledWidgets?: Record<DesktopWidgetId, boolean>;
   onToggleWidgetItem?: (id: DesktopWidgetId) => void;
   onCustomizeWidget?: (id: DesktopWidgetId, anchorX: number, anchorY: number) => void;
+  onOptimizeWidgets?: (mode: WidgetOptimizeLayoutMode) => void;
   onResetWidgetPositions?: () => void;
   onResetIcons: () => void;
   onOpenApp: (id: string) => void;
@@ -126,6 +129,7 @@ export function TopMenuBar({
     borderRadius: 12,
     backgroundColor: isDark ? 'rgba(15, 23, 42, 0.94)' : 'rgba(255, 255, 255, 0.96)',
     color: isDark ? '#f8fafc' : '#0f172a',
+    textShadow: 'none',
     backdropFilter: 'blur(24px)',
     border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(15,23,42,0.12)',
     boxShadow: '0 20px 50px rgba(0,0,0,0.32)',
@@ -276,6 +280,7 @@ export function TopMenuBar({
         enabledWidgets={enabledWidgets}
         onToggleWidgetItem={onToggleWidgetItem}
         onCustomizeWidget={onCustomizeWidget}
+        onOptimizeWidgets={onOptimizeWidgets}
         onResetWidgetPositions={onResetWidgetPositions}
         isDark={isDark}
         onToggleMode={() => sharedStudioProps.setMode(isDark ? 'light' : 'dark')}

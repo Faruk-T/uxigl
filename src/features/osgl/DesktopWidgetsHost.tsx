@@ -45,11 +45,33 @@ export function DesktopWidgetsHost({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [maximizedId]);
 
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const [containerSize, setContainerSize] = React.useState<{ w: number; h: number } | null>(null);
+
+  React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const syncSize = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        setContainerSize((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+      }
+    };
+    syncSize();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const effectiveViewport = containerSize ?? viewportSize;
+
   const {
     draggingId, dragPreviewPos, resizingId, resizePreviewSize,
     handlePointerDown, handlePointerMove, handlePointerUp,
     handleResizeDown, handleResizeMove, handleResizeUp,
-  } = useWidgetDragResize({ viewportSize, onMoveWidget, onResizeWidget });
+  } = useWidgetDragResize({ viewportSize: effectiveViewport, onMoveWidget, onResizeWidget });
 
   const baseCardStyle: React.CSSProperties = {
     width: '100%', height: '100%', boxSizing: 'border-box', overflow: 'hidden',
@@ -76,29 +98,35 @@ export function DesktopWidgetsHost({
         ? dragPreviewPos
         : clampWidgetPosition(
             widgetPositions[def.id]?.x ?? 20, widgetPositions[def.id]?.y ?? 20,
-            rawSize.width, rawSize.height, viewportSize.w, viewportSize.h
+            rawSize.width, rawSize.height, effectiveViewport.w, effectiveViewport.h
           );
       return {
         def, isDragging, isResizing, rawSize, pos,
-        size: clampWidgetSize(rawSize.width, rawSize.height, pos.x, pos.y, viewportSize.w, viewportSize.h),
+        size: clampWidgetSize(rawSize.width, rawSize.height, pos.x, pos.y, effectiveViewport.w, effectiveViewport.h),
       };
     });
 
   const resolved = resolveWidgetOverlaps(
     visible
-      .filter((v) => v.def.id !== maximizedId)
-      .map((v) => ({ id: v.def.id, pos: v.pos, size: v.size, locked: v.isDragging || v.isResizing })),
-    viewportSize.h
+      .filter((v) => v.def.id !== maximizedId && !v.isDragging)
+      .map((v) => ({ id: v.def.id, pos: v.pos, size: v.size, locked: v.isResizing })),
+    effectiveViewport.h,
+    undefined,
+    effectiveViewport.w
   );
 
   return (
-    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 2, overflow: 'hidden' }}>
-      {visible.map(({ def, isDragging, isResizing, rawSize }) => {
+    <div ref={containerRef} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 2, overflow: 'hidden' }}>
+      {visible.map(({ def, isDragging, isResizing, rawSize, pos }) => {
         const isMaximized = maximizedId === def.id;
-        const basePos = isMaximized ? { x: 12, y: 12 } : (resolved[def.id] ?? { x: 20, y: 20 });
+        const basePos = isMaximized
+          ? { x: 12, y: 12 }
+          : isDragging
+          ? pos
+          : (resolved[def.id] ?? { x: 20, y: 20 });
         const size = isMaximized
-          ? { width: Math.max(220, viewportSize.w - 24), height: Math.max(96, viewportSize.h - 24) }
-          : clampWidgetSize(rawSize.width, rawSize.height, basePos.x, basePos.y, viewportSize.w, viewportSize.h);
+          ? { width: Math.max(220, effectiveViewport.w - 24), height: Math.max(96, effectiveViewport.h - 24) }
+          : clampWidgetSize(rawSize.width, rawSize.height, basePos.x, basePos.y, effectiveViewport.w, effectiveViewport.h);
         const scale = Math.max(0.85, Math.min(2.1, Math.min(size.width / def.defaultSize.width, size.height / def.defaultSize.height)));
         const prefs = widgetUserPrefs[def.id];
         const effectiveAccent = prefs?.accentHex || primaryColor;
@@ -153,10 +181,11 @@ export function DesktopWidgetsHost({
               }}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
               style={{
                 position: 'absolute', left: 0, top: 0, width: size.width, height: size.height,
                 transform: `translate3d(${basePos.x}px, ${basePos.y}px, 0)`,
-                zIndex: isMaximized ? 20 : undefined,
+                zIndex: isMaximized ? 20 : isDragging ? 10 : isResizing ? 8 : undefined,
                 pointerEvents: 'auto', cursor: isMaximized ? 'default' : isDragging ? 'grabbing' : 'grab',
                 userSelect: isDragging || isResizing ? 'none' : undefined,
                 opacity: isDragging ? 0.92 : 1,

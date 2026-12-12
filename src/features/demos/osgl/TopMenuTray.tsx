@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Check,
+  Columns2,
   Eye,
   EyeOff,
   Globe,
@@ -8,14 +9,17 @@ import {
   Monitor,
   Moon,
   Palette,
+  PanelRight,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Smartphone,
+  Sparkles,
   Sun,
 } from 'lucide-react';
 import { ContextMenuItem, MenuBarClock } from './WindowChrome';
 import type { TopMenuKey } from './TopMenuDropdowns';
+import type { WidgetOptimizeLayoutMode } from '../../osgl/widgetLayout';
 import type { DesktopWidgetId } from './types';
 import { WIDGET_LABELS } from './widgets/renderWidgetCard';
 
@@ -37,6 +41,7 @@ export function TopMenuTray({
   enabledWidgets,
   onToggleWidgetItem,
   onCustomizeWidget,
+  onOptimizeWidgets,
   onResetWidgetPositions,
   isDark = false,
   onToggleMode,
@@ -60,6 +65,7 @@ export function TopMenuTray({
   enabledWidgets?: Record<DesktopWidgetId, boolean>;
   onToggleWidgetItem?: (id: DesktopWidgetId) => void;
   onCustomizeWidget?: (id: DesktopWidgetId, anchorX: number, anchorY: number) => void;
+  onOptimizeWidgets?: (mode: WidgetOptimizeLayoutMode) => void;
   onResetWidgetPositions?: () => void;
   isDark?: boolean;
   onToggleMode?: () => void;
@@ -284,6 +290,47 @@ export function TopMenuTray({
                   </div>
                 );
               })}
+            {!showMobileLayout && onOptimizeWidgets && (
+              <>
+                <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
+                <div
+                  style={{
+                    padding: '4px 8px 2px',
+                    fontSize: 10.5,
+                    fontWeight: 700,
+                    opacity: 0.6,
+                    letterSpacing: '0.02em',
+                    textShadow: 'none',
+                  }}
+                >
+                  {isTR ? 'Ekrana Göre Düzenle' : 'Optimize Layout'}
+                </div>
+                <ContextMenuItem
+                  icon={<Sparkles size={14} />}
+                  label={isTR ? 'Ekrana Göre Optimize Et' : 'Auto-Optimize to Screen'}
+                  onClick={() => {
+                    onOptimizeWidgets('auto');
+                    closeAllMenus();
+                  }}
+                />
+                <ContextMenuItem
+                  icon={<PanelRight size={14} />}
+                  label={isTR ? 'Tek Izgarada Optimize Et' : 'Optimize in Single Grid'}
+                  onClick={() => {
+                    onOptimizeWidgets('single-grid');
+                    closeAllMenus();
+                  }}
+                />
+                <ContextMenuItem
+                  icon={<Columns2 size={14} />}
+                  label={isTR ? 'İki Izgarada Optimize Et' : 'Optimize in Two Grids'}
+                  onClick={() => {
+                    onOptimizeWidgets('two-grid');
+                    closeAllMenus();
+                  }}
+                />
+              </>
+            )}
             {!showMobileLayout && onResetWidgetPositions && (
               <>
                 <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
