@@ -1029,10 +1029,9 @@ export const App: React.FC = () => {
       ) : activeSectionId === 'demo-macos' ? (
         <div
           style={{
-            position: 'relative',
+            position: 'fixed',
+            inset: 0,
             zIndex: 10,
-            width: '100%',
-            height: '100vh',
             overflow: 'hidden',
           }}
         >

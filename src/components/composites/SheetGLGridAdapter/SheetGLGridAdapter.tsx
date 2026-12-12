@@ -1118,6 +1118,19 @@ export const SheetGLGridAdapter: React.FC<SheetGLGridAdapterProps> = ({
   }, [activePreset, sparkColor]);
 
   const scaleRatio = (preferences.fontScale || 100) / 100;
+  const displayScaleFactor = Math.max(
+    1,
+    Math.min(1.5, (preferences.displayScale ?? 100) / 100)
+  );
+  const effectiveScale = scaleRatio * displayScaleFactor;
+
+  const scaledColumns = useMemo<ColumnDef[]>(() => {
+    if (displayScaleFactor === 1) return columns;
+    return columns.map((col) => ({
+      ...col,
+      width: col.width ? Math.round(col.width * displayScaleFactor) : col.width,
+    }));
+  }, [columns, displayScaleFactor]);
 
   const isFillHeight = height === '100%';
 
@@ -1278,11 +1291,11 @@ export const SheetGLGridAdapter: React.FC<SheetGLGridAdapterProps> = ({
         <SheetGL
           key={activePreset}
           dataSource={data}
-          columns={columns}
+          columns={scaledColumns}
           theme={sheetTheme}
           locale={locale}
-          rowHeight={Math.round(36 * scaleRatio)}
-          headerHeight={Math.round(40 * scaleRatio)}
+          rowHeight={Math.round(36 * effectiveScale)}
+          headerHeight={Math.round(40 * effectiveScale)}
           batchEditMode={batchEdit}
           showFormulaBar={formulaBar}
           toolbar={{

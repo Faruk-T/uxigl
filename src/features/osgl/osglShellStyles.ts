@@ -4,6 +4,15 @@ import { GoogleIcon } from '../../components/primitives';
 import type { OSWorkspaceApp, WindowArrangeMode } from './types';
 
 export const OSGL_SHELL_CSS = `
+  html:has([data-osgl-root="true"]),
+  body:has([data-osgl-root="true"]) {
+    overflow: hidden !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overscroll-behavior: none !important;
+  }
   .macosgl-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .macosgl-scroll:hover { scrollbar-color: rgba(148, 163, 184, 0.38) transparent; }
   .macosgl-scroll::-webkit-scrollbar { width: 6px; height: 6px; }

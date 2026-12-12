@@ -119,6 +119,7 @@ export function OSGLDemo({
 
   return (
     <div
+      data-osgl-root="true"
       onContextMenu={(e) => {
         const target = e.target as HTMLElement | null;
         if (
@@ -139,11 +140,8 @@ export function OSGLDemo({
         if (os.itemContextMenu) os.setItemContextMenu(null);
       }}
       style={{
-        position: 'relative',
-        width: 'calc(100vw / var(--uxu-display-scale, 1))',
-        maxWidth: 'calc(100vw / var(--uxu-display-scale, 1))',
-        height: 'calc(100dvh / var(--uxu-display-scale, 1))',
-        maxHeight: 'calc(100dvh / var(--uxu-display-scale, 1))',
+        position: 'fixed',
+        inset: 0,
         background: os.desktopBackground,
         color: os.barTextColor,
         fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif",
@@ -156,6 +154,15 @@ export function OSGLDemo({
       }}
     >
       <style>{`
+        html:has([data-osgl-root="true"]),
+        body:has([data-osgl-root="true"]) {
+          overflow: hidden !important;
+          height: 100% !important;
+          max-height: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overscroll-behavior: none !important;
+        }
         .macosgl-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
         .macosgl-scroll:hover { scrollbar-color: rgba(148, 163, 184, 0.35) transparent; }
         .macosgl-scroll::-webkit-scrollbar { width: 5px; height: 5px; }

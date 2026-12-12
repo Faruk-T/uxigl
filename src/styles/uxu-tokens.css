@@ -6411,6 +6411,14 @@ pre {
   font-family: var(--uxu-font-sans) !important;
 }
 
+/* Counter-zoom the Canvas 2D viewport & column-aligned summary row so
+   SheetGL's getBoundingClientRect() matches clientWidth 1:1 under html zoom,
+   while rowHeight, headerHeight, column widths and canvas fonts scale natively. */
+.uxu-sheetgl-canvas-host .sheetgl-container > div:has(> canvas),
+.uxu-sheetgl-canvas-host .sheetgl-summary-container {
+  zoom: calc(1 / var(--uxu-display-scale, 1));
+}
+
 .uxu-sheetgl-canvas-host button,
 .uxu-sheetgl-canvas-host input,
 .uxu-sheetgl-canvas-host select {

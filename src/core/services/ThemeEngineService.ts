@@ -250,9 +250,17 @@ export function buildInheritedSheetGLTheme(
     FONT_FAMILY_PRESETS['inter-jakarta'];
 
   const userFontScale = (prefs.fontScale ?? 100) / 100;
+  const displayScaleFactor = Math.max(1, Math.min(1.5, (prefs.displayScale ?? 100) / 100));
+  const combinedScale = userFontScale * displayScaleFactor;
   const baseFontSize = styleVariant === 'apple' ? 13 : 12.5;
-  const resolvedFontSize = Math.max(11, Math.min(16, Math.round(baseFontSize * userFontScale)));
-  const resolvedHeaderFontSize = Math.max(10, Math.min(15, Math.round(11.5 * userFontScale)));
+  const resolvedFontSize = Math.max(
+    11,
+    Math.min(Math.round(16 * displayScaleFactor), Math.round(baseFontSize * combinedScale)),
+  );
+  const resolvedHeaderFontSize = Math.max(
+    10,
+    Math.min(Math.round(15 * displayScaleFactor), Math.round(11.5 * combinedScale)),
+  );
 
   // Distinct yet harmonious opaque hex surfaces for Canvas 2D rendering
   const canvasBg =

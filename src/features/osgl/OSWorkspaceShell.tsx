@@ -247,6 +247,7 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
   return (
     <div
       data-testid="osgl-workspace-shell"
+      data-osgl-root="true"
       onContextMenu={(e) => {
         const target = e.target as HTMLElement | null;
         if (
@@ -261,11 +262,8 @@ export const OSWorkspaceShell: React.FC<OSWorkspaceShellProps> = ({
         os.setContextMenu({ x: Math.max(8, Math.min(pt.x, vw - 260)), y: Math.max(8, Math.min(pt.y, vh - 520)) });
       }}
       style={{
-        position: 'relative',
-        width: 'calc(100vw / var(--uxu-display-scale, 1))',
-        maxWidth: 'calc(100vw / var(--uxu-display-scale, 1))',
-        height: 'calc(100dvh / var(--uxu-display-scale, 1))',
-        maxHeight: 'calc(100dvh / var(--uxu-display-scale, 1))',
+        position: 'fixed',
+        inset: 0,
         isolation: 'isolate',
         background: os.desktopBackground, color: os.barTextColor, fontFamily: 'var(--uxu-font-sans)',
         WebkitFontSmoothing: 'antialiased', overflow: 'hidden', display: 'flex', flexDirection: 'column',
