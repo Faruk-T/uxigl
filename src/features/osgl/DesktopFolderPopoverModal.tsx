@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { FolderOutput, Plus, Settings, Trash2, X } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
 import { FOLDER_COLOR_PRESETS } from './desktopFoldersAndDock';
+import { computeIconLabelFontSize, useIconLabelScale } from './useIconLabelScale';
 import { FolderAppCatalogEditor } from './FolderAppCatalogEditor';
 import {
   resolveIconSurface,
@@ -61,28 +62,8 @@ export function DesktopFolderPopoverModal({
     );
   }, [allDesktopApps, filterText]);
 
-  const [iconLabelScale, setIconLabelScale] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('osgl-icon-label-scale');
-      const parsed = saved ? Number(saved) : 100;
-      return Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
-    } catch {
-      return 100;
-    }
-  });
-
-  useEffect(() => {
-    const onScale = (e: Event) => {
-      const detail = (e as CustomEvent<number>).detail;
-      if (typeof detail === 'number' && Number.isFinite(detail)) {
-        setIconLabelScale(detail);
-      }
-    };
-    window.addEventListener('osgl:icon-label-scale', onScale);
-    return () => window.removeEventListener('osgl:icon-label-scale', onScale);
-  }, []);
-
-  const innerLabelFontSize = Math.max(9, Math.min(20, Number((11.5 * (iconLabelScale / 100)).toFixed(1))));
+  const [iconLabelScale] = useIconLabelScale();
+  const innerLabelFontSize = computeIconLabelFontSize(11.5, iconLabelScale);
 
   if (!folder) return null;
   const accent = folder.color || primaryColor;

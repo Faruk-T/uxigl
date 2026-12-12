@@ -1,6 +1,6 @@
 import React from 'react';
 import { GoogleIcon } from '../../components/primitives';
-import { useOptionalTheme } from '../../providers/ThemeProvider';
+import { computeIconLabelFontSize, useIconLabelScale } from './useIconLabelScale';
 import { resolveIconSurface, type IconBgStyle, type OSWorkspaceApp } from './types';
 
 export function DesktopIconTile({
@@ -58,26 +58,8 @@ export function DesktopIconTile({
   onClick: (e: React.MouseEvent) => void;
   onContextMenu?: (e: React.MouseEvent) => void;
 }) {
-  const [iconLabelScale, setIconLabelScale] = React.useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('osgl-icon-label-scale');
-      const parsed = saved ? Number(saved) : 100;
-      return Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
-    } catch {
-      return 100;
-    }
-  });
-  React.useEffect(() => {
-    const onScale = (e: Event) => {
-      const detail = (e as CustomEvent<number>).detail;
-      if (typeof detail === 'number' && Number.isFinite(detail)) {
-        setIconLabelScale(detail);
-      }
-    };
-    window.addEventListener('osgl:icon-label-scale', onScale);
-    return () => window.removeEventListener('osgl:icon-label-scale', onScale);
-  }, []);
-  const labelFontSize = Math.max(9, Math.min(20, Number((12 * (iconLabelScale / 100)).toFixed(1))));
+  const [iconLabelScale] = useIconLabelScale();
+  const labelFontSize = computeIconLabelFontSize(12, iconLabelScale);
   const hasBadge = Boolean(app.badge && String(app.badge).trim() !== '0');
   const iconSurf = resolveIconSurface(
     app,

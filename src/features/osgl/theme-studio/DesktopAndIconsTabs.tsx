@@ -3,6 +3,7 @@ import { Button, Slider } from '../../../components/primitives';
 import { Switch } from '../../../components/primitives';
 import type { GoogleIconStyle } from '../../../core/contracts/ThemeContract';
 import type { IconBgStyle, WindowOpenMode } from '../types';
+import { useIconLabelScale } from '../useIconLabelScale';
 import {
   StudioChoicePill,
   StudioFieldLabel,
@@ -246,26 +247,7 @@ export function IconsTab({
   | 'iconGlyphScale'
   | 'setIconGlyphScale'
 >) {
-  const [iconLabelScale, setIconLabelScale] = React.useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('osgl-icon-label-scale');
-      const parsed = saved ? Number(saved) : 100;
-      return Number.isFinite(parsed) && parsed >= 80 && parsed <= 125 ? parsed : 100;
-    } catch {
-      return 100;
-    }
-  });
-
-  const updateIconLabelScale = React.useCallback((pct: number) => {
-    const next = Math.max(80, Math.min(125, Math.round(pct)));
-    setIconLabelScale(next);
-    try {
-      localStorage.setItem('osgl-icon-label-scale', String(next));
-      window.dispatchEvent(new CustomEvent('osgl:icon-label-scale', { detail: next }));
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const [iconLabelScale, updateIconLabelScale] = useIconLabelScale();
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

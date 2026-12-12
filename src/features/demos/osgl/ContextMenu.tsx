@@ -174,29 +174,6 @@ export function ContextMenu({
       <ContextMenuItem icon={<Layers size={14} />} label="Kademeli Diz (Cascade)" onClick={() => { onArrange('cascade'); onCloseMenu(); }} />
       <ContextMenuItem icon={<Columns2 size={14} />} label="Yan Yana Diz" onClick={() => { onArrange('side-by-side'); onCloseMenu(); }} />
       <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
-      <div style={{ padding: '4px 8px', fontSize: 10.5, fontWeight: 700, opacity: 0.6 }}>macOS Duvar Kağıdı</div>
-      <div style={{ display: 'flex', gap: 6, padding: '4px 8px 6px', flexWrap: 'wrap' }}>
-        {(Object.keys(OS_WALLPAPERS) as OSWallpaperId[]).map((wpId) => (
-          <button
-            key={wpId}
-            type="button"
-            title={OS_WALLPAPERS[wpId].name}
-            onClick={() => {
-              onSelectWallpaper(wpId);
-              onCloseMenu();
-            }}
-            style={{
-              width: 24,
-              height: 24,
-              borderRadius: 999,
-              border: wallpaper === wpId ? '2px solid #3b82f6' : '1px solid rgba(148,163,184,0.4)',
-              background: OS_WALLPAPERS[wpId].preview,
-              cursor: 'pointer',
-            }}
-          />
-        ))}
-      </div>
-      <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
       <ContextMenuItem icon={<Palette size={14} />} label="OS Tema Stüdyosu" onClick={() => { onOpenApp('os-theme-studio'); onCloseMenu(); }} />
       <ContextMenuItem icon={<Layers size={14} />} label={dockVisible ? "Dock'u Gizle" : "Dock'u Göster"} onClick={() => { onToggleDock(); onCloseMenu(); }} />
       <ContextMenuItem icon={<RotateCcw size={14} />} label="Simge Sıralamasını Sıfırla" onClick={() => { onResetIcons(); onCloseMenu(); }} />
