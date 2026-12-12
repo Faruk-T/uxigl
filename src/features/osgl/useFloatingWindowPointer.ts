@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getLogicalViewportSize, toLogicalPoint } from './displayScaleUtils';
 import type { FloatingWindowState, WindowBounds } from './types';
 import {
   clampWindowDragPosition,
@@ -70,8 +71,8 @@ export function useFloatingWindowPointer({
     if (e.button !== 0 || win.fullscreen) return;
     if ((e.target as HTMLElement).closest('button')) return;
     onFocus(win.id);
-    const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+    const { w: vw, h: vh } = getLogicalViewportSize();
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     const fallbackBounds: WindowBounds = win.restoreBounds ?? {
       x: Math.round(vw * 0.14),
       y: 24,
@@ -80,8 +81,8 @@ export function useFloatingWindowPointer({
     };
     dragRef.current = {
       winId: win.id,
-      startX: e.clientX,
-      startY: e.clientY,
+      startX: pt.x,
+      startY: pt.y,
       origX: win.x,
       origY: win.y,
       winW: win.width,
@@ -105,24 +106,24 @@ export function useFloatingWindowPointer({
   const handlePointerMoveTitle = (e: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag) return;
-    const dx = e.clientX - drag.startX;
-    const dy = e.clientY - drag.startY;
+    const pt = toLogicalPoint(e.clientX, e.clientY);
+    const dx = pt.x - drag.startX;
+    const dy = pt.y - drag.startY;
     if (!drag.moved && Math.hypot(dx, dy) < 5) return;
 
-    const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 860;
+    const { w: vw, h: vh } = getLogicalViewportSize();
 
     if (drag.wasMaximized) {
       const origin = computeUnmaximizeDragOrigin(
-        e.clientX,
-        e.clientY,
+        pt.x,
+        pt.y,
         drag.restoreFallback,
         vw,
         vh
       );
       drag.wasMaximized = false;
-      drag.startX = e.clientX;
-      drag.startY = e.clientY;
+      drag.startX = pt.x;
+      drag.startY = pt.y;
       drag.origX = origin.x;
       drag.origY = origin.y;
       drag.winW = drag.restoreFallback.width;
@@ -150,7 +151,7 @@ export function useFloatingWindowPointer({
 
     drag.moved = true;
     const nextZone = windowSnapEnabled
-      ? detectEdgeSnapZone(e.clientX, e.clientY, vw, vh, drag.snapZone)
+      ? detectEdgeSnapZone(pt.x, pt.y, vw, vh, drag.snapZone)
       : null;
     if (nextZone !== drag.snapZone) {
       drag.snapZone = nextZone;

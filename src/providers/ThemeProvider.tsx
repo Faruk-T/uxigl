@@ -302,6 +302,17 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     [updatePrefs]
   );
 
+  const setDisplayScale = useCallback(
+    (scale: number) => {
+      const clamped = Math.max(75, Math.min(150, Math.round(scale)));
+      updatePrefs((prev) => ({
+        ...prev,
+        displayScale: clamped,
+      }));
+    },
+    [updatePrefs]
+  );
+
   const setBorderContrast = useCallback(
     (borderContrast: BorderContrastPreset) => {
       updatePrefs((prev) => ({ ...prev, borderContrast }));
@@ -521,6 +532,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       setBorderWidthPx,
       setDensity,
       setFontScale,
+      setDisplayScale,
       setFontFamilyPreset,
       setIconStyle,
       setIconFilled,
@@ -559,6 +571,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       setBorderWidthPx,
       setDensity,
       setFontScale,
+      setDisplayScale,
       setFontFamilyPreset,
       setIconStyle,
       setIconFilled,

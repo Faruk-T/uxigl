@@ -543,6 +543,13 @@ export class CssVariableThemeEngine implements IThemeEngine {
     root.style.setProperty('--uxu-card-padding', densityTokens.cardPadding);
     root.style.setProperty('--uxu-font-scale', String(combinedFontScale));
 
+    // 5b. Windows-Style Crisp Display Scale (CSS zoom on root, zero blur)
+    const displayScalePct = Math.max(75, Math.min(150, Math.round(prefs.displayScale ?? 100)));
+    const displayScaleFactor = +(displayScalePct / 100).toFixed(2);
+    root.setAttribute('data-display-scale', String(displayScalePct));
+    root.style.setProperty('--uxu-display-scale', String(displayScaleFactor));
+    root.style.zoom = displayScaleFactor === 1 ? '' : String(displayScaleFactor);
+
     // 6. Google Fonts Typography Preset Tokens
     const fontPreset =
       FONT_FAMILY_PRESETS[prefs.fontFamilyPreset ?? 'inter-jakarta'] ??

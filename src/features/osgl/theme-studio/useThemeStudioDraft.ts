@@ -107,6 +107,7 @@ function areSnapshotsEqual(a: ThemeStudioDraftValues, b: ThemeStudioDraftValues)
     a.themePrefs.customRadiusPx === b.themePrefs.customRadiusPx &&
     a.themePrefs.glassIntensity === b.themePrefs.glassIntensity &&
     a.themePrefs.fontScale === b.themePrefs.fontScale &&
+    (a.themePrefs.displayScale ?? 100) === (b.themePrefs.displayScale ?? 100) &&
     a.themePrefs.fontFamilyPreset === b.themePrefs.fontFamilyPreset &&
     a.themePrefs.iconStyle === b.themePrefs.iconStyle &&
     a.themePrefs.iconFilled === b.themePrefs.iconFilled &&

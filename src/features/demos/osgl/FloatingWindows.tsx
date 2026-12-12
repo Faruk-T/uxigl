@@ -337,7 +337,6 @@ export function FloatingWindows({
                       ? { background: headerStyle.background }
                       : { backgroundColor: headerStyle.backgroundColor }),
                     color: headerStyle.textColor,
-                    textShadow: headerStyle.textShadow,
                     borderBottom: headerStyle.borderBottom,
                     cursor: isFullscreen ? 'default' : 'grab',
                     userSelect: 'none',

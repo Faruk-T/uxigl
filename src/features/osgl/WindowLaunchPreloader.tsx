@@ -214,7 +214,6 @@ export function WindowLaunchPreloader({
           fontWeight: 800,
           letterSpacing: '-0.02em',
           color: iconSurf.color,
-          textShadow: '0 2px 10px rgba(0, 0, 0, 0.22)',
           textAlign: 'center',
         }}
       >

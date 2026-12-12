@@ -34,6 +34,7 @@ export const DEFAULT_THEME_PREFERENCES: ThemePreferences = {
   customRadiusPx: 12,
   density: 'comfortable',
   fontScale: 100, // 100% = crisp 14px base UI font, adjustable 80% - 125%
+  displayScale: 100, // 100% = native 1:1 Windows-style DPI zoom, adjustable 75% - 150%
   fontFamilyPreset: 'inter-jakarta',
   iconStyle: 'rounded',
   iconFilled: false,

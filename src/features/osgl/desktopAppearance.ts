@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { isLightHex } from './desktopGridUtils';
 import { OS_WALLPAPERS, type OSWallpaperId } from './osglEngine';
 import { reconcileIconSlotsWithNewApps } from './stateMigration';
@@ -32,6 +33,69 @@ export function resolvePersistedIconSlots(
   return buildInitialSlots(appList);
 }
 
+const imageLuminanceCache = new Map<string, boolean>();
+
+function getHexLuminance(hex: string): number {
+  const clean = hex.replace('#', '').trim();
+  if (clean.length !== 6) return 0;
+  const n = parseInt(clean, 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+export function useImageLuminance(imageSrc: string | undefined, enabled: boolean): boolean | null {
+  const [isLight, setIsLight] = useState<boolean | null>(() =>
+    imageSrc && imageLuminanceCache.has(imageSrc) ? imageLuminanceCache.get(imageSrc)! : null
+  );
+
+  useEffect(() => {
+    if (!enabled || !imageSrc || typeof document === 'undefined') {
+      setIsLight(null);
+      return;
+    }
+    if (imageLuminanceCache.has(imageSrc)) {
+      setIsLight(imageLuminanceCache.get(imageSrc)!);
+      return;
+    }
+    let cancelled = false;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (cancelled) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 24;
+        canvas.height = 24;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const { data } = ctx.getImageData(0, 0, 24, 24);
+        let sum = 0;
+        const count = data.length / 4;
+        for (let i = 0; i < data.length; i += 4) {
+          sum += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+        }
+        const light = sum / Math.max(1, count) > 155;
+        imageLuminanceCache.set(imageSrc, light);
+        setIsLight(light);
+      } catch {
+        setIsLight(null);
+      }
+    };
+    img.onerror = () => {
+      if (!cancelled) setIsLight(null);
+    };
+    img.src = imageSrc;
+    return () => {
+      cancelled = true;
+    };
+  }, [imageSrc, enabled]);
+
+  return isLight;
+}
+
 export function computeDesktopAppearance({
   wallpaper,
   bgMode,
@@ -45,6 +109,7 @@ export function computeDesktopAppearance({
   glassIntensity,
   qualityMode,
   wallpaperGallery,
+  detectedImageIsLight,
 }: {
   wallpaper: OSWallpaperId;
   bgMode: BgMode;
@@ -58,6 +123,7 @@ export function computeDesktopAppearance({
   glassIntensity: number;
   qualityMode: QualityMode;
   wallpaperGallery?: OSWallpaperGalleryItem[];
+  detectedImageIsLight?: boolean | null;
 }) {
   const wp = OS_WALLPAPERS[wallpaper] ?? OS_WALLPAPERS['dijios-oxford'];
   const activeImageSrc = uploadedBgDataUrl || customBgUrl.trim();
@@ -69,12 +135,14 @@ export function computeDesktopAppearance({
     bgMode === 'solid'
       ? isLightHex(solidBgColor)
       : bgMode === 'gradient'
-        ? isLightHex(bgGradColor1) && isLightHex(bgGradColor2)
+        ? (getHexLuminance(bgGradColor1) + getHexLuminance(bgGradColor2)) / 2 > 0.55
         : bgMode === 'aurora'
           ? wp.isLight && !isDark
           : bgMode === 'image' && matchedGalleryItem?.isLight !== undefined
             ? matchedGalleryItem.isLight
-            : false;
+            : bgMode === 'image' && detectedImageIsLight !== null && detectedImageIsLight !== undefined
+              ? detectedImageIsLight
+              : !isDark;
 
   const desktopBackground =
     bgMode === 'solid'
@@ -87,7 +155,7 @@ export function computeDesktopAppearance({
             ? 'linear-gradient(160deg, #050811 0%, #0b1222 55%, #111827 100%)'
             : wp.fallbackCss;
 
-  const barTextColor = effectiveIsLightBg ? '#0f172a' : '#f8fafc';
+  const barTextColor = effectiveIsLightBg ? '#0f172a' : '#ffffff';
   const glassFactor = glassIntensity / 100;
   const glassOpacity =
     qualityMode === 'performance'

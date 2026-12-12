@@ -53,12 +53,9 @@ export function TopMenuBar({
         : { modules: 'Modüller', window: 'Pencere', view: 'Görünüm', classic: 'Klasik', switchToClassic: 'Klasik Web Görünümüne Geç' };
   const [openMenu, setOpenMenu] = useState<TopMenuKey>(null);
   const activeMenu: TopMenuKey = arrangeMenuOpen ? 'window' : openMenu;
-  const topTextColor = effectiveIsLightBg ? '#0f172a' : '#f8fafc';
+  const topTextColor = effectiveIsLightBg ? '#0f172a' : '#ffffff';
   const topPillBg = effectiveIsLightBg ? 'rgba(15, 23, 42, 0.09)' : 'rgba(255, 255, 255, 0.16)';
   const topPillBorder = effectiveIsLightBg ? 'rgba(15, 23, 42, 0.18)' : 'rgba(255, 255, 255, 0.24)';
-  const topTextShadow = effectiveIsLightBg
-    ? '0 1px 1px rgba(255, 255, 255, 0.55)'
-    : '0 1px 3px rgba(2, 6, 23, 0.48)';
 
   const appsByCategory = useMemo(() => {
     const groups = new Map<string, OSWorkspaceApp[]>();
@@ -75,7 +72,6 @@ export function TopMenuBar({
     position: 'absolute', top: 36, left: 0, width: 248, padding: 6, borderRadius: 13,
     backgroundColor: isDark ? '#0f172a' : '#ffffff',
     color: isDark ? '#f8fafc' : '#0f172a',
-    textShadow: 'none',
     backdropFilter: 'blur(30px) saturate(190%)',
     WebkitBackdropFilter: 'blur(30px) saturate(190%)',
     border: isDark ? '1px solid rgba(255,255,255,0.20)' : '1px solid rgba(15,23,42,0.14)',
@@ -87,7 +83,6 @@ export function TopMenuBar({
 
   const menuBtnStyle = (active: boolean): React.CSSProperties => ({
     border: 'none', background: active ? topPillBg : 'transparent', color: topTextColor,
-    textShadow: topTextShadow,
     fontSize: 12.5, fontWeight: 650, padding: '5px 10px', borderRadius: 7, cursor: 'pointer', whiteSpace: 'nowrap',
   });
 
@@ -135,8 +130,9 @@ export function TopMenuBar({
             justifyContent: 'space-between',
             gap: 10,
             color: topTextColor,
-            textShadow: topTextShadow,
-            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.14) 65%, rgba(0, 0, 0, 0) 100%)',
+            background: effectiveIsLightBg
+              ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 65%, rgba(255, 255, 255, 0) 100%)'
+              : 'linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.10) 65%, rgba(0, 0, 0, 0) 100%)',
             zIndex: 2200,
             flexShrink: 0,
           } as React.CSSProperties
@@ -274,7 +270,6 @@ export function TopMenuBar({
                 border: `1px solid ${topPillBorder}`,
                 backgroundColor: topPillBg,
                 color: topTextColor,
-                textShadow: topTextShadow,
                 fontSize: 11.5,
                 fontWeight: 700,
                 cursor: 'pointer',

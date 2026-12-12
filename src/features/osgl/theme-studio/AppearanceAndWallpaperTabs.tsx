@@ -12,35 +12,18 @@ import {
 
 export function AppearanceTab({
   theme,
-  onOpenFullThemeStudio,
 }: Pick<OSThemeStudioProps, 'theme' | 'onOpenFullThemeStudio'>) {
   const { preferences } = theme;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            marginBottom: 8,
-            flexWrap: 'wrap',
-          }}
-        >
-          <StudioFieldLabel>Çalışma Alanı Kabuğu (6 Tasarım)</StudioFieldLabel>
-          {onOpenFullThemeStudio && (
-            <Button size="sm" variant="outlined" onClick={onOpenFullThemeStudio}>
-              Tam Çekmece Görünümü
-            </Button>
-          )}
-        </div>
         <WorkspaceShellGallery
           value={preferences.workspaceShell}
           onChange={theme.setWorkspaceShell}
           defaultRoleShell="osgl"
           compact
+          hideHeader
         />
       </div>
 
@@ -60,6 +43,38 @@ export function AppearanceTab({
               onClick={() => theme.setMode(m.id)}
             >
               {m.label}
+            </StudioChoicePill>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <Slider
+          label="Ekran Ölçeği"
+          min={75}
+          max={150}
+          step={5}
+          value={preferences.displayScale ?? 100}
+          valueSuffix="%"
+          showTicks
+          onChange={(val) => theme.setDisplayScale?.(val)}
+          helperText="Pencere başlıkları dahil tüm arayüzü bulanıklaşmadan Windows ölçeği gibi büyütür veya küçültür."
+        />
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+          {[
+            { value: 75, label: '%75' },
+            { value: 90, label: '%90' },
+            { value: 100, label: '%100 (Önerilen)' },
+            { value: 110, label: '%110' },
+            { value: 125, label: '%125' },
+            { value: 150, label: '%150' },
+          ].map((preset) => (
+            <StudioChoicePill
+              key={preset.value}
+              active={(preferences.displayScale ?? 100) === preset.value}
+              onClick={() => theme.setDisplayScale?.(preset.value)}
+            >
+              {preset.label}
             </StudioChoicePill>
           ))}
         </div>

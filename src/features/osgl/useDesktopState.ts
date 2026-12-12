@@ -4,7 +4,9 @@ import { useToast } from '../../providers/ToastProvider';
 import {
   computeDesktopAppearance,
   resolvePersistedIconSlots,
+  useImageLuminance,
 } from './desktopAppearance';
+import { getLogicalViewportSize } from './displayScaleUtils';
 import { buildResetDesktopSlots } from './desktopGridUtils';
 import { OS_WALLPAPERS, startOSWebGLWallpaper, type OSWallpaperId } from './osglEngine';
 import {
@@ -236,11 +238,11 @@ export function useDesktopState({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey]);
 
+  const displayScaleFactor = Math.max(0.75, Math.min(1.5, (theme.preferences.displayScale ?? 100) / 100));
   const [selectedAppIds, setSelectedAppIds] = useState<string[]>([]);
-  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({
-    w: typeof window !== 'undefined' ? window.innerWidth : 1366,
-    h: typeof window !== 'undefined' ? window.innerHeight : 860,
-  });
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>(() =>
+    getLogicalViewportSize(displayScaleFactor)
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [previewDevice, setPreviewDevice] = useState<'auto' | 'desktop' | 'mobile'>('auto');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(
@@ -299,8 +301,9 @@ export function useDesktopState({
     if (typeof window === 'undefined') return;
     const onResize = () => {
       setIsMobileViewport(window.innerWidth < 768);
-      setViewportSize({ w: window.innerWidth, h: window.innerHeight });
+      setViewportSize(getLogicalViewportSize(displayScaleFactor));
     };
+    onResize();
     const onGlobalClick = () => {
       setContextMenu(null);
       foldersAndDock.setItemContextMenu(null);
@@ -313,7 +316,7 @@ export function useDesktopState({
       window.removeEventListener('click', onGlobalClick);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [displayScaleFactor]);
 
   const themePreviewActiveRef = useRef(false);
   const liveThemeSnapshot = {
@@ -389,10 +392,13 @@ export function useDesktopState({
     );
   }, [useWebGLAurora]);
 
+  const activeImageSrc = uploadedBgDataUrl || customBgUrl.trim();
+  const detectedImageIsLight = useImageLuminance(activeImageSrc, bgMode === 'image');
+
   const appearance = computeDesktopAppearance({
     wallpaper, bgMode, solidBgColor, bgGradColor1, bgGradColor2, customBgUrl,
     uploadedBgDataUrl, useWebGLAurora, isDark, glassIntensity: theme.preferences.glassIntensity, qualityMode,
-    wallpaperGallery,
+    wallpaperGallery, detectedImageIsLight,
   });
 
   const resetWidgetPositions = () => {

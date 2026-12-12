@@ -122,6 +122,8 @@ export interface ThemePreferences {
   density: UIDensity;
   /** Global font scale percentage (80 to 125, default 100) */
   fontScale: number;
+  /** Windows-style crisp display zoom scale percentage (75 to 150, default 100) */
+  displayScale?: number;
   /** Google Fonts typography preset (default 'inter-jakarta') */
   fontFamilyPreset?: FontFamilyPreset;
   /** Google Material Symbols variable icon style ('rounded' | 'outlined' | 'sharp') */
@@ -193,6 +195,7 @@ export interface ThemeContextContract {
   setBorderWidthPx: (px: number) => void;
   setDensity: (density: UIDensity) => void;
   setFontScale: (scale: number) => void;
+  setDisplayScale?: (scale: number) => void;
   setFontFamilyPreset: (preset: FontFamilyPreset) => void;
   setIconStyle: (style: GoogleIconStyle) => void;
   setIconFilled: (filled: boolean) => void;

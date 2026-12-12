@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { toLogicalPoint } from './displayScaleUtils';
 import { DesktopFolderTile } from './DesktopFolderTile';
 import { DesktopIconTile } from './DesktopIconTile';
 import {
@@ -125,16 +126,18 @@ export function DesktopGrid({
     cachedIconRectsRef.current = Object.entries(desktopIconRefs.current)
       .filter((entry): entry is [string, HTMLElement] => Boolean(entry[1]))
       .map(([id, el]) => ({ id, rect: el.getBoundingClientRect() }));
-    marqueeRef.current = { startX: e.clientX, startY: e.clientY, active: true };
+    const pt = toLogicalPoint(e.clientX, e.clientY);
+    marqueeRef.current = { startX: pt.x, startY: pt.y, active: true };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const m = marqueeRef.current;
     if (!m || !m.active) return;
-    const left = Math.min(m.startX, e.clientX);
-    const top = Math.min(m.startY, e.clientY);
-    const width = Math.abs(e.clientX - m.startX);
-    const height = Math.abs(e.clientY - m.startY);
+    const pt = toLogicalPoint(e.clientX, e.clientY);
+    const left = Math.min(m.startX, pt.x);
+    const top = Math.min(m.startY, pt.y);
+    const width = Math.abs(pt.x - m.startX);
+    const height = Math.abs(pt.y - m.startY);
     if (width < 4 && height < 4) return;
     const box = { left, top, width, height };
     setSelectionBox(box);

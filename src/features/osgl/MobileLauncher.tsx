@@ -163,7 +163,6 @@ export function MobileLauncher({
                 <span
                   style={{
                     fontSize: 11, fontWeight: 600, color: barTextColor,
-                    textShadow: effectiveIsLightBg ? 'none' : '0 1px 5px rgba(0,0,0,0.65)',
                     textAlign: 'center', lineHeight: 1.15,
                   }}
                 >

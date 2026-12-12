@@ -1,5 +1,6 @@
-﻿import type React from 'react';
+import type React from 'react';
 import { useRef, useState } from 'react';
+import { toLogicalPoint } from './displayScaleUtils';
 import type { OSDesktopWidgetDefinition, WidgetPosition, WidgetSize } from './types';
 import {
   clampWidgetPosition,
@@ -62,10 +63,11 @@ export function useWidgetDragResize({
       return;
     }
     e.stopPropagation();
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     dragRef.current = {
       id: def.id,
-      startX: e.clientX,
-      startY: e.clientY,
+      startX: pt.x,
+      startY: pt.y,
       origX: curPos.x,
       origY: curPos.y,
       width: curSize.width,
@@ -79,10 +81,11 @@ export function useWidgetDragResize({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
     if (!d) return;
+    const pt = toLogicalPoint(e.clientX, e.clientY);
     setDragPreviewPos(
       clampWidgetPosition(
-        d.origX + (e.clientX - d.startX),
-        d.origY + (e.clientY - d.startY),
+        d.origX + (pt.x - d.startX),
+        d.origY + (pt.y - d.startY),
         d.width,
         d.height,
         viewportSize.w,

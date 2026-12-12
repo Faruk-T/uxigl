@@ -18,6 +18,7 @@ import { computeDockGlideVector, useWindowLaunchPreloader, WindowLaunchPreloader
 import { WebGLWindowFxCanvas } from './WebGLWindowFxCanvas';
 import { PersistedWindowBody } from './useWindowBodyPersistence';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
+import { getLogicalViewportSize } from './displayScaleUtils';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
 
 export function FloatingWindows({
@@ -75,8 +76,7 @@ export function FloatingWindows({
       ? visibleWindows.reduce((best, cur) => (cur.zIndex >= best.zIndex ? cur : best)).id
       : null;
 
-  const vwNow = typeof window !== 'undefined' ? window.innerWidth : 1366;
-  const vhNow = typeof window !== 'undefined' ? window.innerHeight : 860;
+  const { w: vwNow, h: vhNow } = getLogicalViewportSize();
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
 
   return (
@@ -295,7 +295,6 @@ export function FloatingWindows({
                       ? { background: headerStyle.background }
                       : { backgroundColor: headerStyle.backgroundColor }),
                     color: headerStyle.textColor,
-                    textShadow: headerStyle.textShadow,
                     borderBottom: headerStyle.borderBottom,
                     cursor: isFullscreen ? 'default' : 'grab',
                     userSelect: 'none', flexShrink: 0,

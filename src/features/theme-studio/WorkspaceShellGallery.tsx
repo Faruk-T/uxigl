@@ -16,39 +16,42 @@ export const WorkspaceShellGallery: React.FC<{
   onChange: (next: WorkspaceShellPreset) => void;
   defaultRoleShell?: ConcreteWorkspaceShellId;
   compact?: boolean;
-}> = ({ value = 'auto', onChange, defaultRoleShell = 'enterprisegl', compact = false }) => {
+  hideHeader?: boolean;
+}> = ({ value = 'auto', onChange, defaultRoleShell = 'enterprisegl', compact = false, hideHeader = false }) => {
   const isAuto = !value || value === 'auto';
   const effectiveConcrete = normalizeConcreteShellId(value, defaultRoleShell);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 8, flexWrap: 'wrap',
-        }}
-      >
-        <span style={{ fontSize: '0.75rem', color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.4 }}>
-          Yetkili olduğunuz menüler sabit kalır; tüm uygulama seçtiğiniz <strong>uxiGL</strong> kabuğuna giydirilir.
-        </span>
-        <button
-          type="button"
-          data-testid="uxigl-shell-card-auto"
-          aria-pressed={isAuto}
-          onClick={() => onChange('auto')}
+      {!hideHeader && (
+        <div
           style={{
-            display: 'inline-flex', alignItems: 'center', gap: 5,
-            padding: '4px 10px', borderRadius: 999,
-            border: isAuto ? '1.5px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.28))',
-            background: isAuto ? 'var(--uxu-primary-container, rgba(59,130,246,0.16))' : 'var(--uxu-surface-tonal, rgba(148,163,184,0.12))',
-            color: isAuto ? 'var(--uxu-primary)' : 'var(--uxu-text-secondary, var(--text-secondary))',
-            fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            gap: 8, flexWrap: 'wrap',
           }}
         >
-          <Sparkles size={12} aria-hidden="true" />
-          <span>Rol Varsayılanı ({defaultRoleShell.toUpperCase()})</span>
-        </button>
-      </div>
+          <span style={{ fontSize: '0.75rem', color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.4 }}>
+            Yetkili olduğunuz menüler sabit kalır; tüm uygulama seçtiğiniz <strong>uxiGL</strong> kabuğuna giydirilir.
+          </span>
+          <button
+            type="button"
+            data-testid="uxigl-shell-card-auto"
+            aria-pressed={isAuto}
+            onClick={() => onChange('auto')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 5,
+              padding: '4px 10px', borderRadius: 999,
+              border: isAuto ? '1.5px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.28))',
+              background: isAuto ? 'var(--uxu-primary-container, rgba(59,130,246,0.16))' : 'var(--uxu-surface-tonal, rgba(148,163,184,0.12))',
+              color: isAuto ? 'var(--uxu-primary)' : 'var(--uxu-text-secondary, var(--text-secondary))',
+              fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
+            }}
+          >
+            <Sparkles size={12} aria-hidden="true" />
+            <span>Rol Varsayılanı ({defaultRoleShell.toUpperCase()})</span>
+          </button>
+        </div>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 10 }}>
         {WORKSPACE_SHELL_CATALOG.map((item) => {

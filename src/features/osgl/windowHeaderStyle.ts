@@ -6,7 +6,6 @@ export interface ResolvedWindowHeaderStyle {
   textColor: string;
   mutedTextColor: string;
   borderBottom: string;
-  textShadow?: string;
   isVibrant: boolean;
 }
 
@@ -140,7 +139,6 @@ export function resolveWindowHeaderStyle({
       textColor: vibrantTextColor,
       mutedTextColor: vibrantMutedColor,
       borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
-      textShadow: '0 1px 2px rgba(0, 0, 0, 0.24)',
       isVibrant: true,
     };
   }
@@ -161,7 +159,6 @@ export function resolveWindowHeaderStyle({
       textColor: vibrantTextColor,
       mutedTextColor: vibrantMutedColor,
       borderBottom: `1px solid ${paletteTokens.borderSubtle}`,
-      textShadow: '0 1px 2px rgba(0, 0, 0, 0.28)',
       isVibrant: true,
     };
   }
