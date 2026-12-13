@@ -83,7 +83,7 @@ describe('Portal Overlays, Turkish Multi-Token Search & Capsule Checkbox', () =>
     const onClose = vi.fn();
     const { container } = render(
       <div data-testid="local-host">
-        <Modal open onClose={onClose} title="Sözleşme Detayı">
+        <Modal open onClose={onClose} closeOnBackdrop title="Sözleşme Detayı">
           <div data-testid="modal-inner-content">İçerik alanı</div>
         </Modal>
       </div>

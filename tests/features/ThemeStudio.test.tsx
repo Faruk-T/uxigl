@@ -219,7 +219,7 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     );
 
     const tablist = screen.getByRole('tablist', {
-      name: 'OS Tema Stüdyosu Kategorileri',
+      name: 'Tema Ayarları Kategorileri',
     });
     expect(tablist).toHaveAttribute('aria-orientation', 'vertical');
 
@@ -258,7 +258,7 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
       screen.getByRole('heading', { name: 'Duvar Kağıdı' })
     ).toBeInTheDocument();
 
-    // ArrowUp to first tab, then ArrowUp wraps to last tab ('Performans & Sıfırla')
+    // ArrowUp to first tab, then ArrowUp wraps to last tab ('Performans')
     await user.keyboard('{ArrowUp}{ArrowUp}');
     expect(tabs[6]).toHaveFocus();
     expect(tabs[6]).toHaveAttribute('aria-selected', 'true');
@@ -267,7 +267,7 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(panel).toHaveAttribute('id', tabs[6].getAttribute('aria-controls'));
     expect(panel).toHaveAttribute('aria-labelledby', tabs[6].getAttribute('id'));
     expect(
-      screen.getByRole('heading', { name: 'Performans & Sıfırla' })
+      screen.getByRole('heading', { name: 'Performans' })
     ).toBeInTheDocument();
 
     // Home -> jumps to first tab ('Görünüm')
@@ -377,7 +377,7 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
 
     // Switch to Simgeler tab and verify İkon Sembol Boyutu + live preview + deferred localStorage save
     await user.click(screen.getByTestId('os-theme-tab-icons'));
-    expect(screen.getByText(/İkon Sembol Boyutu \(100%\)/)).toBeInTheDocument();
+    expect(screen.getByText('İkon Sembol Boyutu')).toBeInTheDocument();
 
     await user.click(screen.getByText('Liquid Glass'));
     expect(setIconBgStyle).toHaveBeenCalledWith('glass');
