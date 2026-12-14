@@ -15,6 +15,7 @@ export type RouteMainSectionId =
   | 'demo-macos'
   | 'demo-tessera'
   | 'demo-projectpro'
+  | 'demo-adlume'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -117,6 +118,8 @@ export class RouteService {
         return '/demos/tessera';
       case 'demo-projectpro':
         return '/demos/projectpro';
+      case 'demo-adlume':
+        return '/demos/adlume';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -231,6 +234,13 @@ export class RouteService {
           sectionId: 'demo-macos',
           subItemId: 'osgl',
           path: '/demos/osgl',
+        };
+      }
+      if (second === 'adlume' || second === 'adlumegl') {
+        return {
+          sectionId: 'demo-adlume',
+          subItemId: 'adlume',
+          path: '/demos/adlume',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {

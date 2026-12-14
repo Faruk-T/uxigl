@@ -162,6 +162,19 @@ export function ShellMiniThumbnail({ id }: { id: ConcreteWorkspaceShellId }) {
     );
   }
 
+  if (id === 'adlumegl') {
+    return (
+      <div style={frameStyle}>
+        <div style={{ width: 14, margin: 4, borderRadius: 6, background: 'color-mix(in srgb, var(--uxu-primary) 60%, #0b0614)' }} />
+        <div style={{ flex: 1, padding: '4px 4px 4px 0', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
+          <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}`, gridRow: 'span 2' }} />
+          <span style={{ borderRadius: 4, background: 'color-mix(in srgb, var(--uxu-primary) 60%, #0b0614)' }} />
+          <span style={{ borderRadius: 4, background: 'var(--uxu-warning, #f59e0b)' }} />
+        </div>
+      </div>
+    );
+  }
+
   if (id === 'projectprogl') {
     return (
       <div style={frameStyle}>

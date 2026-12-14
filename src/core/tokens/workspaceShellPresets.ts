@@ -140,6 +140,22 @@ export const WORKSPACE_SHELL_CATALOG: ReadonlyArray<WorkspaceShellPresetSpec> = 
       seedPalette: 'material-violet',
     },
   },
+  {
+    id: 'adlumegl',
+    name: 'AdlumeGL',
+    badge: 'Sat\u0131\u015f & Pazarlama',
+    shortDesc:
+      'Koyu dikey ikon \u00e7ubu\u011fu, \u00fcst hap men\u00fc, haftal\u0131k takvim, hedef g\u00f6stergesi, pazar payı grafi\u011fi ve platform tablosu.',
+    demoRoute: '/demos/adlume',
+    recommended: {
+      sidebarVariant: 'mini-rail',
+      density: 'comfortable',
+      customRadiusPx: 22,
+      borderContrast: 'subtle',
+      glassIntensity: 65,
+      seedPalette: 'material-violet',
+    },
+  },
 ];
 
 export function normalizeConcreteShellId(

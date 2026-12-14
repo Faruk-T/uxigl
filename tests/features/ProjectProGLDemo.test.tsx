@@ -43,3 +43,21 @@ describe('ProjectProGLDemo theming', () => {
     expect(src).not.toMatch(/#6c4cf5|#8b6bff|#2a1f6b/i);
   });
 });
+
+import { AdlumeGLDemo } from '../../src/features/demos/AdlumeGLDemo';
+import { fireEvent } from '@testing-library/react';
+describe('AdlumeGLDemo', () => {
+  it('renders and reacts to interactions', () => {
+    render(<ToastProvider><AdlumeGLDemo /></ToastProvider>);
+    expect(screen.getByText('Market Share')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Q2 2025 -48K'));
+    expect(screen.getByText('Total Revenue')).toBeTruthy();
+    fireEvent.click(screen.getByText('Q4 Campaign Sync').parentElement!.querySelector('button')!);
+    expect(screen.getByText(/Joined/)).toBeTruthy();
+    expect(RouteService.buildPath('demo-adlume')).toBe('/demos/adlume');
+  });
+  it('has no hardcoded purple accents', () => {
+    const src = readFileSync('src/features/demos/AdlumeGLDemo.tsx', 'utf8').replace(/var\(--uxu-[a-z-]+, #[0-9a-f]{6}\)/gi, '');
+    expect(src).not.toMatch(/#5b2d8e|#6c4cf5|#8b6bff/i);
+  });
+});

@@ -76,6 +76,7 @@ import { SynthGLDemo } from './features/demos/SynthGLDemo';
 import { OSGLDemo } from './features/demos/OSGLDemo';
 import { TesseraGLDemo } from './features/demos/TesseraGLDemo';
 import { ProjectProGLDemo } from './features/demos/ProjectProGLDemo';
+import { AdlumeGLDemo } from './features/demos/AdlumeGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -85,6 +86,7 @@ export type MainSectionId =
   | 'demo-macos'
   | 'demo-tessera'
   | 'demo-projectpro'
+  | 'demo-adlume'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -102,6 +104,7 @@ const SHELL_TO_SECTION: Record<
   cargogl: { sectionId: 'demo-cargo', subItemId: 'overview' },
   synthgl: { sectionId: 'demo-synth', subItemId: 'overview' },
   projectprogl: { sectionId: 'demo-projectpro', subItemId: 'overview' },
+  adlumegl: { sectionId: 'demo-adlume', subItemId: 'overview' },
 };
 
 export const App: React.FC = () => {
@@ -1087,6 +1090,21 @@ export const App: React.FC = () => {
           }}
         >
           <OSGLDemo
+            onNavigate={handleSidebarSelect}
+            onOpenThemeStudio={() => setThemeDrawerOpen(true)}
+          />
+        </div>
+      ) : activeSectionId === 'demo-adlume' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <AdlumeGLDemo
             onNavigate={handleSidebarSelect}
             onOpenThemeStudio={() => setThemeDrawerOpen(true)}
           />
