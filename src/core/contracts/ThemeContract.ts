@@ -50,7 +50,8 @@ export type ConcreteWorkspaceShellId =
   | 'flowgl'
   | 'tesseragl'
   | 'cargogl'
-  | 'synthgl';
+  | 'synthgl'
+  | 'projectprogl';
 
 /** Pluggable multi-shell workspace skin ('auto' picks host default; 'classic' aliases 'enterprisegl') */
 export type WorkspaceShellPreset = 'auto' | ConcreteWorkspaceShellId | 'classic';

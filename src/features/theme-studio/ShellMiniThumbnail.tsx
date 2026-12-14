@@ -162,6 +162,25 @@ export function ShellMiniThumbnail({ id }: { id: ConcreteWorkspaceShellId }) {
     );
   }
 
+  if (id === 'projectprogl') {
+    return (
+      <div style={frameStyle}>
+        <div style={{ width: 22, background: C_SURFACE, borderRight: `1px solid ${C_BORDER}`, padding: 4, display: 'flex', flexDirection: 'column', gap: 3.5 }}>
+          <span style={{ height: 5, width: '80%', borderRadius: 3, background: 'var(--uxu-primary)' }} />
+          <span style={{ height: 3.5, width: '90%', borderRadius: 3, background: C_SUBTLE }} />
+          <span style={{ height: 3.5, width: '75%', borderRadius: 3, background: C_SUBTLE }} />
+        </div>
+        <div style={{ flex: 1, padding: 4, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 3 }}>
+          <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}` }} />
+          <span style={{ borderRadius: 4, background: '#2a1f6b' }} />
+          <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}`, position: 'relative' }}>
+            <span style={{ position: 'absolute', right: 2, bottom: 2, width: 9, height: 6, borderRadius: 1, background: '#E30A17' }} />
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   if (id === 'synthgl') {
     return (
       <div

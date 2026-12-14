@@ -123,6 +123,23 @@ export const WORKSPACE_SHELL_CATALOG: ReadonlyArray<WorkspaceShellPresetSpec> = 
       seedPalette: 'material-violet',
     },
   },
+  {
+    id: 'projectprogl',
+    name: 'ProjectProGL',
+    badge: 'Proje & Toplant\u0131',
+    shortDesc:
+      'A\u00e7\u0131k mor tonlu kart panosu: sol men\u00fc, \u00fcst sekmeler, KPI sparkline kartlar\u0131, toplant\u0131 takvimi ve T\u00fcrkiye bayra\u011fl\u0131 m\u00fc\u015fteri haritas\u0131.',
+    demoRoute: '/demos/projectpro',
+    recommended: {
+      sidebarVariant: 'standard',
+      sidebarWidth: 216,
+      density: 'comfortable',
+      customRadiusPx: 20,
+      borderContrast: 'subtle',
+      glassIntensity: 70,
+      seedPalette: 'material-violet',
+    },
+  },
 ];
 
 export function normalizeConcreteShellId(
