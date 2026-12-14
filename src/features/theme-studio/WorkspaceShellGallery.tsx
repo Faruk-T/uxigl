@@ -34,7 +34,16 @@ export const WorkspaceShellGallery: React.FC<{
   useEffect(() => {
     updateScrollButtons();
     window.addEventListener('resize', updateScrollButtons);
-    return () => window.removeEventListener('resize', updateScrollButtons);
+    const el = trackRef.current;
+    let ro: ResizeObserver | undefined;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScrollButtons);
+      ro.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', updateScrollButtons);
+      ro?.disconnect();
+    };
   }, [updateScrollButtons]);
 
   const scrollByCard = (direction: -1 | 1) => {
@@ -43,69 +52,94 @@ export const WorkspaceShellGallery: React.FC<{
     el.scrollBy({ left: direction * 297, behavior: 'smooth' });
   };
 
+  const hasScrollOverflow = canScrollLeft || canScrollRight;
+
+  const navButtonStyle = (enabled: boolean): React.CSSProperties => ({
+    width: 28,
+    height: 28,
+    borderRadius: 999,
+    border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
+    background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
+    color: 'var(--uxu-text-primary, var(--text))',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: enabled ? 'pointer' : 'default',
+    opacity: enabled ? 1 : 0.4,
+    flexShrink: 0,
+    boxShadow: enabled ? '0 2px 6px rgba(0,0,0,0.10)' : 'none',
+    transition: 'opacity 0.14s ease, border-color 0.14s ease',
+  });
+
+  const navControls = hasScrollOverflow ? (
+    <div
+      data-testid="uxigl-shell-gallery-nav"
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}
+    >
+      <button
+        type="button"
+        aria-label="Önceki kabuklar"
+        disabled={!canScrollLeft}
+        onClick={() => scrollByCard(-1)}
+        style={navButtonStyle(canScrollLeft)}
+      >
+        <ChevronLeft size={15} />
+      </button>
+      <button
+        type="button"
+        aria-label="Sonraki kabuklar"
+        disabled={!canScrollRight}
+        onClick={() => scrollByCard(1)}
+        style={navButtonStyle(canScrollRight)}
+      >
+        <ChevronRight size={15} />
+      </button>
+    </div>
+  ) : null;
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {!hideHeader && (
+      {!hideHeader ? (
         <div
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: 8, flexWrap: 'wrap',
           }}
         >
-          <span style={{ fontSize: '0.75rem', color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.4 }}>
+          <span style={{ fontSize: '0.75rem', color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.4, flex: '1 1 220px' }}>
             Yetkili olduğunuz menüler sabit kalır; tüm uygulama seçtiğiniz <strong>uxiGL</strong> kabuğuna giydirilir.
           </span>
-          <button
-            type="button"
-            data-testid="uxigl-shell-card-auto"
-            aria-pressed={isAuto}
-            onClick={() => onChange('auto')}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 5,
-              padding: '4px 10px', borderRadius: 999,
-              border: isAuto ? '1.5px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.28))',
-              background: isAuto ? 'var(--uxu-primary-container, rgba(59,130,246,0.16))' : 'var(--uxu-surface-tonal, rgba(148,163,184,0.12))',
-              color: isAuto ? 'var(--uxu-primary)' : 'var(--uxu-text-secondary, var(--text-secondary))',
-              fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
-            }}
-          >
-            <Sparkles size={12} aria-hidden="true" />
-            <span>Rol Varsayılanı ({defaultRoleShell.toUpperCase()})</span>
-          </button>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexShrink: 0, marginLeft: 'auto' }}>
+            <button
+              type="button"
+              data-testid="uxigl-shell-card-auto"
+              aria-pressed={isAuto}
+              onClick={() => onChange('auto')}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 5,
+                padding: '4px 10px', borderRadius: 999,
+                border: isAuto ? '1.5px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.28))',
+                background: isAuto ? 'var(--uxu-primary-container, rgba(59,130,246,0.16))' : 'var(--uxu-surface-tonal, rgba(148,163,184,0.12))',
+                color: isAuto ? 'var(--uxu-primary)' : 'var(--uxu-text-secondary, var(--text-secondary))',
+                fontSize: 11.5, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
+              }}
+            >
+              <Sparkles size={12} aria-hidden="true" />
+              <span>Rol Varsayılanı ({defaultRoleShell.toUpperCase()})</span>
+            </button>
+            {navControls}
+          </div>
         </div>
-      )}
+      ) : hasScrollOverflow ? (
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          {navControls}
+        </div>
+      ) : null}
 
       <div style={{ position: 'relative' }}>
-        {canScrollLeft && (
-          <button
-            type="button"
-            aria-label="Önceki kabuklar"
-            onClick={() => scrollByCard(-1)}
-            style={{
-              position: 'absolute',
-              left: 6,
-              top: '50%',
-              transform: 'translateY(-50%)',
-              zIndex: 2,
-              width: 30,
-              height: 30,
-              borderRadius: 999,
-              border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
-              background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
-              color: 'var(--uxu-text-primary, var(--text))',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
-            }}
-          >
-            <ChevronLeft size={16} />
-          </button>
-        )}
-
         <div
           ref={trackRef}
+          data-testid="uxigl-shell-gallery-track"
           onScroll={updateScrollButtons}
           style={{
             display: 'flex',
@@ -146,7 +180,7 @@ export const WorkspaceShellGallery: React.FC<{
               >
               <ShellMiniThumbnail id={item.id} />
 
-              <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 4, minWidth: 0 }}>
+              <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 6, minWidth: 0 }}>
                 <strong style={{ fontSize: 12, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
                   {item.name}
                 </strong>
@@ -160,7 +194,7 @@ export const WorkspaceShellGallery: React.FC<{
               {!compact && (
                 <span
                   style={{
-                    fontSize: 11, color: 'var(--text-secondary)', lineHeight: 1.35,
+                    fontSize: 11, color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.35,
                     display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                   }}
                 >
@@ -185,34 +219,6 @@ export const WorkspaceShellGallery: React.FC<{
           );
         })}
         </div>
-
-        {canScrollRight && (
-          <button
-            type="button"
-            aria-label="Sonraki kabuklar"
-            onClick={() => scrollByCard(1)}
-            style={{
-              position: 'absolute',
-              right: 6,
-              top: '50%',
-              transform: 'translateY(-50%)',
-              zIndex: 2,
-              width: 30,
-              height: 30,
-              borderRadius: 999,
-              border: '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.35))',
-              background: 'var(--uxu-bg-elevated, var(--surface, #ffffff))',
-              color: 'var(--uxu-text-primary, var(--text))',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.14)',
-            }}
-          >
-            <ChevronRight size={16} />
-          </button>
-        )}
       </div>
     </div>
   );

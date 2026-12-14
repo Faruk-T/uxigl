@@ -2,7 +2,7 @@
 
 export function useFloatingStudioWindow(open: boolean, onClose: () => void) {
   const [size, setSize] = useState<{ width: number; height: number }>(() => ({
-    width: Math.min(780, typeof window !== 'undefined' ? window.innerWidth - 32 : 780),
+    width: Math.min(820, typeof window !== 'undefined' ? window.innerWidth - 32 : 820),
     height: Math.min(600, typeof window !== 'undefined' ? window.innerHeight - 64 : 600),
   }));
 
@@ -108,7 +108,7 @@ export function useFloatingStudioWindow(open: boolean, onClose: () => void) {
   };
 
   const handleResetPosition = () => {
-    const nextW = Math.min(780, window.innerWidth - 32);
+    const nextW = Math.min(820, window.innerWidth - 32);
     const nextH = Math.min(600, window.innerHeight - 64);
     setSize({ width: nextW, height: nextH });
     setPosition({
