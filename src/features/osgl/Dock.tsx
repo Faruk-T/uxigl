@@ -172,15 +172,7 @@ export function Dock({
         const dockSurf = resolveIconSurface(
           app, iconBgStyle, primaryColor, isDark, iconColor, iconBgColor, iconGradColor1, iconGradColor2
         );
-        const handleDockItemDoubleClick = (appId: string) => {
-    if (!onMinimizeApp) return;
-    const activeWin = windows
-      .filter((w) => w.appId === appId && !w.minimized)
-      .sort((a, b) => b.zIndex - a.zIndex)[0];
-    if (activeWin) onMinimizeApp(activeWin.id);
-  };
-
-  return (
+        return (
           <button
             key={app.id}
             data-osgl-dock-app={app.id}
@@ -256,7 +248,7 @@ export function Dock({
             {mag.hoveredIdx === idx && renderDockTooltip(app.label)}
             <span
               className="osgl-dock-app-glyph"
-              style={{ width: dockGlyphSize, height: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+              style={{ width: dockGlyphSize, height: dockGlyphSize, minWidth: dockGlyphSize, minHeight: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
               {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
             </span>
@@ -285,15 +277,7 @@ export function Dock({
             const dockSurf = resolveIconSurface(
               app, iconBgStyle, primaryColor, isDark, iconColor, iconBgColor, iconGradColor1, iconGradColor2
             );
-            const handleDockItemDoubleClick = (appId: string) => {
-    if (!onMinimizeApp) return;
-    const activeWin = windows
-      .filter((w) => w.appId === appId && !w.minimized)
-      .sort((a, b) => b.zIndex - a.zIndex)[0];
-    if (activeWin) onMinimizeApp(activeWin.id);
-  };
-
-  return (
+            return (
               <button
                 key={`running-${app.id}`}
                 data-osgl-dock-app={app.id}
@@ -335,9 +319,9 @@ export function Dock({
                 )}
                 {mag.hoveredIdx === idx && renderDockTooltip(`${app.label} · Açık`)}
                 <span
-              className="osgl-dock-app-glyph"
-              style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
-            >
+                  className="osgl-dock-app-glyph"
+                  style={{ width: dockGlyphSize, height: dockGlyphSize, minWidth: dockGlyphSize, minHeight: dockGlyphSize, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+                >
                   {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={dockGlyphSize} />}
                 </span>
                 <span
@@ -443,17 +427,10 @@ export function Dock({
 
       {utilityActions.map((action, offsetIdx) => {
         const idx = visibleDockApps.length + visibleRunningUnpinned.length + (overflowApps.length > 0 ? 1 : 0) + offsetIdx;
-        const handleDockItemDoubleClick = (appId: string) => {
-    if (!onMinimizeApp) return;
-    const activeWin = windows
-      .filter((w) => w.appId === appId && !w.minimized)
-      .sort((a, b) => b.zIndex - a.zIndex)[0];
-    if (activeWin) onMinimizeApp(activeWin.id);
-  };
-
-  return (
+        return (
           <button
             key={action.id}
+            data-osgl-dock-action={action.id}
             ref={(el) => { mag.dockItemRefs.current[idx] = el; }}
             type="button"
             aria-label={action.label}
@@ -473,7 +450,7 @@ export function Dock({
             {mag.hoveredIdx === idx && renderDockTooltip(action.label)}
             <span
               className="osgl-dock-app-glyph"
-              style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+              style={{ width: 24, height: 24, minWidth: 24, minHeight: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
             >
               {action.iconNode ?? <GoogleIcon name={action.googleIcon} size={20} />}
             </span>

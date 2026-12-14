@@ -318,7 +318,10 @@ export function Dock({
                 />
               )}
               {hoveredIdx === idx && renderDockTooltip(app.label)}
-              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}>
+              <span
+                className="osgl-dock-app-glyph"
+                style={{ width: 28, height: 28, minWidth: 28, minHeight: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+              >
                 <GoogleIcon name={app.googleIcon} size={28} />
               </span>
               {isRunning && (
@@ -441,7 +444,10 @@ export function Dock({
               />
             )}
             {hoveredIdx === idx && renderDockTooltip(action.label)}
-            <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}>
+            <span
+              className="osgl-dock-app-glyph"
+              style={{ width: 26, height: 26, minWidth: 26, minHeight: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, transition: 'transform 0.1s ease-out', pointerEvents: 'none' }}
+            >
               <GoogleIcon name={action.googleIcon} size={26} />
             </span>
           </button>
