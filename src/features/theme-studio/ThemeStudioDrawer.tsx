@@ -1,14 +1,9 @@
-import React, { useId, useRef, useState } from 'react';
+import React from 'react';
 import { GripHorizontal, Palette, RotateCcw, X } from 'lucide-react';
 import { Badge } from '../../components/primitives';
-import { GoogleIcon } from '../../components/primitives';
 import type { SidebarVariant } from '../../core/contracts/NavigationContract';
 import type { ConcreteWorkspaceShellId } from '../../core/contracts/ThemeContract';
-import { useTheme } from '../../providers/ThemeProvider';
-import { StudioColorsAndBordersTab } from './StudioColorsAndBordersTab';
-import { StudioEffectsAndExportTab } from './StudioEffectsAndExportTab';
-import { StudioShellAndAppearanceTab } from './StudioShellAndAppearanceTab';
-import { StudioTypographyAndIconsTab } from './StudioTypographyAndIconsTab';
+import { ThemeStudioPanel } from './ThemeStudioPanel';
 import { useFloatingStudioWindow } from './useFloatingStudioWindow';
 
 export interface ThemeStudioDrawerProps {
@@ -23,83 +18,18 @@ export interface ThemeStudioDrawerProps {
   onOpenInstitutionBranding?: () => void;
 }
 
-type StudioDrawerTabId = 'appearance' | 'colors' | 'typography' | 'effects';
-
-const STUDIO_DRAWER_CATEGORIES: Array<{
-  id: StudioDrawerTabId;
-  label: string;
-  googleIcon: string;
-  badgeBg: string;
-}> = [
-  {
-    id: 'appearance',
-    label: 'Kabuk & Görünüm',
-    googleIcon: 'space_dashboard',
-    badgeBg: 'linear-gradient(135deg, #3b82f6, #2563eb)',
-  },
-  {
-    id: 'colors',
-    label: 'Renkler & Kenarlık',
-    googleIcon: 'palette',
-    badgeBg: 'linear-gradient(135deg, #ec4899, #db2777)',
-  },
-  {
-    id: 'typography',
-    label: 'Yazı Tipi & İkonlar',
-    googleIcon: 'text_fields',
-    badgeBg: 'linear-gradient(135deg, #f59e0b, #d97706)',
-  },
-  {
-    id: 'effects',
-    label: 'Efektler & Dışa Aktar',
-    googleIcon: 'tune',
-    badgeBg: 'linear-gradient(135deg, #10b981, #059669)',
-  },
-];
-
 export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
   open,
   onClose,
-  sidebarVariant: propSidebarVariant,
+  sidebarVariant,
   onSidebarVariantChange,
+  sidebarAccent,
+  onSidebarAccentChange,
   activeUserLabel,
   defaultRoleShell = 'enterprisegl',
   onOpenInstitutionBranding,
 }) => {
-  const theme = useTheme();
-  const [activeTab, setActiveTab] = useState<StudioDrawerTabId>('appearance');
   const win = useFloatingStudioWindow(open, onClose);
-  const tabIdPrefix = useId();
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const getTabId = (id: StudioDrawerTabId) => `${tabIdPrefix}-tab-${id}`;
-  const getPanelId = (id: StudioDrawerTabId) => `${tabIdPrefix}-panel-${id}`;
-
-  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    let nextIdx: number | null = null;
-    if (e.key === 'ArrowDown') {
-      nextIdx = (idx + 1) % STUDIO_DRAWER_CATEGORIES.length;
-    } else if (e.key === 'ArrowUp') {
-      nextIdx = (idx - 1 + STUDIO_DRAWER_CATEGORIES.length) % STUDIO_DRAWER_CATEGORIES.length;
-    } else if (e.key === 'Home') {
-      nextIdx = 0;
-    } else if (e.key === 'End') {
-      nextIdx = STUDIO_DRAWER_CATEGORIES.length - 1;
-    }
-    if (nextIdx !== null) {
-      e.preventDefault();
-      setActiveTab(STUDIO_DRAWER_CATEGORIES[nextIdx].id);
-      tabRefs.current[nextIdx]?.focus();
-    }
-  };
-
-  const sidebarVariant: SidebarVariant =
-    propSidebarVariant ?? theme.preferences.sidebarVariant ?? 'standard';
-
-  const handleVariantChange = (nextVariant: SidebarVariant) => {
-    theme.setSidebarVariant?.(nextVariant);
-    onSidebarVariantChange?.(nextVariant);
-  };
 
   if (!open) return null;
 
@@ -177,93 +107,14 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '196px minmax(0, 1fr)',
-            flex: 1,
-            minHeight: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <aside
-            role="tablist"
-            aria-orientation="vertical"
-            aria-label="Tema Stüdyosu Kategorileri"
-            style={{
-              padding: '12px 10px',
-              borderRight: '1px solid var(--uxu-border-subtle)',
-              background: 'var(--uxu-surface-tonal)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 4,
-              overflowY: 'auto',
-            }}
-          >
-            {STUDIO_DRAWER_CATEGORIES.map((cat, idx) => {
-              const active = cat.id === activeTab;
-              return (
-                <button
-                  key={cat.id}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={getTabId(cat.id)}
-                  aria-selected={active}
-                  aria-controls={getPanelId(cat.id)}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => setActiveTab(cat.id)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 10, width: '100%',
-                    padding: '8px 10px', borderRadius: 10, border: 'none',
-                    background: active ? 'var(--uxu-primary-container)' : 'transparent',
-                    color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
-                    fontWeight: active ? 700 : 600, fontSize: 12.5, cursor: 'pointer', textAlign: 'left',
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 25, height: 25, borderRadius: 7, background: cat.badgeBg, color: '#ffffff',
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    }}
-                  >
-                    <GoogleIcon name={cat.googleIcon} size={14} />
-                  </span>
-                  <span>{cat.label}</span>
-                </button>
-              );
-            })}
-          </aside>
-
-          <div
-            className="uxu-theme-modal__body"
-            role="tabpanel"
-            id={getPanelId(activeTab)}
-            aria-labelledby={getTabId(activeTab)}
-            style={{ overflowY: 'auto', padding: '16px 20px' }}
-          >
-            {activeTab === 'appearance' && (
-              <StudioShellAndAppearanceTab
-                theme={theme}
-                defaultRoleShell={defaultRoleShell}
-                sidebarVariant={sidebarVariant}
-                onVariantChange={handleVariantChange}
-              />
-            )}
-            {activeTab === 'colors' && (
-              <StudioColorsAndBordersTab
-                theme={theme}
-                onOpenInstitutionBranding={onOpenInstitutionBranding}
-              />
-            )}
-            {activeTab === 'typography' && <StudioTypographyAndIconsTab theme={theme} />}
-            {activeTab === 'effects' && <StudioEffectsAndExportTab theme={theme} />}
-          </div>
-        </div>
+        <ThemeStudioPanel
+          sidebarVariant={sidebarVariant}
+          onSidebarVariantChange={onSidebarVariantChange}
+          sidebarAccent={sidebarAccent}
+          onSidebarAccentChange={onSidebarAccentChange}
+          defaultRoleShell={defaultRoleShell}
+          onOpenInstitutionBranding={onOpenInstitutionBranding}
+        />
 
         <div
           className="uxu-theme-modal__resizer"

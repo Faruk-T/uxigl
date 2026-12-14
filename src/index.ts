@@ -82,6 +82,11 @@ export {
   type ThemeStudioDrawerProps,
 } from './features/theme-studio/ThemeStudioDrawer';
 export {
+  ThemeStudioPanel,
+  type ThemeStudioPanelProps,
+  type StudioDrawerTabId,
+} from './features/theme-studio/ThemeStudioPanel';
+export {
   WorkspaceShellGallery,
 } from './features/theme-studio/WorkspaceShellGallery';
 
