@@ -4,6 +4,7 @@ import { GlassCounter } from '../liquid-glass/glass-counter';
 import type { SliderProps } from '../primitives/Slider/Slider';
 
 export const GlassSliderBridge: React.FC<SliderProps> = ({
+  id,
   className = '',
   style,
   value,
@@ -12,18 +13,30 @@ export const GlassSliderBridge: React.FC<SliderProps> = ({
   max = 100,
   step = 1,
   label,
+  'aria-label': ariaLabel,
   helperText,
   disabled = false,
+  size = 'md',
   showValue = true,
   valueSuffix = '',
   leadingIcon,
   trailingIcon,
+  name,
+  'data-testid': dataTestId,
 }) => {
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
+  const accessibleLabel =
+    ariaLabel ??
+    (typeof label === 'string' && label.trim().length > 0 ? label.trim() : undefined);
+  const liquidSize: 'sm' | 'md' | 'lg' | 'xl' =
+    size === 'xs' ? 'sm' : size;
+
   return (
-    <div className={`uxu-slider-group ${className}`} style={style}>
-      {(label || showValue) && (
+    <div id={id} data-testid={dataTestId} className={`uxu-slider-group ${className}`} style={style}>
+      {(hasVisibleLabel || showValue) && (
         <div className="uxu-slider-group__header">
-          {label && (
+          {hasVisibleLabel && (
             <span className="uxu-slider-group__label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               {leadingIcon}
               {label}
@@ -44,6 +57,10 @@ export const GlassSliderBridge: React.FC<SliderProps> = ({
           min={min}
           max={max}
           step={step}
+          size={liquidSize}
+          name={name}
+          showValue={false}
+          aria-label={accessibleLabel}
         />
         {trailingIcon}
       </div>

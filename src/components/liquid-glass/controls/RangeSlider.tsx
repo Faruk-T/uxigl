@@ -22,6 +22,7 @@ export type RangeSliderProps = {
   max?: number
   step?: number
   label?: string
+  'aria-label'?: string
   /** Submits the value with the form around it under this name. */
   name?: string
   theme?: Theme
@@ -61,7 +62,8 @@ export function RangeSlider({
   min = 0,
   max = 100,
   step = 1,
-  label = 'Volume',
+  label,
+  'aria-label': ariaLabel,
   name,
   theme,
   color,
@@ -80,6 +82,7 @@ export function RangeSlider({
   pressSpeed = PRESS.omega,
   pressBounce = 1 - PRESS.zeta,
 }: RangeSliderProps) {
+  const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
   const [current, setCurrent] = useSyncedState(value, onChange)
   const [areaRef, { width: areaW }] = useElementSize<HTMLDivElement>()
 
@@ -193,10 +196,16 @@ export function RangeSlider({
 
   return (
     <Field data-theme={theme} className="flex w-full max-w-md flex-col gap-2">
-      {(label || showValue) && (
+      {(hasVisibleLabel || showValue) && (
         <div className="flex items-center justify-between px-1 text-[13px] font-medium">
-          <FieldLabel className="text-neutral-900 dark:text-white">{label}</FieldLabel>
-          {showValue && <GlassCounter value={Math.round(current)} follow className="text-neutral-500" />}
+          {hasVisibleLabel && <FieldLabel className="text-neutral-900 dark:text-white">{label}</FieldLabel>}
+          {showValue && (
+            <GlassCounter
+              value={Math.round(current)}
+              follow
+              className={`text-neutral-500 ${hasVisibleLabel ? '' : 'ml-auto'}`}
+            />
+          )}
         </div>
       )}
       <Slider
@@ -231,7 +240,7 @@ export function RangeSlider({
             }}
           />
           {/* The thumb carries the input that takes focus; the canvas draws the glass. */}
-          <SliderThumb className="pointer-events-none size-px" />
+          <SliderThumb aria-label={ariaLabel} className="pointer-events-none size-px" />
         </SliderTrack>
         {endIcon !== 'none' && <Icon name={endIcon} size={Math.max(14, trackHeights[size] + 4)} className="relative z-10" />}
       </Slider>

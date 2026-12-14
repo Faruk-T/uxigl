@@ -16,6 +16,7 @@ export type CheckboxProps = {
   checked?: boolean
   onChange?: (checked: boolean) => void
   label?: string
+  'aria-label'?: string
   description?: string
   theme?: Theme
   /** Colour of the box while checked: a hex, rgb() or named colour, not a CSS variable. Defaults to the kit's blue. */
@@ -115,7 +116,8 @@ export function useGlassCap({
 export function Checkbox({
   checked = true,
   onChange,
-  label = 'Remember this device',
+  label,
+  'aria-label': ariaLabel,
   description,
   theme,
   color,
@@ -129,6 +131,7 @@ export function Checkbox({
   const [on, setOn] = useSyncedState(checked, onChange)
   const box = boxSizes[size]
   const pressedRef = useRef(false)
+  const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
   const canvas = useGlassCap({
     box,
     radius: shape === 'circle' ? BOX / 2 : 30,
@@ -170,6 +173,7 @@ export function Checkbox({
         onCheckedChange={(next) => setOn(next === true)}
         disabled={disabled}
         name={name}
+        aria-label={ariaLabel}
         onPointerDown={() => (pressedRef.current = true)}
         onPointerUp={() => (pressedRef.current = false)}
         onPointerLeave={() => (pressedRef.current = false)}
@@ -179,7 +183,7 @@ export function Checkbox({
       >
         {canvas}
       </CheckboxControl>
-      {label && (
+      {hasVisibleLabel && (
         <label htmlFor={id} className="relative flex cursor-pointer flex-col justify-center select-none" style={{ minHeight: box }}>
           <span className="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">{label}</span>
           {description && <span className="text-[12px] text-neutral-500">{description}</span>}

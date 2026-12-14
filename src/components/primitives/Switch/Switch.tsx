@@ -37,6 +37,7 @@ export const Switch: React.FC<SwitchProps> = ({
   value,
   onChange,
   label,
+  'aria-label': ariaLabel,
   description,
   helperText,
   errorText,
@@ -44,10 +45,14 @@ export const Switch: React.FC<SwitchProps> = ({
   size = 'md',
   tone = 'primary',
   showThumbIcon = true,
+  name,
+  'data-testid': dataTestId,
 }) => {
   const generatedId = useId();
   const switchId = id ?? generatedId;
   const isLiquidGlassActive = useLiquidGlassActive();
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
 
   const rootClasses = [
     'uxu-switch-row',
@@ -68,10 +73,10 @@ export const Switch: React.FC<SwitchProps> = ({
     .join(' ');
 
   const standardSwitch = (
-    <div className={rootClasses} style={style}>
-      {(label || description || helperText || errorText) && (
+    <div data-testid={dataTestId} className={rootClasses} style={style}>
+      {(hasVisibleLabel || description || helperText || errorText) && (
         <div className="uxu-switch-row__text">
-          {label && (
+          {hasVisibleLabel && (
             <label htmlFor={switchId} className="uxu-switch-row__label">
               {label}
             </label>
@@ -89,6 +94,7 @@ export const Switch: React.FC<SwitchProps> = ({
         type="button"
         role="switch"
         aria-checked={value}
+        aria-label={ariaLabel}
         disabled={disabled}
         className={trackClasses}
         onClick={() => !disabled && onChange(!value)}
@@ -110,11 +116,13 @@ export const Switch: React.FC<SwitchProps> = ({
       <Suspense fallback={standardSwitch}>
         <LazyGlassSwitchBridge
           id={id}
+          data-testid={dataTestId}
           className={className}
           style={style}
           value={value}
           onChange={onChange}
           label={label}
+          aria-label={ariaLabel}
           description={description}
           helperText={helperText}
           errorText={errorText}
@@ -122,6 +130,7 @@ export const Switch: React.FC<SwitchProps> = ({
           size={size}
           tone={tone}
           showThumbIcon={showThumbIcon}
+          name={name}
         />
       </Suspense>
     );

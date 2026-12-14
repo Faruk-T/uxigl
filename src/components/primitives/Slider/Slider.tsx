@@ -44,6 +44,7 @@ export const Slider: React.FC<SliderProps> = ({
   max = 100,
   step = 1,
   label,
+  'aria-label': ariaLabel,
   helperText,
   disabled = false,
   size = 'md',
@@ -53,10 +54,14 @@ export const Slider: React.FC<SliderProps> = ({
   showTicks = false,
   leadingIcon,
   trailingIcon,
+  name,
+  'data-testid': dataTestId,
 }) => {
   const generatedId = useId();
   const sliderId = id ?? generatedId;
   const isLiquidGlassActive = useLiquidGlassActive();
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
 
   const percentage = Math.max(
     0,
@@ -73,9 +78,9 @@ export const Slider: React.FC<SliderProps> = ({
       } ${className}`}
       style={style}
     >
-      {(label || showValue) && (
+      {(hasVisibleLabel || showValue) && (
         <div className="uxu-slider-group__header">
-          {label && (
+          {hasVisibleLabel && (
             <label htmlFor={sliderId} className="uxu-slider-group__label">
               {label}
             </label>
@@ -120,6 +125,8 @@ export const Slider: React.FC<SliderProps> = ({
             max={max}
             step={step}
             value={value}
+            name={name}
+            aria-label={ariaLabel}
             disabled={disabled}
             onChange={(e) => onChange(Number(e.target.value))}
             className="uxu-slider-native"
@@ -142,6 +149,7 @@ export const Slider: React.FC<SliderProps> = ({
       <Suspense fallback={standardSlider}>
         <LazyGlassSliderBridge
           id={id}
+          data-testid={dataTestId}
           className={className}
           style={style}
           value={value}
@@ -150,6 +158,7 @@ export const Slider: React.FC<SliderProps> = ({
           max={max}
           step={step}
           label={label}
+          aria-label={ariaLabel}
           helperText={helperText}
           disabled={disabled}
           size={size}
@@ -159,6 +168,7 @@ export const Slider: React.FC<SliderProps> = ({
           showTicks={showTicks}
           leadingIcon={leadingIcon}
           trailingIcon={trailingIcon}
+          name={name}
         />
       </Suspense>
     );

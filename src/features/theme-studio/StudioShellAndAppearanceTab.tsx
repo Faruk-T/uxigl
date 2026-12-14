@@ -106,6 +106,7 @@ export function StudioShellAndAppearanceTab({
 
           {sidebarVariant === 'stacked-vertical' ? (
             <Slider
+              aria-label="Sidebar Genişliği"
               min={80}
               max={160}
               step={2}
@@ -114,6 +115,7 @@ export function StudioShellAndAppearanceTab({
             />
           ) : (
             <Slider
+              aria-label="Sidebar Genişliği"
               min={200}
               max={380}
               step={4}

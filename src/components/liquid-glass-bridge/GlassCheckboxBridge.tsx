@@ -3,16 +3,35 @@ import { Checkbox as LiquidCheckbox } from '../liquid-glass/controls/Checkbox';
 import type { CheckboxProps } from '../primitives/Checkbox/Checkbox';
 
 export const GlassCheckboxBridge: React.FC<CheckboxProps> = ({
+  id,
   className = '',
   style,
   value,
   onChange,
   label,
+  'aria-label': ariaLabel,
   description,
+  helperText,
   disabled = false,
+  size = 'md',
+  name,
+  'data-testid': dataTestId,
 }) => {
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
+  const subText = description ?? helperText;
+  const hasSubText =
+    typeof subText === 'string' ? subText.trim().length > 0 : Boolean(subText);
+  const accessibleLabel =
+    ariaLabel ??
+    (typeof label === 'string' && label.trim().length > 0 ? label.trim() : undefined);
+  const liquidSize: 'sm' | 'md' | 'lg' =
+    size === 'xs' || size === 'sm' ? 'sm' : size === 'lg' || size === 'xl' ? 'lg' : 'md';
+
   return (
     <div
+      id={id}
+      data-testid={dataTestId}
       className={className}
       style={{
         display: 'inline-flex',
@@ -27,12 +46,15 @@ export const GlassCheckboxBridge: React.FC<CheckboxProps> = ({
         checked={Boolean(value)}
         onChange={onChange}
         disabled={disabled}
+        size={liquidSize}
+        name={name}
+        aria-label={accessibleLabel}
       />
-      {(label || description) && (
+      {(hasVisibleLabel || hasSubText) && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {label && <span style={{ fontSize: 13, fontWeight: 500 }}>{label}</span>}
-          {description && (
-            <span style={{ fontSize: 12, opacity: 0.7 }}>{description}</span>
+          {hasVisibleLabel && <span style={{ fontSize: 13, fontWeight: 500 }}>{label}</span>}
+          {hasSubText && (
+            <span style={{ fontSize: 12, opacity: 0.7 }}>{subText}</span>
           )}
         </div>
       )}

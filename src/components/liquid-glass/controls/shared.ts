@@ -29,6 +29,7 @@ export function useElementSize<T extends HTMLElement>() {
     if (!el) return
     const update = () => setSize({ width: el.offsetWidth, height: el.offsetHeight })
     update()
+    if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(update)
     observer.observe(el)
     return () => observer.disconnect()
