@@ -14,6 +14,7 @@ import { GlassBadge } from '../../src/components/liquid-glass/glass-badge';
 import { Checkbox as LiquidCheckbox } from '../../src/components/liquid-glass/controls/Checkbox';
 import { RangeSlider } from '../../src/components/liquid-glass/controls/RangeSlider';
 import { Switch as LiquidSwitch } from '../../src/components/liquid-glass/controls/Switch';
+import { GlassButtonBridge } from '../../src/components/liquid-glass-bridge/GlassButtonBridge';
 import { GlassCheckboxBridge } from '../../src/components/liquid-glass-bridge/GlassCheckboxBridge';
 import { GlassSliderBridge } from '../../src/components/liquid-glass-bridge/GlassSliderBridge';
 import { GlassSwitchBridge } from '../../src/components/liquid-glass-bridge/GlassSwitchBridge';
@@ -447,6 +448,33 @@ describe('Regression Suite — Glass Bridges, Marquee, Theme Studio & GoogleIcon
       expect(ssrHtml).not.toContain('>close<');
       expect(OSGL_SHELL_CSS).toContain("font-feature-settings: 'liga' 1");
       expect(OSGL_SHELL_CSS).toContain('.osgl-dock-app-glyph');
+    });
+  });
+
+  describe('5. GlassButtonBridge Light/Dark WCAG contrast (filled/tonal/outlined)', () => {
+    it('uses semantic high-contrast tokens for filled, tonal, and outlined variants without color-mix tint loss', () => {
+      const { container } = render(
+        <>
+          <GlassButtonBridge variant="filled" size="sm">Tamamla &amp; Listeye Dön</GlassButtonBridge>
+          <GlassButtonBridge variant="tonal" size="sm">İkincil Aksiyon</GlassButtonBridge>
+          <GlassButtonBridge variant="outlined" size="sm">Çerçeveli</GlassButtonBridge>
+        </>
+      );
+
+      const buttons = container.querySelectorAll('button');
+      expect(buttons).toHaveLength(3);
+      expect(buttons[0].style.backgroundColor).toContain('--uxu-primary');
+      expect(buttons[0].style.backgroundColor).not.toContain('color-mix');
+      expect(buttons[0].style.color).toContain('--uxu-on-primary');
+      expect(buttons[1].style.backgroundColor).toContain('--uxu-primary-container');
+      expect(buttons[1].style.color).toContain('--uxu-on-primary-container');
+      expect(buttons[2].style.color).toContain('--uxu-text-primary');
+
+      const css = readFileSync(resolve(process.cwd(), 'src/styles/uxu-tokens.css'), 'utf-8');
+      expect(css).toContain('--uxu-primary-container: #dbeafe;');
+      expect(css).toContain('--uxu-on-primary-container: #1e3a8a;');
+      expect(wcagContrastRatio('#1e3a8a', '#dbeafe')).toBeGreaterThanOrEqual(4.5);
+      expect(wcagContrastRatio('#b8dfff', '#0d2b4e')).toBeGreaterThanOrEqual(4.5);
     });
   });
 });

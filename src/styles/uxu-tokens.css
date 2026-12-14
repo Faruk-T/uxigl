@@ -138,6 +138,8 @@
   --uxu-text-secondary: #475569;
   --uxu-text-muted: #64748b;
   --uxu-on-primary: #ffffff;
+  --uxu-primary-container: #dbeafe;
+  --uxu-on-primary-container: #1e3a8a;
 
   --uxu-segmented-track-bg: #e8edf6;
   --uxu-segmented-active-bg: #ffffff;
