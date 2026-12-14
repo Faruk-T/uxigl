@@ -1863,6 +1863,418 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* DEMO 7: PROJECTPROGL (PROJECT, CLIENTS & TURKIYE MAP WORKSPACE) */}
+            <div
+              data-testid="landing-demo-projectpro"
+              style={{
+                borderRadius: currentRadiusPx + 4,
+                backgroundColor: colors.card,
+                border: `1px solid ${colors.cardBorder}`,
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                boxShadow: isDark
+                  ? '0 20px 50px rgba(0, 0, 0, 0.5)'
+                  : '0 16px 40px rgba(15, 23, 42, 0.08)',
+              }}
+            >
+              <a
+                href="/demos/projectpro"
+                onClick={(e) => {
+                  if (RouteService.isModifiedClick(e)) return;
+                  e.preventDefault();
+                  onNavigate('demo-projectpro', 'projectpro');
+                }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  position: 'relative',
+                  aspectRatio: '16 / 10',
+                  overflow: 'hidden',
+                  borderBottom: `1px solid ${colors.cardBorder}`,
+                  backgroundColor: isDark ? '#0D1018' : '#F4F4FB',
+                  textDecoration: 'none',
+                  color: isDark ? '#F3F4F6' : '#0F172A',
+                  padding: 10,
+                  gap: 8,
+                }}
+              >
+                <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '64px minmax(0, 1fr)', gap: 8, minHeight: 0 }}>
+                  {/* Mini Sidebar */}
+                  <div
+                    style={{
+                      borderRadius: 10,
+                      backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                      padding: 6,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 4,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
+                      <span style={{ width: 12, height: 12, borderRadius: 4, background: 'var(--uxu-primary, #6c4cf5)' }} />
+                      <span style={{ fontSize: 7.5, fontWeight: 800 }}>ProjectPro</span>
+                    </div>
+                    {['Dashboard', 'Projects', 'Clients', 'Tasks', 'Meetings'].map((item, idx) => (
+                      <div
+                        key={item}
+                        style={{
+                          fontSize: 6.8,
+                          padding: '3px 5px',
+                          borderRadius: 5,
+                          fontWeight: idx === 0 ? 700 : 500,
+                          background: idx === 0 ? 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 16%, transparent)' : 'transparent',
+                          color: idx === 0 ? 'var(--uxu-primary, #6c4cf5)' : isDark ? '#94A3B8' : '#64748B',
+                        }}
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                  {/* Mini Main */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
+                    {/* Top pill tabs + KPIs */}
+                    <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                      {['Dashboard', 'Projects', 'Clients', 'Tasks'].map((t, idx) => (
+                        <span
+                          key={t}
+                          style={{
+                            fontSize: 6.5,
+                            padding: '2px 7px',
+                            borderRadius: 99,
+                            fontWeight: idx === 0 ? 700 : 500,
+                            background: idx === 0 ? 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 15%, transparent)' : isDark ? '#151926' : '#FFFFFF',
+                            color: idx === 0 ? 'var(--uxu-primary, #6c4cf5)' : isDark ? '#94A3B8' : '#64748B',
+                          }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+                      {[
+                        { l: 'Total Projects', v: '1,368', d: '↑12%' },
+                        { l: 'Total Clients', v: '593', d: '↓5%' },
+                        { l: 'Total Tasks', v: '960', d: '↑12%' },
+                      ].map((k) => (
+                        <div
+                          key={k.l}
+                          style={{
+                            borderRadius: 9,
+                            padding: '5px 7px',
+                            backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                            border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                          }}
+                        >
+                          <div style={{ fontSize: 6.5, color: isDark ? '#94A3B8' : '#64748B' }}>{k.l}</div>
+                          <div style={{ fontSize: 10.5, fontWeight: 800 }}>
+                            {k.v} <span style={{ fontSize: 6.5, color: k.d.startsWith('↓') ? '#E11D48' : '#16A34A' }}>{k.d}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    {/* Middle Row: Overview + Dark Card + TR Country Card */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.1fr', gap: 6, flex: 1 }}>
+                      <div
+                        style={{
+                          borderRadius: 10,
+                          padding: 7,
+                          backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <div style={{ fontSize: 7, fontWeight: 700 }}>Project Overview</div>
+                        <div style={{ fontSize: 12, fontWeight: 800 }}>368 <span style={{ fontSize: 6.5, color: '#16A34A' }}>74%</span></div>
+                        <div style={{ height: 4, borderRadius: 99, background: isDark ? '#252B3B' : '#E2E8F0', overflow: 'hidden' }}>
+                          <div style={{ width: '74%', height: '100%', background: 'var(--uxu-primary, #6c4cf5)' }} />
+                        </div>
+                      </div>
+                      <div
+                        style={{
+                          borderRadius: 10,
+                          padding: 7,
+                          background: 'linear-gradient(160deg, color-mix(in srgb, var(--uxu-primary, #6c4cf5) 42%, #0b0820), color-mix(in srgb, var(--uxu-primary, #6c4cf5) 20%, #0b0820))',
+                          color: '#FFFFFF',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <div style={{ fontSize: 6.8, opacity: 0.8 }}>Manage Projects</div>
+                        <div style={{ fontSize: 13, fontWeight: 800 }}>127</div>
+                        <div style={{ fontSize: 6.5, textAlign: 'center', padding: '3px 4px', borderRadius: 99, background: 'var(--uxu-primary, #6c4cf5)', fontWeight: 700 }}>
+                          + Create New
+                        </div>
+                      </div>
+                      <div
+                        style={{
+                          borderRadius: 10,
+                          padding: 7,
+                          backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <div style={{ fontSize: 6.8, fontWeight: 700 }}>Most Clients by Country</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '4px 6px', borderRadius: 7, backgroundColor: isDark ? '#1E2538' : '#F1F5F9' }}>
+                          <svg width="16" height="11" viewBox="0 0 1200 800" aria-hidden="true" style={{ borderRadius: 2, flexShrink: 0 }}>
+                            <rect width="1200" height="800" fill="#E30A17" />
+                            <circle cx="425" cy="400" r="200" fill="#fff" />
+                            <circle cx="475" cy="400" r="160" fill="#E30A17" />
+                            <polygon points="483.30,400.00 552.40,377.55 552.40,304.89 595.10,363.67 664.20,341.22 621.50,400.00 664.20,458.78 595.10,436.33 552.40,495.11 552.40,422.45" fill="#fff" />
+                          </svg>
+                          <span style={{ fontSize: 9, fontWeight: 800 }}>48</span>
+                          <span style={{ fontSize: 6.8, opacity: 0.75 }}>Türkiye</span>
+                          <span style={{ marginLeft: 'auto', fontSize: 7, fontWeight: 800, color: '#16A34A' }}>54%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <div style={{ padding: isMobile ? 16 : 22, display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                  <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: colors.text }}>
+                    ProjectProGL
+                  </h3>
+                  <Badge size="sm" variant="tonal" tone="primary">
+                    {isTR ? 'Proje & Toplantı' : 'Projects & Meetings'}
+                  </Badge>
+                </div>
+                <p style={{ margin: 0, fontSize: 13.5, color: colors.muted, lineHeight: 1.6, flex: 1 }}>
+                  {isTR
+                    ? 'Proje ve toplantı yönetim panosu: tema rengine duyarlı koyu özet kartları, sparkline KPI metrikleri, aylık anlaşma grafiği ve Türkiye bayraklı müşteri dağılım haritası.'
+                    : 'Project & meeting workspace with theme-reactive dark summary cards, sparkline KPIs, monthly deals chart, and Türkiye-flagged client distribution map.'}
+                </p>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 6 }}>
+                  <code style={{ fontSize: 12, color: colors.muted }}>/demos/projectpro</code>
+                  <Button
+                    variant="filled"
+                    size="sm"
+                    onClick={() => onNavigate('demo-projectpro', 'projectpro')}
+                  >
+                    {isTR ? 'Demoyu Aç →' : 'Launch Demo →'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* DEMO 8: ADLUMEGL (SALES & MARKETING STUDIO) */}
+            <div
+              data-testid="landing-demo-adlume"
+              style={{
+                borderRadius: currentRadiusPx + 4,
+                backgroundColor: colors.card,
+                border: `1px solid ${colors.cardBorder}`,
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                boxShadow: isDark
+                  ? '0 20px 50px rgba(0, 0, 0, 0.5)'
+                  : '0 16px 40px rgba(15, 23, 42, 0.08)',
+              }}
+            >
+              <a
+                href="/demos/adlume"
+                onClick={(e) => {
+                  if (RouteService.isModifiedClick(e)) return;
+                  e.preventDefault();
+                  onNavigate('demo-adlume', 'adlume');
+                }}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  position: 'relative',
+                  aspectRatio: '16 / 10',
+                  overflow: 'hidden',
+                  borderBottom: `1px solid ${colors.cardBorder}`,
+                  backgroundColor: isDark ? '#0D1018' : '#EEEEF3',
+                  textDecoration: 'none',
+                  color: isDark ? '#F3F4F6' : '#0F172A',
+                  padding: 10,
+                  gap: 7,
+                }}
+              >
+                {/* Top Pill Header */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 7 }}>
+                  <div style={{ display: 'flex', gap: 4 }}>
+                    {['Overview', 'Activity', 'Support'].map((t, i) => (
+                      <span
+                        key={t}
+                        style={{
+                          padding: '2px 7px',
+                          borderRadius: 99,
+                          backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                          fontWeight: i === 0 ? 800 : 500,
+                        }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <span style={{ fontWeight: 800, fontSize: 8.5 }}>Adlume</span>
+                  <span style={{ padding: '2px 7px', borderRadius: 99, background: '#0F0F12', color: '#FFFFFF', fontWeight: 600 }}>Invite Friend</span>
+                </div>
+                {/* 2-Column Body */}
+                <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1.05fr', gap: 8, minHeight: 0 }}>
+                  {/* Left Sales & Marketing Card */}
+                  <div
+                    style={{
+                      borderRadius: 12,
+                      padding: 7,
+                      backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                      display: 'grid',
+                      gridTemplateColumns: '18px minmax(0, 1fr)',
+                      gap: 7,
+                    }}
+                  >
+                    <div
+                      style={{
+                        borderRadius: 8,
+                        background: 'color-mix(in srgb, var(--uxu-primary, #5b2d8e) 62%, #0b0614)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        padding: '5px 0',
+                        gap: 4,
+                      }}
+                    >
+                      <span style={{ width: 9, height: 9, borderRadius: 3, background: '#FFFFFF' }} />
+                      <span style={{ width: 7, height: 7, borderRadius: 2, background: 'rgba(255,255,255,0.4)' }} />
+                      <span style={{ width: 7, height: 7, borderRadius: 2, background: 'rgba(255,255,255,0.4)' }} />
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                      <div style={{ fontSize: 7.5, fontWeight: 800 }}>Sales &amp; Marketing</div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 3 }}>
+                        {[7, 8, 9, 10, 11].map((d) => (
+                          <span
+                            key={d}
+                            style={{
+                              textAlign: 'center',
+                              fontSize: 6.5,
+                              padding: '3px 0',
+                              borderRadius: 5,
+                              fontWeight: 700,
+                              background: d === 11 ? 'var(--uxu-primary, #5b2d8e)' : isDark ? '#1E2538' : '#F8FAFC',
+                              color: d === 11 ? '#FFFFFF' : 'inherit',
+                            }}
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                      <div style={{ marginTop: 'auto', borderRadius: 8, padding: 6, backgroundColor: isDark ? '#1E2538' : '#F8FAFC', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div>
+                          <div style={{ fontSize: 6.5, opacity: 0.7 }}>Target Sales</div>
+                          <div style={{ fontSize: 10, fontWeight: 800 }}>$13,705</div>
+                        </div>
+                        <span style={{ fontSize: 6.5, fontWeight: 700, color: '#10B981' }}>+32%</span>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Right Metrics + Market Share */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                      <div
+                        style={{
+                          borderRadius: 11,
+                          padding: 7,
+                          background: 'color-mix(in srgb, var(--uxu-primary, #5b2d8e) 62%, #0b0614)',
+                          color: '#FFFFFF',
+                        }}
+                      >
+                        <div style={{ fontSize: 6.5, opacity: 0.8 }}>Stock Product</div>
+                        <div style={{ fontSize: 11.5, fontWeight: 800, margin: '2px 0 4px' }}>113.963</div>
+                        <div style={{ height: 5, borderRadius: 99, background: 'rgba(255,255,255,0.2)', overflow: 'hidden' }}>
+                          <div style={{ width: '68%', height: '100%', background: 'var(--uxu-warning, #f59e0b)' }} />
+                        </div>
+                      </div>
+                      <div
+                        style={{
+                          borderRadius: 11,
+                          padding: 7,
+                          background: 'var(--uxu-warning, #f59e0b)',
+                          color: '#2A1500',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <div style={{ fontSize: 6.5, fontWeight: 700 }}>Sales Rating</div>
+                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2.5, height: 22 }}>
+                          {[40, 65, 50, 85, 95, 60].map((h, i) => (
+                            <span key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 99, background: 'color-mix(in srgb, var(--uxu-primary, #5b2d8e) 70%, #0b0614)' }} />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        flex: 1,
+                        borderRadius: 11,
+                        padding: 7,
+                        backgroundColor: isDark ? '#151926' : '#FFFFFF',
+                        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 7, fontWeight: 700 }}>
+                        <span>Market Share</span>
+                        <span style={{ color: '#10B981' }}>+18.4% YoY</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 5, height: 34 }}>
+                        {[55, 42, 68, 95, 40, 74].map((h, i) => (
+                          <span
+                            key={i}
+                            style={{
+                              flex: 1,
+                              height: `${h}%`,
+                              borderRadius: 4,
+                              background: i === 3 ? 'var(--uxu-primary, #5b2d8e)' : isDark ? '#252B3B' : '#E2E8F0',
+                            }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <div style={{ padding: isMobile ? 16 : 22, display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                  <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: colors.text }}>
+                    AdlumeGL
+                  </h3>
+                  <Badge size="sm" variant="tonal" tone="primary">
+                    {isTR ? 'Satış & Pazarlama' : 'Sales & Marketing'}
+                  </Badge>
+                </div>
+                <p style={{ margin: 0, fontSize: 13.5, color: colors.muted, lineHeight: 1.6, flex: 1 }}>
+                  {isTR
+                    ? 'Satış ve pazarlama stüdyosu: koyu dikey ikon rayı, haftalık etkinlik takvimi, Target Sales yarım daire göstergesi, Market Share çeyreklik grafiği ve platform tablosu.'
+                    : 'Sales & marketing studio with dark vertical icon rail, weekly schedule, Target Sales arc gauge, Market Share quarterly chart, and platform breakdown table.'}
+                </p>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingTop: 6 }}>
+                  <code style={{ fontSize: 12, color: colors.muted }}>/demos/adlume</code>
+                  <Button
+                    variant="filled"
+                    size="sm"
+                    onClick={() => onNavigate('demo-adlume', 'adlume')}
+                  >
+                    {isTR ? 'Demoyu Aç →' : 'Launch Demo →'}
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 

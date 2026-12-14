@@ -972,6 +972,24 @@ export const App: React.FC = () => {
         shortcut: 'D T',
         onSelect: () => handleSidebarSelect('demo-tessera', 'tessera'),
       },
+      {
+        id: 'view-demo-projectpro',
+        title: 'ProjectProGL — Proje, Toplantı ve Türkiye Haritalı Pano',
+        subtitle: 'Tema duyarlı koyu özet kartları, sparkline KPI metrikleri ve Türkiye bayraklı müşteri dağılımı',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D P',
+        onSelect: () => handleSidebarSelect('demo-projectpro', 'projectpro'),
+      },
+      {
+        id: 'view-demo-adlume',
+        title: 'AdlumeGL — Satış & Pazarlama Stüdyosu',
+        subtitle: 'Haftalık etkinlik takvimi, Target Sales göstergesi, Market Share grafiği ve platform tablosu',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D A',
+        onSelect: () => handleSidebarSelect('demo-adlume', 'adlume'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
