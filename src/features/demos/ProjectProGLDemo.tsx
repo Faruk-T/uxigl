@@ -28,6 +28,9 @@ export interface ProjectProGLDemoProps {
 }
 
 const BRAND = 'var(--uxu-primary, #6c4cf5)';
+const BRAND_LIGHT = 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 72%, #ffffff)';
+const GRAD = `linear-gradient(135deg, ${BRAND}, ${BRAND_LIGHT})`;
+const DARK_GRAD = 'linear-gradient(160deg, color-mix(in srgb, var(--uxu-primary, #6c4cf5) 42%, #0b0820) 0%, color-mix(in srgb, var(--uxu-primary, #6c4cf5) 26%, #0b0820) 60%, color-mix(in srgb, var(--uxu-primary, #6c4cf5) 18%, #0b0820) 100%)';
 const CARD: React.CSSProperties = {
   background: 'var(--uxu-bg-elevated, #fff)',
   border: '1px solid var(--uxu-border-subtle, rgba(15,23,42,.08))',
@@ -37,11 +40,11 @@ const CARD: React.CSSProperties = {
   minWidth: 0,
 };
 const DARK_CARD: React.CSSProperties = {
-  background: 'linear-gradient(160deg, #2a1f6b 0%, #1a1346 60%, #140f36 100%)',
+  background: DARK_GRAD,
   color: '#fff',
   borderRadius: 20,
   padding: 18,
-  boxShadow: '0 12px 30px rgba(42, 31, 107, 0.35)',
+  boxShadow: '0 12px 30px rgba(0, 0, 0, 0.3)',
   minWidth: 0,
 };
 const MUTED: React.CSSProperties = { color: 'var(--uxu-text-secondary, #64748b)', fontSize: 12 };
@@ -192,7 +195,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
           style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'none', border: 0, cursor: 'pointer', padding: '4px 6px 14px', color: 'inherit' }}
           aria-label="ProjectPro ana sayfa"
         >
-          <span style={{ width: 34, height: 34, borderRadius: 11, background: `linear-gradient(135deg, ${BRAND}, #8b6bff)`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+          <span style={{ width: 34, height: 34, borderRadius: 11, background: GRAD, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
             <CheckCircle2 size={19} />
           </span>
           <span style={{ fontWeight: 800, fontSize: 17 }}>ProjectPro</span>
@@ -218,7 +221,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
         })}
         <div style={{ flex: 1 }} />
         <div style={{ borderRadius: 16, padding: 14, background: 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 10%, transparent)' }}>
-          <Rocket size={28} color="#6c4cf5" style={{ float: 'right' }} />
+          <Rocket size={28} color="currentColor" style={{ float: 'right' }} />
           <div style={{ fontWeight: 700, fontSize: 13 }}>Upgrade to Pro</div>
           <div style={{ ...MUTED, margin: '4px 0 10px' }}>Unlock more features for your team.</div>
           <button
@@ -282,7 +285,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
             />
           </label>
           {[
-            { label: 'Total Projects', value: '1,368', delta: '12%', color: '#6c4cf5', icon: FolderKanban },
+            { label: 'Total Projects', value: '1,368', delta: '12%', color: BRAND, icon: FolderKanban },
             { label: 'Total Clients', value: '593', delta: '5%', color: '#f43f5e', icon: Users, down: true },
             { label: 'Total Tasks', value: '960', delta: '12%', color: '#f59e0b', icon: ListChecks },
           ].map((s) => (
@@ -314,7 +317,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
               </div>
               <svg width="120" height="76" viewBox="0 0 120 76" role="img" aria-label="74% On Track">
                 <path d="M10 66 A50 50 0 0 1 110 66" fill="none" stroke="var(--uxu-surface-tonal, #eaeef7)" strokeWidth="12" strokeLinecap="round" />
-                <path d="M10 66 A50 50 0 0 1 99 35" fill="none" stroke="#6c4cf5" strokeWidth="12" strokeLinecap="round" />
+                <path d="M10 66 A50 50 0 0 1 99 35" fill="none" stroke="var(--uxu-primary, #6c4cf5)" strokeWidth="12" strokeLinecap="round" />
                 <text x="60" y="52" textAnchor="middle" fontSize="20" fontWeight="800" fill="currentColor">74%</text>
                 <text x="60" y="68" textAnchor="middle" fontSize="9" fill="#64748b">On Track</text>
               </svg>
@@ -339,7 +342,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
             <button
               type="button"
               onClick={() => toast('Yeni proje oluşturuluyor…')}
-              style={{ marginTop: 18, width: '100%', border: 0, borderRadius: 999, padding: '12px', color: '#fff', fontWeight: 700, background: 'linear-gradient(90deg,#6c4cf5,#8b6bff)', cursor: 'pointer', display: 'inline-flex', gap: 8, justifyContent: 'center', alignItems: 'center' }}
+              style={{ marginTop: 18, width: '100%', border: 0, borderRadius: 999, padding: '12px', color: '#fff', fontWeight: 700, background: GRAD, cursor: 'pointer', display: 'inline-flex', gap: 8, justifyContent: 'center', alignItems: 'center' }}
             >
               <Plus size={16} /> Create New Project
             </button>
@@ -374,7 +377,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
                     (x > 70 && x < 150 && y > 14 && y < 60 && (x - 108) ** 2 / 1600 + (y - 34) ** 2 / 500 < 1) ||
                     (x > 48 && x < 72 && y > 54 && y < 90 && (x - 58) ** 2 / 150 + (y - 70) ** 2 / 250 < 1) ||
                     (x > 150 && y > 60 && y < 88 && (x - 168) ** 2 / 300 + (y - 74) ** 2 / 90 < 1);
-                  return <circle key={i} cx={x} cy={y} r="1.5" fill={land ? '#c9c4e6' : 'transparent'} />;
+                  return <circle key={i} cx={x} cy={y} r="1.5" fill={land ? 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 28%, var(--uxu-surface-tonal, #eaeef7))' : 'transparent'} />;
                 })}
                 <circle cx="112" cy="30" r="4" fill="#e30a17" stroke="#fff" strokeWidth="1.5" />
               </svg>
@@ -413,7 +416,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
                   style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%', border: 0, background: 'none', cursor: 'pointer', padding: 0, color: 'inherit' }}
                 >
                   {bar === i && <span style={{ background: '#0f172a', color: '#fff', borderRadius: 6, fontSize: 11, padding: '2px 7px', marginBottom: 4 }}>{v}</span>}
-                  <span style={{ width: '100%', height: `${(v / 250) * 100}%`, borderRadius: 10, background: bar === i ? 'linear-gradient(180deg,#8b6bff,#6c4cf5)' : 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 18%, transparent)' }} />
+                  <span style={{ width: '100%', height: `${(v / 250) * 100}%`, borderRadius: 10, background: bar === i ? `linear-gradient(180deg, ${BRAND_LIGHT}, ${BRAND})` : 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 18%, transparent)' }} />
                   <span style={{ ...MUTED, marginTop: 6, fontWeight: bar === i ? 800 : 400 }}>{MONTHS[i]}</span>
                 </button>
               ))}
@@ -452,7 +455,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
             <button
               type="button"
               onClick={() => { setJoined(true); toast('Toplantıya katıldınız'); }}
-              style={{ width: '100%', border: 0, borderRadius: 999, padding: 12, fontWeight: 700, color: '#fff', cursor: 'pointer', background: joined ? '#16a34a' : 'linear-gradient(90deg,#6c4cf5,#8b6bff)', display: 'inline-flex', gap: 8, justifyContent: 'center', alignItems: 'center' }}
+              style={{ width: '100%', border: 0, borderRadius: 999, padding: 12, fontWeight: 700, color: '#fff', cursor: 'pointer', background: joined ? '#16a34a' : GRAD, display: 'inline-flex', gap: 8, justifyContent: 'center', alignItems: 'center' }}
             >
               <Video size={16} /> {joined ? 'Joined' : 'Join Meeting'}
             </button>

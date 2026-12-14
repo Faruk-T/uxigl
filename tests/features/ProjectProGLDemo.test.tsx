@@ -35,3 +35,11 @@ describe('ProjectProGLDemo', () => {
 });
 
 
+
+import { readFileSync } from 'node:fs';
+describe('ProjectProGLDemo theming', () => {
+  it('has no hardcoded accent colors outside var(--uxu-primary) fallbacks', () => {
+    const src = readFileSync('src/features/demos/ProjectProGLDemo.tsx', 'utf8').replace(/var\(--uxu-primary, #6c4cf5\)/g, '');
+    expect(src).not.toMatch(/#6c4cf5|#8b6bff|#2a1f6b/i);
+  });
+});

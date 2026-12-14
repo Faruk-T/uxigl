@@ -172,7 +172,7 @@ export function ShellMiniThumbnail({ id }: { id: ConcreteWorkspaceShellId }) {
         </div>
         <div style={{ flex: 1, padding: 4, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 3 }}>
           <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}` }} />
-          <span style={{ borderRadius: 4, background: '#2a1f6b' }} />
+          <span style={{ borderRadius: 4, background: 'color-mix(in srgb, var(--uxu-primary) 40%, #0b0820)' }} />
           <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}`, position: 'relative' }}>
             <span style={{ position: 'absolute', right: 2, bottom: 2, width: 9, height: 6, borderRadius: 1, background: '#E30A17' }} />
           </span>
