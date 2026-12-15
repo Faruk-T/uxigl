@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { UXIGL_WALLPAPERS } from '../demos/osgl/useDesktopPersistence';
 import { isLightHex } from './desktopGridUtils';
 import { OS_WALLPAPERS, type OSWallpaperId } from './osglEngine';
 import { reconcileIconSlotsWithNewApps } from './stateMigration';
@@ -127,33 +128,41 @@ export function computeDesktopAppearance({
 }) {
   const wp = OS_WALLPAPERS[wallpaper] ?? OS_WALLPAPERS['dijios-oxford'];
   const activeImageSrc = uploadedBgDataUrl || customBgUrl.trim();
+  const activeUxiglWp =
+    bgMode === 'uxigl'
+      ? UXIGL_WALLPAPERS.find((item) => item.image === customBgUrl.trim()) ?? UXIGL_WALLPAPERS[0]
+      : undefined;
   const matchedGalleryItem =
     bgMode === 'image' && !uploadedBgDataUrl && activeImageSrc && wallpaperGallery?.length
       ? wallpaperGallery.find((item) => item.url.trim() === activeImageSrc)
       : undefined;
   const effectiveIsLightBg =
-    bgMode === 'solid'
-      ? isLightHex(solidBgColor)
-      : bgMode === 'gradient'
-        ? (getHexLuminance(bgGradColor1) + getHexLuminance(bgGradColor2)) / 2 > 0.55
-        : bgMode === 'aurora'
-          ? wp.isLight && !isDark
-          : bgMode === 'image' && matchedGalleryItem?.isLight !== undefined
-            ? matchedGalleryItem.isLight
-            : bgMode === 'image' && detectedImageIsLight !== null && detectedImageIsLight !== undefined
-              ? detectedImageIsLight
-              : !isDark;
+    bgMode === 'uxigl' && activeUxiglWp
+      ? activeUxiglWp.isLight
+      : bgMode === 'solid'
+        ? isLightHex(solidBgColor)
+        : bgMode === 'gradient'
+          ? (getHexLuminance(bgGradColor1) + getHexLuminance(bgGradColor2)) / 2 > 0.55
+          : bgMode === 'aurora'
+            ? wp.isLight && !isDark
+            : bgMode === 'image' && matchedGalleryItem?.isLight !== undefined
+              ? matchedGalleryItem.isLight
+              : bgMode === 'image' && detectedImageIsLight !== null && detectedImageIsLight !== undefined
+                ? detectedImageIsLight
+                : !isDark;
 
   const desktopBackground =
-    bgMode === 'solid'
-      ? solidBgColor
-      : bgMode === 'gradient'
-        ? `linear-gradient(135deg, ${bgGradColor1} 0%, ${bgGradColor2} 100%)`
-        : bgMode === 'image' && activeImageSrc
-          ? `url("${activeImageSrc}") center / cover no-repeat`
-          : isDark
-            ? 'linear-gradient(160deg, #050811 0%, #0b1222 55%, #111827 100%)'
-            : wp.fallbackCss;
+    bgMode === 'uxigl' && activeUxiglWp
+      ? `url("${activeUxiglWp.image}") center / cover no-repeat`
+      : bgMode === 'solid'
+        ? solidBgColor
+        : bgMode === 'gradient'
+          ? `linear-gradient(135deg, ${bgGradColor1} 0%, ${bgGradColor2} 100%)`
+          : bgMode === 'image' && activeImageSrc
+            ? `url("${activeImageSrc}") center / cover no-repeat`
+            : isDark
+              ? 'linear-gradient(160deg, #050811 0%, #0b1222 55%, #111827 100%)'
+              : wp.fallbackCss;
 
   const barTextColor = effectiveIsLightBg ? '#0f172a' : '#ffffff';
   const glassFactor = glassIntensity / 100;
