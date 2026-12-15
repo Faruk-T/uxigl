@@ -63,4 +63,14 @@ describe('computeDesktopAppearance (uxiGL wallpaper mode)', () => {
     expect(result.desktopBackground).toBe(`url("${defaultWp.image}") center / cover no-repeat`);
     expect(result.effectiveIsLightBg).toBe(defaultWp.isLight);
   });
+
+  it('produces fully opaque glassOpacity (1.0) when glassIntensity is 100 in both light and dark modes', () => {
+    // Arrange & Act
+    const darkMax = computeDesktopAppearance({ ...BASE_INPUT, isDark: true, glassIntensity: 100 });
+    const lightMax = computeDesktopAppearance({ ...BASE_INPUT, isDark: false, glassIntensity: 100 });
+
+    // Assert
+    expect(darkMax.glassOpacity).toBe(1);
+    expect(lightMax.glassOpacity).toBe(1);
+  });
 });
