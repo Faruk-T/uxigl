@@ -52,6 +52,7 @@ export const GlassSwitchBridge: React.FC<SwitchProps> = ({
       <LiquidSwitch
         checked={value}
         onChange={onChange}
+        label=""
         disabled={disabled}
         size={liquidSize}
         name={name}

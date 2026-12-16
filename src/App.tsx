@@ -1043,9 +1043,12 @@ export const App: React.FC = () => {
           style={{
             position: 'relative',
             zIndex: 10,
+            flex: 1,
+            minWidth: 0,
             width: '100%',
             height: '100vh',
             overflowY: 'auto',
+            overflowX: 'hidden',
           }}
         >
           <UXILandingPage

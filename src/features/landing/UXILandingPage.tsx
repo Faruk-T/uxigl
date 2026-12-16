@@ -76,6 +76,12 @@ export const UXILandingPage: React.FC<UXILandingPageProps> = ({
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 860 : false
   );
+  const [isCompactNav, setIsCompactNav] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1160 : false
+  );
+  const [isNarrowMobile, setIsNarrowMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 480 : false
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [previewTab, setPreviewTab] = useState<LandingPreviewTab>('components');
   const [landingPageDemoId, setLandingPageDemoId] =
@@ -147,9 +153,13 @@ export default function App() {
 
   useEffect(() => {
     const onResize = () => {
-      const mobile = window.innerWidth < 860;
+      const w = window.innerWidth;
+      const mobile = w < 860;
+      const compactNav = w < 1160;
       setIsMobile(mobile);
-      if (!mobile) setMobileMenuOpen(false);
+      setIsCompactNav(compactNav);
+      setIsNarrowMobile(w < 480);
+      if (!compactNav) setMobileMenuOpen(false);
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
@@ -284,7 +294,6 @@ export default function App() {
       style={{
         minHeight: '100vh',
         width: '100%',
-        overflowY: 'auto',
         overflowX: 'hidden',
         backgroundColor: colors.bg,
         backgroundImage: isDark
@@ -313,8 +322,9 @@ export default function App() {
       >
         <div
           style={{
+            width: '100%',
             maxWidth: 1280,
-            margin: '0 auto',
+            marginInline: 'auto',
             padding: isMobile ? '0 14px' : '0 24px',
             height: isMobile ? 60 : 68,
             display: 'flex',
@@ -362,22 +372,24 @@ export default function App() {
                   GL
                 </span>
               </span>
-              <span
-                style={{
-                  fontSize: isMobile ? 10.5 : 11.5,
-                  fontWeight: 500,
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: isDark ? '#64748B' : '#94A3B8',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                v{__UXIGL_VERSION__}
-              </span>
+              {!isNarrowMobile && (
+                <span
+                  style={{
+                    fontSize: isMobile ? 10.5 : 11.5,
+                    fontWeight: 500,
+                    fontFamily: "'JetBrains Mono', monospace",
+                    color: isDark ? '#64748B' : '#94A3B8',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  v{__UXIGL_VERSION__}
+                </span>
+              )}
             </div>
           </a>
 
           {/* CENTER: NAV LINKS (Desktop — All with Real Route URLs) */}
-          {!isMobile && (
+          {!isCompactNav && (
             <nav
               style={{
                 display: 'flex',
@@ -506,23 +518,25 @@ export default function App() {
 
           {/* RIGHT: SEARCH (⌘K), LANG, THEME TOGGLE, PILL CTA BUTTON */}
           <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 6 : 10, flexShrink: 0 }}>
-            <button
-              type="button"
-              onClick={onOpenCommandPalette}
-              title="Spotlight Komut Paleti (⌘K)"
-              style={{
-                padding: '6px 10px',
-                borderRadius: 9,
-                border: `1px solid ${colors.border}`,
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.04)',
-                color: colors.text,
-                fontSize: 12,
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              ⌘K
-            </button>
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title="Spotlight Komut Paleti (⌘K)"
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 9,
+                  border: `1px solid ${colors.border}`,
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(15, 23, 42, 0.04)',
+                  color: colors.text,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                ⌘K
+              </button>
+            )}
 
             <button
               type="button"
@@ -562,27 +576,29 @@ export default function App() {
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            <a
-              href="https://github.com/umitunc/uxigl"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub Deposu (umitunc/uxigl)"
-              aria-label="GitHub Repository"
-              style={{
-                width: isMobile ? 34 : 38,
-                height: isMobile ? 34 : 38,
-                borderRadius: 10,
-                border: `1px solid ${colors.border}`,
-                backgroundColor: isDark ? '#0D1322' : '#F1F5F9',
-                color: colors.text,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textDecoration: 'none',
-              }}
-            >
-              <GithubIcon size={16} />
-            </a>
+            {!isMobile && (
+              <a
+                href="https://github.com/umitunc/uxigl"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub Deposu (umitunc/uxigl)"
+                aria-label="GitHub Repository"
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 10,
+                  border: `1px solid ${colors.border}`,
+                  backgroundColor: isDark ? '#0D1322' : '#F1F5F9',
+                  color: colors.text,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textDecoration: 'none',
+                }}
+              >
+                <GithubIcon size={16} />
+              </a>
+            )}
 
             <a
               href="/dashboard/overview"
@@ -619,7 +635,7 @@ export default function App() {
               <span style={{ fontSize: isMobile ? 13 : 15 }}>→</span>
             </a>
 
-            {isMobile && (
+            {isCompactNav && (
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
@@ -642,8 +658,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* MOBILE COLLAPSIBLE MENU */}
-        {isMobile && mobileMenuOpen && (
+        {/* MOBILE / COMPACT COLLAPSIBLE MENU */}
+        {isCompactNav && mobileMenuOpen && (
           <div
             style={{
               padding: '12px 16px 16px',
@@ -743,8 +759,9 @@ export default function App() {
       ==================================================================== */}
       <section
         style={{
+          width: '100%',
           maxWidth: 1260,
-          margin: '0 auto',
+          marginInline: 'auto',
           padding: isMobile ? '28px 14px 24px' : '46px 24px 36px',
           textAlign: 'center',
           position: 'relative',
