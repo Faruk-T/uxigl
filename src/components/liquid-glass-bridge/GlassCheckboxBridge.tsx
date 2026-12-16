@@ -45,6 +45,7 @@ export const GlassCheckboxBridge: React.FC<CheckboxProps> = ({
       <LiquidCheckbox
         checked={Boolean(value)}
         onChange={onChange}
+        label=""
         disabled={disabled}
         size={liquidSize}
         name={name}
