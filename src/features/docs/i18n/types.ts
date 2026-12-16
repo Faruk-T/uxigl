@@ -15,6 +15,7 @@ export interface DocsDictionary {
   'portal.subtitle': string;
   'nav.searchPlaceholder': string;
   'nav.searchAriaLabel': string;
+  'nav.chaptersAriaLabel': string;
   'nav.emptySearch': string;
   'nav.previousChapter': string;
   'nav.nextChapter': string;
