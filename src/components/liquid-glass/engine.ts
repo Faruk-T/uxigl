@@ -2132,7 +2132,8 @@ function createEngine(): GlassEngine | null {
   }
 
   // Cursor light: shared, fades in on the first mouse move, out when the pointer leaves.
-  const pointer = { x: 0, y: 0, active: false, moved: false, mix: 0 }
+  // Start off-screen (-9999, -9999) so idle frames never aim a spotlight toward top-left (0, 0).
+  const pointer = { x: -9999, y: -9999, active: false, moved: false, mix: 0 }
 
   // Pointer light (LIGHT). `beam` is the pointer that lights: where it is, what it is over
   // and which pointer is held (`id`, -1 = none).
@@ -2375,13 +2376,14 @@ function createEngine(): GlassEngine | null {
 
   /** The way the cursor light comes from for a lens (uLightDir, as an angle), and how much the rim leans to it (uLightMix). */
   const aimOf = (m: GlassLens) => {
+    const hasPointer = pointer.active && pointer.x > -9000 && pointer.y > -9000
     const dx = pointer.x - m.screenX
     const dy = pointer.y - m.screenY
     const d = Math.hypot(dx, dy)
     // The light turns in half-degree steps (one step is less than a level of rim light on an
     // 8-bit screen), and stays put while it is off: a cursor moving far away, or over glass
     // without cursor light, leaves the frame as it is.
-    const mix = m.cursorLight ? pointer.mix : 0
+    const mix = m.cursorLight && hasPointer ? pointer.mix : 0
     const aim = mix > 0 && d > 0.5 ? (Math.round(Math.atan2(dy, dx) * (360 / Math.PI)) * Math.PI) / 360 : -Math.PI / 2
     return { aim, mix }
   }
@@ -2495,6 +2497,29 @@ function createEngine(): GlassEngine | null {
     out.push((under !== over ? over > under : a.host.compareDocumentPosition(b.host) & Node.DOCUMENT_POSITION_FOLLOWING) ? 1 : 0, join)
   }
   /**
+   * Returns true only when a host is visibly painted and not clipped away by an ancestor overflow box.
+   * Prevents hidden, opacity-0, or off-scroll buttons from carving cohesion cutouts into visible pills.
+   */
+  const isCohesionVisible = (host: Element): boolean => {
+    const cs = getComputedStyle(host)
+    if (cs.visibility === 'hidden' || cs.display === 'none' || Number.parseFloat(cs.opacity) <= 0.05) return false
+    const rect = host.getBoundingClientRect()
+    if (rect.width < 2 || rect.height < 2) return false
+    let ancestor = host.parentElement
+    while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+      const acs = getComputedStyle(ancestor)
+      if (acs.visibility === 'hidden' || acs.display === 'none' || Number.parseFloat(acs.opacity) <= 0.05) return false
+      if (/(hidden|clip|auto|scroll)/.test(acs.overflowX) || /(hidden|clip|auto|scroll)/.test(acs.overflowY)) {
+        const ar = ancestor.getBoundingClientRect()
+        if (rect.right <= ar.left + 1 || rect.left >= ar.right - 1 || rect.bottom <= ar.top + 1 || rect.top >= ar.bottom - 1) {
+          return false
+        }
+      }
+      ancestor = ancestor.parentElement
+    }
+    return true
+  }
+  /**
    * Measures every button on screen and works out each one's neighbours. `lensOf` holds the lenses
    * already read this frame; any other is read now. Returns the views whose neighbours (as their
    * shaders take them) changed, and those whose `near` changed, which must paint what lies behind again.
@@ -2508,7 +2533,7 @@ function createEngine(): GlassEngine | null {
       let m = lensOf.get(v)
       if (m === undefined) lensOf.set(v, (m = v.lens(false)))
       const at = measure(v, m)
-      if (at) pool.push(at)
+      if (at && isCohesionVisible(at.host)) pool.push(at)
     }
     shownButtons = showing
     const changed = new Set<GlassView>()
@@ -2518,9 +2543,13 @@ function createEngine(): GlassEngine | null {
       const found: { b: Melt; gap: number; k: number; join: number }[] = []
       for (const b of pool) {
         if (b === a || a.host.contains(b.host) || b.host.contains(a.host)) continue
+        // Only cohere direct siblings in the same container so stacked/scrolled layers never carve cutouts.
+        if (a.host.parentElement !== b.host.parentElement) continue
         const soft = cohesionSoftness(Math.min(a.rest, b.rest))
         if (soft <= 0) continue
         const gap = Math.max(Math.abs(b.x - a.x) - a.hx - b.hx, Math.abs(b.y - a.y) - a.hy - b.hy)
+        // Never cohere overlapping elements (gap < 0), which otherwise punch transparent cutouts via `cover`.
+        if (gap < 0) continue
         // The bridge eases in as they near each other: none at `soft` apart, all of it at half that.
         const k = soft * (1 - smooth(0.5, 1, gap / soft))
         // Joined from the moment the bridge forms (half of `soft` apart), fully once it has some body
@@ -3291,6 +3320,8 @@ function createEngine(): GlassEngine | null {
     { passive: true },
   )
   document.documentElement.addEventListener('pointerleave', () => {
+    pointer.x = -9999
+    pointer.y = -9999
     pointer.active = false
     pointer.moved = true
     wake()
