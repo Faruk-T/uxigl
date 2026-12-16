@@ -1,0 +1,81 @@
+# truncgil-uxigl — AI & Developer Integration Contract
+
+> **uxiGL (`truncgil-uxigl`)** is a modular Liquid Glass & Dynamic Tonal React Design System uniting accessible UI primitives, composite modules, WebGL engines (`SheetGL`, `FileManGL`), and the `OSGL` desktop workspace engine.
+> Portal: https://uxigl.truncgil.com | Repository: https://github.com/umitunc/uxigl | License: MIT
+
+## Installation & Core Providers
+
+```bash
+npm install truncgil-uxigl
+```
+
+```tsx
+import { ThemeProvider, ToastProvider } from 'truncgil-uxigl';
+import 'truncgil-uxigl/styles';
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider>
+      <ToastProvider>{children}</ToastProvider>
+    </ThemeProvider>
+  );
+}
+```
+
+## Documentation Portal Routes (TR & EN)
+
+Every documentation route supports bilingual rendering via `?lang=tr` (default) and `?lang=en`:
+
+- `/docs/getting-started` — Setup, NPM/CLI installation, `ThemeProvider`, `ToastProvider`, SOLID layers
+- `/docs/form-controls` — Form & action primitives (`Button`, `Input`, `CurrencyInput`, `DateTimePickerInput`, `MultiSelectTagInput`, `FileUploadDropzone`, `Select`, `Textarea`, `Switch`, `Checkbox`, `Slider`, `GoogleIcon`)
+- `/docs/surfaces-navigation` — Surfaces & overlays (`Card`, `SegmentedControl`, `Tabs`, `Accordion`, `Stepper`, `Timeline`, `Modal`, `Drawer`, `Alert`, `CommandPalette`, `TopHeader`, `Sidebar`)
+- `/docs/data-feedback-webgl` — Data & WebGL engines (`Badge`, `Chip`, `Avatar`, `Progress`, `Skeleton`, `Tooltip`, `StatCard`, `DataTable`, `Pagination`, `SheetGLGridAdapter`, `FileManGLExplorerAdapter`, `WebGLAuroraCanvas`)
+- `/docs/layout-shell` — 5 Sidebar navigation architectures (`stacked-vertical`, `standard`, `mini-rail`, `dual-column`, `drawer`) & 8pt responsive grid
+- `/docs/page-templates` — 8 enterprise page templates (`Login`, `Register 2FA`, `Pricing`, `Profile`, `Invoice`, `Kanban`, `Status`, `Settings`) & full app templates
+- `/docs/theming-tokens` — Liquid Glass & Dynamic Tonal materials, 6 seed palettes, live radius (`0px–32px`), font scale, `--uxu-*` CSS tokens
+- `/docs/cli-shortcuts` — `useToast`, `useKeyboardShortcut` (`⌘K`), `RouteService`, CLI doctor & component directory
+- `/docs/osgl-workspace` — OSGL desktop workspace engine (`OSGLApp`, `OSWorkspaceShell`, WASM window manager, folders, Dock, widgets, WebGL wallpapers)
+
+## Component Groups
+
+- **Primitives (`src/components/primitives/`):** `Button`, `Input`, `CurrencyInput`, `DateTimePickerInput`, `MultiSelectTagInput`, `FileUploadDropzone`, `Select`, `Textarea`, `Switch`, `Checkbox`, `Slider`, `Badge`, `Chip`, `Avatar`, `Progress`, `Skeleton`, `Tooltip`, `GoogleIcon`.
+- **Composites (`src/components/composites/`):** `Card`, `Modal`, `Drawer`, `Accordion`, `Tabs`, `SegmentedControl`, `CommandPalette`, `Sidebar`, `TopHeader`, `DataTable`, `StatCard`, `Analytics`, `Kanban`, `Calendar`, `Messenger`, `SheetGLGridAdapter`, `FileManGLExplorerAdapter`, `WebGLAuroraCanvas`.
+- **OSGL Desktop Engine (`src/features/osgl/`):** `OSGLApp`, `OSWorkspaceShell`, `Dock`, `TopMenuBar`, `FloatingWindows`, `DesktopFolderTile`, `OSThemeStudioPanel`, built-in widgets.
+
+---
+
+## OSGL Turnkey Integration Rules
+
+> When a user asks to "use uxiGL OSGL theme" or "use uxiGL desktop workspace" in any React project, follow these rules strictly so that ALL OSGL capabilities (WASM window manager, folders, Dock, 6 built-in widgets, WebGL wallpapers, Spotlight ⌘K, OS Theme Studio, Global Theme Studio, and Classic Sidebar switching) work out of the box.
+
+### Rule 1: Use `<OSGLApp />` (Turnkey) or `<OSWorkspaceShell />`
+- **NEVER** import only `ThemeProvider` + CSS tokens and claim OSGL is active.
+- **NEVER** use `OSGLTemplate` (it is a static showcase demo).
+- Map the host project's existing pages/routes into an `OSWorkspaceApp[]` array (using `element` or `render`, or `renderWindowContent`), and render:
+
+```tsx
+import { OSGLApp, type OSWorkspaceApp } from 'truncgil-uxigl';
+import 'truncgil-uxigl/styles';
+
+const APPS: OSWorkspaceApp[] = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    shortLabel: 'Home',
+    googleIcon: 'dashboard',
+    category: 'Workspace',
+    gradient: 'linear-gradient(135deg, #2563eb, #06b6d4)',
+    defaultOpen: true,
+    element: <MyDashboardPage />,
+  },
+];
+
+export function App() {
+  return <OSGLApp apps={APPS} storageScopeKey="my-project-osgl" brandTitle="MyApp" />;
+}
+```
+
+### Rule 2: Zero-Collision Host Extensions
+- To add project-specific desktop widgets alongside the 6 built-in OSGL widgets without losing future `truncgil-uxigl` updates, pass `extraWidgets={[...]}` to `<OSGLApp />` or `<OSWorkspaceShell />`.
+- To add custom brand palettes, pass `extraPalettes` to `ThemeProvider`.
+- All core window physics, drag/resize, WebGL/WASM engines, and Theme Studio updates are inherited automatically on `npm update truncgil-uxigl`.

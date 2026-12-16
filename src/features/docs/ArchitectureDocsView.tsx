@@ -6,6 +6,8 @@ import { DocsChapterFooter } from './components/DocsChapterFooter';
 import { DocsPortalHeader } from './components/DocsPortalHeader';
 import { DocsSidebarNav } from './components/DocsSidebarNav';
 import { buildDocsChapters } from './data/docsChapters';
+import { DocsI18nProvider, useDocsI18n } from './i18n';
+import { useDocsSeo } from './seo';
 import {
   ComponentDocCard,
   DATA_FEEDBACK_WEBGL_GUIDES,
@@ -27,37 +29,110 @@ import type {
 
 export type { ArchitectureDocsViewProps, DocsTopicId } from './types';
 
-export const ArchitectureDocsView: React.FC<ArchitectureDocsViewProps> = ({
+const PORTAL_LAYOUT_STYLE: React.CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'minmax(260px, 295px) minmax(0, 1fr)',
+  gap: 20,
+  alignItems: 'start',
+};
+
+const DEFAULT_EXPANDED_CHAPTERS: Record<string, boolean> = {
+  'getting-started': true,
+  'form-controls': true,
+  'surfaces-navigation': true,
+  'data-feedback-webgl': true,
+  'page-templates': true,
+  'theming-tokens': true,
+  'osgl-workspace': true,
+};
+
+interface DocsTopicContentProps {
+  currentTopic: DocsTopicId;
+  isTR: boolean;
+  docsPageTemplate: PageTemplateId;
+  onTemplateChange: (template: PageTemplateId) => void;
+  onSelectComponent?: (componentId: string) => void;
+  onOpenCommandPalette?: () => void;
+}
+
+const GUIDE_LIST_BY_TOPIC = {
+  'form-controls': FORM_CONTROL_GUIDES,
+  'surfaces-navigation': SURFACE_NAVIGATION_GUIDES,
+  'data-feedback-webgl': DATA_FEEDBACK_WEBGL_GUIDES,
+} as const;
+
+const DocsTopicContent: React.FC<DocsTopicContentProps> = ({
+  currentTopic,
+  isTR,
+  docsPageTemplate,
+  onTemplateChange,
+  onSelectComponent,
+  onOpenCommandPalette,
+}) => {
+  if (currentTopic in GUIDE_LIST_BY_TOPIC) {
+    const guides =
+      GUIDE_LIST_BY_TOPIC[currentTopic as keyof typeof GUIDE_LIST_BY_TOPIC];
+    return (
+      <div className="uxu-stack-md">
+        {guides.map((guide) => (
+          <ComponentDocCard
+            key={guide.id}
+            guide={guide}
+            isTR={isTR}
+            onOpenPlayground={onSelectComponent}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  switch (currentTopic) {
+    case 'getting-started':
+      return <GettingStartedSection isTR={isTR} />;
+    case 'layout-shell':
+      return <LayoutShellSection isTR={isTR} />;
+    case 'page-templates':
+      return (
+        <PageTemplatesSection
+          isTR={isTR}
+          activeTemplate={docsPageTemplate}
+          onTemplateChange={onTemplateChange}
+        />
+      );
+    case 'theming-tokens':
+      return (
+        <div className="uxu-stack-md">
+          <ThemingDesignTypesSection isTR={isTR} />
+          <ThemingTokensFontsSection isTR={isTR} />
+        </div>
+      );
+    case 'cli-shortcuts':
+      return (
+        <CliShortcutsSection
+          isTR={isTR}
+          onOpenCommandPalette={onOpenCommandPalette}
+        />
+      );
+    case 'osgl-workspace':
+      return <OSGLWorkspaceSection isTR={isTR} />;
+  }
+};
+
+const ArchitectureDocsViewContent: React.FC<ArchitectureDocsViewProps> = ({
   activeTopic,
   onTopicChange,
   onSelectComponent,
   onOpenCommandPalette,
 }) => {
-  const [lang, setLang] = useState<'tr' | 'en'>('tr');
-  const isTR = lang === 'tr';
-
-  const [internalTopic, setInternalTopic] =
-    useState<DocsTopicId>('getting-started');
+  const { locale, isTR, setLocale } = useDocsI18n();
+  const [internalTopic, setInternalTopic] = useState<DocsTopicId>('getting-started');
   const currentTopic: DocsTopicId = activeTopic ?? internalTopic;
-
+  useDocsSeo(currentTopic, locale);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSubId, setActiveSubId] = useState('');
-  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({
-    'getting-started': true,
-    'form-controls': true,
-    'surfaces-navigation': true,
-    'data-feedback-webgl': true,
-    'page-templates': true,
-    'theming-tokens': true,
-    'osgl-workspace': true,
-  });
-  const [docsPageTemplate, setDocsPageTemplate] =
-    useState<PageTemplateId>('page-login');
-
-  const chapters = useMemo(
-    () => buildDocsChapters(setDocsPageTemplate),
-    []
-  );
+  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>(DEFAULT_EXPANDED_CHAPTERS);
+  const [docsPageTemplate, setDocsPageTemplate] = useState<PageTemplateId>('page-login');
+  const chapters = useMemo(() => buildDocsChapters(setDocsPageTemplate), []);
 
   const visibleChapters = useMemo(() => {
     if (!searchQuery.trim()) return chapters;
@@ -112,20 +187,12 @@ export const ArchitectureDocsView: React.FC<ArchitectureDocsViewProps> = ({
       <DocsPortalHeader
         chapters={chapters}
         currentTopic={currentTopic}
-        lang={lang}
-        onLangChange={setLang}
+        lang={locale}
+        onLangChange={setLocale}
         onTopicSelect={handleTopicSelect}
       />
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(260px, 295px) minmax(0, 1fr)',
-          gap: 20,
-          alignItems: 'start',
-        }}
-        className="uxu-docs-portal-layout"
-      >
+      <div style={PORTAL_LAYOUT_STYLE} className="uxu-docs-portal-layout">
         <DocsSidebarNav
           visibleChapters={visibleChapters}
           currentTopic={currentTopic}
@@ -158,78 +225,14 @@ export const ArchitectureDocsView: React.FC<ArchitectureDocsViewProps> = ({
             {null}
           </Card>
 
-          {currentTopic === 'getting-started' && (
-            <GettingStartedSection isTR={isTR} />
-          )}
-
-          {currentTopic === 'form-controls' && (
-            <div className="uxu-stack-md">
-              {FORM_CONTROL_GUIDES.map((guide) => (
-                <ComponentDocCard
-                  key={guide.id}
-                  guide={guide}
-                  isTR={isTR}
-                  onOpenPlayground={onSelectComponent}
-                />
-              ))}
-            </div>
-          )}
-
-          {currentTopic === 'surfaces-navigation' && (
-            <div className="uxu-stack-md">
-              {SURFACE_NAVIGATION_GUIDES.map((guide) => (
-                <ComponentDocCard
-                  key={guide.id}
-                  guide={guide}
-                  isTR={isTR}
-                  onOpenPlayground={onSelectComponent}
-                />
-              ))}
-            </div>
-          )}
-
-          {currentTopic === 'data-feedback-webgl' && (
-            <div className="uxu-stack-md">
-              {DATA_FEEDBACK_WEBGL_GUIDES.map((guide) => (
-                <ComponentDocCard
-                  key={guide.id}
-                  guide={guide}
-                  isTR={isTR}
-                  onOpenPlayground={onSelectComponent}
-                />
-              ))}
-            </div>
-          )}
-
-          {currentTopic === 'layout-shell' && (
-            <LayoutShellSection isTR={isTR} />
-          )}
-
-          {currentTopic === 'page-templates' && (
-            <PageTemplatesSection
-              isTR={isTR}
-              activeTemplate={docsPageTemplate}
-              onTemplateChange={setDocsPageTemplate}
-            />
-          )}
-
-          {currentTopic === 'theming-tokens' && (
-            <div className="uxu-stack-md">
-              <ThemingDesignTypesSection isTR={isTR} />
-              <ThemingTokensFontsSection isTR={isTR} />
-            </div>
-          )}
-
-          {currentTopic === 'cli-shortcuts' && (
-            <CliShortcutsSection
-              isTR={isTR}
-              onOpenCommandPalette={onOpenCommandPalette}
-            />
-          )}
-
-          {currentTopic === 'osgl-workspace' && (
-            <OSGLWorkspaceSection isTR={isTR} />
-          )}
+          <DocsTopicContent
+            currentTopic={currentTopic}
+            isTR={isTR}
+            docsPageTemplate={docsPageTemplate}
+            onTemplateChange={setDocsPageTemplate}
+            onSelectComponent={onSelectComponent}
+            onOpenCommandPalette={onOpenCommandPalette}
+          />
 
           <DocsChapterFooter
             prevChapter={prevChapter}
@@ -243,3 +246,9 @@ export const ArchitectureDocsView: React.FC<ArchitectureDocsViewProps> = ({
     </div>
   );
 };
+
+export const ArchitectureDocsView: React.FC<ArchitectureDocsViewProps> = (props) => (
+  <DocsI18nProvider>
+    <ArchitectureDocsViewContent {...props} />
+  </DocsI18nProvider>
+);
