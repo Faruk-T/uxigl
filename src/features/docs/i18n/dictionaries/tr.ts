@@ -11,6 +11,7 @@ export const trDictionary = {
     '9 ana bölüm, 40+ bileşen ve motor rehberi, tasarım türleri, tema ayarları, Props API tabloları ve 8 hazır sayfa şablonu.',
   'nav.searchPlaceholder': 'Bölüm veya bileşen ara...',
   'nav.searchAriaLabel': 'Dokümantasyon içinde ara',
+  'nav.chaptersAriaLabel': 'Dokümantasyon bölümleri',
   'nav.emptySearch': 'Aramanızla eşleşen dokümantasyon bölümü bulunamadı.',
   'nav.previousChapter': 'Önceki Bölüm',
   'nav.nextChapter': 'Sonraki Bölüm',

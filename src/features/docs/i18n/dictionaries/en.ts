@@ -11,6 +11,7 @@ export const enDictionary = {
     '9 chapters, 40+ component and engine guides, design types, theme settings, Props API tables, and 8 ready-made page templates.',
   'nav.searchPlaceholder': 'Search chapters or components...',
   'nav.searchAriaLabel': 'Search documentation',
+  'nav.chaptersAriaLabel': 'Documentation chapters',
   'nav.emptySearch': 'No documentation chapters match your search.',
   'nav.previousChapter': 'Previous Chapter',
   'nav.nextChapter': 'Next Chapter',

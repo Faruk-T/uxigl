@@ -3,15 +3,55 @@ import { BookOpen } from 'lucide-react';
 import { Badge } from '../../../components/primitives';
 import { Card, SegmentedControl } from '../../../components/composites';
 import { RouteService } from '../../../core/services/RouteService';
+import { useDocsI18n, type DocsLocale } from '../i18n';
 import type { DocChapterMeta, DocsTopicId } from '../types';
 
 export interface DocsPortalHeaderProps {
   chapters: DocChapterMeta[];
   currentTopic: DocsTopicId;
-  lang: 'tr' | 'en';
-  onLangChange: (lang: 'tr' | 'en') => void;
+  lang?: DocsLocale;
+  onLangChange?: (lang: DocsLocale) => void;
   onTopicSelect: (topic: DocsTopicId) => void;
 }
+
+const ACTION_ROW_STYLE: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
+};
+
+const CHAPTER_NAV_STYLE: React.CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 6,
+};
+
+const BASE_CHAPTER_LINK_STYLE: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '7px 12px',
+  borderRadius: 'var(--uxu-radius-md)',
+  fontSize: '0.78rem',
+  textDecoration: 'none',
+  transition: 'all 140ms ease',
+};
+
+const ACTIVE_CHAPTER_LINK_STYLE: React.CSSProperties = {
+  ...BASE_CHAPTER_LINK_STYLE,
+  border: '1.5px solid var(--uxu-primary)',
+  background: 'var(--uxu-primary-container)',
+  color: 'var(--uxu-primary)',
+  fontWeight: 700,
+};
+
+const IDLE_CHAPTER_LINK_STYLE: React.CSSProperties = {
+  ...BASE_CHAPTER_LINK_STYLE,
+  border: '1px solid var(--uxu-border-subtle)',
+  background: 'var(--uxu-surface-tonal)',
+  color: 'var(--uxu-text-primary)',
+  fontWeight: 600,
+};
 
 export const DocsPortalHeader: React.FC<DocsPortalHeaderProps> = ({
   chapters,
@@ -20,37 +60,29 @@ export const DocsPortalHeader: React.FC<DocsPortalHeaderProps> = ({
   onLangChange,
   onTopicSelect,
 }) => {
-  const isTR = lang === 'tr';
+  const { locale, setLocale, t } = useDocsI18n();
+  const activeLocale = lang ?? locale;
+  const handleLangChange = onLangChange ?? setLocale;
+  const isTR = activeLocale === 'tr';
 
   return (
     <Card
       variant="glass"
       padding="md"
-      eyebrow={
-        isTR
-          ? 'UXIGL KAPSAMLI DOKÜMANTASYON PORTALI (TÜM BİLEŞENLER, TASARIM TÜRLERİ & TEMALAR)'
-          : 'UXIGL COMPREHENSIVE DOCUMENTATION PORTAL (ALL COMPONENTS, DESIGN TYPES & THEMES)'
-      }
-      title={
-        isTR
-          ? 'uxiGL Mimari, Bileşen, Tasarım Türü & Tema Dokümantasyonu'
-          : 'uxiGL Architecture, Component, Design System & Theme Documentation'
-      }
-      subtitle={
-        isTR
-          ? '8 ana bölüm, 40+ bileşen ve motor rehberi, tasarım türleri, tema ayarları, Props API tabloları ve 8 hazır sayfa şablonu.'
-          : '8 chapters, 40+ component and engine guides, design types, theme settings, Props API tables, and 8 ready-made page templates.'
-      }
-      headerIcon={<BookOpen size={20} />}
+      eyebrow={t('portal.eyebrow')}
+      title={t('portal.title')}
+      subtitle={t('portal.subtitle')}
+      headerIcon={<BookOpen size={20} aria-hidden="true" />}
       headerAction={
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <SegmentedControl<'tr' | 'en'>
+        <div style={ACTION_ROW_STYLE}>
+          <SegmentedControl<DocsLocale>
             size="sm"
-            value={lang}
-            onChange={onLangChange}
+            aria-label={t('lang.switcherAriaLabel')}
+            value={activeLocale}
+            onChange={handleLangChange}
             options={[
-              { value: 'tr', label: '🇹🇷 TR' },
-              { value: 'en', label: '🇬🇧 EN' },
+              { value: 'tr', label: t('lang.trLabel') },
+              { value: 'en', label: t('lang.enLabel') },
             ]}
           />
           <Badge tone="primary" variant="tonal" pulse size="sm">
@@ -59,43 +91,28 @@ export const DocsPortalHeader: React.FC<DocsPortalHeaderProps> = ({
         </div>
       }
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+      <nav aria-label={t('nav.chaptersAriaLabel')} style={CHAPTER_NAV_STYLE}>
         {chapters.map((ch) => {
           const active = ch.id === currentTopic;
+          const label = isTR ? ch.titleTr.split(' (')[0] : ch.titleEn.split(' (')[0];
           return (
             <a
               key={ch.id}
-              href={`/docs/${ch.id}`}
+              href={`/docs/${ch.id}?lang=${activeLocale}`}
+              aria-current={active ? 'page' : undefined}
               onClick={(e) => {
                 if (RouteService.isModifiedClick(e)) return;
                 e.preventDefault();
                 onTopicSelect(ch.id);
               }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '7px 12px',
-                borderRadius: 'var(--uxu-radius-md)',
-                border: active
-                  ? '1.5px solid var(--uxu-primary)'
-                  : '1px solid var(--uxu-border-subtle)',
-                background: active
-                  ? 'var(--uxu-primary-container)'
-                  : 'var(--uxu-surface-tonal)',
-                color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
-                fontSize: '0.78rem',
-                fontWeight: active ? 700 : 600,
-                textDecoration: 'none',
-                transition: 'all 140ms ease',
-              }}
+              style={active ? ACTIVE_CHAPTER_LINK_STYLE : IDLE_CHAPTER_LINK_STYLE}
             >
               {ch.icon}
-              <span>{isTR ? ch.titleTr.split(' (')[0] : ch.titleEn.split(' (')[0]}</span>
+              <span>{label}</span>
             </a>
           );
         })}
-      </div>
+      </nav>
     </Card>
   );
 };
