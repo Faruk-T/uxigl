@@ -36,8 +36,8 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
   const variantStyle: React.CSSProperties | undefined =
     variant === 'filled'
       ? {
-          backgroundColor: 'color-mix(in srgb, var(--uxu-primary) 70%, #09090b)',
-          color: '#ffffff',
+          backgroundColor: 'var(--uxu-primary, #1d4ed8)',
+          color: 'var(--uxu-on-primary, #ffffff)',
         }
       : variant === 'danger'
         ? { backgroundColor: 'var(--uxu-danger, #ef4444)', color: '#ffffff' }
@@ -45,12 +45,19 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
           ? { backgroundColor: 'var(--uxu-success, #10b981)', color: '#ffffff' }
           : variant === 'warning'
             ? { backgroundColor: 'var(--uxu-warning, #f59e0b)', color: '#ffffff' }
-            : variant === 'outlined' || variant === 'tonal'
+            : variant === 'tonal'
               ? {
-                  backgroundColor: 'var(--uxu-surface-elevated)',
-                  color: 'var(--uxu-text-primary)',
+                  backgroundColor: 'var(--uxu-primary-container, #dbeafe)',
+                  color: 'var(--uxu-on-primary-container, #1e3a8a)',
+                  border: '1px solid var(--uxu-border-subtle)',
                 }
-              : undefined;
+              : variant === 'outlined'
+                ? {
+                    backgroundColor: 'var(--uxu-surface-elevated)',
+                    color: 'var(--uxu-text-primary)',
+                    border: '1px solid var(--uxu-border-strong)',
+                  }
+                : undefined;
 
   return (
     <GlassButton

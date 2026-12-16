@@ -30,6 +30,12 @@ export interface BadgeProps
   variant?: BadgeVariant;
   pulse?: boolean;
   pill?: boolean;
+  /**
+   * Explicit opt-in to render the animated Liquid Glass marquee badge (`<GlassBadge>`).
+   * Standard `<Badge>` always renders as a crisp, static, non-wrapping pill across all
+   * themes and shells even when LiquidGlass is active.
+   */
+  marquee?: boolean;
   children: React.ReactNode;
 }
 
@@ -42,9 +48,11 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'md',
   pulse = false,
   pill = true,
+  marquee = false,
   leadingIcon,
   trailingIcon,
   children,
+  'data-testid': dataTestId,
 }) => {
   const classes = [
     'uxu-badge',
@@ -60,7 +68,12 @@ export const Badge: React.FC<BadgeProps> = ({
   const isLiquidGlassActive = useLiquidGlassActive();
 
   const standardBadge = (
-    <span id={id} className={classes} style={style}>
+    <span
+      id={id}
+      data-testid={dataTestId}
+      className={classes}
+      style={{ whiteSpace: 'nowrap', flexShrink: 0, ...style }}
+    >
       {pulse && <span className="uxu-badge__pulse-dot" aria-hidden="true" />}
       {leadingIcon && (
         <span className="uxu-badge__icon">{leadingIcon}</span>
@@ -72,17 +85,19 @@ export const Badge: React.FC<BadgeProps> = ({
     </span>
   );
 
-  if (isLiquidGlassActive && !pulse && !leadingIcon && !trailingIcon) {
+  if (marquee && isLiquidGlassActive && !pulse && !leadingIcon && !trailingIcon) {
     return (
       <Suspense fallback={standardBadge}>
         <LazyGlassBadgeBridge
           id={id}
+          data-testid={dataTestId}
           className={className}
           style={style}
           variant={variant}
           tone={tone}
           size={size}
           pill={pill}
+          marquee={marquee}
         >
           {children}
         </LazyGlassBadgeBridge>

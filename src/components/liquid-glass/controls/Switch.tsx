@@ -15,6 +15,7 @@ export type SwitchProps = {
   checked?: boolean
   onChange?: (checked: boolean) => void
   label?: string
+  'aria-label'?: string
   description?: string
   theme?: Theme
   /** Colour of the track while on: a hex, rgb() or named colour, not a CSS variable. Defaults to the kit's blue. */
@@ -42,7 +43,8 @@ const FLICK = { speed: 0.11, window: 80 }
 export function Switch({
   checked = false,
   onChange,
-  label = 'Notifications',
+  label,
+  'aria-label': ariaLabel,
   description,
   theme,
   color,
@@ -55,6 +57,7 @@ export function Switch({
   knobBounce = 0.3,
 }: SwitchProps) {
   const id = useId()
+  const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
   const [on, setOn] = useSyncedState(checked, onChange)
   const unit = heights[size] / TRACK.h
   const w = TRACK.w * unit
@@ -169,6 +172,7 @@ export function Switch({
       }}
       disabled={disabled}
       name={name}
+      aria-label={ariaLabel}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -190,7 +194,7 @@ export function Switch({
     </SwitchControl>
   )
 
-  if (!label) return <span data-theme={theme} className="inline-flex">{control}</span>
+  if (!hasVisibleLabel) return <span data-theme={theme} className="inline-flex">{control}</span>
 
   return (
     <div data-theme={theme} className={`inline-flex items-center gap-3 ${labelSide === 'left' ? 'flex-row-reverse' : ''}`}>

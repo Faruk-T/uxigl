@@ -32,7 +32,9 @@ export function useDockMagnification(dockAppsCount: number) {
         btn.style.width = `${nextSize}px`;
         btn.style.height = `${nextSize}px`;
         btn.style.borderRadius = `${Math.round(13 * scale)}px`;
-        const glyph = btn.firstElementChild as HTMLElement | null;
+        const glyph =
+          btn.querySelector<HTMLElement>('.osgl-dock-app-glyph') ??
+          (btn.firstElementChild as HTMLElement | null);
         if (glyph) {
           glyph.style.transition = 'none';
           glyph.style.transform = `scale(${scale.toFixed(3)})`;
@@ -56,7 +58,9 @@ export function useDockMagnification(dockAppsCount: number) {
       btn.style.width = `${baseSize}px`;
       btn.style.height = `${baseSize}px`;
       btn.style.borderRadius = '13px';
-      const glyph = btn.firstElementChild as HTMLElement | null;
+      const glyph =
+        btn.querySelector<HTMLElement>('.osgl-dock-app-glyph') ??
+        (btn.firstElementChild as HTMLElement | null);
       if (glyph) {
         glyph.style.transition = 'transform 0.16s ease-out';
         glyph.style.transform = 'scale(1)';

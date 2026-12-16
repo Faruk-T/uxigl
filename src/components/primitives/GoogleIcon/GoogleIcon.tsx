@@ -27,74 +27,169 @@ export interface GoogleIconProps extends IdentifiableProps {
 }
 
 const MATERIAL_SYMBOLS_HREF =
-  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap';
+  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap';
+
+const MATERIAL_SYMBOL_FAMILIES = new Set([
+  'Material Symbols Outlined',
+  'Material Symbols Rounded',
+  'Material Symbols Sharp',
+]);
 
 let stylesheetInjected = false;
-let isFontLoadedGlobal = false;
+const requestedFamilies = new Set<string>();
 const fontLoadSubscribers = new Set<() => void>();
+const ligatureMeasurementCache = new Map<string, boolean>();
+let sharedMeasureCanvas: HTMLCanvasElement | null = null;
+
+/** Validates that an icon name is a well-formed Google Material Symbols ligature token. */
+export function isValidMaterialSymbolName(name: string): boolean {
+  const trimmed = name.trim();
+  return /^[a-z][a-z0-9_]*$/.test(trimmed);
+}
+
+function resolveWantedMaterialFamily(iconStyle?: GoogleIconStyle): string {
+  if (iconStyle === 'outlined') return 'Material Symbols Outlined';
+  if (iconStyle === 'sharp') return 'Material Symbols Sharp';
+  if (iconStyle === 'rounded') return 'Material Symbols Rounded';
+
+  if (typeof document !== 'undefined' && document.documentElement?.style) {
+    const raw = document.documentElement.style
+      .getPropertyValue('--uxu-icon-font-family')
+      .replace(/['"]/g, '')
+      .trim();
+    if (MATERIAL_SYMBOL_FAMILIES.has(raw)) {
+      return raw;
+    }
+  }
+
+  return 'Material Symbols Rounded';
+}
 
 function checkMaterialFontActuallyReady(iconStyle?: GoogleIconStyle): boolean {
   if (typeof document === 'undefined' || !('fonts' in document) || !document.fonts) {
     return false;
   }
   try {
-    const wantedFamily =
-      iconStyle === 'outlined'
-        ? 'Material Symbols Outlined'
-        : iconStyle === 'sharp'
-          ? 'Material Symbols Sharp'
-          : 'Material Symbols Rounded';
+    const wantedFamily = resolveWantedMaterialFamily(iconStyle);
 
+    let hasLoadedFace = false;
     for (const face of Array.from(document.fonts)) {
       const cleanFamily = String(face.family || '').replace(/['"]/g, '').trim();
       if (cleanFamily === wantedFamily && face.status === 'loaded') {
-        return true;
+        hasLoadedFace = true;
+        break;
       }
     }
-    return false;
+    if (!hasLoadedFace) return false;
+
+    if (typeof document.fonts.check === 'function') {
+      try {
+        if (!document.fonts.check(`20px "${wantedFamily}"`)) {
+          return false;
+        }
+      } catch {
+        // fallback to face.status check above
+      }
+    }
+
+    return true;
   } catch {
     return false;
   }
 }
 
-function ensureMaterialSymbolsStylesheet(): void {
+/**
+ * Verifies in real browser environments that the Material Symbols font actually shapes
+ * the ligature into a single ~1em icon glyph rather than rendering raw clipped text
+ * (e.g. `:al`, `v`, `los`). Returns true when Canvas 2D measurement is unavailable
+ * (SSR/JSDOM) so font-mock tests continue working deterministically.
+ */
+function isLigatureRenderedAsSingleGlyph(name: string, wantedFamily: string): boolean {
+  if (typeof document === 'undefined') return true;
+  const cacheKey = `${wantedFamily}::${name}`;
+  const cached = ligatureMeasurementCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
+  try {
+    if (!sharedMeasureCanvas) {
+      sharedMeasureCanvas = document.createElement('canvas');
+    }
+    const ctx = sharedMeasureCanvas.getContext('2d');
+    if (!ctx || typeof ctx.measureText !== 'function') {
+      return true;
+    }
+
+    const probeSize = 24;
+    ctx.font = `${probeSize}px "${wantedFamily}"`;
+    const baselineWidth = ctx.measureText('settings').width;
+    if (!Number.isFinite(baselineWidth) || baselineWidth <= 0) {
+      return true;
+    }
+
+    // If a known multi-character Material Symbol does not collapse to ~1em,
+    // ligatures are inactive or the font face fell back to a text font.
+    if (baselineWidth > probeSize * 1.6) {
+      ligatureMeasurementCache.set(cacheKey, false);
+      return false;
+    }
+
+    const glyphWidth = ctx.measureText(name).width;
+    const isSingleGlyph = Number.isFinite(glyphWidth) && glyphWidth > 0 && glyphWidth <= probeSize * 1.6;
+    ligatureMeasurementCache.set(cacheKey, isSingleGlyph);
+    return isSingleGlyph;
+  } catch {
+    return true;
+  }
+}
+
+function notifySubscribers(): void {
+  ligatureMeasurementCache.clear();
+  document.documentElement.classList.remove('uxu-icon-fonts-loading');
+  document.documentElement.classList.add('uxu-icon-fonts-loaded');
+  fontLoadSubscribers.forEach((cb) => cb());
+}
+
+function ensureMaterialSymbolsStylesheet(iconStyle?: GoogleIconStyle): void {
   if (typeof document === 'undefined') return;
 
-  if (checkMaterialFontActuallyReady()) {
-    isFontLoadedGlobal = true;
+  const wantedFamily = resolveWantedMaterialFamily(iconStyle);
+
+  if (!stylesheetInjected) {
+    stylesheetInjected = true;
+
+    const existing = document.querySelector(
+      'link[href*="Material+Symbols+Outlined"], link[href*="Material+Symbols+Rounded"], link[href*="Material+Symbols+Sharp"]'
+    );
+    if (!existing && document.head) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = MATERIAL_SYMBOLS_HREF;
+      document.head.appendChild(link);
+    }
+
+    if ('fonts' in document && document.fonts) {
+      document.fonts.addEventListener?.('loadingdone', notifySubscribers);
+    }
+  }
+
+  if (checkMaterialFontActuallyReady(iconStyle)) {
     return;
   }
 
-  if (stylesheetInjected) return;
-  stylesheetInjected = true;
-
-  const existing = document.querySelector(
-    'link[href*="Material+Symbols+Outlined"], link[href*="Material+Symbols+Rounded"]'
-  );
-  if (!existing && document.head) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = MATERIAL_SYMBOLS_HREF;
-    document.head.appendChild(link);
-  }
-
-  if ('fonts' in document && typeof document.fonts.load === 'function') {
-    const notifyIfLoaded = () => {
-      if (!isFontLoadedGlobal && checkMaterialFontActuallyReady()) {
-        isFontLoadedGlobal = true;
-        document.documentElement.classList.remove('uxu-icon-fonts-loading');
-        document.documentElement.classList.add('uxu-icon-fonts-loaded');
-        fontLoadSubscribers.forEach((cb) => cb());
-        fontLoadSubscribers.clear();
-      }
-    };
-
+  if (
+    !requestedFamilies.has(wantedFamily) &&
+    'fonts' in document &&
+    typeof document.fonts.load === 'function'
+  ) {
+    requestedFamilies.add(wantedFamily);
     document.fonts
-      .load('20px "Material Symbols Rounded"')
-      .then(notifyIfLoaded)
+      .load(`20px "${wantedFamily}"`)
+      .then(() => {
+        if (checkMaterialFontActuallyReady(iconStyle)) {
+          notifySubscribers();
+        }
+      })
       .catch(() => {});
-
-    document.fonts.addEventListener?.('loadingdone', notifyIfLoaded);
   }
 }
 
@@ -110,16 +205,20 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
   size = 'md',
   tone = 'inherit',
   title,
+  'data-testid': dataTestId,
 }) => {
+  const normalizedName = typeof name === 'string' ? name.trim() : '';
+  const validLigature = isValidMaterialSymbolName(normalizedName);
+
   const [fontReady, setFontReady] = React.useState<boolean>(() =>
     checkMaterialFontActuallyReady(iconStyle)
   );
 
   React.useEffect(() => {
-    ensureMaterialSymbolsStylesheet();
-    if (checkMaterialFontActuallyReady(iconStyle)) {
-      isFontLoadedGlobal = true;
-      setFontReady(true);
+    ensureMaterialSymbolsStylesheet(iconStyle);
+    const readyNow = checkMaterialFontActuallyReady(iconStyle);
+    setFontReady(readyNow);
+    if (readyNow) {
       return;
     }
     const onReady = () => {
@@ -131,7 +230,7 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
     return () => {
       fontLoadSubscribers.delete(onReady);
     };
-  }, [iconStyle]);
+  }, [iconStyle, normalizedName]);
 
   const pxSize =
     typeof size === 'number'
@@ -145,8 +244,13 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
       : 20;
 
   const opticalSize = Math.max(20, Math.min(48, Math.round(pxSize)));
+  const wantedFamily = resolveWantedMaterialFamily(iconStyle);
+  const canRenderFontGlyph =
+    fontReady &&
+    validLigature &&
+    isLigatureRenderedAsSingleGlyph(normalizedName, wantedFamily);
 
-  if (!fontReady) {
+  if (!canRenderFontGlyph) {
     const fallbackClasses = [
       'uxu-google-icon-svg-fallback',
       tone !== 'inherit' ? `uxu-google-icon--${tone}` : '',
@@ -158,6 +262,7 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
     return (
       <span
         id={id}
+        data-testid={dataTestId}
         className={fallbackClasses}
         role={title ? 'img' : undefined}
         aria-label={title}
@@ -169,12 +274,15 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
           justifyContent: 'center',
           width: `${pxSize}px`,
           height: `${pxSize}px`,
+          minWidth: `${pxSize}px`,
+          minHeight: `${pxSize}px`,
           lineHeight: 1,
+          overflow: 'hidden',
           flexShrink: 0,
           ...style,
         }}
       >
-        {renderGoogleIconFallback(name, pxSize)}
+        {renderGoogleIconFallback(normalizedName, pxSize)}
       </span>
     );
   }
@@ -200,6 +308,7 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
   return (
     <span
       id={id}
+      data-testid={dataTestId}
       className={classes}
       role={title ? 'img' : undefined}
       aria-label={title}
@@ -207,9 +316,22 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
       title={title}
       style={
         {
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           fontSize: `${pxSize}px`,
           width: `${pxSize}px`,
           height: `${pxSize}px`,
+          minWidth: `${pxSize}px`,
+          minHeight: `${pxSize}px`,
+          lineHeight: 1,
+          overflow: 'hidden',
+          textOverflow: 'clip',
+          whiteSpace: 'nowrap',
+          flexShrink: 0,
+          fontFeatureSettings: "'liga' 1",
+          fontVariantLigatures: 'normal',
+          fontFamily: fontFamilyOverride ?? `var(--uxu-icon-font-family, '${wantedFamily}')`,
           ...(fontFamilyOverride
             ? { '--uxu-icon-font-family': fontFamilyOverride }
             : {}),
@@ -227,7 +349,7 @@ export const GoogleIcon: React.FC<GoogleIconProps> = ({
         } as React.CSSProperties
       }
     >
-      {name}
+      {normalizedName}
     </span>
   );
 };

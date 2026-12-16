@@ -37,32 +37,40 @@ export const Checkbox: React.FC<CheckboxProps> = ({
   onChange,
   indeterminate = false,
   label,
+  'aria-label': ariaLabel,
   description,
   helperText,
   disabled = false,
   size = 'md',
   tone = 'primary',
   variant = 'box',
+  name,
+  'data-testid': dataTestId,
 }) => {
   const generatedId = useId();
   const checkboxId = id ?? generatedId;
   const isLiquidGlassActive = useLiquidGlassActive();
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
 
   if (isLiquidGlassActive && variant === 'box' && !indeterminate) {
     return (
       <Suspense fallback={null}>
         <LazyGlassCheckboxBridge
           id={id}
+          data-testid={dataTestId}
           className={className}
           style={style}
           value={value}
           onChange={onChange}
           label={label}
+          aria-label={ariaLabel}
           description={description}
           helperText={helperText}
           disabled={disabled}
           size={size}
           tone={tone}
+          name={name}
         />
       </Suspense>
     );
@@ -85,6 +93,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           type="button"
           role="checkbox"
           aria-checked={indeterminate ? 'mixed' : isChecked}
+          aria-label={ariaLabel}
           disabled={disabled}
           onClick={() => !disabled && onChange(!value)}
           className={`uxu-checkbox-capsule uxu-checkbox-capsule--${size} uxu-checkbox-capsule--${tone} ${
@@ -99,6 +108,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           type="button"
           role="checkbox"
           aria-checked={indeterminate ? 'mixed' : value}
+          aria-label={ariaLabel}
           disabled={disabled}
           onClick={() => !disabled && onChange(!value)}
           className={`uxu-checkbox-box uxu-checkbox-box--${size} uxu-checkbox-box--${tone} ${
@@ -113,9 +123,9 @@ export const Checkbox: React.FC<CheckboxProps> = ({
         </button>
       )}
 
-      {(label || description || helperText) && (
+      {(hasVisibleLabel || description || helperText) && (
         <span className="uxu-checkbox-row__content">
-          {label && <span className="uxu-checkbox-row__label">{label}</span>}
+          {hasVisibleLabel && <span className="uxu-checkbox-row__label">{label}</span>}
           {(description || helperText) && (
             <span className="uxu-checkbox-row__desc">
               {description ?? helperText}

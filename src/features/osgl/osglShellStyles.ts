@@ -20,6 +20,22 @@ export const OSGL_SHELL_CSS = `
   .macosgl-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
   .macosgl-scroll:hover::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.42); }
   .macosgl-app-btn { outline: none; }
+  .osgl-dock-app-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .osgl-dock-app-glyph .uxu-google-icon {
+    font-feature-settings: 'liga' 1;
+    font-variant-ligatures: normal;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .macosgl-app-icon-box:not([data-glass-host]) { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease; }
   .macosgl-app-btn:hover .macosgl-app-icon-box:not([data-glass-host]) { transform: translateY(-3px) scale(1.05); }
   .macosgl-app-btn:active .macosgl-app-icon-box:not([data-glass-host]) { transform: translateY(0) scale(0.96); }

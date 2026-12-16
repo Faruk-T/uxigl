@@ -91,6 +91,7 @@ export interface FormControlContract<TValue>
   value: TValue;
   onChange: (nextValue: TValue) => void;
   label?: ReactNode;
+  'aria-label'?: string;
   helperText?: ReactNode;
   errorText?: ReactNode;
   required?: boolean;

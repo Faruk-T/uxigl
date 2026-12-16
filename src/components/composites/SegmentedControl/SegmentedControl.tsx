@@ -67,6 +67,9 @@ export function SegmentedControl<T extends string = string>({
   disabled = false,
   fullWidth = false,
   label,
+  'aria-label': ariaLabel,
+  name,
+  'data-testid': dataTestId,
 }: SegmentedControlProps<T>) {
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const isLiquidGlassActive = useLiquidGlassActive();
@@ -83,28 +86,6 @@ export function SegmentedControl<T extends string = string>({
       }) as React.CSSProperties,
     [options.length, activeIndex]
   );
-
-  if (
-    isLiquidGlassActive &&
-    !disabled &&
-    options.every((o) => !o.href && !o.disabled)
-  ) {
-    return (
-      <Suspense fallback={null}>
-        <LazyGlassSegmentedControlBridge
-          id={id}
-          className={className}
-          style={style}
-          value={value}
-          onChange={onChange as (nextValue: string) => void}
-          options={options}
-          size={size}
-          fullWidth={fullWidth}
-          label={label}
-        />
-      </Suspense>
-    );
-  }
 
   const firstEnabledIndex = options.findIndex((opt) => !(disabled || opt.disabled));
   const hasFocusableSelected = options.some(
@@ -158,9 +139,10 @@ export function SegmentedControl<T extends string = string>({
     }
   };
 
-  return (
+  const standardSegmented = (
     <div
       id={id}
+      data-testid={dataTestId}
       className={`uxu-segmented-wrapper ${
         fullWidth ? 'uxu-segmented-wrapper--full' : ''
       } ${className}`.trim()}
@@ -169,7 +151,7 @@ export function SegmentedControl<T extends string = string>({
       {label && <div className="uxu-field__label">{label}</div>}
       <div
         role="tablist"
-        aria-label={typeof label === 'string' ? label : undefined}
+        aria-label={ariaLabel ?? (typeof label === 'string' ? label : undefined)}
         className={`uxu-segmented uxu-segmented--${size} ${
           fullWidth ? 'uxu-segmented--full' : ''
         } ${disabled ? 'uxu-segmented--disabled' : ''}`.trim()}
@@ -247,4 +229,31 @@ export function SegmentedControl<T extends string = string>({
       </div>
     </div>
   );
+
+  if (
+    isLiquidGlassActive &&
+    !disabled &&
+    options.every((o) => !o.href && !o.disabled)
+  ) {
+    return (
+      <Suspense fallback={standardSegmented}>
+        <LazyGlassSegmentedControlBridge
+          id={id}
+          data-testid={dataTestId}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange as (nextValue: string) => void}
+          options={options}
+          size={size}
+          fullWidth={fullWidth}
+          label={label}
+          aria-label={ariaLabel}
+          name={name}
+        />
+      </Suspense>
+    );
+  }
+
+  return standardSegmented;
 }

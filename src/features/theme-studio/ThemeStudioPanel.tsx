@@ -124,6 +124,7 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
 
   const tabList = (
     <aside
+      data-testid="uxigl-theme-studio-sidebar"
       role="tablist"
       aria-orientation={isHorizontal ? 'horizontal' : 'vertical'}
       aria-label="Tema Stüdyosu Kategorileri"
@@ -139,12 +140,14 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
               gap: 6,
             }
           : {
-              padding: '12px 10px',
+              padding: '14px 12px',
+              minWidth: 232,
+              boxSizing: 'border-box',
               borderRight: '1px solid var(--uxu-border-subtle)',
               background: 'var(--uxu-surface-tonal)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 4,
+              gap: 6,
               overflowY: 'auto',
             }
       }
@@ -170,22 +173,26 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
               alignItems: 'center',
               gap: 10,
               width: isHorizontal ? 'auto' : '100%',
-              padding: '8px 10px',
+              minHeight: 40,
+              padding: '9px 12px',
+              boxSizing: 'border-box',
               borderRadius: 10,
               border: 'none',
               background: active ? 'var(--uxu-primary-container)' : 'transparent',
               color: active ? 'var(--uxu-primary)' : 'var(--uxu-text-primary)',
               fontWeight: active ? 700 : 600,
               fontSize: 12.5,
+              lineHeight: 1.3,
               cursor: 'pointer',
               textAlign: 'left',
+              flexShrink: 0,
             }}
           >
             <span
               aria-hidden="true"
               style={{
-                width: 25,
-                height: 25,
+                width: 26,
+                height: 26,
                 borderRadius: 7,
                 background: cat.badgeBg,
                 color: '#ffffff',
@@ -193,11 +200,12 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
+                overflow: 'hidden',
               }}
             >
               <GoogleIcon name={cat.googleIcon} size={14} />
             </span>
-            <span>{cat.label}</span>
+            <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>{cat.label}</span>
           </button>
         );
       })}
@@ -237,7 +245,7 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
       style={{
         display: isHorizontal ? 'flex' : 'grid',
         flexDirection: isHorizontal ? 'column' : undefined,
-        gridTemplateColumns: isHorizontal ? undefined : '196px minmax(0, 1fr)',
+        gridTemplateColumns: isHorizontal ? undefined : 'minmax(232px, 244px) minmax(0, 1fr)',
         flex: 1,
         minHeight: 0,
         overflow: 'hidden',

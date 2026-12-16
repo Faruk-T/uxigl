@@ -9,27 +9,42 @@ export const GlassSwitchBridge: React.FC<SwitchProps> = ({
   value,
   onChange,
   label,
+  'aria-label': ariaLabel,
   description,
   helperText,
   errorText,
   disabled = false,
   size = 'md',
+  name,
+  'data-testid': dataTestId,
 }) => {
+  const hasVisibleLabel =
+    typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
+  const subText = errorText ?? description ?? helperText;
+  const hasSubText =
+    typeof subText === 'string' ? subText.trim().length > 0 : Boolean(subText);
+  const accessibleLabel =
+    ariaLabel ??
+    (typeof label === 'string' && label.trim().length > 0 ? label.trim() : undefined);
+  const liquidSize: 'sm' | 'md' | 'lg' =
+    size === 'xs' || size === 'sm' ? 'sm' : size === 'lg' || size === 'xl' ? 'lg' : 'md';
+
   return (
     <div
+      data-testid={dataTestId}
       className={`uxu-switch-row uxu-switch-row--${size} ${disabled ? 'uxu-switch-row--disabled' : ''} ${className}`}
       style={style}
     >
-      {(label || description || helperText || errorText) && (
+      {(hasVisibleLabel || hasSubText) && (
         <div className="uxu-switch-row__text">
-          {label && (
+          {hasVisibleLabel && (
             <label htmlFor={id} className="uxu-switch-row__label">
               {label}
             </label>
           )}
-          {(description || helperText || errorText) && (
+          {hasSubText && (
             <span className="uxu-switch-row__desc">
-              {errorText ?? description ?? helperText}
+              {subText}
             </span>
           )}
         </div>
@@ -38,6 +53,9 @@ export const GlassSwitchBridge: React.FC<SwitchProps> = ({
         checked={value}
         onChange={onChange}
         disabled={disabled}
+        size={liquidSize}
+        name={name}
+        aria-label={accessibleLabel}
       />
     </div>
   );
