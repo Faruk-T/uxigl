@@ -3,6 +3,32 @@ setlocal enabledelayedexpansion
 
 pushd "%~dp0.."
 
+set "DO_CHECK=0"
+set "DO_DRY_RUN=0"
+set "DO_DEPLOY_ONLY=0"
+set "TEST_MODE="
+set "TARGET_VER="
+
+for %%a in (%*) do (
+    if /i "%%~a"=="--check" (
+        set "DO_CHECK=1"
+    ) else if /i "%%~a"=="--dry-run" (
+        set "DO_DRY_RUN=1"
+    ) else if /i "%%~a"=="deploy" (
+        set "DO_DEPLOY_ONLY=1"
+    ) else if /i "%%~a"=="--with-tests" (
+        set "TEST_MODE=with"
+    ) else if /i "%%~a"=="--test" (
+        set "TEST_MODE=with"
+    ) else if /i "%%~a"=="--skip-tests" (
+        set "TEST_MODE=skip"
+    ) else if /i "%%~a"=="--no-tests" (
+        set "TEST_MODE=skip"
+    ) else if "!TARGET_VER!"=="" (
+        set "TARGET_VER=%%~a"
+    )
+)
+
 echo ============================================================================
 echo   truncgil-uxigl - NPM Publish ve Canli Sunucu Deploy Araci
 echo ============================================================================
@@ -11,11 +37,45 @@ for /f "delims=" %%v in ('node -p "require('./package.json').version"') do set "
 echo Mevcut surum: v%CURRENT_VER%
 echo.
 
-if /i "%~1"=="--check" (
+if "%DO_CHECK%"=="1" (
     echo [OK] publish.bat sozdizimi ve surum okuma testi basarili: v%CURRENT_VER%
     popd
     exit /b 0
 )
+
+if "%DO_DRY_RUN%"=="1" goto after_test_prompt
+
+REM Test secenegi (CLI bayragi yoksa kullaniciya sor)
+if "%TEST_MODE%"=="" (
+    echo [Test Secenegi] Islem oncesi tum testler calistirilsin mi?
+    echo   [1] Testli Publish/Deploy ^(run-test-all.bat^) [Onerilen - Varsayilan]
+    echo   [2] Testsiz Publish/Deploy ^(testleri atla^)
+    set "TEST_CHOICE="
+    set /p "TEST_CHOICE=Seciminiz [1/2, Enter=1]: "
+    if "!TEST_CHOICE!"=="2" (
+        set "TEST_MODE=skip"
+    ) else (
+        set "TEST_MODE=with"
+    )
+    echo.
+)
+
+if /i "%TEST_MODE%"=="with" (
+    echo [0/6] Tum testler ve tip kontrolu calistiriliyor...
+    call "%~dp0run-test-all.bat" --no-pause
+    if errorlevel 1 (
+        echo [HATA] Testler basarisiz oldu! Publish/Deploy iptal edildi.
+        popd
+        pause
+        exit /b 1
+    )
+    echo.
+) else (
+    echo [BILGI] Testsiz mod secildi. Test adimi atlaniyor.
+    echo.
+)
+
+:after_test_prompt
 
 REM 1. NPM oturum kontrolu
 echo [1/6] NPM oturumu kontrol ediliyor...
@@ -37,20 +97,20 @@ echo [OK] NPM kullanicisi: %NPM_USER%
 echo.
 
 REM 2. Otomatik Surum Belirleme [10 patch = 1 minor, 10 minor = 1 major]
-if /i "%~1"=="deploy" (
+if "%DO_DEPLOY_ONLY%"=="1" (
     set "NEW_VER=%CURRENT_VER%"
     echo [BILGI] Sadece sunucu deploy modu secildi. Surum: v%NEW_VER%
     goto deploy_remote
 )
 
-if /i "%~1"=="--dry-run" goto auto_version
-if not "%~1"=="" goto custom_version
+if "%DO_DRY_RUN%"=="1" goto auto_version
+if not "%TARGET_VER%"=="" goto custom_version
 
 :auto_version
 for /f "delims=" %%v in ('node -p "const v=require('./package.json').version.split('.').map(Number); v[2]++; if(v[2]>=10){v[2]=0;v[1]++;} if(v[1]>=10){v[1]=0;v[0]++;} v.join('.')"') do set "NEXT_VER=%%v"
 echo [2/6] Otomatik surum artisi uygulaniyor [10 patch = 1 minor, 10 minor = 1 major]:
 echo       v%CURRENT_VER% -^> v!NEXT_VER!
-if /i "%~1"=="--dry-run" (
+if "%DO_DRY_RUN%"=="1" (
     echo [OK] Dry-run testi basarili.
     popd
     exit /b 0
@@ -59,7 +119,6 @@ call npm version !NEXT_VER! --no-git-tag-version
 goto version_updated
 
 :custom_version
-set "TARGET_VER=%~1"
 echo [BILGI] Komut satirindan girilen surum/tip kullaniliyor: !TARGET_VER!
 call npm version !TARGET_VER! --no-git-tag-version
 
