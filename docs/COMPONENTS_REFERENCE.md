@@ -1,177 +1,97 @@
-# uxiGL Complete Component & Engine API Reference
+# uxiGL Component & Engine API Reference
 
-This document provides the complete TypeScript Props API and usage examples for all primitives, composites, and WebGL engines in **`truncgil-uxigl`**.
+**TR:** `truncgil-uxigl` paketinde dışa aktarılan tüm bileşenler, WebGL motorları, Liquid Glass yapı taşları ve sağlayıcılar için modüler dokümantasyon dizini (`src/index.ts` ile birebir uyumlu).  
+**EN:** Modular documentation directory for every component, WebGL engine, Liquid Glass primitive, and provider exported from `truncgil-uxigl` (aligned with `src/index.ts`).
 
----
-
-## 1. Form & Action Primitives
-
-### 1.1 `<Button />`
-8 visual variants, Switch/Toggle mode (`toggleable`), Collapse/Expand mode (`collapsible`), Split action dropdown (`splitAction`), and Icon-Only mode.
-
-```tsx
-import { Button } from 'truncgil-uxigl';
-import { Sparkles, Download } from 'lucide-react';
-
-<Button variant="filled" leadingIcon={<Sparkles size={15} />}>Kaydet</Button>
-<Button variant="glass" toggleable statusDot pressed={isSync} onToggle={setIsSync}>
-  Canlı Senkronizasyon
-</Button>
-<Button
-  variant="filled"
-  leadingIcon={<Download size={14} />}
-  splitAction
-  splitItems={[
-    { id: 'xlsx', label: 'Excel (.xlsx) İndir' },
-    { id: 'csv', label: 'CSV (.csv) İndir' },
-  ]}
->
-  Dışa Aktar
-</Button>
+```bash
+npm install truncgil-uxigl
 ```
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `variant` | `'filled' \| 'tonal' \| 'glass' \| 'outlined' \| 'ghost' \| 'success' \| 'warning' \| 'danger'` | `'filled'` | Visual surface and semantic tone |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Button height & padding on 8pt grid |
-| `toggleable` | `boolean` | `false` | Converts button into a stateful switch toggle (`aria-pressed`) |
-| `collapsible` | `boolean` | `false` | Adds rotating chevron & badge counter (`aria-expanded`) |
-| `splitAction` | `boolean` | `false` | Enables secondary dropdown menu trigger via `splitItems` |
-| `loading` | `boolean` | `false` | Renders spinner and sets `aria-busy="true"` |
-
----
-
-### 1.2 `<Input />`
-Text input implementing `FormControlContract<string>` (`value` + `onChange(nextValue: string)`), featuring 5 built-in masks (`phone`, `credit-card`, `date`, `tax-id`, `iban`), `floatingLabel`, `clearable`, password reveal toggle, and character counter.
-
 ```tsx
-import { Input } from 'truncgil-uxigl';
-import { Phone } from 'lucide-react';
-
-<Input
-  label="Kurumsal Telefon"
-  mask="phone"
-  value={phone}
-  onChange={setPhone}
-  leadingIcon={<Phone size={15} />}
-  clearable
-/>
-```
-
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `value` | `string` | Required | Controlled string value |
-| `onChange` | `(nextValue: string) => void` | Required | Direct string value change callback |
-| `surface` | `'glass' \| 'tonal' \| 'filled' \| 'outlined'` | `'glass'` | Material surface variant |
-| `mask` | `'none' \| 'phone' \| 'credit-card' \| 'date' \| 'tax-id' \| 'iban'` | `'none'` | Automatic input formatting mask |
-| `floatingLabel` | `boolean` | `false` | Animates label inside the input box |
-| `validationState` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Semantic border and helper text state |
-| `clearable` | `boolean` | `false` | Shows one-click clear (`×`) button |
-| `showCharacterCount` | `boolean` | `false` | Displays live character count (`maxLength`) |
-
----
-
-### 1.3 Enterprise B2B Inputs (`<CurrencyInput />`, `<DateTimePickerInput />`, `<MultiSelectTagInput />`, `<FileUploadDropzone />`)
-
-```tsx
-import {
-  CurrencyInput,
-  DateTimePickerInput,
-  MultiSelectTagInput,
-  FileUploadDropzone,
-} from 'truncgil-uxigl';
-
-<CurrencyInput
-  label="Fatura Tutarı"
-  value={148500}
-  onChange={setAmount}
-  currency="TRY"
-  onCurrencyChange={setCurrency}
-  vatRate={20}
-  showVatBreakdown
-/>
-
-<DateTimePickerInput
-  label="Vade Tarihi"
-  dateValue="2026-11-15"
-  timeValue="14:30"
-  onDateChange={setDate}
-  onTimeChange={setTime}
-  showPresets
-/>
-
-<MultiSelectTagInput
-  label="Etiketler"
-  tags={tags}
-  onChange={setTags}
-  maxTags={8}
-/>
-
-<FileUploadDropzone
-  label="Belge & e-Fatura Ekleri"
-  files={files}
-  onChange={setFiles}
-  maxSizeMb={25}
-/>
+import { ThemeProvider, ToastProvider, Button, Card } from 'truncgil-uxigl';
+import 'truncgil-uxigl/styles';
 ```
 
 ---
 
-### 1.4 `<Select />`, `<Textarea />`, `<Switch />`, `<Checkbox />`, `<Slider />`
+## 1. Brand Emblems & Icons / Marka & İkonlar
 
-| Component | Key Props | Description |
+| Guide | Exported Symbols | TR / EN Özet / Summary |
 | :--- | :--- | :--- |
-| `<Select />` | `value`, `onChange`, `options: { value, label, description?, badge? }[]`, `surface` | Dropdown selector with per-option badge and subtitle |
-| `<Textarea />` | `value`, `onChange`, `rows`, `maxLength`, `showCharacterCount`, `quickTemplates: string[]` | Multi-line text field with quick-insert template pills |
-| `<Switch />` | `value: boolean`, `onChange: (next: boolean) => void`, `label`, `description`, `tone`, `size` | Fluid spring thumb with transient Liquid Glass lens |
-| `<Checkbox />` | `value: boolean`, `indeterminate?: boolean`, `onChange`, `label`, `description`, `tone` | Animated SVG checkmark and partial (`-`) selection state |
-| `<Slider />` | `value: number`, `onChange: (next: number) => void`, `min`, `max`, `step`, `showTicks`, `valueSuffix` | Control Center slider with tick marks |
+| [BrandEmblems.md](./components/BrandEmblems.md) | `UXILogo`, `GithubIcon`, `GoogleIcon` | Marka monogramı, GitHub simgesi ve Material Symbols değişken ikonu / Brand mark and variable-font icon |
 
 ---
 
-### 1.5 `<UXILogo />` & `<GoogleIcon />`
+## 2. Form & Action Primitives / Form & Eylem Bileşenleri
 
-```tsx
-import { UXILogo, GoogleIcon } from 'truncgil-uxigl';
-
-<UXILogo size={42} preserveRatio glow />
-<GoogleIcon name="dashboard" tone="primary" size={24} iconStyle="rounded" filled />
-```
-
----
-
-## 2. Surfaces, Dialogs & Navigation Composites
-
-| Component | Key Props | Description |
+| Guide | Exported Symbols | TR / EN Özet / Summary |
 | :--- | :--- | :--- |
-| `<Card />` | `variant: 'glass' \| 'tonal' \| 'elevated' \| 'outlined'`, `padding`, `eyebrow`, `title`, `subtitle`, `headerIcon`, `headerAction`, `footer`, `interactive`, `glowOnHover` | Multi-layered Liquid Glass × Dynamic Tonal surface container |
-| `<SegmentedControl<T> />` | `value: T`, `onChange: (next: T) => void`, `options: { value, label, icon?, badge?, href? }[]`, `fullWidth`, `size` | Sliding pill switcher with semantic `<a>` link support |
-| `<Tabs />` | `activeId`, `onChange`, `variant: 'underline' \| 'pill'`, `items: { id, label, icon?, count? }[]` | Horizontal tab bar with counters |
-| `<Accordion />` | `items: { id, title, subtitle?, icon?, content }[]`, `allowMultiple`, `defaultExpandedIds`, `variant` | Single or multi-expand collapsible disclosure panels |
-| `<Stepper />` | `steps: { id, title, subtitle?, meta? }[]`, `activeStep: number`, `onStepClick` | Interactive multi-step wizard progress bar |
-| `<Timeline />` | `items: { id, title, description?, timestamp?, tone?, badge? }[]` | Chronological audit log and activity stream |
-| `<Modal />` | `open`, `onClose`, `variant: 'default' \| 'confirm' \| 'danger' \| 'alert' \| 'sheet' \| 'glass'`, `showMacTrafficLights`, `title`, `subtitle`, `footer` | 6 enterprise dialog archetypes with ESC & backdrop dismissal |
-| `<Drawer />` | `open`, `onClose`, `placement: 'right' \| 'left' \| 'bottom'`, `title`, `subtitle`, `footer` | 3-direction slide-over inspector panel |
-| `<Alert />` | `tone: 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'glass'`, `title`, `description`, `dismissible` | Inline status and warning banner |
-| `<CommandPalette />` | `open`, `onClose`, `actions: CommandActionItem[]` | Global `⌘K` / `Ctrl+K` Spotlight search modal |
-| `<Sidebar />` | `variant: 'stacked-vertical' \| 'standard' \| 'mini-rail' \| 'dual-column' \| 'drawer'`, `groups`, `activeItemId`, `activeSubItemId`, `accentColor`, `onSelect` | 5-mode enterprise navigation backbone |
-| `<TopHeader />` | `breadcrumbs`, `activeRoutePath`, `sidebarVariant`, `onOpenCommandPalette`, `onOpenThemeStudio` | Top workspace bar with live `0–32px` radius & font scaling controls |
+| [Button.md](./components/Button.md) | `Button` | Standart, toggle, açılır-kapanır, bölünmüş menü ve ikon butonu / Action, toggle, collapsible & split button |
+| [Input.md](./components/Input.md) | `Input`, `applyInputMask` | Maskeli (`phone`, `iban`, `tax-id`, `credit-card`, `date-mask`) metin girişi / Masked & validated text input |
+| [Select.md](./components/Select.md) | `Select`, `foldTrSearch`, `matchesTrSearch` | Türkçe karakter katlamalı aranabilir açılır liste / Searchable portal dropdown selector |
+| [FormControls.md](./components/FormControls.md) | `Textarea`, `Switch`, `Checkbox`, `Slider` | Çok satırlı metin, anahtar, onay kutusu ve kaydırıcı / Textarea, switch, checkbox & slider primitives |
+| [EnterpriseInputs.md](./components/EnterpriseInputs.md) | `CurrencyInput`, `DateTimePickerInput`, `MultiSelectTagInput`, `FileUploadDropzone` | KDV'li para birimi, tarih/saat, etiket seçici ve dosya yükleyici / B2B currency, date-time, tags & dropzone |
 
 ---
 
-## 3. Data, Feedback & WebGL Engines
+## 3. Feedback & Display Primitives / Geri Bildirim & Gösterim
 
-| Component | Key Props | Description |
+| Guide | Exported Symbols | TR / EN Özet / Summary |
 | :--- | :--- | :--- |
-| `<Badge />` | `tone`, `variant: 'filled' \| 'tonal' \| 'glass' \| 'outlined'`, `pulse`, `size`, `pill` | Status indicator badge with live pulsing dot |
-| `<Chip />` | `selected`, `onClick`, `onRemove`, `tone`, `size`, `leadingIcon` | Interactive filter & selection chip |
-| `<Avatar />` & `<AvatarGroup />` | `name`, `src`, `shape: 'squircle' \| 'circle'`, `status: 'online' \| 'busy' \| 'away' \| 'offline'`, `max` | Squircle/circle user avatar and stacked overflow group |
-| `<Progress />` | `variant: 'linear' \| 'circular'`, `value`, `indeterminate`, `speed`, `tone`, `size` | Linear bar and circular SVG progress ring |
-| `<Skeleton />` | `variant: 'text' \| 'circular' \| 'rectangular' \| 'squircle'`, `width`, `height`, `animated`, `speed` | Shimmer loading placeholder |
-| `<Tooltip />` | `content`, `shortcut`, `placement` | Floating glass tooltip with keyboard shortcut badge |
-| `<StatCard />` | `label`, `value`, `delta`, `trend: 'up' \| 'down' \| 'neutral'`, `sparklineData: number[]`, `tone` | KPI metric card with SVG sparkline |
-| `<DataTable<T> />` & `<Pagination />` | `rowKey`, `variant: 'default' \| 'striped' \| 'bordered' \| 'minimal'`, `size`, `selectable`, `searchable`, `columns`, `data` | Zero-WebGL lightweight semantic HTML `<table>` |
-| `<SheetGLGridAdapter />` | `datasetPreset: 'finance-erp' \| 'cloud-telemetry' \| 'hr-payroll' \| 'inventory-supply'`, `initialRowCount`, `height`, `showPresetSwitcher` | 120 FPS WebGL/Canvas spreadsheet & enterprise DataGrid |
-| `<FileManGLExplorerAdapter />` | `height` | WebGL2 3D Spatial & Sunburst Disk Map VFS file manager |
-| `<WebGLAuroraCanvas />` | Controlled via `useTheme()` (`webglEnabled`, `webglPreset`, `webglIntensity`) | Hardware-accelerated GLSL shader background (`aurora`, `nebula`, `cyber-grid`, `liquid-metal`) |
+| [Alert.md](./components/Alert.md) | `Alert` | Satır içi anlamsal uyarı ve durum şeridi / Inline semantic status banner |
+| [BadgeAndChip.md](./components/BadgeAndChip.md) | `Badge`, `Chip` | Durum rozeti (opsiyonel `marquee`) ve etkileşimli filtre yongası / Status badge and interactive filter chip |
+| [Avatar.md](./components/Avatar.md) | `Avatar`, `AvatarGroup` | Görsel/baş harf avatarı, çevrimiçi durum ve `+N` yığılmış grup / User avatar, presence & stacked group |
+| [ProgressAndSkeleton.md](./components/ProgressAndSkeleton.md) | `Progress`, `Skeleton`, `Tooltip` | Doğrusal/dairesel ilerleme, parıltılı iskelet ve kısayol ipucu / Progress, shimmer skeleton & tooltip |
 
+---
+
+## 4. Surfaces, Navigation & Overlays / Yüzey, Gezinme & Katmanlar
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [Card.md](./components/Card.md) | `Card` | `glass`, `tonal`, `elevated`, `outlined` yüzey kartı / Multi-material surface container |
+| [ModalAndDrawer.md](./components/ModalAndDrawer.md) | `Modal`, `Drawer` | WAI-ARIA iletişim kutusu ve 3 yönlü kayan panel / Accessible modal dialog and slide-over drawer |
+| [TabsAndSegmentedControl.md](./components/TabsAndSegmentedControl.md) | `Tabs`, `SegmentedControl`, `Accordion`, `Stepper` | Klavye destekli sekmeler, kapsül seçici, akordeon ve adım sihirbazı / Keyboard-accessible tabs, segmented control, accordion & stepper |
+| [CommandPalette.md](./components/CommandPalette.md) | `CommandPalette` | `⌘K` / `Ctrl+K` Spotlight komut arama modalı / Global Spotlight command search modal |
+
+---
+
+## 5. Layout Shell / Yerleşim & Kabuk Mimarisi
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [LayoutShell.md](./components/LayoutShell.md) | `Sidebar`, `TopHeader`, `WorkspaceShellGallery` | 5 modlu yan menü, üst çalışma çubuğu ve kabuk galerisi / 5-mode sidebar, top header & shell preset gallery |
+
+---
+
+## 6. Data & Enterprise Modules / Veri & Kurumsal Modüller
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [DataTableAndStatCard.md](./components/DataTableAndStatCard.md) | `DataTable`, `Pagination`, `StatCard` | Sıfır WebGL semantik veri tablosu, sayfalama ve KPI kartı / Semantic HTML table, pagination & sparkline KPI card |
+| [EnterpriseModules.md](./components/EnterpriseModules.md) | `Calendar`, `Messenger`, `Kanban`, `Profile`, `Reports`, `Analytics`, `AnalogDigitalClock` | 7 hazır çift dilli (`tr`/`en`) kurumsal uygulama modülü / 7 turnkey bilingual enterprise modules |
+
+---
+
+## 7. WebGL & Adapters / WebGL Motorları
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [WebGLAndAdapters.md](./components/WebGLAndAdapters.md) | `WebGLAuroraCanvas`, `SheetGLGridAdapter`, `FileManGLExplorerAdapter` | Düşük güç WebGL arka plan, 120 FPS SheetGL ve FileManGL VFS / Ambient WebGL canvas, SheetGL DataGrid & FileManGL explorer |
+
+---
+
+## 8. Liquid Glass / WebGL2 Cam Katmanı
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [LiquidGlass.md](./components/LiquidGlass.md) | `LiquidGlassProvider`, `GlassLayer`, `GlassButton`, `GlassActionButton`, `GlassTabs`, `GlassBadge`, `GlassSlideToConfirm`, `GlassCard`, `GlassButtonGroup`, `GlassLens`, `GlassPopup*`, `GlassCounter` | WebGL2 optik kırılma sağlayıcısı ve cam etkileşim bileşenleri / WebGL2 optical refraction provider and glass primitives |
+
+---
+
+## 9. Providers, Theme Studio & OSGL / Sağlayıcılar & Masaüstü Motoru
+
+| Guide | Exported Symbols | TR / EN Özet / Summary |
+| :--- | :--- | :--- |
+| [ProvidersAndThemeStudio.md](./components/ProvidersAndThemeStudio.md) | `ThemeProvider`, `ToastProvider`, `ThemeStudioDrawer`, `ThemeStudioPanel` | Tema motoru, 5 yönlü bildirim kuyruğu ve canlı Tema Stüdyosu / Theme engine, toast queue & live Theme Studio |
+| [OSGL_GUIDE.md](./OSGL_GUIDE.md) | `OSGLApp`, `OSWorkspaceShell`, `FocusTimerWidget`, `Dock`, `TopMenuBar` | Tam kapsamlı OSGL masaüstü çalışma alanı motoru rehberi / Complete OSGL desktop workspace engine guide |

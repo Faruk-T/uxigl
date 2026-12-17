@@ -36,6 +36,14 @@ Every documentation route supports bilingual rendering via `?lang=tr` (default) 
 - `/docs/cli-shortcuts` — `useToast`, `useKeyboardShortcut` (`⌘K`), `RouteService`, CLI doctor & component directory
 - `/docs/osgl-workspace` — OSGL desktop workspace engine (`OSGLApp`, `OSWorkspaceShell`, WASM window manager, folders, Dock, widgets, WebGL wallpapers)
 
+## Modular Markdown Component Guides (`docs/components/`)
+
+For concise, per-component TR/EN Props tables and copy-pasteable examples, read the master index at `docs/COMPONENTS_REFERENCE.md` or individual guides in `docs/components/`:
+
+- **Primitives:** `Button.md`, `Input.md`, `Select.md`, `FormControls.md`, `EnterpriseInputs.md`, `Alert.md`, `BadgeAndChip.md`, `Avatar.md`, `ProgressAndSkeleton.md`, `BrandEmblems.md`
+- **Composites & Layout:** `Card.md`, `ModalAndDrawer.md`, `TabsAndSegmentedControl.md`, `CommandPalette.md`, `LayoutShell.md`, `DataTableAndStatCard.md`, `EnterpriseModules.md`
+- **Engines & Providers:** `WebGLAndAdapters.md`, `LiquidGlass.md`, `ProvidersAndThemeStudio.md` (and `docs/OSGL_GUIDE.md` for OSGL)
+
 ## Component Groups
 
 - **Primitives (`src/components/primitives/`):** `Button`, `Input`, `CurrencyInput`, `DateTimePickerInput`, `MultiSelectTagInput`, `FileUploadDropzone`, `Select`, `Textarea`, `Switch`, `Checkbox`, `Slider`, `Badge`, `Chip`, `Avatar`, `Progress`, `Skeleton`, `Tooltip`, `GoogleIcon`.
