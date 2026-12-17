@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 
-pushd "%~dp0."
+pushd "%~dp0.."
 
 echo ============================================================================
 echo   truncgil-uxigl - NPM Publish ve Canli Sunucu Deploy Araci
