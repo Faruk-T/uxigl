@@ -2496,21 +2496,43 @@ function createEngine(): GlassEngine | null {
     const [under, over] = [stackOf(a.host), stackOf(b.host)]
     out.push((under !== over ? over > under : a.host.compareDocumentPosition(b.host) & Node.DOCUMENT_POSITION_FOLLOWING) ? 1 : 0, join)
   }
+  const OVERFLOW_CLIP_RE = /(hidden|clip|auto|scroll)/
   /**
    * Returns true only when a host is visibly painted and not clipped away by an ancestor overflow box.
    * Prevents hidden, opacity-0, or off-scroll buttons from carving cohesion cutouts into visible pills.
+   * Uses optional per-pass style/rect caches to avoid redundant `getComputedStyle` / `getBoundingClientRect` reads.
    */
-  const isCohesionVisible = (host: Element): boolean => {
-    const cs = getComputedStyle(host)
+  const isCohesionVisible = (
+    host: Element,
+    styleCache?: Map<Element, CSSStyleDeclaration>,
+    rectCache?: Map<Element, DOMRect>,
+  ): boolean => {
+    const readStyle = (el: Element) => {
+      let cs = styleCache?.get(el)
+      if (!cs) {
+        cs = getComputedStyle(el)
+        styleCache?.set(el, cs)
+      }
+      return cs
+    }
+    const readRect = (el: Element) => {
+      let r = rectCache?.get(el)
+      if (!r) {
+        r = el.getBoundingClientRect()
+        rectCache?.set(el, r)
+      }
+      return r
+    }
+    const cs = readStyle(host)
     if (cs.visibility === 'hidden' || cs.display === 'none' || Number.parseFloat(cs.opacity) <= 0.05) return false
-    const rect = host.getBoundingClientRect()
+    const rect = readRect(host)
     if (rect.width < 2 || rect.height < 2) return false
     let ancestor = host.parentElement
     while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
-      const acs = getComputedStyle(ancestor)
+      const acs = readStyle(ancestor)
       if (acs.visibility === 'hidden' || acs.display === 'none' || Number.parseFloat(acs.opacity) <= 0.05) return false
-      if (/(hidden|clip|auto|scroll)/.test(acs.overflowX) || /(hidden|clip|auto|scroll)/.test(acs.overflowY)) {
-        const ar = ancestor.getBoundingClientRect()
+      if (OVERFLOW_CLIP_RE.test(acs.overflowX) || OVERFLOW_CLIP_RE.test(acs.overflowY)) {
+        const ar = readRect(ancestor)
         if (rect.right <= ar.left + 1 || rect.left >= ar.right - 1 || rect.bottom <= ar.top + 1 || rect.top >= ar.bottom - 1) {
           return false
         }
@@ -2525,7 +2547,8 @@ function createEngine(): GlassEngine | null {
    * shaders take them) changed, and those whose `near` changed, which must paint what lies behind again.
    */
   const cohere = (lensOf: Map<GlassView, GlassLens | null>) => {
-    const pool: Melt[] = []
+    const candidates: Melt[] = []
+    const parentCounts = new Map<Element, number>()
     const showing = new Set<GlassView>()
     for (const v of views) {
       if (v.button !== true || !v.visible) continue
@@ -2533,7 +2556,20 @@ function createEngine(): GlassEngine | null {
       let m = lensOf.get(v)
       if (m === undefined) lensOf.set(v, (m = v.lens(false)))
       const at = measure(v, m)
-      if (at && isCohesionVisible(at.host)) pool.push(at)
+      if (at) {
+        candidates.push(at)
+        const parent = at.host.parentElement
+        if (parent) parentCounts.set(parent, (parentCounts.get(parent) ?? 0) + 1)
+      }
+    }
+    const styleCache = new Map<Element, CSSStyleDeclaration>()
+    const rectCache = new Map<Element, DOMRect>()
+    const pool: Melt[] = []
+    for (const at of candidates) {
+      const parent = at.host.parentElement
+      // Skip expensive ancestor style/rect walks for solo buttons with no glass siblings in the same container.
+      if (!parent || (parentCounts.get(parent) ?? 0) < 2) continue
+      if (isCohesionVisible(at.host, styleCache, rectCache)) pool.push(at)
     }
     shownButtons = showing
     const changed = new Set<GlassView>()
@@ -2580,6 +2616,10 @@ function createEngine(): GlassEngine | null {
       if (melted.has(v)) continue
       nears.delete(v)
       changed.add(v)
+      if (v.near) {
+        v.near = undefined
+        regrouped.add(v)
+      }
     }
     return { changed, regrouped }
   }

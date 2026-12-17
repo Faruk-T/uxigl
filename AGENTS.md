@@ -16,19 +16,31 @@ Bu doküman, projedeki tüm kod incelemeleri (code review) ve yeni geliştirmele
   - Stil tanımları, sabitler (constants), tip tanımları ve fallback verileri (ör. SVG path haritaları) büyük bileşen dosyalarının içinde tutulmak yerine ayrı dosyalara (`*.styles.ts`, `*.types.ts`, `*.constants.ts` vb.) ayrılmalıdır.
   - Test dosyaları da tek bir dev dosyada toplanmak yerine modül/özellik bazlı bölünmelidir.
 
-## 3. Kod Kalitesi ve Bakım Kolaylığı (Clean Code & DRY)
-- **Tekrarı Önleme (DRY):** Aynı veya çok benzer mantık iki veya daha fazla yerde (ör. birden fazla Bridge bileşeninde) tekrarlanıyorsa ortak bir helper, HOC veya custom hook'a çıkarılmalıdır.
+## 3. Kod Kalitesi ve Tekrarı Önleme (Clean Code & DRY)
+- **Kod Tekrarını Kesinlikle Önleme (DRY):** Aynı veya çok benzer iş mantığı, bridge/adapter davranışı, veri dönüşümü, stil objesi ya da JSX bloğu iki veya daha fazla yerde tekrarlanıyorsa ortak bir helper, custom hook, paylaşılan stil modülü veya alt bileşene çıkarılmalıdır. Kopyala-yapıştır (copy-paste) kod blokları review sırasında revize nedeni sayılır.
 - **Sığ İç İçe Geçme (Shallow Nesting):** Derin `if/else` ve döngü yapıları yerine **early return** (erken dönüş) kullanılmalıdır.
 - **Tip Güvenliği:** `any` kullanımından kaçınılmalı, daraltılmış tipler (union types, generics, `satisfies`) tercih edilmelidir.
-- **Yan Etkiler ve Temizlik:** `useEffect`, event listener, timer ve observer'lar mutlaka cleanup fonksiyonu ile temizlenmelidir.
+- **Sabitlerin Ayrıştırılması:** Değişmeyen regex, token haritası ve statik stil tanımları bileşen/döngü gövdesi yerine modül kapsamına (module scope) taşınmalıdır.
 
-## 4. Erişilebilirlik (A11y), Performans, Test ve Dokümantasyon
-- **A11y:** Etkileşimli elemanlarda uygun `aria-*` etiketleri, klavye navigasyonu ve yeterli renk kontrastı sağlanmalıdır.
-- **Performans:** Gereksiz re-render'lardan kaçınılmalı; ağır hesaplamalar gerektiğinde memoize edilmelidir.
-- **Test Zorunluluğu (Test Coverage):** Yeni eklenen her özellik, bileşen veya bug fix için mutlaka birim/entegrasyon/regresyon testi yazılmış olmalıdır. Review sırasında "test yazılmış mı?" kontrolü zorunludur; testler kırılgan DOM detaylarına değil, kullanıcı davranışına ve kontratlara odaklanmalıdır.
+## 4. Görsel Kalite ve Düzen Denetimi (Visual & Layout Review)
+Code review sürecinde yalnızca mantık hataları değil, görsel regresyon yaratabilecek tüm CSS ve yerleşim (layout) kararları mutlaka incelenmelidir:
+- **Hizalama, Ortalama ve Viewport Birimleri:** Root `zoom` / `displayScale` ve klasik (non-overlay) scrollbar'lı tarayıcılarda sağa kayma ve yatay taşma yaratan `width: 100vw` kullanımı yerine `width: 100%` ve flex kapsayıcılarda `flex: 1; min-width: 0` tercih edilmelidir.
+- **Yatay Taşma ve Responsive Kırılımlar:** Masaüstü, tablet (`1024px`) ve mobil (`390px`) kırılımlarında yatay taşma (`scrollWidth > clientWidth`), kesilen buton/menü, bozulan hizalama veya çift scrollbar (`overflow-y: auto` iç içe kullanımı) olmamalıdır.
+- **Tema Uyumu, Kontrast ve Katmanlama:** Hem Light hem Dark temalarda WCAG AA (metinlerde en az `4.5:1`) kontrastı korunmalı; Liquid Glass / backdrop efektleri komşu veya üst katman bileşenlerde kesinti (cutout), ağarma (washout) ya da z-index çakışması üretmemelidir.
+- **Varsayılan Metin Sızıntısı:** Alt bileşenlerden veya bridge katmanlarından istem dışı sabit (hardcoded) etiket/placeholder sızıntısı olmamalıdır.
+
+## 5. Performans Denetimi (Performance Review)
+Code review sırasında çalışma zamanı ve render performansını olumsuz etkileyebilecek kalıplar aktif olarak taranmalıdır:
+- **DOM & Layout Thrashing Önleme:** `requestAnimationFrame`, scroll, resize, pointer handler veya WebGL çerçeve döngülerinde her öğe için tekrarlı `getComputedStyle` ve `getBoundingClientRect` çağrılarından kaçınılmalıdır. Zorunlu DOM ölçümlerinde erken çıkış (fast path) ve geçiş bazlı önbellekleme (`Map`/`WeakMap`) uygulanmalıdır.
+- **Gereksiz Re-render ve Bellek Sızıntısı:** Render gövdesinde her seferinde yeniden oluşturulan ağır obje/dizi/callback'ler modül kapsamına alınmalı veya gerektiğinde `useMemo`/`useCallback` ile sabitlenmelidir. Tüm `useEffect`, event listener, timer, observer ve WebGL kaynakları cleanup fonksiyonuyla eksiksiz temizlenmelidir.
+- **Boşta Sıfır Yük ve Bundle Disiplini:** Boşta (idle) durumda sürekli çalışan gereksiz interval/animasyon döngüleri olmamalı; ağır özellikler lazy-load edilmeli ve gereksiz bağımlılıklar ana paketi şişirmemelidir.
+
+## 6. Erişilebilirlik (A11y), Test ve Dokümantasyon
+- **A11y:** Etkileşimli elemanlarda uygun `aria-*` etiketleri, klavye navigasyonu, dekoratif ikonlarda `aria-hidden="true"` ve yeterli renk kontrastı sağlanmalıdır.
+- **Test Zorunluluğu (Test Coverage):** Yeni eklenen her özellik, bileşen veya bug fix için mutlaka birim/entegrasyon/regresyon testi yazılmış olmalıdır. Review sırasında "test yazılmış mı?" kontrolü zorunludur; testler kırılgan kaynak-metin veya DOM detaylarına değil, öncelikle kullanıcı davranışına ve kontratlara odaklanmalıdır.
 - **Dokümantasyon (Component Docs):** Geliştirilen veya davranışı değişen her bileşen/modül için ilgili dokümantasyonun (prop/kontrat açıklamaları, kullanım örnekleri, JSDoc) mevcut ve güncel olup olmadığı kontrol edilmelidir. Dokümantasyon tek bir dev dosyada şişirilmemeli; takip kolaylığı ve SOLID'e uygunluk açısından her bileşenin kendine ait, modüler bir doküman dosyası (ör. `docs/components/<BilesenAdi>.md` veya bileşen klasörü içinde) olmalıdır.
 
-## 5. Code Review İletişim ve Yorum Kuralları
+## 7. Code Review İletişim ve Yorum Kuralları
 - **Yapıcı ve Nezaketli Üslup:** Her code review sonrasında PR/kodun altına geliştiriciye yönelik nezaketli, yapıcı bir yorum eklenmelidir.
 - **İsimle Hitap:** Geliştiricinin adı veya kullanıcı adı biliniyorsa doğrudan ismiyle hitap edilmelidir (ör. *"Merhaba Faruk,"* veya *"Eline sağlık İbrahim,"*).
 - **Teknik Gerekçe:** Revize gerektiren her madde, yalnızca "değiştir" demek yerine nedenini ve önerilen çözümü içeren net **teknik açıklamalarla** yazılmalıdır.

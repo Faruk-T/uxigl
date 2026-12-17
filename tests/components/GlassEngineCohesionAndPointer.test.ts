@@ -22,9 +22,10 @@ describe('Liquid Glass Engine — Idle Pointer & Cohesion Cutout Guards', () => 
     );
   });
 
-  it('prevents cross-container, overlapping, or hidden buttons from carving cohesion cutouts', () => {
-    expect(engineSource).toContain('const isCohesionVisible = (host: Element): boolean =>');
-    expect(engineSource).toContain('if (at && isCohesionVisible(at.host)) pool.push(at)');
+  it('prevents cross-container, overlapping, or hidden buttons from carving cohesion cutouts and caches style/rect reads', () => {
+    expect(engineSource).toContain('const isCohesionVisible = (');
+    expect(engineSource).toContain('if (!parent || (parentCounts.get(parent) ?? 0) < 2) continue');
+    expect(engineSource).toContain('if (isCohesionVisible(at.host, styleCache, rectCache)) pool.push(at)');
     expect(engineSource).toContain('if (a.host.parentElement !== b.host.parentElement) continue');
     expect(engineSource).toContain('if (gap < 0) continue');
   });
