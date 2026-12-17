@@ -45,3 +45,16 @@ Code review sırasında çalışma zamanı ve render performansını olumsuz etk
 - **İsimle Hitap:** Geliştiricinin adı veya kullanıcı adı biliniyorsa doğrudan ismiyle hitap edilmelidir (ör. *"Merhaba Faruk,"* veya *"Eline sağlık İbrahim,"*).
 - **Teknik Gerekçe:** Revize gerektiren her madde, yalnızca "değiştir" demek yerine nedenini ve önerilen çözümü içeren net **teknik açıklamalarla** yazılmalıdır.
 - **En Az İki Review Onayı (Lead Engineer İncelemesi):** Kodun Lead Engineer tarafından sağlıklı şekilde code review edilebilmesi ve merge edilebilmesi için PR'ların en az **2 ayrı review onayı** alması zorunludur.
+
+## 8. Git ve Atomic Semantic Commit Kuralları
+- **Atomic Commit Zorunluluğu:** Her mantıksal değişiklik (özellik, hata düzeltmesi, test paketi, dokümantasyon veya script/konfigürasyon) kendi bağımsız **atomic commit**'i olarak kaydedilmelidir. Alakasız veya farklı sorumluluklara ait değişiklikler tek bir commit içinde birleştirilmemelidir.
+- **Semantic Commit (Conventional Commits) Formatı:** Tüm commit mesajları `<type>(<scope>): <açıklama>` standardına uymalıdır:
+  - `feat`: Yeni özellik veya bileşen
+  - `fix`: Hata düzeltmesi
+  - `test`: Yeni test ekleme veya mevcut testleri güncelleme
+  - `refactor`: Davranış değiştirmeyen kod iyileştirmesi
+  - `docs`: Dokümantasyon ve kılavuz güncellemeleri
+  - `chore`: Script, `.bat` komutları, build veya bakım işleri
+  - `style`: Biçimlendirme / stil düzenlemeleri
+- **Commit Öncesi Doğrulama:** Commit atılmadan önce `commands/run-test-all.bat --no-pause` (tip kontrolü ve tüm testler) çalıştırılarak hatasız geçtiği doğrulanmalıdır.
+
