@@ -6,52 +6,44 @@ Welcome to the official documentation for **`truncgil-uxigl` (`uxiGL`)** — the
 
 ## 📚 Official Documentation Guides
 
-1. [**Complete Component & Engine API Reference (`COMPONENTS_REFERENCE.md`)**](./COMPONENTS_REFERENCE.md)
-   Full TypeScript specifications, Props API tables, and code examples for all **36+ components and WebGL engines**:
-   - **Form & Action Primitives (12 Modules):** `Button`, `Input`, `CurrencyInput`, `DateTimePickerInput`, `MultiSelectTagInput`, `FileUploadDropzone`, `Select`, `Textarea`, `Switch`, `Checkbox`, `Slider`, `UXILogo`, `GoogleIcon`.
-   - **Surfaces, Navigation & Overlays (11 Modules):** `Card`, `SegmentedControl`, `Tabs`, `Accordion`, `Stepper`, `Timeline`, `Modal`, `Drawer`, `Alert`, `CommandPalette`, `TopHeader`, `Sidebar`.
-   - **Data, Feedback & WebGL Engines (11 Modules):** `Badge`, `Chip`, `Avatar`, `AvatarGroup`, `Progress`, `Skeleton`, `Tooltip`, `StatCard`, `DataTable`, `Pagination`, `SheetGLGridAdapter`, `FileManGLExplorerAdapter`, `WebGLAuroraCanvas`.
+1. [**Master Component & Engine Directory (`COMPONENTS_REFERENCE.md`)**](./COMPONENTS_REFERENCE.md)
+   Central TR/EN directory linking all **20 modular per-component guides** under `docs/components/` (Form Primitives, Feedback, Surfaces & Overlays, Layout Shell, Enterprise Modules, WebGL Engines, Liquid Glass, and Providers).
 
 2. [**Architecture, 8pt Spatial Grid & Theming Guide (`ARCHITECTURE_AND_THEMING.md`)**](./ARCHITECTURE_AND_THEMING.md)
-   Deep dive into:
-   - 8pt Spatial Grid (`44px` minimum interactive touch targets, `8px / 16px / 24px / 32px` rhythm).
-   - Liquid Glass (`Regular` & `Clear`) vs. Standard Materials (`ultraThin`, `thin`, `regular`, `thick`) & 4-tier Vibrancy.
-   - 6 Dynamic Seed Palettes, Dark/Light/System adaptation, live `0px–32px` Border Radius engine, and `--uxu-*` CSS custom properties.
-   - `useTheme()`, `useToast()`, `useKeyboardShortcut()`, `useCopyToClipboard()`, and `RouteService`.
+   Deep dive into the 8pt Spatial Grid, Liquid Glass vs. Standard Materials, 6 Seed Palettes, live `0px–32px` Border Radius engine, `--uxu-*` CSS custom properties, and core hooks/services (`useTheme`, `useToast`, `RouteService`).
 
 3. [**Ready-Made Enterprise Page Templates & Sidebar Guide (`PAGE_TEMPLATES_GUIDE.md`)**](./PAGE_TEMPLATES_GUIDE.md)
-   Step-by-step guide to the **7 Ready-Made Enterprise Page Templates** (`PageTemplatesShowcaseView`) and **5 Sidebar Navigation Architectures** (`Sidebar`):
-   - `page-login` (Split-Screen Enterprise SSO + Centered Floating Glass + Passkey)
-   - `page-register` (3-Step Registration, Workspace Role Onboarding & 6-Digit 2FA OTP)
-   - `page-pricing` (SaaS Pricing Plans, Annual 20% Discount Switcher & Live Team Seat Calculator)
-   - `page-profile` (Developer Portfolio, KPI Strip, Security Switches, Connected Devices & Activity Timeline)
-   - `page-invoice` (Printable Turkish GİB B2B e-Fatura Table + Live Credit Card Checkout Preview)
-   - `page-kanban` (4-Column Agile Sprint & Task Management Board)
-   - `page-status` (404 Not Found, 500 Planned Cluster Maintenance & 90-Day Live Uptime SLA Monitor)
+   Guide to the **8 Ready-Made Enterprise Page Templates** (`page-login`, `page-register`, `page-pricing`, `page-profile`, `page-invoice`, `page-kanban`, `page-status`, `page-settings`) and **5 Sidebar Navigation Architectures** (`Sidebar`).
 
 4. [**OSGL Desktop Workspace Engine Guide (`OSGL_GUIDE.md`)**](./OSGL_GUIDE.md)
-   Complete TR/EN specification for integrating **`OSWorkspaceShell`** in new applications:
-   - WASM Window Manager (`osWasmEngine`), 8-way resize, 7 snap zones, and 4 arrange modes.
-   - Desktop Grid, Marquee Multi-Selection, Desktop Folders, and Context Menus.
-   - Smart Dock with magnification, drag-to-pin, and `DockCustomizerPopover`.
-   - 20px-snapped Desktop Widgets, `WidgetCustomizePopover`, and `FocusTimerWidget`.
-   - 7 WebGL Aurora Wallpapers, 6 Icon Styles, built-in `os-theme-studio`, Spotlight (`⌘K`), `MobileLauncher`, and scoped `localStorage` persistence.
+   Complete TR/EN specification for integrating **`OSGLApp`** and **`OSWorkspaceShell`** (WASM Window Manager, Desktop Folders, Smart Dock, Widgets, 7 WebGL Wallpapers, OS Theme Studio, Spotlight `⌘K`, and scoped `localStorage`).
+
+---
+
+## 🧩 Modular Component Guides (`docs/components/`)
+
+For focused, per-module TypeScript Props tables and copy-pasteable TR/EN examples, see the [full directory](./COMPONENTS_REFERENCE.md) or jump directly to key guides:
+
+- **Core Primitives:** [Button](./components/Button.md) · [Input](./components/Input.md) · [Select](./components/Select.md) · [FormControls](./components/FormControls.md) · [EnterpriseInputs](./components/EnterpriseInputs.md)
+- **Feedback & Display:** [Alert](./components/Alert.md) · [BadgeAndChip](./components/BadgeAndChip.md) · [Avatar](./components/Avatar.md) · [ProgressAndSkeleton](./components/ProgressAndSkeleton.md)
+- **Surfaces & Overlays:** [Card](./components/Card.md) · [ModalAndDrawer](./components/ModalAndDrawer.md) · [TabsAndSegmentedControl](./components/TabsAndSegmentedControl.md) · [CommandPalette](./components/CommandPalette.md)
+- **Layout & Data:** [LayoutShell](./components/LayoutShell.md) · [DataTableAndStatCard](./components/DataTableAndStatCard.md) · [EnterpriseModules](./components/EnterpriseModules.md)
+- **WebGL, Liquid Glass & Providers:** [WebGLAndAdapters](./components/WebGLAndAdapters.md) · [LiquidGlass](./components/LiquidGlass.md) · [ProvidersAndThemeStudio](./components/ProvidersAndThemeStudio.md) · [BrandEmblems](./components/BrandEmblems.md)
 
 ---
 
 ## 🌐 Live Interactive Documentation Portal Routes
 
-When running the application (`npm run dev` or at `https://uxigl.truncgil.com`), every documentation chapter is accessible via clean URLs:
+When running the application (`npm run dev` or at `https://uxigl.truncgil.com`), every documentation chapter is accessible via clean bilingual URLs (`?lang=tr` or `?lang=en`):
 
 | URL Route | Documentation Chapter |
 | :--- | :--- |
-| `/docs/getting-started` | **1. Kurulum, Mimari & Hızlı Başlangıç** (NPM/NPX CLI, `ThemeProvider`, `ToastProvider`, SOLID Layers) |
-| `/docs/form-controls` | **2. Form & Eylem Bileşenleri Rehberi** (12 Components with Live Sandboxes & Props Tables) |
-| `/docs/surfaces-navigation` | **3. Yüzey, Kart, Modal & Gezinme Rehberi** (11 Components with Live Sandboxes & Props Tables) |
-| `/docs/data-feedback-webgl` | **4. Veri, Geri Bildirim, SheetGL & FileManGL Rehberi** (Badges, Native Table, SheetGL, FileManGL) |
-| `/docs/layout-shell` | **5. 5 Farklı Sidebar Mimarisi & Kurumsal Yerleşim** (Stacked, Standard, Mini-Rail, Dual-Column, Drawer) |
-| `/docs/page-templates` | **6. 7 Hazır Kurumsal Sayfa Şablonu** (Interactive Login, 2FA, Pricing, Profile, Invoice, Kanban, Status) |
-| `/docs/theming-tokens` | **7. Tema Motoru, Yüzey Materyalleri & CSS Tokenları** (Live Palette, Radius, Font & Token Lab) |
+| `/docs/getting-started` | **1. Kurulum, Mimari & Hızlı Başlangıç** (`ThemeProvider`, `ToastProvider`, SOLID Layers) |
+| `/docs/form-controls` | **2. Form & Eylem Bileşenleri Rehberi** (Live Sandboxes & Props Tables) |
+| `/docs/surfaces-navigation` | **3. Yüzey, Kart, Modal & Gezinme Rehberi** (Live Sandboxes & Props Tables) |
+| `/docs/data-feedback-webgl` | **4. Veri, Geri Bildirim, SheetGL & FileManGL Rehberi** |
+| `/docs/layout-shell` | **5. 5 Farklı Sidebar Mimarisi & Kurumsal Yerleşim** |
+| `/docs/page-templates` | **6. 8 Hazır Kurumsal Sayfa Şablonu** (`Login`, `2FA`, `Pricing`, `Profile`, `Invoice`, `Kanban`, `Status`, `Settings`) |
+| `/docs/theming-tokens` | **7. Tema Motoru, Yüzey Materyalleri & CSS Tokenları** |
 | `/docs/cli-shortcuts` | **8. 5 Yönlü Toast Bildirim Motoru, Kısayollar & Servisler** (`useToast`, `⌘K`, `RouteService`) |
-| `/docs/osgl-workspace` | **9. OSGL Masaüstü Motoru** (`OSWorkspaceShell`, WASM Window Manager, Folders, Dock, Widgets, WebGL Wallpapers) |
-
+| `/docs/osgl-workspace` | **9. OSGL Masaüstü Motoru** (`OSGLApp`, `OSWorkspaceShell`, Folders, Dock, Widgets, Wallpapers) |

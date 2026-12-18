@@ -52,7 +52,7 @@
     "bin",
     "README.md",
     "llms.txt",
-    "docs/*.md"
+    "docs/**/*.md"
   ],
   "scripts": {
     "dev": "vite",
