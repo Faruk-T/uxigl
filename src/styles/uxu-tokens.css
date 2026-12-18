@@ -1,3 +1,5 @@
+@layer filemangl, theme, base, utilities;
+
 /* ============================================================================
  * uxiGL DESIGN SYSTEM — MASTER TOKEN & COMPONENT STYLESHEET
  * Apple Human Interface Guidelines (HIG) × Google Material You (M3)
@@ -277,12 +279,14 @@
 /* ============================================================================
  * BASE RESET & GLOBAL LAYOUT
  * ============================================================================ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
@@ -386,16 +390,18 @@ body {
   color: var(--uxu-text-primary);
 }
 
-/* Theme-Aware Keyboard Focus Ring */
-:focus-visible {
-  outline: 2px solid var(--uxu-primary);
-  outline-offset: 2px;
-}
+@layer base {
+  /* Theme-Aware Keyboard Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--uxu-primary);
+    outline-offset: 2px;
+  }
 
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: none;
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
 }
 
 /* Native Select, Option, Textarea & Autofill Theme Integration */
@@ -436,13 +442,15 @@ hr {
   background-color: var(--uxu-border-subtle);
 }
 
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
 }
 
 code,
@@ -4429,7 +4437,7 @@ pre {
   max-width: 720px;
 }
 .uxu-modal--xl {
-  max-width: 920px;
+  max-width: min(1160px, 94vw);
 }
 
 .uxu-modal--variant-sheet {
