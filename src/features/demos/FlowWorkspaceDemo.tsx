@@ -259,10 +259,10 @@ export const FlowWorkspaceDemo: React.FC<FlowWorkspaceDemoProps> = ({
   const palette = {
     shellBg: 'var(--uxu-bg-canvas)',
     sidebarBg: 'var(--uxu-bg-elevated)',
-    listBg: isDark ? 'rgba(16, 22, 34, 0.72)' : 'var(--uxu-surface-tonal)',
+    listBg: isDark ? 'rgba(16, 22, 34, 0.72)' : 'var(--uxu-bg-canvas)',
     mainBg: 'var(--uxu-bg-canvas)',
-    cardBg: 'var(--uxu-surface-tonal)',
-    cardElevated: 'var(--uxu-surface-tonal-high)',
+    cardBg: isDark ? 'var(--uxu-surface-tonal)' : 'var(--uxu-bg-elevated)',
+    cardElevated: isDark ? 'var(--uxu-surface-tonal-high)' : 'var(--uxu-surface-tonal)',
     border: 'var(--uxu-border-subtle)',
     borderStrong: 'var(--uxu-primary)',
     text: 'var(--uxu-text-primary)',
