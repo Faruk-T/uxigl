@@ -196,5 +196,25 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#11131D',
       previewBgLight: '#F4F1FA',
     },
+    {
+      id: 'plusgap',
+      testId: 'landing-demo-plusgap',
+      title: 'PlusgapGL',
+      href: '/demos/plusgap',
+      sectionId: 'demo-plusgap',
+      subItemId: 'plusgap',
+      badgeLabel: isTR ? 'Eğitim & Burs' : 'Higher-Ed Aid',
+      badgeTone: 'success',
+      description: isTR
+        ? 'Üniversite burs ve mali yardım ofisi panosu: dönem bazlı KPI kartları, 4 yıllık plan halkası, koyu son tarihler kartı, danışmanlık panosu ve kayıt bar şeritleri.'
+        : 'University financial aid office dashboard featuring term-switched KPIs, 4-year plans ring, dark deadlines card, counseling board, and retention bar strips.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/plusgap-dark.jpg',
+      lightImageSrc: '/demos/plusgap-light.jpg',
+      imageAlt: 'PlusgapGL — Higher-Ed Aid Office Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#0B1120',
+      previewBgLight: '#F4F7FC',
+    },
   ];
 }

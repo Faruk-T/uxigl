@@ -79,6 +79,7 @@ import { ProjectProGLDemo } from './features/demos/ProjectProGLDemo';
 import { AdlumeGLDemo } from './features/demos/AdlumeGLDemo';
 import { DriveProGLDemo } from './features/demos/DriveProGLDemo';
 import { HaldenGLDemo } from './features/demos/HaldenGLDemo';
+import { PlusgapGLDemo } from './features/demos/PlusgapGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -91,6 +92,7 @@ export type MainSectionId =
   | 'demo-adlume'
   | 'demo-drivepro'
   | 'demo-halden'
+  | 'demo-plusgap'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1012,6 +1014,15 @@ export const App: React.FC = () => {
         shortcut: 'D H',
         onSelect: () => handleSidebarSelect('demo-halden', 'halden'),
       },
+      {
+        id: 'view-demo-plusgap',
+        title: 'PlusgapGL — Üniversite Burs & Aid Office Yönetim Paneli',
+        subtitle: 'Dönem bazlı burs açığı KPI kartları, 4 yıllık plan halkası, koyu son tarihler kartı ve danışmanlık panosu',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D G',
+        onSelect: () => handleSidebarSelect('demo-plusgap', 'plusgap'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1175,6 +1186,18 @@ export const App: React.FC = () => {
           }}
         >
           <HaldenGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-plusgap' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <PlusgapGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div
