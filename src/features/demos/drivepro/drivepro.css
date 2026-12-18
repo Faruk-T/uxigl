@@ -1,0 +1,632 @@
+.drivepro-root {
+  --dp-canvas: #f4f6fa;
+  --dp-surface: #ffffff;
+  --dp-surface-soft: #f8fafc;
+  --dp-surface-muted: #f3f5f9;
+  --dp-upgrade-bg: #f3f6fc;
+  --dp-upgrade-border: #e9eef8;
+  --dp-border: #eef1f6;
+  --dp-border-strong: #e2e8f0;
+  --dp-text: #111318;
+  --dp-text-secondary: #475569;
+  --dp-muted: #64748b;
+  --dp-accent-bg: #111318;
+  --dp-accent-text: #ffffff;
+  --dp-accent-hover: #232732;
+  --dp-nav-hover: #f1f5f9;
+  --dp-badge-bg: #eef2ff;
+  --dp-badge-text: #334155;
+  --dp-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  --dp-card-shadow: 0 3px 14px rgba(15, 23, 42, 0.03);
+  --dp-halo: radial-gradient(circle, rgba(226, 234, 248, 0.85) 0%, rgba(238, 243, 252, 0.35) 55%, rgba(255, 255, 255, 0) 74%);
+  --dp-ai-reply-bg: #f5f7ff;
+  --dp-ai-reply-border: #e0e7ff;
+  --dp-trend-bg: #ecfdf5;
+  --dp-trend-text: #16a34a;
+
+  min-height: 100vh;
+  width: 100%;
+  background: var(--dp-canvas);
+  color: var(--dp-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.drivepro-root--dark {
+  --dp-canvas: #0b0e14;
+  --dp-surface: #121722;
+  --dp-surface-soft: #181f2e;
+  --dp-surface-muted: #1a2233;
+  --dp-upgrade-bg: #171e2d;
+  --dp-upgrade-border: #253047;
+  --dp-border: rgba(255, 255, 255, 0.08);
+  --dp-border-strong: rgba(255, 255, 255, 0.14);
+  --dp-text: #f8fafc;
+  --dp-text-secondary: #cbd5e1;
+  --dp-muted: #94a3b8;
+  --dp-accent-bg: #f8fafc;
+  --dp-accent-text: #0f172a;
+  --dp-accent-hover: #e2e8f0;
+  --dp-nav-hover: rgba(255, 255, 255, 0.06);
+  --dp-badge-bg: rgba(99, 102, 241, 0.22);
+  --dp-badge-text: #c7d2fe;
+  --dp-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --dp-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --dp-halo: radial-gradient(circle, rgba(59, 130, 246, 0.24) 0%, rgba(30, 41, 59, 0.22) 55%, rgba(18, 23, 34, 0) 74%);
+  --dp-ai-reply-bg: rgba(99, 102, 241, 0.14);
+  --dp-ai-reply-border: rgba(129, 140, 248, 0.28);
+  --dp-trend-bg: rgba(22, 163, 74, 0.18);
+  --dp-trend-text: #4ade80;
+}
+
+.drivepro-shell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1460px;
+  margin: 0 auto;
+  min-height: calc(100vh - 32px);
+  align-items: start;
+}
+
+/* Sidebar */
+.drivepro-sidebar {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: 24px;
+  padding: 22px 16px 18px;
+  box-shadow: var(--dp-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 16px;
+  min-height: calc(100vh - 32px);
+  box-sizing: border-box;
+}
+
+.drivepro-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--dp-text);
+  text-align: left;
+}
+
+.drivepro-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drivepro-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--dp-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.drivepro-nav-item:hover {
+  background: var(--dp-nav-hover);
+  color: var(--dp-text);
+}
+
+.drivepro-nav-item--active {
+  background: var(--dp-accent-bg);
+  color: var(--dp-accent-text);
+  font-weight: 600;
+}
+
+.drivepro-nav-item--active:hover {
+  background: var(--dp-accent-hover);
+  color: var(--dp-accent-text);
+}
+
+.drivepro-nav-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dp-badge-bg);
+  color: var(--dp-badge-text);
+}
+
+.drivepro-nav-item--active .drivepro-nav-badge {
+  background: rgba(128, 128, 128, 0.25);
+  color: var(--dp-accent-text);
+}
+
+.drivepro-upgrade-card {
+  margin-top: auto;
+  background: var(--dp-upgrade-bg);
+  border: 1px solid var(--dp-upgrade-border);
+  border-radius: 20px;
+  padding: 18px 14px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.drivepro-upgrade-img {
+  width: 150px;
+  height: 76px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.22));
+}
+
+.drivepro-upgrade-btn {
+  margin-top: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--dp-accent-bg);
+  color: var(--dp-accent-text);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.drivepro-upgrade-btn:hover {
+  background: var(--dp-accent-hover);
+}
+
+.drivepro-profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 6px 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--dp-text);
+  text-align: left;
+}
+
+/* Main Column */
+.drivepro-main {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: 24px;
+  padding: 18px 24px 24px;
+  box-shadow: var(--dp-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.drivepro-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drivepro-search-wrap {
+  flex: 1;
+  max-width: 390px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dp-surface-muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 9px 16px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.drivepro-search-wrap:focus-within {
+  background: var(--dp-surface);
+  border-color: var(--dp-border-strong);
+}
+
+.drivepro-search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--dp-text);
+}
+
+.drivepro-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.drivepro-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drivepro-pill-tab {
+  border: 1px solid var(--dp-border-strong);
+  background: var(--dp-surface);
+  color: var(--dp-text-secondary);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.drivepro-pill-tab:hover {
+  background: var(--dp-surface-soft);
+  color: var(--dp-text);
+}
+
+.drivepro-pill-tab--active {
+  background: var(--dp-accent-bg);
+  border-color: var(--dp-accent-bg);
+  color: var(--dp-accent-text);
+  font-weight: 600;
+}
+
+.drivepro-pill-tab--active:hover {
+  background: var(--dp-accent-hover);
+  color: var(--dp-accent-text);
+}
+
+/* KPI Grid */
+.drivepro-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.drivepro-card {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: 20px;
+  box-shadow: var(--dp-card-shadow);
+  min-width: 0;
+}
+
+.drivepro-kpi-card {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drivepro-trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dp-trend-bg);
+  color: var(--dp-trend-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Middle Grid: Fleet Overview + AI Assistant */
+.drivepro-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.drivepro-fleet-stage {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  min-height: 210px;
+}
+
+.drivepro-fleet-info {
+  background: var(--dp-surface-soft);
+  border: 1px solid var(--dp-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drivepro-car-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 205px;
+  padding: 6px 10px;
+}
+
+.drivepro-car-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--dp-halo);
+  pointer-events: none;
+}
+
+.drivepro-car-hero-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 410px;
+  max-height: 195px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.24));
+  transition: transform 220ms ease;
+}
+
+.drivepro-car-hero-img:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+/* Timeline scrubber */
+.drivepro-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 14px;
+  padding-top: 6px;
+}
+
+.drivepro-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 13px;
+  height: 2px;
+  background: var(--dp-border-strong);
+}
+
+.drivepro-timeline-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 0;
+  color: var(--dp-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.drivepro-timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dp-border-strong);
+  border: 2px solid var(--dp-surface);
+  box-shadow: 0 0 0 1px var(--dp-border-strong);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.drivepro-timeline-btn--active {
+  color: var(--dp-text);
+  font-weight: 700;
+}
+
+.drivepro-timeline-btn--active .drivepro-timeline-dot {
+  background: var(--dp-accent-bg);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.25);
+}
+
+/* AI Assistant */
+.drivepro-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.drivepro-ai-tile {
+  border: 1px solid var(--dp-border);
+  background: var(--dp-surface-soft);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dp-text);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.drivepro-ai-tile:hover {
+  border-color: var(--dp-border-strong);
+  background: var(--dp-nav-hover);
+}
+
+/* Bottom Grid: Rental Batches + Upcoming Bookings */
+.drivepro-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.drivepro-batch-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+.drivepro-batch-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--dp-muted);
+  font-size: 12.5px;
+  padding: 10px 12px;
+  background: var(--dp-surface-soft);
+}
+
+.drivepro-batch-table th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.drivepro-batch-table th:last-child {
+  border-radius: 0 10px 10px 0;
+  text-align: right;
+}
+
+.drivepro-batch-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--dp-border);
+  color: var(--dp-text);
+}
+
+.drivepro-batch-table tr:last-child td {
+  border-bottom: none;
+}
+
+.drivepro-batch-table td:last-child {
+  text-align: right;
+}
+
+.drivepro-booking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.drivepro-booking-row:hover {
+  background: var(--dp-surface-soft);
+  border-color: var(--dp-border);
+}
+
+.drivepro-booking-row--selected {
+  background: var(--dp-surface-soft);
+  border-color: var(--dp-border-strong);
+}
+
+.drivepro-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--dp-border-strong);
+  background: var(--dp-surface);
+  color: var(--dp-text);
+  cursor: pointer;
+}
+
+.drivepro-drawer-backdrop {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .drivepro-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .drivepro-middle-grid,
+  .drivepro-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .drivepro-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drivepro-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .drivepro-sidebar {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    bottom: 12px;
+    width: 260px;
+    min-height: auto;
+    z-index: 60;
+    transform: translateX(-115%);
+    transition: transform 200ms ease;
+    overflow-y: auto;
+  }
+  .drivepro-sidebar--open {
+    transform: translateX(0);
+  }
+  .drivepro-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 50;
+  }
+}
+
+@media (max-width: 640px) {
+  .drivepro-root {
+    padding: 10px;
+  }
+  .drivepro-main {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .drivepro-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drivepro-fleet-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drivepro-ai-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
