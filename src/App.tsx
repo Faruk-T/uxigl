@@ -81,6 +81,7 @@ import { DriveProGLDemo } from './features/demos/DriveProGLDemo';
 import { HaldenGLDemo } from './features/demos/HaldenGLDemo';
 import { PlusgapGLDemo } from './features/demos/PlusgapGLDemo';
 import { ContentProGLDemo } from './features/demos/ContentProGLDemo';
+import { TaskFlowGLDemo } from './features/demos/TaskFlowGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -95,6 +96,7 @@ export type MainSectionId =
   | 'demo-halden'
   | 'demo-plusgap'
   | 'demo-contentpro'
+  | 'demo-taskflow'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1034,6 +1036,15 @@ export const App: React.FC = () => {
         shortcut: 'D K',
         onSelect: () => handleSidebarSelect('demo-contentpro', 'contentpro'),
       },
+      {
+        id: 'view-demo-taskflow',
+        title: 'TaskFlowGL — Proje Zaman Çizelgesi & Görev Yönetim Paneli',
+        subtitle: '7 günlük etkileşimli Gantt zaman çizelgesi, işaretlenebilir görevler, ekip özeti ve canlı aktivite akışı',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D W',
+        onSelect: () => handleSidebarSelect('demo-taskflow', 'taskflow'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1221,6 +1232,18 @@ export const App: React.FC = () => {
           }}
         >
           <ContentProGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-taskflow' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <TaskFlowGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div

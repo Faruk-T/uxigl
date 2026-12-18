@@ -236,5 +236,25 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#0B0D17',
       previewBgLight: '#F8F8FC',
     },
+    {
+      id: 'taskflow',
+      testId: 'landing-demo-taskflow',
+      title: 'TaskFlowGL',
+      href: '/demos/taskflow',
+      sectionId: 'demo-taskflow',
+      subItemId: 'taskflow',
+      badgeLabel: isTR ? 'Gantt & Görev' : 'Timeline & Tasks',
+      badgeTone: 'info',
+      description: isTR
+        ? '7 günlük etkileşimli Gantt proje zaman çizelgesi, seçilebilir gün işaretçisi, işaretlenebilir görev listesi, ekip özeti ve canlı aktivite akışı.'
+        : 'Interactive 7-day Gantt project timeline with selectable day marker, checkable upcoming tasks, team overview grid, and live activity feed.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/taskflow-dark.jpg',
+      lightImageSrc: '/demos/taskflow-light.jpg',
+      imageAlt: 'TaskFlowGL — Project Timeline & Tasks Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#0B1120',
+      previewBgLight: '#F5F7FC',
+    },
   ];
 }
