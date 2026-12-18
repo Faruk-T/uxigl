@@ -25,6 +25,7 @@ Welcome to the official documentation for **`truncgil-uxigl` (`uxiGL`)** — the
 For focused, per-module TypeScript Props tables and copy-pasteable TR/EN examples, see the [full directory](./COMPONENTS_REFERENCE.md) or jump directly to key guides:
 
 - **Core Primitives:** [Button](./components/Button.md) · [Input](./components/Input.md) · [Select](./components/Select.md) · [FormControls](./components/FormControls.md) · [EnterpriseInputs](./components/EnterpriseInputs.md)
+- **Feedback & Display:** [Alert](./components/Alert.md) · [BadgeAndChip](./components/BadgeAndChip.md) · [Avatar](./components/Avatar.md) · [ProgressAndSkeleton](./components/ProgressAndSkeleton.md)
 - **Surfaces & Overlays:** [Card](./components/Card.md) · [ModalAndDrawer](./components/ModalAndDrawer.md) · [TabsAndSegmentedControl](./components/TabsAndSegmentedControl.md) · [CommandPalette](./components/CommandPalette.md)
 - **Layout & Data:** [LayoutShell](./components/LayoutShell.md) · [DataTableAndStatCard](./components/DataTableAndStatCard.md) · [EnterpriseModules](./components/EnterpriseModules.md)
 - **WebGL, Liquid Glass & Providers:** [WebGLAndAdapters](./components/WebGLAndAdapters.md) · [LiquidGlass](./components/LiquidGlass.md) · [ProvidersAndThemeStudio](./components/ProvidersAndThemeStudio.md) · [BrandEmblems](./components/BrandEmblems.md)
