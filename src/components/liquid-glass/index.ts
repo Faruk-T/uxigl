@@ -35,6 +35,7 @@ export {
 export {
   GlassBadge,
   type GlassBadgeProps,
+  type GlassBadgeSize,
 } from './glass-badge';
 export {
   GlassSlideToConfirm,
