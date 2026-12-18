@@ -198,6 +198,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     let color: Rgb = [0, 0, 0]
     let surface: Rgb = [1, 1, 1]
     let selectedColor = 'white'
+    let fallbackTrackInk = 'rgb(64, 64, 64)'
     /** The track the options sit on, as the clear lens shows it. */
     let track: Rgb = [1, 1, 1]
     const luminance = (c: readonly number[]) => {
@@ -212,8 +213,15 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
     }
     // Beneath the clear lens a label takes the selected colour too, so the colour changes at the
-    // lens's edge. Not where the label would be lost on the track: there it keeps its own.
-    const through = (own: string) => (reads(selectedColor) >= reads(own) ? selectedColor : own)
+    // lens's edge. Not where the label would be lost on the track: there it keeps its own (or
+    // the unselected track ink when the newly selected label is white-on-light before traveling).
+    const through = (own: string) => {
+      const ownReads = reads(own)
+      const selReads = reads(selectedColor)
+      if (selReads >= ownReads && selReads >= 2.2) return selectedColor
+      if (ownReads >= 2.2) return own
+      return reads(fallbackTrackInk) > ownReads ? fallbackTrackInk : own
+    }
     const mx: Spring = { x: 0, v: 0 }
     const my: Spring = { x: 0, v: 0 }
     const mw: Spring = { x: 0, v: 0 }
@@ -430,6 +438,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
         if (!active || 'glassMoving' in root.dataset) return
         root.dataset.glassMoving = ''
         root.dataset.glassTraveling = ''
+        view.dirty = true
+        engine.wake()
       },
       lost: () => {
         clearTimeout(holdTimer)
@@ -448,7 +458,13 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const a = root.getBoundingClientRect()
       const b = el.getBoundingClientRect()
       if (b.width < 2 || b.height < 2) return null
+      const hadGlassReady = 'glassReady' in hl.dataset
+      if (hadGlassReady) delete hl.dataset.glassReady
       const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
+      if (hadGlassReady) {
+        hl.dataset.glassReady = ''
+        void getComputedStyle(hl).backgroundColor
+      }
       color = [c[0], c[1], c[2]]
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
       surface = [s[0], s[1], s[2]]
@@ -456,6 +472,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
       const st = getComputedStyle(el)
       if (!active) selectedColor = st.color
+      const unselectedEl = [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].find((opt) => opt !== el)
+      if (unselectedEl) fallbackTrackInk = getComputedStyle(unselectedEl).color
       // The corners the highlight shows: its own, or its option's when the option clips it.
       let r = cornerOf(hl, b.width, b.height)
       if (st.overflowX !== 'visible' || st.overflowY !== 'visible') r = Math.max(r, cornerOf(el, b.width, b.height))
