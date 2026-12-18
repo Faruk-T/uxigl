@@ -23,6 +23,11 @@ export {
   type GlassButtonGroupSize,
   type GlassButtonGroupOrientation,
 } from './glass-button-group';
+export {
+  GlassExpandButton,
+  type GlassExpandButtonProps,
+  type GlassExpandButtonTone,
+} from './glass-expand-button';
 
 // 2. Navigation, Badges & Surfaces
 export {
