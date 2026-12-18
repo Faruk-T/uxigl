@@ -77,6 +77,7 @@ import { OSGLDemo } from './features/demos/OSGLDemo';
 import { TesseraGLDemo } from './features/demos/TesseraGLDemo';
 import { ProjectProGLDemo } from './features/demos/ProjectProGLDemo';
 import { AdlumeGLDemo } from './features/demos/AdlumeGLDemo';
+import { DriveProGLDemo } from './features/demos/DriveProGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -87,6 +88,7 @@ export type MainSectionId =
   | 'demo-tessera'
   | 'demo-projectpro'
   | 'demo-adlume'
+  | 'demo-drivepro'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -990,6 +992,15 @@ export const App: React.FC = () => {
         shortcut: 'D A',
         onSelect: () => handleSidebarSelect('demo-adlume', 'adlume'),
       },
+      {
+        id: 'view-demo-drivepro',
+        title: 'DriveProGL — Araç Kiralama & Filo Yönetim Paneli',
+        subtitle: 'Gerçek PNG araç görselli Fleet Overview, AI Assistant, Rental Batches ve Upcoming Bookings',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D D',
+        onSelect: () => handleSidebarSelect('demo-drivepro', 'drivepro'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1129,6 +1140,18 @@ export const App: React.FC = () => {
             onNavigate={handleSidebarSelect}
             onOpenThemeStudio={() => setThemeDrawerOpen(true)}
           />
+        </div>
+      ) : activeSectionId === 'demo-drivepro' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <DriveProGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div
