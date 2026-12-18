@@ -102,8 +102,7 @@ export function GlassTabs<T extends string>({
       orientation={orientation}
       name={name}
       data-glass-host=""
-      style={appearance === 'glass' ? { padding: '4px', boxSizing: 'border-box' } : undefined}
-      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${appearance === 'glass' ? '' : 'p-1'} ${trackAppearances[appearance]} ${className}`}
+      className={`relative isolate inline-flex box-border ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} p-1 ${trackAppearances[appearance]} ${className}`}
     >
       <GlassLens value={value} orientation={orientation} />
       {options.map((o) => {

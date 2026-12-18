@@ -39,6 +39,7 @@ function PillMarqueeRow({
   seconds: number
   reverse?: boolean
 }) {
+  if (colours.length === 0) return null
   const pills = [...colours, ...colours].map((_, i) => colours[(i + shift) % colours.length])
   return (
     <div

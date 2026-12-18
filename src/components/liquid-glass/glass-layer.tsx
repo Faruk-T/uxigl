@@ -67,6 +67,7 @@ import {
   type Rgb,
   type Spring,
 } from './engine'
+import { lightSurfaceShadowScale } from './glass-shadow'
 
 export type GlassMaterial = 'clear' | 'tinted'
 export type GlassDroplet = 'none' | 'apart' | 'merged'
@@ -944,10 +945,7 @@ export function GlassLayer({
               // On its way in a droplet is let go of sooner: its bridge would swell the body's end.
               return [{ x, y: b.y + rise / 2, r: b.r * size, k: soft * (1 - 0.6 * closing) }]
             })
-        const lightSurface = 0.2126 * surface[0] + 0.7152 * surface[1] + 0.0722 * surface[2] > 0.5
-        const lightShadow = lightSurface ? 0.32 : 1
-        const lightSoft = lightSurface ? 0.72 : 1
-        const lightOff = lightSurface ? 0.68 : 1
+        const shadowScale = lightSurfaceShadowScale(surface)
         return {
           // The canvas is placed against the padding box; the glass is measured on the border box.
           left: -padX - host.clientLeft,
@@ -976,9 +974,9 @@ export function GlassLayer({
           // stays within the corner, and the bend keeps the depth it has on a pill.
           bevel: (corner === null ? bevel : Math.min(bevel, (radius / unit) * 1.2)) * Math.max(0.05, o?.bevel ?? 1),
           band: corner === null || hasDroplet ? undefined : bevel * 0.35 * Math.max(0.05, o?.bendDepth ?? 1),
-          shadow: (0.12 * lightShadow * lerp(0.55, 1, pc) * Math.max(0, o?.shadow ?? 1)) / strength,
-          shadowSoftness: 34 * lightSoft * lerp(0.6, 1, pc) * Math.max(0.05, o?.shadowSoftness ?? 1),
-          shadowOffset: 22 * lightOff * lerp(0.5, 1, pc) * Math.max(0, o?.shadowOffset ?? 1),
+          shadow: (0.12 * shadowScale.shadow * lerp(0.55, 1, pc) * Math.max(0, o?.shadow ?? 1)) / strength,
+          shadowSoftness: 34 * shadowScale.softness * lerp(0.6, 1, pc) * Math.max(0.05, o?.shadowSoftness ?? 1),
+          shadowOffset: 22 * shadowScale.offset * lerp(0.5, 1, pc) * Math.max(0, o?.shadowOffset ?? 1),
           shadowFlush: o?.shadowFlush,
           strength,
           tune: o && {
