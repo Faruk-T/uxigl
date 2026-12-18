@@ -1,12 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Card } from '../../components/composites';
+import { Card, SegmentedControl } from '../../components/composites';
 import { Badge } from '../../components/primitives';
 import type { PageTemplateId } from '../showcase/PageTemplatesShowcaseView';
 import { DocsChapterFooter } from './components/DocsChapterFooter';
-import { DocsPortalHeader } from './components/DocsPortalHeader';
 import { DocsSidebarNav } from './components/DocsSidebarNav';
 import { buildDocsChapters } from './data/docsChapters';
-import { DocsI18nProvider, useDocsI18n } from './i18n';
+import { DocsI18nProvider, useDocsI18n, type DocsLocale } from './i18n';
 import { useDocsSeo } from './seo';
 import {
   ComponentDocCard,
@@ -34,6 +33,12 @@ const PORTAL_LAYOUT_STYLE: React.CSSProperties = {
   gridTemplateColumns: 'minmax(260px, 295px) minmax(0, 1fr)',
   gap: 20,
   alignItems: 'start',
+};
+
+const CHAPTER_ACTION_ROW_STYLE: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
 };
 
 const DEFAULT_EXPANDED_CHAPTERS: Record<string, boolean> = {
@@ -124,7 +129,7 @@ const ArchitectureDocsViewContent: React.FC<ArchitectureDocsViewProps> = ({
   onSelectComponent,
   onOpenCommandPalette,
 }) => {
-  const { locale, isTR, setLocale } = useDocsI18n();
+  const { locale, isTR, setLocale, t } = useDocsI18n();
   const [internalTopic, setInternalTopic] = useState<DocsTopicId>('getting-started');
   const currentTopic: DocsTopicId = activeTopic ?? internalTopic;
   useDocsSeo(currentTopic, locale);
@@ -182,16 +187,16 @@ const ArchitectureDocsViewContent: React.FC<ArchitectureDocsViewProps> = ({
     }, 80);
   };
 
+  const langOptions = useMemo(
+    () => [
+      { value: 'tr' as const, label: t('lang.trLabel') },
+      { value: 'en' as const, label: t('lang.enLabel') },
+    ],
+    [t]
+  );
+
   return (
     <div className="uxu-docs-view">
-      <DocsPortalHeader
-        chapters={chapters}
-        currentTopic={currentTopic}
-        lang={locale}
-        onLangChange={setLocale}
-        onTopicSelect={handleTopicSelect}
-      />
-
       <div style={PORTAL_LAYOUT_STYLE} className="uxu-docs-portal-layout">
         <DocsSidebarNav
           visibleChapters={visibleChapters}
@@ -217,9 +222,18 @@ const ArchitectureDocsViewContent: React.FC<ArchitectureDocsViewProps> = ({
             subtitle={isTR ? activeChapter.subtitleTr : activeChapter.subtitleEn}
             headerIcon={activeChapter.icon}
             headerAction={
-              <Badge tone="primary" size="sm">
-                {activeChapter.step} / {chapters.length}
-              </Badge>
+              <div style={CHAPTER_ACTION_ROW_STYLE}>
+                <SegmentedControl<DocsLocale>
+                  size="sm"
+                  aria-label={t('lang.switcherAriaLabel')}
+                  value={locale}
+                  onChange={setLocale}
+                  options={langOptions}
+                />
+                <Badge tone="primary" size="sm">
+                  {activeChapter.step} / {chapters.length}
+                </Badge>
+              </div>
             }
           >
             {null}
