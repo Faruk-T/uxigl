@@ -1,4 +1,4 @@
-import type { BadgeTone } from '../../components/primitives';
+import type { SemanticTone } from '../../core/contracts/ComponentContracts';
 
 export interface DemoCollectionItem {
   id: string;
@@ -8,7 +8,7 @@ export interface DemoCollectionItem {
   sectionId: string;
   subItemId: string;
   badgeLabel: string;
-  badgeTone: BadgeTone;
+  badgeTone: SemanticTone;
   description: string;
   ctaVariant: 'outlined' | 'filled';
   darkImageSrc: string;
