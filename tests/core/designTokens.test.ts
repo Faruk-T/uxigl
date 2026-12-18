@@ -62,6 +62,22 @@ describe('designTokens', () => {
         expect(p.dark.bgElevated).toMatch(/^#[0-9A-Fa-f]{6}$/);
       }
     });
+
+    it('keeps cupertino-blue light neutral surfaces free of heavy blue cast', () => {
+      const light = SEED_PALETTES['cupertino-blue'].light;
+      const maxChannelSpread = (hex: string) => {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return Math.max(r, g, b) - Math.min(r, g, b);
+      };
+
+      expect(maxChannelSpread(light.bgCanvas)).toBeLessThanOrEqual(10);
+      expect(maxChannelSpread(light.surfaceTonal)).toBeLessThanOrEqual(10);
+      expect(maxChannelSpread(light.surfaceTonalHigh)).toBeLessThanOrEqual(12);
+      expect(light.surfaceElevated.toUpperCase()).toBe('#FFFFFF');
+    });
   });
 
   describe('RADIUS_SCALE_TOKENS', () => {
