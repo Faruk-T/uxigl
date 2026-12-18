@@ -10,7 +10,7 @@ Bu doküman, projedeki tüm kod incelemeleri (code review) ve yeni geliştirmele
 - **Dependency Inversion (Bağımlılıkların Tersine Çevrilmesi):** Yüksek seviye iş mantığı, düşük seviye detaylara (ör. doğrudan DOM manipülasyonu veya somut bir tema/ikon motoruna) değil, soyutlamalara/kontratlara bağlı olmalıdır.
 
 ## 2. Modülerlik ve Dosya Şişmesini Önleme (File Bloat Prevention)
-- **Dosya Boyutu Sınırı:** Bir kaynak dosya (`.ts`, `.tsx`, `.css`) ideal olarak **200–300 satırı** aşmamalıdır. 400+ satıra yaklaşan dosyalar review sırasında bölünme adayı olarak işaretlenmelidir.
+- **Dosya Boyutu Sınırı (TS/TSX ve CSS dahil):** Hiçbir kaynak dosya (`.ts`, `.tsx`, `.css`) ideal olarak **200–300 satırı** aşmamalıdır; özellikle `.css` dosyalarının 400–500 satıra şişmesine kesinlikle izin verilmez. 350–400 satıra yaklaşan her TS/TSX/CSS dosyası sorumluluklarına göre modüler alt dosyalara (ör. `*.layout.css`, `*.cards.css`, `use*.ts`, `*Types.ts`, `*Data.ts`) bölünmelidir.
 - **Fonksiyon / Bileşen Boyutu:** Tek bir fonksiyon veya React bileşeni **50–80 satırı** geçmemelidir. Karmaşık JSX blokları anlamlı alt bileşenlere, karmaşık hesaplamalar ise saf yardımcı fonksiyonlara (helper/utils) veya custom hook'lara çıkarılmalıdır.
 - **Ayrıştırma (Separation of Concerns):**
   - Stil tanımları, sabitler (constants), tip tanımları ve fallback verileri (ör. SVG path haritaları) büyük bileşen dosyalarının içinde tutulmak yerine ayrı dosyalara (`*.styles.ts`, `*.types.ts`, `*.constants.ts` vb.) ayrılmalıdır.
@@ -58,4 +58,13 @@ Code review sırasında çalışma zamanı ve render performansını olumsuz etk
   - `chore`: Script, `.bat` komutları, build veya bakım işleri
   - `style`: Biçimlendirme / stil düzenlemeleri
 - **Commit Öncesi Doğrulama:** Commit atılmadan önce `commands/run-test-all.bat --no-pause` (tip kontrolü ve tüm testler) çalıştırılarak hatasız geçtiği doğrulanmalıdır.
+
+## 9. Onaylı UI & Etkileşim Desenleri (Approved UI & Interaction Patterns)
+- **Tam Genişlikli Sonsuz Swipe + Scroll Marquee (`useInfiniteMarquee`):**
+  - Yatay kaydırılabilir, dokunmatik swipe, trackpad scroll ve masaüstü mouse sürükle-kaydır (drag-to-swipe) destekli sonsuz vitrinlerde saf CSS `translateX` animasyonu yerine **`src/hooks/useInfiniteMarquee.ts`** hook'u kullanılmalıdır.
+  - **3x Kopya & Çift Yönlü Kesintisiz Sarma:** Öğe listesi 3 özdeş kopya (`[0, 1, 2]`) halinde `overflow-x: auto` (gizli scrollbar) içine render edilir, başlangıçta ortadaki kopyaya (`setWidth`) konumlanır ve `< 0.5 * setWidth` veya `>= 1.5 * setWidth` sınırında sessizce `±setWidth` kaydırılarak her iki yönde sonsuz döngü sağlanır.
+  - **Full-Bleed (`width: 100%`) Yerleşim:** Sayfanın solundan sağına tam genişlik gereken marquee/vitrin bölümleri `width: 100vw` hack'i kullanmak yerine üstteki `maxWidth` kapsayıcısının dışına çıkarılıp doğrudan `width: 100%` olarak yerleştirilir; yalnızca başlık ve kontrol satırı iç `maxWidth` ile hizalanır.
+  - **Boşta Sıfır Yük & Erişilebilirlik:** Tek kopya genişliği yalnızca `ResizeObserver` ile ölçülür (`rAF` içinde layout ölçümü yapılmaz); `IntersectionObserver` ile ekran dışındayken `rAF` tamamen durdurulur; `prefers-reduced-motion: reduce`, hover, focus, drag, touch ve wheel anlarında otomatik kayma duraklatılır; sürükleme (> 6px) sonrası kazara link tıklaması bastırılır; klon kopyalara `aria-hidden="true"` ve `tabIndex={-1}` verilir.
+- **Gerçek Light & Dark Demo Önizlemeleri:** Demo vitrin kartlarında sahte CSS/wireframe maketler yerine canlı demoların hem **Light** hem **Dark** modda alınmış yüksek çözünürlüklü (`2880×1800` Retina 16:10) gerçek ekran görüntüleri (`public/demos/<demo>-light.jpg` & `<demo>-dark.jpg`) tema durumuna (`isDark`) bağlı olarak kullanılmalıdır.
+
 
