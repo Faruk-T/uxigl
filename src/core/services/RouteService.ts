@@ -19,6 +19,7 @@ export type RouteMainSectionId =
   | 'demo-drivepro'
   | 'demo-halden'
   | 'demo-plusgap'
+  | 'demo-contentpro'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -129,6 +130,8 @@ export class RouteService {
         return '/demos/halden';
       case 'demo-plusgap':
         return '/demos/plusgap';
+      case 'demo-contentpro':
+        return '/demos/contentpro';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -271,6 +274,13 @@ export class RouteService {
           sectionId: 'demo-plusgap',
           subItemId: 'plusgap',
           path: '/demos/plusgap',
+        };
+      }
+      if (second === 'contentpro' || second === 'contentprogl' || second === 'content-pro') {
+        return {
+          sectionId: 'demo-contentpro',
+          subItemId: 'contentpro',
+          path: '/demos/contentpro',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {

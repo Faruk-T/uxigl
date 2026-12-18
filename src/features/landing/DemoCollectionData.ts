@@ -19,7 +19,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       imageAlt: 'EnterpriseGL — uxiGL Demo',
       imagePosition: 'top left',
       previewBgDark: '#0F172A',
-      previewBgLight: '#0F172A',
+      previewBgLight: '#F6F7F9',
     },
     {
       id: 'flow',
@@ -38,7 +38,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       imageAlt: 'FlowGL — uxiGL Clean UI Demo',
       imagePosition: 'top left',
       previewBgDark: '#0B0F17',
-      previewBgLight: '#0B0F17',
+      previewBgLight: '#F6F7F9',
     },
     {
       id: 'cargo',
@@ -215,6 +215,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       imagePosition: 'top left',
       previewBgDark: '#0B1120',
       previewBgLight: '#F4F7FC',
+    },
+    {
+      id: 'contentpro',
+      testId: 'landing-demo-contentpro',
+      title: 'ContentProGL',
+      href: '/demos/contentpro',
+      sectionId: 'demo-contentpro',
+      subItemId: 'contentpro',
+      badgeLabel: isTR ? 'İçerik & Şablon' : 'Content Studio',
+      badgeTone: 'primary',
+      description: isTR
+        ? 'İçerik ve bülten yayın stüdyosu: 5 kolonlu pastel gönderi kartları, kategori filtreli şablon seçici modalı, çoklu seçim ve anlık durum filtreleme.'
+        : 'Content & newsletter publishing studio featuring a 5-column pastel post grid, category-filtered template modal, bulk selection, and status filters.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/contentpro-dark.jpg',
+      lightImageSrc: '/demos/contentpro-light.jpg',
+      imageAlt: 'ContentProGL — Content & Template Studio Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#0B0D17',
+      previewBgLight: '#F8F8FC',
     },
   ];
 }

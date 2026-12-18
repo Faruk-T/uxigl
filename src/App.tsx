@@ -80,6 +80,7 @@ import { AdlumeGLDemo } from './features/demos/AdlumeGLDemo';
 import { DriveProGLDemo } from './features/demos/DriveProGLDemo';
 import { HaldenGLDemo } from './features/demos/HaldenGLDemo';
 import { PlusgapGLDemo } from './features/demos/PlusgapGLDemo';
+import { ContentProGLDemo } from './features/demos/ContentProGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -93,6 +94,7 @@ export type MainSectionId =
   | 'demo-drivepro'
   | 'demo-halden'
   | 'demo-plusgap'
+  | 'demo-contentpro'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1023,6 +1025,15 @@ export const App: React.FC = () => {
         shortcut: 'D G',
         onSelect: () => handleSidebarSelect('demo-plusgap', 'plusgap'),
       },
+      {
+        id: 'view-demo-contentpro',
+        title: 'ContentProGL — İçerik & Şablon Yayın Stüdyosu',
+        subtitle: 'Pastel gönderi kartları ızgarası, kategori filtreli şablon oluşturma modalı, durum rozetleri ve içerik arama',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D K',
+        onSelect: () => handleSidebarSelect('demo-contentpro', 'contentpro'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1198,6 +1209,18 @@ export const App: React.FC = () => {
           }}
         >
           <PlusgapGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-contentpro' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <ContentProGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div
