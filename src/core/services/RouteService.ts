@@ -21,6 +21,7 @@ export type RouteMainSectionId =
   | 'demo-plusgap'
   | 'demo-contentpro'
   | 'demo-taskflow'
+  | 'demo-havendesk'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -135,6 +136,8 @@ export class RouteService {
         return '/demos/contentpro';
       case 'demo-taskflow':
         return '/demos/taskflow';
+      case 'demo-havendesk':
+        return '/demos/havendesk';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -291,6 +294,13 @@ export class RouteService {
           sectionId: 'demo-taskflow',
           subItemId: 'taskflow',
           path: '/demos/taskflow',
+        };
+      }
+      if (second === 'havendesk' || second === 'havendeskgl' || second === 'haven-desk') {
+        return {
+          sectionId: 'demo-havendesk',
+          subItemId: 'havendesk',
+          path: '/demos/havendesk',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {

@@ -82,6 +82,7 @@ import { HaldenGLDemo } from './features/demos/HaldenGLDemo';
 import { PlusgapGLDemo } from './features/demos/PlusgapGLDemo';
 import { ContentProGLDemo } from './features/demos/ContentProGLDemo';
 import { TaskFlowGLDemo } from './features/demos/TaskFlowGLDemo';
+import { HavenDeskGLDemo } from './features/demos/HavenDeskGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -97,6 +98,7 @@ export type MainSectionId =
   | 'demo-plusgap'
   | 'demo-contentpro'
   | 'demo-taskflow'
+  | 'demo-havendesk'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1045,6 +1047,15 @@ export const App: React.FC = () => {
         shortcut: 'D W',
         onSelect: () => handleSidebarSelect('demo-taskflow', 'taskflow'),
       },
+      {
+        id: 'view-demo-havendesk',
+        title: 'HavenDeskGL — Emlak Operasyon & Gelir Yönetim Paneli',
+        subtitle: 'Sparkline KPI kartları, gelir karşılaştırma grafiği, doluluk oranı halkası, iş emirleri tablosu ve aktivite rayı',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D H',
+        onSelect: () => handleSidebarSelect('demo-havendesk', 'havendesk'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1244,6 +1255,18 @@ export const App: React.FC = () => {
           }}
         >
           <TaskFlowGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-havendesk' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <HavenDeskGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div
