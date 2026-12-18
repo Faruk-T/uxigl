@@ -35,7 +35,6 @@
   --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-:root,
 [data-liquid-glass-root] {
   --background: #fbfbfc;
   --foreground: #0b0b0c;
@@ -57,8 +56,8 @@
   --glass-surface: var(--stage);
 }
 
-:where([data-theme="dark"], .dark),
-:where([data-theme="dark"], .dark) [data-liquid-glass-root] {
+:where([data-theme="dark"], .dark) [data-liquid-glass-root],
+[data-liquid-glass-root]:where([data-theme="dark"], .dark) {
   --background: #08090a;
   --foreground: #f4f4f5;
   --muted: #131416;
@@ -99,10 +98,6 @@
 }
 
 @layer base {
-  :where(:not(.uxu-filemangl-wrapper, .uxu-filemangl-wrapper *)) {
-    transform: none;
-  }
-
   :where(
     [data-liquid-glass-root],
     [data-liquid-glass-root] *,
