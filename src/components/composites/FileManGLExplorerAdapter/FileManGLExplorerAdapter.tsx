@@ -7,7 +7,7 @@ import {
   type ExplorerViewMode,
   type SupportedLocale,
 } from 'filemangl';
-import 'filemangl/style.css';
+import './ensureFileManGLStyleLayer';
 import {
   HardDrive,
   Columns,

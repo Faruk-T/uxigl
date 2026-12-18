@@ -23,7 +23,7 @@
 // Without WebGL2 it is a plain frosted panel.
 
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger, type PopoverProps } from '@ui-sdk/react/popover'
-import { useContext, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, type ComponentProps, type ReactNode } from 'react'
 
 import type { GlassTempo } from './engine'
 import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, OVER_CENTER, OVER_EDGE, spellLabel, useGlassPopup } from './glass-popup'
@@ -36,7 +36,14 @@ export type GlassPopoverProps = PopoverProps & {
   from?: 'top' | 'bottom'
   /** `quick`: it opens in 250 ms and shuts in 200 (Emil Kowalski's timings for a list that opens), the same motion played faster. Default: the page's tempo (`setGlassTempo`), else `default`, the time it was made with. */
   tempo?: GlassTempo
+  /**
+   * Whether the trigger morphs away into the popover while open (`true`, default).
+   * Set `false` to keep the trigger button visible in place (stretch opening) so clicking it again closes the popover cleanly.
+   */
+  hideTrigger?: boolean
 }
+
+const HideTriggerContext = createContext<boolean>(true)
 
 export type GlassPopoverTriggerProps = { children?: ReactNode; className?: string } & Omit<ComponentProps<typeof PopoverTrigger>, 'children' | 'className' | 'render'>
 
@@ -70,11 +77,13 @@ const OVER = {
   edge: OVER_EDGE,
 }
 
-export function GlassPopover({ children, from = 'bottom', tempo, ...options }: GlassPopoverProps) {
-  const popup = useGlassPopup({ opening: 'morph', from, tempo })
+export function GlassPopover({ children, from = 'bottom', tempo, hideTrigger = true, ...options }: GlassPopoverProps) {
+  const popup = useGlassPopup({ opening: hideTrigger ? 'morph' : 'stretch', from, tempo })
   return (
     <Popover {...options}>
-      <GlassPopupContext.Provider value={popup}>{children}</GlassPopupContext.Provider>
+      <HideTriggerContext.Provider value={hideTrigger}>
+        <GlassPopupContext.Provider value={popup}>{children}</GlassPopupContext.Provider>
+      </HideTriggerContext.Provider>
     </Popover>
   )
 }
@@ -82,15 +91,16 @@ export function GlassPopover({ children, from = 'bottom', tempo, ...options }: G
 /** The button that unfolds into the popover: Select's button, in Button's glass with its light and shadow. */
 export function GlassPopoverTrigger({ children, className = '', ...rest }: GlassPopoverTriggerProps) {
   const popup = useContext(GlassPopupContext)
+  const hideTrigger = useContext(HideTriggerContext)
   return (
     <PopoverTrigger
       data-glass-host=""
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`inline-flex h-12 max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}
-      {/* One element: the label goes as the glass leaves, and its text comes back letter by letter. */}
-      <span className="inline-flex items-center gap-[inherit]">{spellLabel(children)}</span>
+      {/* One element: the label goes as the glass leaves, and its text comes back letter by letter when hideTrigger is true. */}
+      <span className="inline-flex min-w-0 items-center gap-[inherit] truncate">{hideTrigger ? spellLabel(children) : children}</span>
     </PopoverTrigger>
   )
 }
@@ -98,20 +108,22 @@ export function GlassPopoverTrigger({ children, className = '', ...rest }: Glass
 /** The popover, around its button (`over="edge"`: from its edge) and centred on it unless `align` says otherwise. Its children are yours. Pass `sideOffset` to place it yourself. */
 export function GlassPopoverContent({ children, className = '', over = 'center', side = 'bottom', align = 'center', sideOffset, ...rest }: GlassPopoverContentProps) {
   const popup = useContext(GlassPopupContext)
+  const hideTrigger = useContext(HideTriggerContext)
   return (
     <PopoverContent
       data-glass-popup=""
       data-glass-skip=""
-      side={over === 'center' ? 'bottom' : side}
+      side={hideTrigger && over === 'center' ? 'bottom' : side}
       align={align}
-      sideOffset={sideOffset ?? 0}
-      className={`group/glass w-72 max-w-[calc(100vw-1rem)] rounded-[26px] p-4 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${sideOffset === undefined ? OVER[over] : ''} ${className}`}
+      sideOffset={sideOffset ?? (hideTrigger ? 0 : 10)}
+      collisionPadding={12}
+      className={`group/glass w-72 max-w-[calc(100vw-1.5rem)] rounded-[26px] p-4 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${hideTrigger && sideOffset === undefined ? OVER[over] : ''} ${className}`}
       {...rest}
     >
       {popup && <GlassPopupSurface popup={popup} />}
       {/* A group or a menu of your own inside the popover is not this popover's anchor. */}
       <GlassPopupContext.Provider value={null}>
-        <div data-glass-list="" className="flex flex-col gap-3">
+        <div data-glass-list="" className="flex max-h-[min(72vh,560px)] flex-col gap-3 overflow-y-auto">
           {children}
         </div>
       </GlassPopupContext.Provider>
