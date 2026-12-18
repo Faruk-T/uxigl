@@ -89,9 +89,9 @@ export type GlassMenuSubTriggerProps = { children?: ReactNode; className?: strin
 
 /** One row of the menu: an action, a checkbox, a radio or the trigger of a submenu. */
 const ROW =
-  'relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
+  'relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 py-2 leading-snug font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 [&_svg]:size-4 [&_svg]:shrink-0'
 /** The surface's own words: the menu's, and a submenu's. */
-const SURFACE = 'min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+const SURFACE = 'w-max min-w-60 max-w-[min(380px,92vw)] rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
 
 const icon = { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -114,12 +114,12 @@ export function GlassMenuTrigger({ children, asChild = false, className = '', ..
   return (
     <MenuTrigger
       data-glass-host=""
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`inline-flex h-12 max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}
       {/* One element: the label softens and goes as the glass leaves it, and is back as the glass lands. */}
-      <span className="inline-flex items-center gap-[inherit]">{children}</span>
+      <span className="inline-flex min-w-0 items-center gap-[inherit] truncate">{children}</span>
     </MenuTrigger>
   )
 }
@@ -128,11 +128,11 @@ export function GlassMenuTrigger({ children, asChild = false, className = '', ..
 export function GlassMenuContent({ children, className = '', side = 'bottom', align = 'start', sideOffset = 8, ...rest }: GlassMenuContentProps) {
   const popup = useContext(GlassPopupContext)
   return (
-    <MenuContent data-glass-popup="" data-glass-skip="" side={side} align={align} sideOffset={sideOffset} className={`group/glass ${SURFACE} ${className}`} {...rest}>
+    <MenuContent data-glass-popup="" data-glass-skip="" side={side} align={align} sideOffset={sideOffset} collisionPadding={12} className={`group/glass ${SURFACE} ${className}`} {...rest}>
       {popup && <GlassPopupSurface popup={popup} />}
       {/* A submenu inside is a surface of its own, not this menu's. */}
       <GlassPopupContext.Provider value={null}>
-        <div data-glass-list="" className="flex flex-col">
+        <div data-glass-list="" className="flex max-h-[min(340px,65vh)] flex-col overflow-y-auto">
           {children}
         </div>
       </GlassPopupContext.Provider>

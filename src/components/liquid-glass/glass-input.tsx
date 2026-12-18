@@ -99,9 +99,9 @@ const OPTICS: GlassOptics = {
   rim: 0.75,
   mirror: 0.25,
   saturation: 2,
-  shadow: 1.74,
-  shadowSoftness: 4.17,
-  shadowOffset: 1.82,
+  shadow: 0.58,
+  shadowSoftness: 1.65,
+  shadowOffset: 0.82,
   shadowFlush: true,
 }
 

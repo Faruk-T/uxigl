@@ -1,0 +1,119 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import * as UxiGL from '../../src/index';
+
+describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 components)', () => {
+  it('exports all 21 official Liquid Glass components, key sub-parts, and FileManGL layer guard', () => {
+    const expectedFunctions = [
+      'GlassButton',
+      'GlassActionButton',
+      'GlassButtonGroup',
+      'GlassButtonGroupItem',
+      'GlassButtonGroupSeparator',
+      'GlassButtonGroupText',
+      'GlassTabs',
+      'GlassBadge',
+      'GlassSlideToConfirm',
+      'GlassCard',
+      'GlassSlider',
+      'GlassSwitch',
+      'GlassCheckbox',
+      'GlassSelect',
+      'GlassDropdownMenu',
+      'GlassDropdownMenuTrigger',
+      'GlassDropdownMenuContent',
+      'GlassDropdownMenuItem',
+      'GlassDropdownMenuSeparator',
+      'GlassPopover',
+      'GlassPopoverTrigger',
+      'GlassPopoverContent',
+      'GlassPopoverTitle',
+      'GlassPopoverDescription',
+      'GlassPopoverClose',
+      'GlassMenu',
+      'GlassMenuTrigger',
+      'GlassMenuContent',
+      'GlassMenuItem',
+      'GlassMenuCheckboxItem',
+      'GlassMenuRadioGroup',
+      'GlassMenuRadioItem',
+      'GlassMenuSub',
+      'GlassMenuSubTrigger',
+      'GlassMenuSubContent',
+      'GlassSearch',
+      'GlassInput',
+      'GlassInputError',
+      'GlassDialog',
+      'GlassDialogTrigger',
+      'GlassDialogContent',
+      'GlassDialogTitle',
+      'GlassDialogDescription',
+      'GlassDialogFooter',
+      'GlassDialogClose',
+      'GlassAccordion',
+      'GlassAccordionList',
+      'GlassAccordionItem',
+      'GlassAccordionTrigger',
+      'GlassAccordionContent',
+      'GlassToaster',
+      'GlassToast',
+      'glassToast',
+      'GlassDateReel',
+      'sweepPage',
+      'ensureFileManGLStyleLayer',
+    ] as const;
+
+    for (const name of expectedFunctions) {
+      expect(typeof UxiGL[name], `export "${name}" should be defined`).toMatch(/^(function|object)$/);
+    }
+  });
+
+  it('renders representative Liquid Glass components safely in Node SSR without window/document', () => {
+    expect(typeof window).toBe('undefined');
+    expect(typeof document).toBe('undefined');
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        React.Fragment,
+        null,
+        React.createElement(UxiGL.GlassButton, { material: 'tinted', className: 'bg-blue-600 text-white' }, 'Save'),
+        React.createElement(UxiGL.GlassActionButton, { onAction: () => {} }, 'Deploy'),
+        React.createElement(
+          UxiGL.GlassButtonGroup,
+          null,
+          React.createElement(UxiGL.GlassButtonGroupItem, null, 'One'),
+          React.createElement(UxiGL.GlassButtonGroupItem, null, 'Two'),
+        ),
+        React.createElement(UxiGL.GlassTabs, {
+          options: [
+            { value: 'a', label: 'A' },
+            { value: 'b', label: 'B' },
+          ],
+          value: 'a',
+          onValueChange: () => {},
+        }),
+        React.createElement(UxiGL.GlassBadge, null, 'New'),
+        React.createElement(UxiGL.GlassSlideToConfirm, { onConfirm: () => {} }, 'Slide to confirm'),
+        React.createElement(UxiGL.GlassCard, null, 'Card Body'),
+        React.createElement(UxiGL.GlassSlider, { value: 50, onChange: () => {} }),
+        React.createElement(UxiGL.GlassSwitch, { checked: true, onChange: () => {} }),
+        React.createElement(UxiGL.GlassCheckbox, { checked: true, onChange: () => {} }),
+        React.createElement(UxiGL.GlassSelect, {
+          options: [{ value: 'tr', label: 'Türkçe' }],
+          value: 'tr',
+          onValueChange: () => {},
+        }),
+        React.createElement(UxiGL.GlassInput, { placeholder: 'Email' }),
+        React.createElement(UxiGL.GlassSearch, { items: [], layers: [] }),
+        React.createElement(UxiGL.GlassDateReel, { value: new Date('2026-12-17T10:00:00Z'), onChange: () => {} }),
+      ),
+    );
+
+    expect(html).toContain('Save');
+    expect(html).toContain('Deploy');
+    expect(html).toContain('New');
+    expect(html).toContain('Card Body');
+  });
+});

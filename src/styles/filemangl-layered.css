@@ -1,0 +1,2 @@
+@layer filemangl, theme, base, utilities;
+@import "filemangl/style.css" layer(filemangl);

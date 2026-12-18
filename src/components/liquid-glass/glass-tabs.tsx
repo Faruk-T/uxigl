@@ -18,9 +18,12 @@
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import type { ReactNode } from 'react'
 
+import { GlassLayer } from './glass-layer'
 import { GlassLens } from './glass-lens'
 
 export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string }
+export type GlassTabsAppearance = 'default' | 'glass'
+export type GlassTabsActiveTone = 'neutral' | 'violet'
 
 export type GlassTabsProps<T extends string> = {
   options: readonly GlassTabOption<T>[]
@@ -32,6 +35,10 @@ export type GlassTabsProps<T extends string> = {
   /** Submits the selected value under this name with the form around it. */
   name?: string
   size?: 'sm' | 'md' | 'lg'
+  /** Resting rail finish: `default` (matte pill rail) or `glass` (always-on frosted specular glass rail). */
+  appearance?: GlassTabsAppearance
+  /** Active pill accent: `neutral` (default white/dark pill) or `violet` (deep fintech violet tinted glass pill). */
+  activeTone?: GlassTabsActiveTone
   /** Classes of the selected (resting) pill; its background colour is the lens colour. */
   highlightClassName?: string
   className?: string
@@ -50,6 +57,17 @@ const stacked = {
   lg: 'rounded-[24px]',
 }
 
+const trackAppearances: Record<GlassTabsAppearance, string> = {
+  default: 'bg-black/[0.05] dark:bg-white/[0.08]',
+  glass:
+    'box-border border border-black/10 bg-white/65 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_2px_10px_rgba(15,23,42,0.06)] dark:border-white/[0.16] dark:bg-white/[0.09] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_14px_rgba(0,0,0,0.32)]',
+}
+
+const activeToneHighlights: Record<GlassTabsActiveTone, string> = {
+  neutral: 'bg-white dark:bg-neutral-700',
+  violet: 'bg-[#5B46E8]',
+}
+
 export function GlassTabs<T extends string>({
   options,
   value,
@@ -57,12 +75,23 @@ export function GlassTabs<T extends string>({
   orientation = 'horizontal',
   name,
   size = 'md',
-  highlightClassName = 'bg-white dark:bg-neutral-700',
+  appearance = 'default',
+  activeTone = 'neutral',
+  highlightClassName,
   className = '',
   ...aria
 }: GlassTabsProps<T>) {
   const vertical = orientation === 'vertical'
   const corners = /(^|\s)!?rounded-/.test(className) ? '' : vertical ? stacked[size] : 'rounded-full'
+  const resolvedHighlight = highlightClassName ?? activeToneHighlights[activeTone]
+  const isTintedActive = activeTone === 'violet'
+  const selectedTextClasses = isTintedActive
+    ? '!text-white [[data-glass-traveling]_&]:!text-neutral-700 dark:[[data-glass-traveling]_&]:!text-neutral-200'
+    : '!text-neutral-900 dark:!text-white [[data-glass-traveling]_&]:!text-neutral-600 dark:[[data-glass-traveling]_&]:!text-neutral-300'
+  const inactiveTextClasses =
+    appearance === 'glass'
+      ? 'text-neutral-700 hover:text-neutral-950 hover:bg-black/[0.04] dark:text-neutral-200 dark:hover:text-white dark:hover:bg-white/[0.08]'
+      : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
   return (
     <SegmentedControl<T>
       aria-label={aria['aria-label']}
@@ -73,7 +102,8 @@ export function GlassTabs<T extends string>({
       orientation={orientation}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} bg-black/[0.05] p-1 dark:bg-white/[0.08] ${className}`}
+      style={appearance === 'glass' ? { padding: '4px', boxSizing: 'border-box' } : undefined}
+      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${appearance === 'glass' ? '' : 'p-1'} ${trackAppearances[appearance]} ${className}`}
     >
       <GlassLens value={value} orientation={orientation} />
       {options.map((o) => {
@@ -84,18 +114,26 @@ export function GlassTabs<T extends string>({
             value={o.value}
             aria-label={o['aria-label']}
             className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${sizes[size]} ${
-              selected
-                ? '!text-neutral-900 dark:!text-white [[data-glass-traveling]_&]:!text-neutral-600 dark:[[data-glass-traveling]_&]:!text-neutral-300'
-                : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
+              selected ? selectedTextClasses : inactiveTextClasses
             }`}
           >
-            {selected && (
-              <span
-                aria-hidden
-                data-glass-highlight=""
-                className={`absolute inset-0 rounded-full [[data-glass-moving]_&]:opacity-0 ${highlightClassName}`}
-              />
-            )}
+            {selected &&
+              (isTintedActive ? (
+                <span
+                  aria-hidden
+                  data-glass-highlight=""
+                  data-glass-host=""
+                  className={`pointer-events-none absolute inset-0 z-10 rounded-full [[data-glass-moving]_&]:opacity-0 ${resolvedHighlight}`}
+                >
+                  <GlassLayer material="tinted" pull={false} />
+                </span>
+              ) : (
+                <span
+                  aria-hidden
+                  data-glass-highlight=""
+                  className={`absolute inset-0 rounded-full [[data-glass-moving]_&]:opacity-0 ${resolvedHighlight}`}
+                />
+              ))}
             {o.icon && <span className="relative z-20 flex">{o.icon}</span>}
             {o.label !== undefined && o.label !== null && o.label !== '' && <span className="relative z-20">{o.label}</span>}
           </SegmentedControlItem>

@@ -5,6 +5,9 @@
  */
 import './styles/uxu-tokens.css';
 import './styles/liquid-glass.css';
+import './components/composites/FileManGLExplorerAdapter/ensureFileManGLStyleLayer';
+
+export { ensureFileManGLStyleLayer } from './components/composites/FileManGLExplorerAdapter/ensureFileManGLStyleLayer';
 
 // 1. Brand Emblems
 export { UXILogo, type UXILogoProps } from './components/brand/UXILogo';

@@ -145,7 +145,7 @@ export function GlassDialog(props: GlassDialogProps) {
       </AlertDialog>
     )
   }
-  const { alert: _, children, modal = true, ...options } = props
+  const { alert: _, children, modal = true, ...options } = props as Extract<GlassDialogProps, { alert?: false }>
   return (
     <Dialog modal={modal} {...options}>
       <Modal.Provider value={modal}>{children}</Modal.Provider>
@@ -233,14 +233,14 @@ export function GlassDialogIcon({ className = '', ...rest }: { className?: strin
  * mark ("Empty the trash?"); a fragment does not ("Rename Board").
  */
 export function GlassDialogTitle({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof DialogTitle>, 'className' | 'render'>) {
-  const { Title: DialogTitle } = useContext(Parts)
-  return <DialogTitle className={`text-[17px] leading-[22px] font-semibold text-pretty ${className}`} {...rest} />
+  const { Title: PartTitle } = useContext(Parts)
+  return <PartTitle className={`text-[17px] leading-[22px] font-semibold text-pretty ${className}`} {...rest} />
 }
 
 /** Says what the title cannot (a `p`): short, in whole sentences, and only when it adds something. */
 export function GlassDialogDescription({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof DialogDescription>, 'className' | 'render'>) {
-  const { Description: DialogDescription } = useContext(Parts)
-  return <DialogDescription className={`-mt-2.5 text-[15px] leading-5 text-pretty opacity-70 ${className}`} {...rest} />
+  const { Description: PartDescription } = useContext(Parts)
+  return <PartDescription className={`-mt-2.5 text-[15px] leading-5 text-pretty opacity-70 ${className}`} {...rest} />
 }
 
 /**
