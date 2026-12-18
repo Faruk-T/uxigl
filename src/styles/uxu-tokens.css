@@ -126,12 +126,12 @@
 :root[data-theme='light'],
 [data-theme='light'] {
   color-scheme: light;
-  --uxu-bg-canvas: #f4f6fb;
+  --uxu-bg-canvas: #f6f7f9;
   --uxu-bg-elevated: #ffffff;
-  --uxu-surface-glass: rgba(255, 255, 255, 0.78);
-  --uxu-surface-glass-hover: rgba(255, 255, 255, 0.92);
-  --uxu-surface-tonal: #eaeef7;
-  --uxu-surface-tonal-high: #dfe5f2;
+  --uxu-surface-glass: rgba(255, 255, 255, 0.88);
+  --uxu-surface-glass-hover: rgba(255, 255, 255, 0.96);
+  --uxu-surface-tonal: #f1f3f6;
+  --uxu-surface-tonal-high: #e7eaf0;
   --uxu-surface-elevated: #ffffff;
 
   --uxu-text-primary: #0f172a;
@@ -141,7 +141,7 @@
   --uxu-primary-container: #dbeafe;
   --uxu-on-primary-container: #1e3a8a;
 
-  --uxu-segmented-track-bg: #e8edf6;
+  --uxu-segmented-track-bg: #eef0f4;
   --uxu-segmented-active-bg: #ffffff;
   --uxu-segmented-active-border: color-mix(in srgb, var(--uxu-primary) 30%, rgba(15, 23, 42, 0.1));
   --uxu-segmented-active-fg: var(--uxu-text-primary);
