@@ -47,7 +47,8 @@ Code review sırasında çalışma zamanı ve render performansını olumsuz etk
 - **En Az İki Review Onayı (Lead Engineer İncelemesi):** Kodun Lead Engineer tarafından sağlıklı şekilde code review edilebilmesi ve merge edilebilmesi için PR'ların en az **2 ayrı review onayı** alması zorunludur.
 
 ## 8. Git ve Atomic Semantic Commit Kuralları
-- **Atomic Commit Zorunluluğu:** Her mantıksal değişiklik (özellik, hata düzeltmesi, test paketi, dokümantasyon veya script/konfigürasyon) kendi bağımsız **atomic commit**'i olarak kaydedilmelidir. Alakasız veya farklı sorumluluklara ait değişiklikler tek bir commit içinde birleştirilmemelidir.
+- **Atomic Commit Zorunluluğu:** Her mantıksal değişiklik (özellik, hata düzeltmesi, varlık/görsel ekleme, yönlendirme entegrasyonu, test paketi, dokümantasyon veya script/konfigürasyon) kendi bağımsız **atomic commit**'i olarak kaydedilmelidir. Alakasız veya farklı sorumluluklara ait değişiklikler tek bir commit içinde birleştirilmemelidir.
+- **Görev Sonunda Otomatik Aşamalı Commit (Unutma!):** Bir görev, yeni özellik veya düzeltme tamamlandığında kullanıcı ayrıca hatırlatmadan, yapılan tüm işlemler mantıksal aşamalara bölünerek (`git add <dosyalar>` → `git commit`) **aşamalı atomic semantic commit**'ler halinde kaydedilmelidir; çalışma dizini tamamlanmış ama commit'lenmemiş değişikliklerle bırakılmamalıdır.
 - **Semantic Commit (Conventional Commits) Formatı:** Tüm commit mesajları `<type>(<scope>): <açıklama>` standardına uymalıdır:
   - `feat`: Yeni özellik veya bileşen
   - `fix`: Hata düzeltmesi
