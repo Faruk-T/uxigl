@@ -59,4 +59,19 @@ describe('ensureFileManGLStyleLayer', () => {
   it('no-ops cleanly when #filemangl-core-styles is not present', () => {
     expect(() => ensureFileManGLStyleLayer()).not.toThrow();
   });
+
+  it('does not prematurely mark an empty #filemangl-core-styles tag as layered', () => {
+    const style = document.createElement('style');
+    style.id = 'filemangl-core-styles';
+    style.textContent = '';
+    document.head.appendChild(style);
+
+    ensureFileManGLStyleLayer();
+    expect(style.dataset.uxiglLayered).toBeUndefined();
+
+    style.textContent = 'button{padding:0}';
+    ensureFileManGLStyleLayer();
+    expect(style.dataset.uxiglLayered).toBe('true');
+    expect(style.textContent).toContain('@layer filemangl {');
+  });
 });

@@ -63,6 +63,9 @@ describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 compon
       'GlassToast',
       'glassToast',
       'GlassDateReel',
+      'GlassRefractionStage',
+      'GlassRefractionGlow',
+      'GLASS_TONE_COLORS',
       'sweepPage',
       'ensureFileManGLStyleLayer',
     ] as const;
@@ -110,6 +113,12 @@ describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 compon
         React.createElement(UxiGL.GlassInput, { placeholder: 'Email' }),
         React.createElement(UxiGL.GlassSearch, { items: [], layers: [] }),
         React.createElement(UxiGL.GlassDateReel, { value: new Date('2026-12-17T10:00:00Z'), onChange: () => {} }),
+        React.createElement(
+          UxiGL.GlassRefractionStage,
+          null,
+          React.createElement(UxiGL.GlassRefractionGlow, { variant: 'left' }),
+          'Stage Body',
+        ),
       ),
     );
 
@@ -117,6 +126,7 @@ describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 compon
     expect(html).toContain('Deploy');
     expect(html).toContain('New');
     expect(html).toContain('Card Body');
+    expect(html).toContain('Stage Body');
   });
 
   it('wraps universal reset & button color rules in @layer base so @layer utilities (text-white, px-*) are never overridden', () => {
@@ -124,5 +134,12 @@ describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 compon
     expect(tokensCss).toMatch(/@layer\s+filemangl,\s*theme,\s*base,\s*utilities;/);
     expect(tokensCss).toMatch(/@layer\s+base\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{[\s\S]*?padding:\s*0;/);
     expect(tokensCss).toMatch(/@layer\s+base\s*\{\s*button,\s*input,\s*select,\s*textarea\s*\{[\s\S]*?color:\s*inherit;/);
+  });
+
+  it('scopes Liquid Glass semantic tokens to [data-liquid-glass-root] and avoids global transform resets', () => {
+    const glassCss = fs.readFileSync(path.resolve(__dirname, '../../src/styles/liquid-glass.css'), 'utf8');
+    expect(glassCss).not.toMatch(/^:root\s*,/m);
+    expect(glassCss).not.toContain('transform: none');
+    expect(glassCss).toContain('[data-liquid-glass-root]');
   });
 });
