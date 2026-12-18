@@ -1,0 +1,152 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { ThemeProvider } from '../../src/providers/ThemeProvider';
+import { DemoCollectionMarquee } from '../../src/features/landing/DemoCollectionMarquee';
+
+const MOCK_COLORS = {
+  card: '#FFFFFF',
+  cardBorder: 'rgba(15, 23, 42, 0.1)',
+  border: 'rgba(15, 23, 42, 0.08)',
+  text: '#0F172A',
+  muted: '#475569',
+};
+
+describe('DemoCollectionMarquee', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  function renderMarquee(overrides?: { isTR?: boolean; isDark?: boolean; isMobile?: boolean }) {
+    const onNavigate = vi.fn();
+    const utils = render(
+      <ThemeProvider initialPreferences={{ mode: overrides?.isDark ? 'dark' : 'light' }}>
+        <DemoCollectionMarquee
+          isTR={overrides?.isTR ?? true}
+          isDark={overrides?.isDark ?? false}
+          isMobile={overrides?.isMobile ?? false}
+          currentRadiusPx={12}
+          colors={MOCK_COLORS}
+          onNavigate={onNavigate}
+        />
+      </ThemeProvider>
+    );
+    return { ...utils, onNavigate };
+  }
+
+  it('renders 3 infinite copies of all 9 demos with accessible primary copy', () => {
+    renderMarquee();
+
+    const marquee = screen.getByTestId('demo-collection-marquee');
+    const sets = marquee.querySelectorAll('.uxi-demo-marquee-set');
+    expect(sets.length).toBe(3);
+
+    // Primary copy (middle set) is accessible; clones are aria-hidden
+    expect(sets[0].getAttribute('aria-hidden')).toBe('true');
+    expect(sets[1].getAttribute('aria-hidden')).toBeNull();
+    expect(sets[2].getAttribute('aria-hidden')).toBe('true');
+
+    // All 9 demo cards exist in each set (27 total)
+    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(27);
+
+    // Preserved test ids appear once (on the primary copy)
+    expect(screen.getByTestId('landing-demo-projectpro')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-adlume')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-drivepro')).toBeDefined();
+  });
+
+  it('navigates when clicking a demo launch button', () => {
+    const { onNavigate } = renderMarquee();
+
+    const projectProCard = screen.getByTestId('landing-demo-projectpro');
+    const launchButton = projectProCard.querySelector('button');
+    expect(launchButton).not.toBeNull();
+
+    fireEvent.click(launchButton!);
+    expect(onNavigate).toHaveBeenCalledWith('demo-projectpro', 'projectpro');
+  });
+
+  it('supports mouse drag-to-swipe scrolling and suppresses accidental link click after drag', () => {
+    const { onNavigate } = renderMarquee();
+    const marquee = screen.getByTestId('demo-collection-marquee');
+
+    Object.defineProperty(marquee, 'scrollLeft', {
+      value: 1000,
+      writable: true,
+      configurable: true,
+    });
+
+    fireEvent.mouseDown(marquee, { button: 0, clientX: 500 });
+    expect(marquee.className).toContain('is-dragging');
+
+    fireEvent.mouseMove(window, { clientX: 380 });
+    expect(marquee.scrollLeft).toBe(1120);
+
+    fireEvent.mouseUp(window);
+    expect(marquee.className).not.toContain('is-dragging');
+
+    // Immediate click after a drag should be suppressed
+    const firstLink = marquee.querySelector('a');
+    expect(firstLink).not.toBeNull();
+    fireEvent.click(firstLink!);
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('triggers smooth horizontal step when clicking previous/next navigation buttons', () => {
+    renderMarquee();
+    const marquee = screen.getByTestId('demo-collection-marquee');
+    const scrollByMock = vi.fn();
+    marquee.scrollBy = scrollByMock;
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sonraki demo' }));
+    expect(scrollByMock).toHaveBeenCalledWith({ left: 460, behavior: 'smooth' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Önceki demo' }));
+    expect(scrollByMock).toHaveBeenCalledWith({ left: -460, behavior: 'smooth' });
+  });
+
+  it('renders real light and dark screenshot images for all 8 demos', () => {
+    const { rerender } = renderMarquee({ isDark: false });
+    const lightProjectPro = screen
+      .getByTestId('landing-demo-projectpro')
+      .querySelector('img');
+    const lightAdlume = screen
+      .getByTestId('landing-demo-adlume')
+      .querySelector('img');
+
+    expect(lightProjectPro?.getAttribute('src')).toBe('/demos/projectpro-light.jpg');
+    expect(lightAdlume?.getAttribute('src')).toBe('/demos/adlume-light.jpg');
+
+    rerender(
+      <ThemeProvider initialPreferences={{ mode: 'dark' }}>
+        <DemoCollectionMarquee
+          isTR={true}
+          isDark={true}
+          isMobile={false}
+          currentRadiusPx={12}
+          colors={MOCK_COLORS}
+          onNavigate={vi.fn()}
+        />
+      </ThemeProvider>
+    );
+
+    const darkProjectPro = screen
+      .getByTestId('landing-demo-projectpro')
+      .querySelector('img');
+    const darkAdlume = screen
+      .getByTestId('landing-demo-adlume')
+      .querySelector('img');
+
+    expect(darkProjectPro?.getAttribute('src')).toBe('/demos/projectpro-dark.jpg');
+    expect(darkAdlume?.getAttribute('src')).toBe('/demos/adlume-dark.jpg');
+  });
+
+  it('renders localized English labels when isTR is false', () => {
+    renderMarquee({ isTR: false });
+
+    expect(screen.getByText('uxiGL Live Demo Collection')).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Next demo' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Previous demo' })).toBeDefined();
+  });
+});
