@@ -78,6 +78,7 @@ import { TesseraGLDemo } from './features/demos/TesseraGLDemo';
 import { ProjectProGLDemo } from './features/demos/ProjectProGLDemo';
 import { AdlumeGLDemo } from './features/demos/AdlumeGLDemo';
 import { DriveProGLDemo } from './features/demos/DriveProGLDemo';
+import { HaldenGLDemo } from './features/demos/HaldenGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -89,6 +90,7 @@ export type MainSectionId =
   | 'demo-projectpro'
   | 'demo-adlume'
   | 'demo-drivepro'
+  | 'demo-halden'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1001,6 +1003,15 @@ export const App: React.FC = () => {
         shortcut: 'D D',
         onSelect: () => handleSidebarSelect('demo-drivepro', 'drivepro'),
       },
+      {
+        id: 'view-demo-halden',
+        title: 'HaldenGL — On-Call Fairness & Nöbet Yönetim Paneli',
+        subtitle: 'Lavanta-şeftali degrade Fairness Score grafiği, Nights on Call barları, Night Pages ve akıllı vardiya takası',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D H',
+        onSelect: () => handleSidebarSelect('demo-halden', 'halden'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1152,6 +1163,18 @@ export const App: React.FC = () => {
           }}
         >
           <DriveProGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-halden' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <HaldenGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div

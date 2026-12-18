@@ -176,5 +176,25 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#0B0E14',
       previewBgLight: '#F4F6FA',
     },
+    {
+      id: 'halden',
+      testId: 'landing-demo-halden',
+      title: 'HaldenGL',
+      href: '/demos/halden',
+      sectionId: 'demo-halden',
+      subItemId: 'halden',
+      badgeLabel: isTR ? 'On-Call & Nöbet' : 'On-Call Fairness',
+      badgeTone: 'warning',
+      description: isTR
+        ? 'Lavanta-şeftali pastel paletli on-call adalet panosu: 12 haftalık Fairness Score eğrisi, Nights on Call dağılımı, Night Pages tablosu ve tek tıkla vardiya takası.'
+        : 'Lavender-peach pastel on-call fairness dashboard featuring a 12-week Fairness Score curve, Nights on Call distribution, Night Pages table, and one-click shift swap.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/halden-dark.jpg',
+      lightImageSrc: '/demos/halden-light.jpg',
+      imageAlt: 'HaldenGL — On-Call Fairness Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#11131D',
+      previewBgLight: '#F4F1FA',
+    },
   ];
 }
