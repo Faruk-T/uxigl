@@ -115,6 +115,24 @@ export const DATE_REEL = {
 const SIDE = 5
 const NODES = SIDE * 2 + 1
 
+/** Tracks recent keyboard navigation so programmatic popover/dialog auto-focus does not draw a blue focus ring on open. */
+let lastKeyboardNavAt = -Infinity
+let keyboardNavListeners = 0
+const onGlobalKeyDown = (e: globalThis.KeyboardEvent) => {
+  if (e.key === 'Tab' || e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End' || e.key === 'PageUp' || e.key === 'PageDown' || /^\d$/.test(e.key)) {
+    lastKeyboardNavAt = performance.now()
+  }
+}
+const retainKeyboardNavTracker = () => {
+  if (typeof window === 'undefined') return () => {}
+  if (keyboardNavListeners === 0) window.addEventListener('keydown', onGlobalKeyDown, true)
+  keyboardNavListeners++
+  return () => {
+    keyboardNavListeners = Math.max(0, keyboardNavListeners - 1)
+    if (keyboardNavListeners === 0) window.removeEventListener('keydown', onGlobalKeyDown, true)
+  }
+}
+
 /** Calls `change` whenever the page's language (`<html lang>`) changes: a site that switches language without a reload. */
 const onPageLang = (change: () => void) => {
   const watch = new MutationObserver(change)
@@ -401,21 +419,28 @@ export function GlassDateReel({
   }
 
   useEffect(() => {
+    const releaseKeyTracker = retainKeyboardNavTracker()
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const read = () => (reels.reduced = media.matches)
     read()
     media.addEventListener('change', read)
     return () => {
+      releaseKeyTracker()
       media.removeEventListener('change', read)
       reels.stop()
     }
   }, [reels])
 
-  // The way in: the first time half of it is on screen, each reel turns in from DATE_REEL.intro rows
+  // The way in: the first time it is on screen, each reel turns in from DATE_REEL.intro rows
   // back (a reel that ends comes from its other end), one after another, as it fades in.
+  // Inside a morphing/stretching GlassPopover, skip waiting on IntersectionObserver so reels never get stuck invisible.
   useEffect(() => {
     if (introState !== 'wait' || !root.current) return
     const el = root.current
+    if (el.closest('[data-glass-popup]') || typeof IntersectionObserver === 'undefined') {
+      setIntro('done')
+      return
+    }
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return
@@ -437,7 +462,7 @@ export function GlassDateReel({
         setIntro('play')
         reels.wake()
       },
-      { threshold: 0.5 },
+      { threshold: 0.1 },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -465,7 +490,7 @@ export function GlassDateReel({
   }
 
   return (
-    <div ref={root} data-reel-intro={introState === 'wait' ? '' : undefined} className={`relative inline-flex select-none ${className}`}>
+    <div ref={root} data-reel-intro={introState === 'wait' ? '' : undefined} className={`relative inline-flex select-none overflow-hidden ${className}`}>
       {mode === 'time' ? (
         <TimeInput {...(shared as ComponentProps<typeof TimeInput>)}>{render as never}</TimeInput>
       ) : (
@@ -764,6 +789,12 @@ function ReelColumn({
     e.stopPropagation()
     ctl.setValue(compose(reelSegments(reels), mode, { [spec.type]: valueAt(spec, to) }))
   }
+  const onFocus = (e: FocusEvent<HTMLInputElement>) => {
+    // Suppress the focus ring and native input selection when focus arrives programmatically (e.g. popover auto-focus).
+    if (performance.now() - lastKeyboardNavAt > 250) {
+      e.currentTarget.dataset.pressed = ''
+    }
+  }
   const onBlur = (e: FocusEvent<HTMLInputElement>) => {
     delete e.currentTarget.dataset.pressed
     if (spec.step === 1 || segment.value === null || segment.value % spec.step === 0) return
@@ -829,6 +860,7 @@ function ReelColumn({
         mode={mode}
         segment={segment}
         inputMode="none"
+        onFocus={onFocus}
         onBlur={onBlur}
         className="absolute inset-0 z-[3] size-full cursor-[inherit] appearance-none rounded-xl bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent data-pressed:opacity-0 focus-visible:not-data-pressed:ring-2 focus-visible:not-data-pressed:ring-[#3291FF]"
       />
