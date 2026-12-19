@@ -119,7 +119,17 @@ const NODES = SIDE * 2 + 1
 let lastKeyboardNavAt = -Infinity
 let keyboardNavListeners = 0
 const onGlobalKeyDown = (e: globalThis.KeyboardEvent) => {
-  if (e.key === 'Tab' || e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End' || e.key === 'PageUp' || e.key === 'PageDown' || /^\d$/.test(e.key)) {
+  if (
+    e.key === 'Tab' ||
+    e.key === 'Enter' ||
+    e.key === ' ' ||
+    e.key.startsWith('Arrow') ||
+    e.key === 'Home' ||
+    e.key === 'End' ||
+    e.key === 'PageUp' ||
+    e.key === 'PageDown' ||
+    /^\d$/.test(e.key)
+  ) {
     lastKeyboardNavAt = performance.now()
   }
 }
@@ -771,7 +781,9 @@ function ReelColumn({
   // 9999 and goes round): Home and End go to its first and last year, and the arrows stop there.
   const onKeyDownCapture = (e: KeyboardEvent) => {
     reels.keyAt = performance.now()
-    if (e.key !== 'Shift' && e.target instanceof HTMLElement) delete e.target.dataset.pressed
+    if (e.key !== 'Shift' && e.key !== 'Control' && e.key !== 'Alt' && e.key !== 'Meta' && e.target instanceof HTMLElement) {
+      delete e.target.dataset.pressed
+    }
     if (readOnly || disabled || segment.value === null) return
     const at = index(spec, segment.value)
     let to: number | null = null
