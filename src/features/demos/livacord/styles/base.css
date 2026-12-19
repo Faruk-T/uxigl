@@ -1,0 +1,210 @@
+.lc-demo-root *,
+.lc-demo-root *::before,
+.lc-demo-root *::after {
+  box-sizing: border-box;
+}
+
+
+.lc-demo-root {
+  scroll-behavior: smooth;
+}
+
+
+.lc-demo-root {
+  margin: 0;
+  font-family: var(--lc-font-sans);
+  background-color: var(--lc-bg-app);
+  background-image: var(--lc-grad-ambient);
+  background-attachment: fixed;
+  color: var(--lc-text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+
+.lc-demo-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.lc-demo-root img {
+  max-width: 100%;
+  display: block;
+}
+
+
+.lc-demo-root button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+.lc-demo-root .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+
+.lc-demo-root main {
+  padding-top: 0;
+}
+
+
+.lc-demo-root .section {
+  padding: 96px 0;
+  position: relative;
+  scroll-margin-top: 84px;
+}
+
+
+.lc-demo-root .text-gradient {
+  background: var(--lc-grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.lc-demo-root .glass-card {
+  background: var(--lc-bg-glass);
+  border: 1px solid var(--lc-border-subtle);
+  border-radius: var(--lc-radius-lg);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--lc-shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.lc-demo-root .glass-card:hover {
+  border-color: var(--lc-border-accent);
+}
+
+
+/* Badges */
+.lc-demo-root .lc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--lc-radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+
+.lc-demo-root .lc-badge--cyan {
+  background: rgba(5, 179, 250, 0.14);
+  color: var(--lc-sky);
+  border-color: rgba(5, 179, 250, 0.32);
+}
+
+.lc-demo-root .lc-badge--magenta {
+  background: rgba(255, 46, 126, 0.14);
+  color: var(--lc-magenta);
+  border-color: rgba(255, 46, 126, 0.32);
+}
+
+.lc-demo-root .lc-badge--purple {
+  background: rgba(139, 44, 245, 0.15);
+  color: #c084fc;
+  border-color: rgba(139, 44, 245, 0.34);
+}
+
+.lc-demo-root[data-lc-theme='light'] .lc-badge--purple {
+  color: #7c3aed;
+}
+
+.lc-demo-root .lc-badge--blue {
+  background: rgba(29, 107, 255, 0.14);
+  color: #60a5fa;
+  border-color: rgba(29, 107, 255, 0.32);
+}
+
+.lc-demo-root[data-lc-theme='light'] .lc-badge--blue {
+  color: #1d4ed8;
+}
+
+.lc-demo-root .lc-badge--emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--lc-emerald);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+
+/* Buttons */
+.lc-demo-root .lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--lc-radius-pill);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.lc-demo-root .lc-btn--primary {
+  background: var(--lc-grad-brand);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(29, 107, 255, 0.34);
+}
+
+.lc-demo-root .lc-btn--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.lc-demo-root .lc-btn--secondary {
+  background: var(--lc-bg-elevated);
+  border-color: var(--lc-border-default);
+  color: var(--lc-text-primary);
+}
+
+.lc-demo-root .lc-btn--secondary:hover {
+  border-color: var(--lc-sky);
+  transform: translateY(-1px);
+}
+
+.lc-demo-root .lc-btn--ghost {
+  background: transparent;
+  color: var(--lc-text-secondary);
+  padding: 9px 12px;
+  border-radius: var(--lc-radius-pill);
+}
+
+.lc-demo-root .lc-btn--ghost:hover {
+  color: var(--lc-text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* Animations */
+@keyframes lcPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+
+.lc-demo-root .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lc-cyan);
+  box-shadow: 0 0 10px var(--lc-cyan);
+  animation: lcPulse 1.8s infinite;
+  display: inline-block;
+}
+
+
+@keyframes floatMascot {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+

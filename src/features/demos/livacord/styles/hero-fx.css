@@ -1,0 +1,164 @@
+/* Hero Animated Aurora + Animated Grid Zone Effects */
+.lc-demo-root .hero {
+  position: relative;
+  isolation: isolate;
+}
+
+
+.lc-demo-root .hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+
+.lc-demo-root .hero-webgl-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+}
+
+
+/* Flowing Aurora Orbs (complements WebGLAuroraCanvas) */
+.lc-demo-root .hero-aurora-layer {
+  position: absolute;
+  inset: -15%;
+  filter: blur(78px);
+  opacity: 0.65;
+}
+
+
+.lc-demo-root[data-lc-theme='light'] .hero-aurora-layer {
+  opacity: 0.36;
+}
+
+
+.lc-demo-root .aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+
+.lc-demo-root[data-lc-theme='light'] .aurora-orb {
+  mix-blend-mode: multiply;
+}
+
+
+.lc-demo-root .aurora-orb--cyan {
+  width: 520px;
+  height: 360px;
+  top: -40px;
+  left: 6%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.52), rgba(29, 107, 255, 0.12) 65%, transparent);
+  animation: auroraDriftA 14s ease-in-out infinite alternate;
+}
+
+
+.lc-demo-root .aurora-orb--magenta {
+  width: 480px;
+  height: 340px;
+  top: 12%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(255, 46, 126, 0.46), rgba(139, 44, 245, 0.14) 65%, transparent);
+  animation: auroraDriftB 17s ease-in-out infinite alternate;
+}
+
+
+.lc-demo-root .aurora-orb--violet {
+  width: 560px;
+  height: 320px;
+  bottom: 4%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(139, 44, 245, 0.44), rgba(0, 229, 255, 0.12) 65%, transparent);
+  animation: auroraDriftC 19s ease-in-out infinite alternate;
+}
+
+
+/* Animated Grid Zone */
+.lc-demo-root .hero-grid-zone {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 92%);
+}
+
+
+.lc-demo-root .hero-grid-mesh {
+  position: absolute;
+  inset: -64px;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 44, 245, 0.11) 1px, transparent 1px);
+  background-size: 52px 52px;
+  animation: gridZoneDrift 16s linear infinite;
+}
+
+
+.lc-demo-root[data-lc-theme='light'] .hero-grid-mesh {
+  background-image:
+    linear-gradient(to right, rgba(5, 179, 250, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 44, 245, 0.12) 1px, transparent 1px);
+}
+
+
+.lc-demo-root .hero-grid-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(0, 229, 255, 0.12) 45%,
+    rgba(255, 46, 126, 0.1) 52%,
+    transparent 76%
+  );
+  background-size: 220% 220%;
+  animation: gridZoneSweep 9s ease-in-out infinite;
+}
+
+
+@keyframes auroraDriftA {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(90px, 55px) scale(1.18) rotate(12deg); }
+}
+
+
+@keyframes auroraDriftB {
+  0% { transform: translate(0, 0) scale(1.04) rotate(0deg); }
+  100% { transform: translate(-85px, 70px) scale(1.2) rotate(-14deg); }
+}
+
+
+@keyframes auroraDriftC {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(65px, -55px) scale(1.15); }
+}
+
+
+@keyframes gridZoneDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(52px, 52px, 0); }
+}
+
+
+@keyframes gridZoneSweep {
+  0% { background-position: 0% 50%; opacity: 0.45; }
+  50% { background-position: 100% 50%; opacity: 0.9; }
+  100% { background-position: 0% 50%; opacity: 0.45; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lc-demo-root .aurora-orb,
+.lc-demo-root .hero-grid-mesh,
+.lc-demo-root .hero-grid-sweep {
+    animation: none;
+  }
+
+}
+

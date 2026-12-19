@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Livacord Mobile Optimization (<= 768px)
+   - Hero visual (logo + mockup + 3D mascot) placed first on mobile
+   - Stacked card grids converted into smooth horizontal snap carousels
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  .lc-demo-root,
+.lc-demo-root,
+.lc-demo-root main {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+
+  .lc-demo-root .container {
+    padding: 0 16px;
+    max-width: 100%;
+  }
+
+
+  .lc-demo-root .hero-grid > *,
+.lc-demo-root .mode-panel > *,
+.lc-demo-root .cta-box > *,
+.lc-demo-root .code-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+
+  .lc-demo-root .section {
+    padding: 56px 0;
+  }
+
+
+  /* Navbar: keep logo legible & actions uncluttered */
+  .lc-demo-root .navbar-inner {
+    height: 62px;
+    gap: 10px;
+  }
+
+  .lc-demo-root .navbar-links,
+.lc-demo-root .navbar-github-btn {
+    display: none;
+  }
+
+  .lc-demo-root .navbar-logo {
+    flex-shrink: 0;
+  }
+
+  .lc-demo-root .navbar-logo-desktop {
+    display: none;
+  }
+
+  .lc-demo-root .navbar-logo-mobile {
+    display: block;
+    height: 28px;
+    width: auto;
+  }
+
+  .lc-demo-root .navbar-actions {
+    gap: 6px;
+  }
+
+
+  .lc-demo-root main {
+    padding-top: 62px;
+  }
+
+
+  /* Hero: Logo + Mockup + Mascot at top */
+  .lc-demo-root .hero {
+    padding: 28px 0 48px;
+  }
+
+  .lc-demo-root .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .lc-demo-root .hero-visual {
+    order: -1;
+    padding-bottom: 42px;
+  }
+
+  .lc-demo-root .hero-brand-logo {
+    margin-bottom: 14px;
+  }
+
+  .lc-demo-root .hero-brand-logo img {
+    height: 32px;
+    max-width: 70%;
+    object-fit: contain;
+  }
+
+  .lc-demo-root .hero-mascot-wrap {
+    width: clamp(210px, 55vw, 280px);
+    right: -10px;
+    bottom: -40px;
+  }
+
+  .lc-demo-root .hero-title {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+
+  .lc-demo-root .hero-subtitle {
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+
+  .lc-demo-root .hero-cta-row {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+
+  /* Horizontal Snap Carousels (hide native scrollbars) */
+  .lc-demo-root .hero-metrics,
+.lc-demo-root .features-grid,
+.lc-demo-root .arch-grid {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 4px 16px 14px;
+  }
+
+  .lc-demo-root .hero-metrics::-webkit-scrollbar,
+.lc-demo-root .features-grid::-webkit-scrollbar,
+.lc-demo-root .arch-grid::-webkit-scrollbar,
+.lc-demo-root .gallery-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  .lc-demo-root .metric-box {
+    flex: 0 0 144px !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start;
+    min-height: 70px;
+    padding: 12px 14px;
+  }
+
+
+  .lc-demo-root .feature-card,
+.lc-demo-root .arch-card {
+    flex: 0 0 82vw !important;
+    max-width: 310px !important;
+    min-width: 260px !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start;
+    padding: 20px;
+    overflow-wrap: anywhere;
+  }
+
+
+  /* Dual Mode & Gallery mobile polish */
+  .lc-demo-root .mode-panel {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .lc-demo-root .code-box pre {
+    font-size: 11.5px;
+    padding: 12px 14px;
+  }
+
+  .lc-demo-root .gallery-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 4px 16px 10px;
+  }
+
+  .lc-demo-root .gallery-tabs > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .lc-demo-root .gallery-stage {
+    padding: 14px;
+  }
+
+
+  .lc-demo-root .quickstart-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    border-radius: var(--lc-radius-lg) !important;
+    padding: 16px !important;
+    gap: 12px !important;
+    max-width: 100%;
+    overflow: visible !important;
+  }
+
+  .lc-demo-root .quickstart-bar code {
+    word-break: break-word;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .lc-demo-root .quickstart-bar button {
+    width: 100%;
+    justify-content: center;
+  }
+
+
+  .lc-demo-root .cta-box {
+    grid-template-columns: 1fr;
+    padding: 26px 20px;
+    text-align: center;
+  }
+
+  .lc-demo-root .cta-mascot {
+    width: 170px;
+    margin: 0 auto;
+    order: -1;
+  }
+
+}
+
