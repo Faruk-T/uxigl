@@ -267,9 +267,9 @@ describe('Liquid Glass PR #42 features', () => {
       const input = screen.getByRole('textbox', { name: 'Email' }) as HTMLInputElement;
       const drop = container.querySelector('[data-glass-drop]') as HTMLButtonElement;
       expect(input.value).toBe('hello@uxigl.dev');
-      expect(drop.className).toContain('inset-y-0');
-      expect(drop.className).toContain('my-auto');
+      expect(drop.className).toContain('top-0');
       expect(drop.className).not.toContain('-translate-y-1/2');
+      expect(drop.style.top).toBe('0px');
       expect(drop.style.display).toBe('flex');
       expect(drop.style.alignItems).toBe('center');
       expect(drop.style.justifyContent).toBe('center');

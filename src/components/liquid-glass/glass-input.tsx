@@ -166,6 +166,7 @@ function now(animation: Animation) {
 }
 
 const DROP_BUTTON_RESET_STYLE = {
+  top: 0,
   padding: 0,
   margin: 0,
   border: 0,
@@ -311,7 +312,7 @@ export function GlassInput({
             style={{ ...DROP_BUTTON_RESET_STYLE, width: resolvedHeight, height: resolvedHeight }}
             // The glass draws the droplet at the host's outer end; the button sits inside its border,
             // so it is moved out by the clear look's 1px border to keep the cross at the droplet's centre.
-            className={`absolute inset-y-0 my-auto ${material === 'clear' ? '-right-px' : 'right-0'} flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
+            className={`absolute top-0 ${material === 'clear' ? '-right-px' : 'right-0'} flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
           >
             <span
               aria-hidden
