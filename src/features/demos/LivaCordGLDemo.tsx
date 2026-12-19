@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider';
 import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
 import './livacord/styles/tokens.css';
@@ -31,13 +31,19 @@ const CONTENT_BY_LOCALE = {
 };
 
 export const LivaCordGLDemo: React.FC<LivaCordGLDemoProps> = () => {
-  const { resolvedMode, toggleMode } = useTheme();
+  const { resolvedMode, toggleMode, setMode } = useTheme();
   const [locale, setLocale] = useState<LocaleCode>('tr');
 
   const forcedTheme =
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('theme')
       : null;
+
+  useEffect(() => {
+    if ((forcedTheme === 'light' || forcedTheme === 'dark') && resolvedMode !== forcedTheme) {
+      setMode(forcedTheme);
+    }
+  }, [forcedTheme, resolvedMode, setMode]);
   const theme: ThemeMode =
     forcedTheme === 'dark'
       ? 'dark'

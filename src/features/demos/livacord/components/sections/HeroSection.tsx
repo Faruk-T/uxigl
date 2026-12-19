@@ -64,7 +64,7 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
               alt="Livacord"
               width={230}
               height={46}
-              decoding="async"
+              decoding="sync"
             />
           </div>
           <div className="hero-mockup-frame">
@@ -72,7 +72,7 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
               src={heroMockupSrc}
               alt="Livacord ScreenShare Workspace"
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
             />
           </div>
           <div className="hero-mascot-wrap">
@@ -80,7 +80,7 @@ export function HeroSection({ ui, theme, metrics }: HeroSectionProps) {
               src="/demos/livacord/logo/livacord-maskod.png"
               alt="Livacord 3D Mascot"
               className="hero-mascot-float"
-              decoding="async"
+              decoding="sync"
             />
           </div>
         </div>
