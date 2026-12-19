@@ -258,6 +258,28 @@ describe('Liquid Glass PR #42 features', () => {
       const spacer = host.querySelector('span[aria-hidden]') as HTMLElement;
       expect(spacer.style.width).toBe('0px');
     });
+
+    it('centers clearable drop button with host-safe reset styles and clears input on click', () => {
+      const { container } = render(
+        <GlassInput clearable height={44} defaultValue="hello@uxigl.dev" aria-label="Email" />,
+      );
+
+      const input = screen.getByRole('textbox', { name: 'Email' }) as HTMLInputElement;
+      const drop = container.querySelector('[data-glass-drop]') as HTMLButtonElement;
+      expect(input.value).toBe('hello@uxigl.dev');
+      expect(drop.className).toContain('inset-y-0');
+      expect(drop.className).toContain('my-auto');
+      expect(drop.className).not.toContain('-translate-y-1/2');
+      expect(drop.style.display).toBe('flex');
+      expect(drop.style.alignItems).toBe('center');
+      expect(drop.style.justifyContent).toBe('center');
+      expect(drop.style.padding).toBe('0px');
+      expect(drop.style.margin).toBe('0px');
+      expect(drop.style.lineHeight).toBe('1');
+
+      fireEvent.click(drop);
+      expect(input.value).toBe('');
+    });
   });
 
   describe('GlassDateReel', () => {

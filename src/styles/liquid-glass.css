@@ -137,6 +137,8 @@
   :where(button[data-glass-host], button[data-glass-drop], button[data-slot]) {
     margin: 0;
     padding: 0;
+    border: 0;
+    line-height: 1;
     background-color: transparent;
     background-image: none;
     appearance: none;

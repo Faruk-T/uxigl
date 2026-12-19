@@ -165,8 +165,28 @@ function now(animation: Animation) {
   return animation
 }
 
+const DROP_BUTTON_RESET_STYLE = {
+  padding: 0,
+  margin: 0,
+  border: 0,
+  background: 'transparent',
+  lineHeight: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+} as const
+
+const DROP_ICON_WRAP_STYLE = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  lineHeight: 1,
+} as const
+
+const CROSS_SVG_STYLE = { display: 'block' } as const
+
 const Cross = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" style={CROSS_SVG_STYLE} aria-hidden>
     <path d="M7 7l10 10M17 7 7 17" />
   </svg>
 )
@@ -288,14 +308,15 @@ export function GlassInput({
             aria-hidden={!out || undefined}
             tabIndex={out ? 0 : -1}
             onClick={clear}
-            style={{ width: resolvedHeight, height: resolvedHeight }}
+            style={{ ...DROP_BUTTON_RESET_STYLE, width: resolvedHeight, height: resolvedHeight }}
             // The glass draws the droplet at the host's outer end; the button sits inside its border,
             // so it is moved out by the clear look's 1px border to keep the cross at the droplet's centre.
-            className={`absolute top-1/2 -translate-y-1/2 ${material === 'clear' ? '-right-px' : 'right-0'} grid cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
+            className={`absolute inset-y-0 my-auto ${material === 'clear' ? '-right-px' : 'right-0'} flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
           >
             <span
               aria-hidden
-              className={`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`}
+              style={DROP_ICON_WRAP_STYLE}
+              className={`transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`}
             >
               <Cross />
             </span>
