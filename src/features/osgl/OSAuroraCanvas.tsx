@@ -20,6 +20,32 @@ function readDomDarkMode(): boolean {
   return root.getAttribute('data-theme') === 'dark' || root.classList.contains('dark');
 }
 
+const CONTAINER_BASE_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 0,
+  overflow: 'hidden',
+  pointerEvents: 'none',
+};
+
+const CANVAS_STYLE: React.CSSProperties = {
+  display: 'block',
+  width: '100%',
+  height: '100%',
+};
+
+const VEIL_DARK_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  background: 'linear-gradient(180deg, rgba(8, 12, 22, 0.24) 0%, rgba(8, 12, 22, 0.34) 100%)',
+};
+
+const VEIL_LIGHT_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.42) 100%)',
+};
+
 /**
  * Official OSGL Aurora (WebGL) backdrop component backed directly by `startOSWebGLWallpaper`
  * and `OS_WALLPAPERS` (`Big Sur Pastel` in Light mode, `Midnight Studio` in Dark mode).
@@ -31,24 +57,70 @@ export const OSAuroraCanvas: React.FC<OSAuroraCanvasProps> = ({
   className = '',
 }) => {
   const theme = useOptionalTheme();
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [domDark, setDomDark] = useState<boolean>(readDomDarkMode);
-  const isDark = theme ? theme.resolvedMode === 'dark' || domDark : domDark;
+  const isDark = theme ? theme.resolvedMode === 'dark' : domDark;
   const isDarkRef = useRef<boolean>(isDark);
-  isDarkRef.current = isDark;
 
   const activeId: OSWallpaperId = isDark ? darkWallpaper : lightWallpaper;
   const activePalette = OS_WALLPAPERS[activeId] ?? OS_WALLPAPERS.bigsur;
   const paletteRef = useRef(activePalette);
-  paletteRef.current = activePalette;
+  const pausedRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    isDarkRef.current = isDark;
+    paletteRef.current = activePalette;
+  }, [isDark, activePalette]);
+
+  useEffect(() => {
+    if (theme || typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
     const sync = () => setDomDark(readDomDarkMode());
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     return () => mo.disconnect();
+  }, [theme]);
+
+  useEffect(() => {
+    let offscreen = false;
+    let reducedMotion = false;
+    const syncPaused = () => {
+      pausedRef.current = offscreen || reducedMotion;
+    };
+
+    let mq: MediaQueryList | null = null;
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      syncPaused();
+    };
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      reducedMotion = mq.matches;
+      syncPaused();
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', onMotionChange);
+      }
+    }
+
+    let io: IntersectionObserver | null = null;
+    const container = containerRef.current;
+    if (container && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        offscreen = !entry.isIntersecting;
+        syncPaused();
+      });
+      io.observe(container);
+    }
+
+    return () => {
+      io?.disconnect();
+      if (mq && typeof mq.removeEventListener === 'function') {
+        mq.removeEventListener('change', onMotionChange);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -57,43 +129,25 @@ export const OSAuroraCanvas: React.FC<OSAuroraCanvasProps> = ({
     return startOSWebGLWallpaper(
       canvas,
       () => paletteRef.current,
-      () => isDarkRef.current
+      () => isDarkRef.current,
+      undefined,
+      () => pausedRef.current
     );
   }, []);
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       data-os-aurora={activeId}
       className={className}
       style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 0,
-        overflow: 'hidden',
-        pointerEvents: 'none',
+        ...CONTAINER_BASE_STYLE,
         background: activePalette.fallbackCss,
       }}
     >
-      <canvas
-        ref={canvasRef}
-        style={{
-          display: 'block',
-          width: '100%',
-          height: '100%',
-        }}
-      />
-      {veil && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: isDark
-              ? 'linear-gradient(180deg, rgba(8, 12, 22, 0.24) 0%, rgba(8, 12, 22, 0.34) 100%)'
-              : 'linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.42) 100%)',
-          }}
-        />
-      )}
+      <canvas ref={canvasRef} style={CANVAS_STYLE} />
+      {veil && <div style={isDark ? VEIL_DARK_STYLE : VEIL_LIGHT_STYLE} />}
     </div>
   );
 };
