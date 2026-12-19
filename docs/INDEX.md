@@ -16,7 +16,8 @@ Welcome to the official documentation for **`truncgil-uxigl` (`uxiGL`)** — the
    Guide to the **8 Ready-Made Enterprise Page Templates** (`page-login`, `page-register`, `page-pricing`, `page-profile`, `page-invoice`, `page-kanban`, `page-status`, `page-settings`) and **5 Sidebar Navigation Architectures** (`Sidebar`).
 
 4. [**OSGL Desktop Workspace Engine Guide (`OSGL_GUIDE.md`)**](./OSGL_GUIDE.md)
-   Complete TR/EN specification for integrating **`OSGLApp`** and **`OSWorkspaceShell`** (WASM Window Manager, Desktop Folders, Smart Dock, Widgets, 7 WebGL Wallpapers, OS Theme Studio, Spotlight `⌘K`, and scoped `localStorage`).
+   Modular TR/EN specification for integrating **`OSGLApp`**, **`OSWorkspaceShell`**, and **`OSAuroraCanvas`**:
+   - [Quick Start (`osgl/QUICKSTART.md`)](./osgl/QUICKSTART.md) · [API & Contracts (`osgl/API_REFERENCE.md`)](./osgl/API_REFERENCE.md) · [Features, Widgets & Wallpapers (`osgl/FEATURES_AND_WALLPAPERS.md`)](./osgl/FEATURES_AND_WALLPAPERS.md)
 
 ---
 
