@@ -1,9 +1,23 @@
 import type { SemanticTone } from '../../core/contracts/ComponentContracts';
 
+export type DemoCategoryId =
+  | 'all'
+  | 'enterprise'
+  | 'project'
+  | 'ai-creative'
+  | 'specialized'
+  | 'landing';
+
+export interface DemoCategoryDef {
+  id: DemoCategoryId;
+  label: string;
+}
+
 export interface DemoCollectionItem {
   id: string;
   testId?: string;
   title: string;
+  category: Exclude<DemoCategoryId, 'all'>;
   href: string;
   sectionId: string;
   subItemId: string;

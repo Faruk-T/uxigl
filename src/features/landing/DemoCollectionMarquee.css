@@ -39,6 +39,20 @@
   padding-right: 20px;
 }
 
+.uxi-demo-filtered-grid {
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+  padding: 6px 28px 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.uxi-demo-filtered-grid .uxi-demo-marquee-card {
+  width: 100%;
+}
+
 .uxi-demo-marquee-card {
   flex: 0 0 auto;
   width: 440px;
@@ -50,6 +64,62 @@
 
 .uxi-demo-marquee-card:hover {
   transform: translateY(-3px);
+}
+
+.uxi-demo-category-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+  padding: 0 28px;
+  margin-bottom: 14px;
+}
+
+.uxi-demo-category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.uxi-demo-category-btn:hover {
+  transform: translateY(-1px);
+}
+
+.uxi-demo-category-btn.is-active {
+  background: var(--uxu-primary, #2563eb);
+  border-color: var(--uxu-primary, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.uxi-demo-category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(100, 116, 139, 0.16);
+  color: inherit;
+}
+
+.uxi-demo-category-btn.is-active .uxi-demo-category-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .uxi-demo-marquee-nav-btn {
@@ -72,6 +142,17 @@
 }
 
 @media (max-width: 860px) {
+  .uxi-demo-category-bar {
+    padding: 0 18px;
+    gap: 6px;
+  }
+
+  .uxi-demo-filtered-grid {
+    padding: 6px 18px 22px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
   .uxi-demo-marquee-set {
     gap: 14px;
     padding-right: 14px;

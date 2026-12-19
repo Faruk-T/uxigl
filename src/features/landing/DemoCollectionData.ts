@@ -1,10 +1,22 @@
-import type { DemoCollectionItem } from './DemoCollectionTypes';
+import type { DemoCategoryDef, DemoCollectionItem } from './DemoCollectionTypes';
+
+export function buildDemoCategories(isTR: boolean): DemoCategoryDef[] {
+  return [
+    { id: 'all', label: isTR ? 'Tümü' : 'All' },
+    { id: 'enterprise', label: isTR ? 'Kurumsal & Operasyon' : 'Enterprise & Ops' },
+    { id: 'project', label: isTR ? 'Proje & Ekip' : 'Projects & Teams' },
+    { id: 'ai-creative', label: isTR ? 'AI & İçerik' : 'AI & Content' },
+    { id: 'specialized', label: isTR ? 'Eğitim & OS' : 'EdTech & OS' },
+    { id: 'landing', label: isTR ? 'Landing & İletişim' : 'Landing & Comms' },
+  ];
+}
 
 export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
   return [
     {
       id: 'enterprise',
       title: 'EnterpriseGL',
+      category: 'enterprise',
       href: '/dashboard/overview',
       sectionId: 'dashboard',
       subItemId: 'overview',
@@ -24,6 +36,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'flow',
       title: 'FlowGL',
+      category: 'enterprise',
       href: '/demos/flow-workspace',
       sectionId: 'demo-flow',
       subItemId: 'flow-workspace',
@@ -43,6 +56,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'cargo',
       title: 'CargoGL',
+      category: 'enterprise',
       href: '/demos/cargogl',
       sectionId: 'demo-cargo',
       subItemId: 'cargogl',
@@ -62,6 +76,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'synth',
       title: 'SynthGL',
+      category: 'ai-creative',
       href: '/demos/synthgl',
       sectionId: 'demo-synth',
       subItemId: 'synthgl',
@@ -81,6 +96,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'osgl',
       title: 'OSGL',
+      category: 'specialized',
       href: '/demos/osgl',
       sectionId: 'demo-macos',
       subItemId: 'osgl',
@@ -100,6 +116,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'tessera',
       title: 'TesseraGL',
+      category: 'project',
       href: '/demos/tessera',
       sectionId: 'demo-tessera',
       subItemId: 'tessera',
@@ -120,6 +137,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'projectpro',
       testId: 'landing-demo-projectpro',
       title: 'ProjectProGL',
+      category: 'project',
       href: '/demos/projectpro',
       sectionId: 'demo-projectpro',
       subItemId: 'projectpro',
@@ -140,6 +158,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'adlume',
       testId: 'landing-demo-adlume',
       title: 'AdlumeGL',
+      category: 'ai-creative',
       href: '/demos/adlume',
       sectionId: 'demo-adlume',
       subItemId: 'adlume',
@@ -160,6 +179,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'drivepro',
       testId: 'landing-demo-drivepro',
       title: 'DriveProGL',
+      category: 'enterprise',
       href: '/demos/drivepro',
       sectionId: 'demo-drivepro',
       subItemId: 'drivepro',
@@ -180,6 +200,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'halden',
       testId: 'landing-demo-halden',
       title: 'HaldenGL',
+      category: 'project',
       href: '/demos/halden',
       sectionId: 'demo-halden',
       subItemId: 'halden',
@@ -200,6 +221,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'plusgap',
       testId: 'landing-demo-plusgap',
       title: 'PlusgapGL',
+      category: 'specialized',
       href: '/demos/plusgap',
       sectionId: 'demo-plusgap',
       subItemId: 'plusgap',
@@ -220,6 +242,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'contentpro',
       testId: 'landing-demo-contentpro',
       title: 'ContentProGL',
+      category: 'ai-creative',
       href: '/demos/contentpro',
       sectionId: 'demo-contentpro',
       subItemId: 'contentpro',
@@ -240,6 +263,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       id: 'taskflow',
       testId: 'landing-demo-taskflow',
       title: 'TaskFlowGL',
+      category: 'project',
       href: '/demos/taskflow',
       sectionId: 'demo-taskflow',
       subItemId: 'taskflow',
@@ -255,6 +279,48 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       imagePosition: 'top left',
       previewBgDark: '#0B1120',
       previewBgLight: '#F5F7FC',
+    },
+    {
+      id: 'havendesk',
+      testId: 'landing-demo-havendesk',
+      title: 'HavenDeskGL',
+      category: 'enterprise',
+      href: '/demos/havendesk',
+      sectionId: 'demo-havendesk',
+      subItemId: 'havendesk',
+      badgeLabel: isTR ? 'Emlak & Operasyon' : 'Property Ops',
+      badgeTone: 'info',
+      description: isTR
+        ? 'Koyu lacivert mimari sidebar, 4 sparkline KPI kartı, gelir karşılaştırma grafiği, doluluk halkası, iş emirleri tablosu ve canlı aktivite rayı.'
+        : 'Deep-navy architectural sidebar, 4 sparkline KPI cards, revenue bar comparison, occupancy ring, work orders table, and live activity rail.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/havendesk-dark.jpg',
+      lightImageSrc: '/demos/havendesk-light.jpg',
+      imageAlt: 'HavenDeskGL — Property Operations & Revenue Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#070D19',
+      previewBgLight: '#F3F6FB',
+    },
+    {
+      id: 'livacord',
+      testId: 'landing-demo-livacord',
+      title: 'LivaCord',
+      category: 'landing',
+      href: '/demos/livacord',
+      sectionId: 'demo-livacord',
+      subItemId: 'livacord',
+      badgeLabel: isTR ? 'Landing & İletişim' : 'Landing & Comms',
+      badgeTone: 'primary',
+      description: isTR
+        ? 'WebRTC kurumsal iletişim platformu için Liquid Glass, WebGL Aurora arka plan, TR/EN çok dilli içerik, Dual-Mode mimari ve tema uyumlu mockup galerisi.'
+        : 'Enterprise WebRTC landing page featuring Liquid Glass, WebGL Aurora backdrop, TR/EN i18n, Dual-Mode architecture, and theme-aware mockup gallery.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/livacord-dark.jpg',
+      lightImageSrc: '/demos/livacord-light.jpg',
+      imageAlt: 'LivaCord — Enterprise WebRTC Landing Page',
+      imagePosition: 'top center',
+      previewBgDark: '#0A0D16',
+      previewBgLight: '#F3F6FC',
     },
   ];
 }
