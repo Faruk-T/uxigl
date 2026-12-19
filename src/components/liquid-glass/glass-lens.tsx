@@ -46,6 +46,8 @@ const TRAVEL_H = 0.35
 const HOLD = 100
 /** The click that chooses comes right after the press is let go: this long (ms) without one, and the glass that appeared goes out. */
 const GRACE = 80
+/** Minimum WCAG contrast ratio required for label ink rendered beneath the clear traveling lens. */
+const MIN_LENS_INK_CONTRAST = 2.2
 
 /** An option's centre and size; `r` = its corner radius in px, null for a pill. */
 type Box = { x: number; y: number; w: number; h: number; r: number | null }
@@ -218,8 +220,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     const through = (own: string) => {
       const ownReads = reads(own)
       const selReads = reads(selectedColor)
-      if (selReads >= ownReads && selReads >= 2.2) return selectedColor
-      if (ownReads >= 2.2) return own
+      if (selReads >= ownReads && selReads >= MIN_LENS_INK_CONTRAST) return selectedColor
+      if (ownReads >= MIN_LENS_INK_CONTRAST) return own
       return reads(fallbackTrackInk) > ownReads ? fallbackTrackInk : own
     }
     const mx: Spring = { x: 0, v: 0 }
@@ -463,6 +465,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
       if (hadGlassReady) {
         hl.dataset.glassReady = ''
+        // Force a style flush so restoring data-glass-ready takes effect before WebGL paints.
         void getComputedStyle(hl).backgroundColor
       }
       color = [c[0], c[1], c[2]]
@@ -472,8 +475,12 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
       const st = getComputedStyle(el)
       if (!active) selectedColor = st.color
-      const unselectedEl = [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')].find((opt) => opt !== el)
-      if (unselectedEl) fallbackTrackInk = getComputedStyle(unselectedEl).color
+      for (const opt of root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"]')) {
+        if (opt !== el) {
+          fallbackTrackInk = getComputedStyle(opt).color
+          break
+        }
+      }
       // The corners the highlight shows: its own, or its option's when the option clips it.
       let r = cornerOf(hl, b.width, b.height)
       if (st.overflowX !== 'visible' || st.overflowY !== 'visible') r = Math.max(r, cornerOf(el, b.width, b.height))

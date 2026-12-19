@@ -194,7 +194,7 @@ export function GlassInput({
   ...rest
 }: GlassInputProps) {
   const s = sizes[size]
-  const resolvedHeight = typeof height === 'number' && height > 0 ? height : s.h
+  const resolvedHeight = typeof height === 'number' && Number.isFinite(height) && height > 0 ? height : s.h
   const glass = useMemo<GlassOptics>(() => ({ ...OPTICS, ...optics, dark: { ...OPTICS.dark, ...optics?.dark } }), [optics])
   const [own] = useState(createInputController)
   const field = controller ?? own
@@ -278,7 +278,7 @@ export function GlassInput({
         <>
           {/* The text's room closes as the body pulls back from the droplet (a child, so the glass
               re-reading the host's colours never cuts its transition). */}
-          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-300 ${ease}`} style={{ width: out ? resolvedHeight * APART - s.pad / 2 : 0 }} />
+          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-300 ${ease}`} style={{ width: out ? Math.max(0, resolvedHeight * APART - s.pad / 2) : 0 }} />
           {/* The droplet: the glass draws it at the host's end while there is text. The button
               rides in it, and its cross comes in out of a blur once the droplet has pinched off. */}
           <button

@@ -46,7 +46,7 @@ const toneClasses: Record<GlassExpandButtonTone, string> = {
 
 const itemSizeOverrides: Record<GlassButtonGroupSize, string> = {
   sm: '',
-  md: '!h-9 !min-w-9 text-[13.5px] [&_svg]:size-[17px]',
+  md: 'h-9! min-w-9! text-[13.5px] [&_svg]:size-[17px]',
   lg: '',
 }
 
