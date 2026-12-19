@@ -51,6 +51,8 @@ export type GlassInputSize = 'sm' | 'md' | 'lg'
 export type GlassInputProps = {
   /** 32, 40 or 48 px tall. Default `md`. */
   size?: GlassInputSize
+  /** Optional explicit pill height in px (droplet diameter scales to match). Defaults to `size` height. */
+  height?: number
   /** Inside the glass, before the text: an icon, or text such as `https://`. Not part of the value. */
   start?: ReactNode
   /** Inside the glass, after the text (before the droplet): an icon, or text such as `.com`. */
@@ -163,14 +165,36 @@ function now(animation: Animation) {
   return animation
 }
 
+const DROP_BUTTON_RESET_STYLE = {
+  top: 0,
+  padding: 0,
+  margin: 0,
+  border: 0,
+  background: 'transparent',
+  lineHeight: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+} as const
+
+const DROP_ICON_WRAP_STYLE = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  lineHeight: 1,
+} as const
+
+const CROSS_SVG_STYLE = { display: 'block' } as const
+
 const Cross = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" style={CROSS_SVG_STYLE} aria-hidden>
     <path d="M7 7l10 10M17 7 7 17" />
   </svg>
 )
 
 export function GlassInput({
   size = 'md',
+  height,
   start,
   end,
   clearable = true,
@@ -191,6 +215,7 @@ export function GlassInput({
   ...rest
 }: GlassInputProps) {
   const s = sizes[size]
+  const resolvedHeight = typeof height === 'number' && Number.isFinite(height) && height > 0 ? height : s.h
   const glass = useMemo<GlassOptics>(() => ({ ...OPTICS, ...optics, dark: { ...OPTICS.dark, ...optics?.dark } }), [optics])
   const [own] = useState(createInputController)
   const field = controller ?? own
@@ -250,7 +275,7 @@ export function GlassInput({
     <InputGroup
       ref={host}
       data-glass-host=""
-      style={{ height: s.h, paddingLeft: s.pad, paddingRight: s.pad }}
+      style={{ height: resolvedHeight, paddingLeft: s.pad, paddingRight: s.pad }}
       className={`group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${s.text} ${s.icon} ${width} ${fallback[material]} ${className}`}
     >
       {/* The glass layer must be the host's first child. Still under the pointer, as a field is. */}
@@ -274,7 +299,7 @@ export function GlassInput({
         <>
           {/* The text's room closes as the body pulls back from the droplet (a child, so the glass
               re-reading the host's colours never cuts its transition). */}
-          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-300 ${ease}`} style={{ width: out ? s.h * APART - s.pad / 2 : 0 }} />
+          <span aria-hidden className={`-ml-2 shrink-0 transition-[width] duration-300 ${ease}`} style={{ width: out ? Math.max(0, resolvedHeight * APART - s.pad / 2) : 0 }} />
           {/* The droplet: the glass draws it at the host's end while there is text. The button
               rides in it, and its cross comes in out of a blur once the droplet has pinched off. */}
           <button
@@ -284,14 +309,15 @@ export function GlassInput({
             aria-hidden={!out || undefined}
             tabIndex={out ? 0 : -1}
             onClick={clear}
-            style={{ width: s.h, height: s.h }}
+            style={{ ...DROP_BUTTON_RESET_STYLE, width: resolvedHeight, height: resolvedHeight }}
             // The glass draws the droplet at the host's outer end; the button sits inside its border,
             // so it is moved out by the clear look's 1px border to keep the cross at the droplet's centre.
-            className={`absolute top-1/2 -translate-y-1/2 ${material === 'clear' ? '-right-px' : 'right-0'} grid cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
+            className={`absolute top-0 ${material === 'clear' ? '-right-px' : 'right-0'} flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${out ? '' : 'pointer-events-none'}`}
           >
             <span
               aria-hidden
-              className={`grid place-items-center transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`}
+              style={DROP_ICON_WRAP_STYLE}
+              className={`transition-[opacity,scale,filter] ${ease} ${out ? 'scale-100 opacity-70 blur-none delay-150 duration-300' : 'scale-[.4] opacity-0 blur-[6px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none'}`}
             >
               <Cross />
             </span>
