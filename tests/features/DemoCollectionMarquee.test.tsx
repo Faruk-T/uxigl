@@ -35,7 +35,7 @@ describe('DemoCollectionMarquee', () => {
     return { ...utils, onNavigate };
   }
 
-  it('renders 3 infinite copies of all 13 demos with accessible primary copy', () => {
+  it('renders 3 infinite copies of all 15 demos with accessible primary copy', () => {
     renderMarquee();
 
     const marquee = screen.getByTestId('demo-collection-marquee');
@@ -47,8 +47,8 @@ describe('DemoCollectionMarquee', () => {
     expect(sets[1].getAttribute('aria-hidden')).toBeNull();
     expect(sets[2].getAttribute('aria-hidden')).toBe('true');
 
-    // All 13 demo cards exist in each set (39 total)
-    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(39);
+    // All 15 demo cards exist in each set (45 total)
+    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(45);
 
     // Preserved test ids appear once (on the primary copy)
     expect(screen.getByTestId('landing-demo-projectpro')).toBeDefined();
@@ -58,6 +58,8 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-plusgap')).toBeDefined();
     expect(screen.getByTestId('landing-demo-contentpro')).toBeDefined();
     expect(screen.getByTestId('landing-demo-taskflow')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-havendesk')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-livacord')).toBeDefined();
   });
 
   it('navigates when clicking a demo launch button', () => {
@@ -146,11 +148,57 @@ describe('DemoCollectionMarquee', () => {
     expect(darkAdlume?.getAttribute('src')).toBe('/demos/adlume-dark.jpg');
   });
 
-  it('renders localized English labels when isTR is false', () => {
+  it('renders localized English labels and category tabs when isTR is false', () => {
     renderMarquee({ isTR: false });
 
     expect(screen.getByText('uxiGL Live Demo Collection')).toBeDefined();
     expect(screen.getByRole('button', { name: 'Next demo' })).toBeDefined();
     expect(screen.getByRole('button', { name: 'Previous demo' })).toBeDefined();
+    expect(screen.getByRole('tab', { name: /Landing & Comms/i })).toBeDefined();
+    expect(screen.getByRole('tab', { name: /Enterprise & Ops/i })).toBeDefined();
+  });
+
+  it('filters demos by selected i18n category tab and switches back to All marquee', () => {
+    renderMarquee({ isTR: true });
+
+    const landingTab = screen.getByTestId('demo-category-landing');
+    fireEvent.click(landingTab);
+    expect(landingTab.getAttribute('aria-selected')).toBe('true');
+
+    const grid = screen.getByTestId('demo-collection-filtered-grid');
+    expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(1);
+    expect(screen.getByTestId('landing-demo-livacord')).toBeDefined();
+    expect(screen.queryByTestId('landing-demo-havendesk')).toBeNull();
+
+    const enterpriseTab = screen.getByTestId('demo-category-enterprise');
+    fireEvent.click(enterpriseTab);
+    expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(5);
+    expect(screen.getByTestId('landing-demo-havendesk')).toBeDefined();
+
+    fireEvent.click(screen.getByTestId('demo-category-all'));
+    expect(screen.getByTestId('demo-collection-marquee')).toBeDefined();
+  });
+
+  it('switches LivaCord and HavenDesk preview images between light and dark themes', () => {
+    const { rerender } = renderMarquee({ isDark: false });
+
+    expect(screen.getByTestId('landing-demo-livacord').querySelector('img')?.getAttribute('src')).toBe('/demos/livacord-light.jpg');
+    expect(screen.getByTestId('landing-demo-havendesk').querySelector('img')?.getAttribute('src')).toBe('/demos/havendesk-light.jpg');
+
+    rerender(
+      <ThemeProvider initialPreferences={{ mode: 'dark' }}>
+        <DemoCollectionMarquee
+          isTR={true}
+          isDark={true}
+          isMobile={false}
+          currentRadiusPx={12}
+          colors={MOCK_COLORS}
+          onNavigate={vi.fn()}
+        />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByTestId('landing-demo-livacord').querySelector('img')?.getAttribute('src')).toBe('/demos/livacord-dark.jpg');
+    expect(screen.getByTestId('landing-demo-havendesk').querySelector('img')?.getAttribute('src')).toBe('/demos/havendesk-dark.jpg');
   });
 });
