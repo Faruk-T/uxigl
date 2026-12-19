@@ -83,6 +83,7 @@ import { PlusgapGLDemo } from './features/demos/PlusgapGLDemo';
 import { ContentProGLDemo } from './features/demos/ContentProGLDemo';
 import { TaskFlowGLDemo } from './features/demos/TaskFlowGLDemo';
 import { HavenDeskGLDemo } from './features/demos/HavenDeskGLDemo';
+import { LivaCordGLDemo } from './features/demos/LivaCordGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -99,6 +100,7 @@ export type MainSectionId =
   | 'demo-contentpro'
   | 'demo-taskflow'
   | 'demo-havendesk'
+  | 'demo-livacord'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1056,6 +1058,15 @@ export const App: React.FC = () => {
         shortcut: 'D H',
         onSelect: () => handleSidebarSelect('demo-havendesk', 'havendesk'),
       },
+      {
+        id: 'view-demo-livacord',
+        title: 'LivaCord — Kurumsal İletişim & WebRTC Landing Page',
+        subtitle: 'TR/EN çok dilli, Liquid Glass arayüzlü, Dual-Mode mimari ve tema uyumlu mockup galerisi',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D L',
+        onSelect: () => handleSidebarSelect('demo-livacord', 'livacord'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1267,6 +1278,18 @@ export const App: React.FC = () => {
           }}
         >
           <HavenDeskGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-livacord' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <LivaCordGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div

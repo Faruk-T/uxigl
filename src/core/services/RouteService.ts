@@ -22,6 +22,7 @@ export type RouteMainSectionId =
   | 'demo-contentpro'
   | 'demo-taskflow'
   | 'demo-havendesk'
+  | 'demo-livacord'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -138,6 +139,8 @@ export class RouteService {
         return '/demos/taskflow';
       case 'demo-havendesk':
         return '/demos/havendesk';
+      case 'demo-livacord':
+        return '/demos/livacord';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -301,6 +304,13 @@ export class RouteService {
           sectionId: 'demo-havendesk',
           subItemId: 'havendesk',
           path: '/demos/havendesk',
+        };
+      }
+      if (second === 'livacord' || second === 'livacordgl' || second === 'liva-cord') {
+        return {
+          sectionId: 'demo-livacord',
+          subItemId: 'livacord',
+          path: '/demos/livacord',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {
