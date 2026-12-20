@@ -84,3 +84,4 @@ export const LatestUpdatesCard: React.FC<LatestUpdatesCardProps> = ({ isTR }) =>
     </Card>
   );
 };
+

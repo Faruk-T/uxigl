@@ -58,3 +58,4 @@ export const InstallAndProviderCards: React.FC<InstallAndProviderCardsProps> = (
     </Card>
   </div>
 );
+
