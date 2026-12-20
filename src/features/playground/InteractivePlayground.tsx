@@ -87,6 +87,7 @@ import {
   FileManGLExplorerAdapter,
   Calendar,
   AnalogDigitalClock,
+  Messenger,
   type NativeTableVariant,
 } from '../../components/composites';
 import type {
@@ -2587,6 +2588,17 @@ export function CloudFileManagerExample() {
               <AnalogDigitalClock size={120} compact locale="tr" variant="glass" />
               <AnalogDigitalClock size={120} compact locale="en" hour12 variant="tonal" />
             </div>
+          </div>
+        );
+
+      case 'messenger':
+        return (
+          <div className="uxu-stage-showcase" style={{ width: '100%' }}>
+            <Messenger
+              locale="tr"
+              height={540}
+              storageKey="uxigl.playground.messenger.v1"
+            />
           </div>
         );
 
