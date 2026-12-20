@@ -3,7 +3,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { Button } from '../../../components/primitives';
 import { Card } from '../../../components/composites';
 import { RouteService } from '../../../core/services/RouteService';
-import { DOC_CHAPTERS } from '../data/docsChapters';
+import { buildDocsChapters } from '../data/docsChapters';
 import type { DocChapterMeta, DocsTopicId } from '../types';
 
 export interface DocsChapterFooterProps {
@@ -76,7 +76,7 @@ export const DocsChapterFooter: React.FC<DocsChapterFooterProps> = ({
           headerIcon={<Layers size={19} />}
         >
           <div className="uxu-comp-directory-grid">
-            {DOC_CHAPTERS.map((chapter) => {
+            {buildDocsChapters().map((chapter) => {
               const chapterHref = RouteService.buildDocsPath(chapter.id);
               return (
                 <a
