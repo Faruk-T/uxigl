@@ -196,7 +196,7 @@ export const DesignInstallCarousel: React.FC<DesignInstallCarouselProps> = ({ is
               <Badge variant="tonal" tone={selectedEntry.item.badgeTone}>
                 {selectedEntry.item.badgeLabel}
               </Badge>
-              <Badge variant="outlined">
+              <Badge variant="tonal" tone="neutral">
                 {isTR ? selectedEntry.meta.bundleNoteTr : selectedEntry.meta.bundleNoteEn}
               </Badge>
             </div>
