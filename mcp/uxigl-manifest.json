@@ -1,0 +1,56 @@
+{
+  "name": "truncgil-uxigl",
+  "version": "3.5.5",
+  "description": "Machine-readable manifest of uxiGL subpath exports, CLI profiles, templates, and AI/MCP integration contracts.",
+  "homepage": "https://uxigl.truncgil.com",
+  "repository": "https://github.com/umitunc/uxigl",
+  "llmsTxt": "llms.txt",
+  "llmsFullTxt": "llms-full.txt",
+  "docsGuide": "docs/COMPONENTS_REFERENCE.md",
+  "mcpGuide": "docs/MCP_INTEGRATION.md",
+  "installProfiles": [
+    { "id": "landing", "command": "npx truncgil-uxigl install --profile=landing", "optionalPeers": [] },
+    { "id": "core", "command": "npx truncgil-uxigl install --profile=core", "optionalPeers": [] },
+    { "id": "saas", "command": "npx truncgil-uxigl install --profile=saas --with=liquid-glass", "optionalPeers": ["@ui-sdk/core", "@ui-sdk/react"] },
+    { "id": "enterprise", "command": "npx truncgil-uxigl install --profile=enterprise", "optionalPeers": ["sheetgl", "filemangl", "@ui-sdk/core", "@ui-sdk/react"] },
+    { "id": "osgl", "command": "npx truncgil-uxigl install --profile=osgl", "optionalPeers": ["@ui-sdk/core", "@ui-sdk/react"] }
+  ],
+  "subpathExports": {
+    "core": "truncgil-uxigl/core",
+    "landing": "truncgil-uxigl/landing",
+    "templates": "truncgil-uxigl/templates",
+    "themeStudio": "truncgil-uxigl/theme-studio",
+    "liquidGlass": "truncgil-uxigl/liquid-glass",
+    "sheet": "truncgil-uxigl/sheet",
+    "fileman": "truncgil-uxigl/fileman",
+    "osgl": "truncgil-uxigl/osgl",
+    "demos": "truncgil-uxigl/demos",
+    "styles": "truncgil-uxigl/styles"
+  },
+  "cliTemplates": [
+    "landing",
+    "livacord",
+    "dwellio",
+    "cloudsync",
+    "enterprisegl",
+    "flowgl",
+    "cargogl",
+    "synthgl",
+    "osgl",
+    "tesseragl",
+    "projectprogl",
+    "adlumegl",
+    "driveprogl",
+    "haldengl",
+    "plusgapgl",
+    "contentprogl",
+    "taskflowgl",
+    "havendeskgl"
+  ],
+  "rules": {
+    "preferredStylesImport": "import 'truncgil-uxigl/styles';",
+    "osglTurnkeyComponent": "OSGLApp",
+    "neverUseAsHostApp": ["OSGLTemplate"],
+    "routeBuilder": "RouteService.buildPath(sectionId, subItemId?)"
+  }
+}

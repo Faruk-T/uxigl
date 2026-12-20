@@ -55,6 +55,28 @@ export function Root({ children }: { children: React.ReactNode }) {
 }
 ```
 
+## CLI Templates (`npx truncgil-uxigl init --template=<id>` / `create <dir> --template <id>`)
+
+All 18 supported starter templates in `bin/cli.mjs`:
+- **Landing (zero WebGL/Grid overhead):** `landing`, `livacord`, `dwellio`, `cloudsync`
+- **Core / SaaS:** `flowgl`, `synthgl`, `tesseragl`, `projectprogl`, `adlumegl`, `haldengl`, `plusgapgl`, `contentprogl`, `taskflowgl`
+- **Enterprise:** `enterprisegl`, `cargogl`, `driveprogl`, `havendeskgl`
+- **Desktop OS Engine:** `osgl`
+
+> Note: `init` scaffolds `src/components/UXIWorkspace.tsx` inside an existing React/Vite project. For a brand-new runnable project with `package.json` and `npm run dev`, use `npx truncgil-uxigl create <project-name> --template <id>`.
+
+## Modular Stylesheet Architecture
+
+- Entrypoint: `src/styles/uxu-tokens.css` (barrel orchestrator exporting 33 domain-specific stylesheets in `src/styles/uxu/`)
+- Consumer import: `import 'truncgil-uxigl/styles';` (bundled into `dist/lib/style.css`)
+
+## Machine-Readable Context & MCP Integration
+
+- Short contract: `llms.txt` (`truncgil-uxigl/llms.txt` / `/llms.txt`)
+- Full bundled docs: `llms-full.txt` (`truncgil-uxigl/llms-full.txt` / `/llms-full.txt`)
+- JSON manifest for MCP/tooling: `mcp/uxigl-manifest.json`
+- Integration guide: `docs/MCP_INTEGRATION.md`
+
 ## Documentation Portal Routes (TR & EN)
 
 Every documentation route supports bilingual rendering via `?lang=tr` (default) and `?lang=en`:

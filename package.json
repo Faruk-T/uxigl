@@ -92,6 +92,8 @@
     "./style.css": "./dist/lib/style.css",
     "./uxu-tokens.css": "./dist/lib/style.css",
     "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt",
+    "./mcp-manifest": "./mcp/uxigl-manifest.json",
     "./osgl-guide": "./docs/OSGL_GUIDE.md",
     "./install-guide": "./docs/INSTALLATION_AND_PROFILES.md",
     "./package.json": "./package.json"
@@ -99,8 +101,10 @@
   "files": [
     "dist/lib",
     "bin",
+    "mcp",
     "README.md",
     "llms.txt",
+    "llms-full.txt",
     "docs/**/*.md"
   ],
   "scripts": {
@@ -112,6 +116,7 @@
     "cli": "node ./bin/cli.mjs",
     "doctor": "node ./bin/cli.mjs doctor",
     "pack:check": "npm pack --dry-run",
+    "generate:llms": "node ./scripts/generate-llms-full.mjs",
     "update:liquid-glass": "node ./scripts/update-liquid-glass.mjs",
     "update:liquid-glass:all": "node ./scripts/update-liquid-glass.mjs --with-deps",
     "preview": "vite preview",
