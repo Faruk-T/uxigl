@@ -131,7 +131,7 @@
   align-items: center;
   background: var(--dw-hero-grad);
   border-bottom-left-radius: 56px;
-  border-bottom-right-radius: 56px;
+  border-bottom-right-radius: 220px;
   padding: 96px 0 92px;
   overflow: hidden;
 }
