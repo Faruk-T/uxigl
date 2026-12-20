@@ -79,9 +79,7 @@ export const DocsSidebarNav: React.FC<DocsSidebarNavProps> = ({
                     gap: 8,
                     padding: '9px 10px',
                     borderRadius: 'var(--uxu-radius-md)',
-                    border: isActiveChapter
-                      ? '1px solid var(--uxu-border-strong)'
-                      : '1px solid transparent',
+                    border: 'none',
                     background: isActiveChapter
                       ? 'var(--uxu-surface-tonal-high)'
                       : 'transparent',
