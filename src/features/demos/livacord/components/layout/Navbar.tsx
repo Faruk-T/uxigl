@@ -3,6 +3,8 @@ import { GithubIcon } from '../../../../../components/brand/GithubIcon';
 import { Button } from '../../../../../components/primitives';
 import type { LocaleCode, NavLinkItem, ThemeMode, UiCopy } from '../../types';
 import { openExternalUrl, scrollToSection } from '../../navigation';
+import livacordDarkLogo from '../../assets/livacord-dark.svg';
+import livacordLightLogo from '../../assets/livacord-light.svg';
 
 interface NavbarProps {
   links: readonly NavLinkItem[];
@@ -22,8 +24,7 @@ export function Navbar({
   onSwitchLocale,
 }: NavbarProps) {
   const nextLocale: LocaleCode = locale === 'tr' ? 'en' : 'tr';
-  const headerLogoSrc =
-    theme === 'dark' ? '/demos/livacord/logo/livacord-dark.svg' : '/demos/livacord/logo/livacord-light.svg';
+  const headerLogoSrc = theme === 'dark' ? livacordDarkLogo : livacordLightLogo;
 
   return (
     <header className="navbar">
