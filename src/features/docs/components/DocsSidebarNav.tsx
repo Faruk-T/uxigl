@@ -80,14 +80,12 @@ export const DocsSidebarNav: React.FC<DocsSidebarNavProps> = ({
                     padding: '9px 10px',
                     borderRadius: 'var(--uxu-radius-md)',
                     border: isActiveChapter
-                      ? '1px solid var(--uxu-primary)'
+                      ? '1px solid var(--uxu-border-strong)'
                       : '1px solid transparent',
                     background: isActiveChapter
-                      ? 'var(--uxu-primary-container)'
+                      ? 'var(--uxu-surface-tonal-high)'
                       : 'transparent',
-                    color: isActiveChapter
-                      ? 'var(--uxu-primary)'
-                      : 'var(--uxu-text-primary)',
+                    color: 'var(--uxu-text-primary)',
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -136,7 +134,7 @@ export const DocsSidebarNav: React.FC<DocsSidebarNavProps> = ({
                               ? 'var(--uxu-surface-tonal-high)'
                               : 'transparent',
                             color: isSubActive
-                              ? 'var(--uxu-primary)'
+                              ? 'var(--uxu-text-primary)'
                               : 'var(--uxu-text-secondary)',
                             fontSize: '0.78rem',
                             fontWeight: isSubActive ? 700 : 500,
