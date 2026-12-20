@@ -81,9 +81,9 @@ The [`UXILogo`](src/components/brand/UXILogo.tsx) emblem reduces the three lette
 
 ## 🚀 Quick Start (Smart Parameterized Setup)
 
-### 1. Install Only What You Need (Profile-Based CLI)
+### 1. Install Only What You Need (Zero-Breaking Profile-Based Setup)
 
-`sheetgl`, `filemangl`, and `@ui-sdk/*` are **optional peer dependencies**, so a Landing Page or Core UI project downloads **zero** heavy WebGL/DataGrid packages:
+Existing apps using `npm install truncgil-uxigl` stay **100% backward-compatible**, while profile-based CLI scaffolding and **Subpath Exports** (`truncgil-uxigl/core`, `truncgil-uxigl/landing`) keep unused WebGL/DataGrid/demo modules at **0 KB in your production browser bundle**:
 
 ```bash
 # Landing Page only (ultra-light, zero optional peer packages)

@@ -6,10 +6,10 @@
 
 ## 1. Hızlı Başlangıç: İhtiyacına Göre Tek Komutla Kurulum
 
-Standart `npm install` tüm opsiyonel eklentileri kurmaz (`sheetgl`, `filemangl`, `@ui-sdk/*` artık **opsiyonel `peerDependencies`** olarak tanımlıdır). Projenizin türüne göre hangi paketlerin kurulacağına CLI parametreleriyle karar verebilirsiniz:
+`truncgil-uxigl` mevcut tüm uygulamalarla **%100 geriye dönük uyumlu** kalacak şekilde `sheetgl`, `filemangl` ve `@ui-sdk/*` paketlerini doğrudan desteklerken, **parametreli CLI profilleri** ve **Subpath Exports** (`truncgil-uxigl/core`, `truncgil-uxigl/landing` vb.) sayesinde projenizin **tarayıcı (production) bundle'ına yalnızca seçtiğiniz modüllerin girmesini** sağlar:
 
 ```bash
-# 1. Sadece Landing Page (En hafif kurulum — sheetgl, filemangl, @ui-sdk/* İNDİRİLMEZ)
+# 1. Sadece Landing Page (Tarayıcı bundle'ına sheetgl, filemangl, demos 0 KB girer)
 npx truncgil-uxigl install --profile=landing
 
 # 2. Sadece Çekirdek UI Bileşenleri & Tema Motoru

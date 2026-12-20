@@ -121,28 +121,14 @@
   },
   "peerDependencies": {
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "@ui-sdk/core": "^0.1.0-beta.25",
-    "@ui-sdk/react": "^0.1.0-beta.25",
-    "sheetgl": "^2.4.4",
-    "filemangl": "^1.0.9"
-  },
-  "peerDependenciesMeta": {
-    "@ui-sdk/core": {
-      "optional": true
-    },
-    "@ui-sdk/react": {
-      "optional": true
-    },
-    "sheetgl": {
-      "optional": true
-    },
-    "filemangl": {
-      "optional": true
-    }
+    "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "lucide-react": "^1.16.0"
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
+    "filemangl": "^1.0.9",
+    "lucide-react": "^1.16.0",
+    "sheetgl": "^2.4.4"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -152,15 +138,11 @@
     "@testing-library/user-event": "^14.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@ui-sdk/core": "^0.1.0-beta.25",
-    "@ui-sdk/react": "^0.1.0-beta.25",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.0",
-    "filemangl": "^1.0.9",
     "jsdom": "^31.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "sheetgl": "^2.4.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.7.2",
     "vite": "^6.2.0",

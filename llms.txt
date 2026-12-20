@@ -6,7 +6,7 @@
 ## Installation & Core Providers
 
 ### Smart Parameterized Installation (Recommended)
-`sheetgl`, `filemangl`, `@ui-sdk/core`, and `@ui-sdk/react` are optional peer dependencies. Choose a profile so only needed packages are installed:
+Existing apps using `npm install truncgil-uxigl` remain 100% backward-compatible, while profile-based CLI commands and subpath exports ensure 0 KB of unused WebGL/DataGrid/demo code in production browser bundles:
 
 ```bash
 # Ultra-light landing page (zero sheetgl / filemangl / @ui-sdk/* download)
