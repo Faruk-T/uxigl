@@ -6,6 +6,9 @@ Welcome to the official documentation for **`truncgil-uxigl` (`uxiGL`)** — the
 
 ## 📚 Official Documentation Guides
 
+0. [**Parameterized Installation, Profiles & Performance Guide (`INSTALLATION_AND_PROFILES.md`)**](./INSTALLATION_AND_PROFILES.md)
+   Smart CLI installer (`npx truncgil-uxigl install --profile=landing|core|saas|enterprise|osgl|full`), optional peer dependency management, subpath exports (`truncgil-uxigl/core`, `/landing`, `/osgl`, `/sheet`, `/fileman`), and tree-shaking best practices.
+
 1. [**Master Component & Engine Directory (`COMPONENTS_REFERENCE.md`)**](./COMPONENTS_REFERENCE.md)
    Central TR/EN directory linking all **20 modular per-component guides** under `docs/components/` (Form Primitives, Feedback, Surfaces & Overlays, Layout Shell, Enterprise Modules, WebGL Engines, Liquid Glass, and Providers).
 
@@ -28,7 +31,7 @@ For focused, per-module TypeScript Props tables and copy-pasteable TR/EN example
 - **Core Primitives:** [Button](./components/Button.md) · [Input](./components/Input.md) · [Select](./components/Select.md) · [FormControls](./components/FormControls.md) · [EnterpriseInputs](./components/EnterpriseInputs.md)
 - **Feedback & Display:** [Alert](./components/Alert.md) · [BadgeAndChip](./components/BadgeAndChip.md) · [Avatar](./components/Avatar.md) · [ProgressAndSkeleton](./components/ProgressAndSkeleton.md)
 - **Surfaces & Overlays:** [Card](./components/Card.md) · [ModalAndDrawer](./components/ModalAndDrawer.md) · [TabsAndSegmentedControl](./components/TabsAndSegmentedControl.md) · [CommandPalette](./components/CommandPalette.md)
-- **Layout & Data:** [LayoutShell](./components/LayoutShell.md) · [DataTableAndStatCard](./components/DataTableAndStatCard.md) · [EnterpriseModules](./components/EnterpriseModules.md)
+- **Layout & Data:** [LayoutShell](./components/LayoutShell.md) · [DataTableAndStatCard](./components/DataTableAndStatCard.md) · [EnterpriseModules](./components/EnterpriseModules.md) · [LandingGLTemplate](./components/LandingGLTemplate.md)
 - **WebGL, Liquid Glass & Providers:** [WebGLAndAdapters](./components/WebGLAndAdapters.md) · [LiquidGlass](./components/LiquidGlass.md) · [ProvidersAndThemeStudio](./components/ProvidersAndThemeStudio.md) · [BrandEmblems](./components/BrandEmblems.md)
 
 ---

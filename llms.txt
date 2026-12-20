@@ -5,12 +5,45 @@
 
 ## Installation & Core Providers
 
+### Smart Parameterized Installation (Recommended)
+`sheetgl`, `filemangl`, `@ui-sdk/core`, and `@ui-sdk/react` are optional peer dependencies. Choose a profile so only needed packages are installed:
+
 ```bash
-npm install truncgil-uxigl
+# Ultra-light landing page (zero sheetgl / filemangl / @ui-sdk/* download)
+npx truncgil-uxigl install --profile=landing
+
+# Core UI only
+npx truncgil-uxigl install --profile=core
+
+# SaaS app (+ optional Liquid Glass)
+npx truncgil-uxigl install --profile=saas --with=liquid-glass
+
+# Enterprise suite (SheetGL + FileManGL + Liquid Glass)
+npx truncgil-uxigl install --profile=enterprise
+
+# OSGL desktop workspace
+npx truncgil-uxigl install --profile=osgl
+
+# Incrementally add modules later
+npx truncgil-uxigl add sheet fileman
 ```
 
+### Subpath Exports (Best Tree-Shaking)
+- `truncgil-uxigl/core` — Primitives, core composites, `ThemeProvider`, `ToastProvider`, tokens & services (zero optional peers)
+- `truncgil-uxigl/landing` — `LandingGLTemplate`, `useInfiniteMarquee` (zero optional peers)
+- `truncgil-uxigl/templates` — 8 enterprise page templates + `LandingGLTemplate`
+- `truncgil-uxigl/theme-studio` — `ThemeStudioDrawer`, `ThemeStudioPanel`, `WorkspaceShellGallery`
+- `truncgil-uxigl/liquid-glass` — WebGL2 Liquid Glass layer & 21 `Glass*` controls (requires `@ui-sdk/core`, `@ui-sdk/react`)
+- `truncgil-uxigl/sheet` — `SheetGLGridAdapter` (requires `sheetgl`)
+- `truncgil-uxigl/fileman` — `FileManGLExplorerAdapter` (requires `filemangl`)
+- `truncgil-uxigl/osgl` — `OSGLApp`, `OSWorkspaceShell`, widgets, `WebGLAuroraCanvas`
+- `truncgil-uxigl/demos` — Full showcase demos (`EnterpriseGLTemplate`, `FlowGLTemplate`, `CargoGLTemplate`, `SynthGLTemplate`, `OSGLTemplate`, `TesseraGLTemplate`)
+- `truncgil-uxigl/styles` — CSS design tokens & stylesheets
+
+Full installation & profiles guide: `docs/INSTALLATION_AND_PROFILES.md`.
+
 ```tsx
-import { ThemeProvider, ToastProvider } from 'truncgil-uxigl';
+import { ThemeProvider, ToastProvider } from 'truncgil-uxigl/core';
 import 'truncgil-uxigl/styles';
 
 export function Root({ children }: { children: React.ReactNode }) {

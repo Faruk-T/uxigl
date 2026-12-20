@@ -79,21 +79,39 @@ The [`UXILogo`](src/components/brand/UXILogo.tsx) emblem reduces the three lette
 
 ---
 
-## 🚀 Quick Start (Single-Command Setup)
+## 🚀 Quick Start (Smart Parameterized Setup)
 
-### 1. Install `uxiGL` (All-in-One Design System)
+### 1. Install Only What You Need (Profile-Based CLI)
+
+`sheetgl`, `filemangl`, and `@ui-sdk/*` are **optional peer dependencies**, so a Landing Page or Core UI project downloads **zero** heavy WebGL/DataGrid packages:
 
 ```bash
-# SheetGL (WebGL DataGrid), FileManGL (WebGL2 VFS) and Lucide Icons are bundled directly!
-npm install truncgil-uxigl
-# or: pnpm add truncgil-uxigl | yarn add truncgil-uxigl | bun add truncgil-uxigl
+# Landing Page only (ultra-light, zero optional peer packages)
+npx truncgil-uxigl install --profile=landing
+
+# Core UI & Theme Engine only
+npx truncgil-uxigl install --profile=core
+
+# SaaS App (Core + Landing + 8 Page Templates + Theme Studio)
+npx truncgil-uxigl install --profile=saas --with=liquid-glass
+
+# Enterprise Suite (SheetGL + FileManGL + Liquid Glass)
+npx truncgil-uxigl install --profile=enterprise
+
+# OSGL Desktop Workspace
+npx truncgil-uxigl install --profile=osgl
+
+# Add modules later anytime
+npx truncgil-uxigl add sheet fileman
 ```
+
+See the full [Parameterized Installation, Profiles & Subpath Exports Guide](docs/INSTALLATION_AND_PROFILES.md) and [LandingGLTemplate Guide](docs/components/LandingGLTemplate.md).
 
 ### 2. Scaffold Ready-to-Use Workspace via NPX
 
 ```bash
-# Generates a pre-configured <UXIWorkspace /> component & theme setup
-npx truncgil-uxigl init
+# Generates a pre-configured <UXIWorkspace /> or Landing component
+npx truncgil-uxigl init --template landing
 ```
 
 ### 3. Usage Example
