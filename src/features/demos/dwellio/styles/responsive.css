@@ -1,13 +1,36 @@
 @media (max-width: 1024px) {
   .dw-hero-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 
   .dw-hero-backdrop {
-    padding: 28px 0 76px;
+    min-height: 460px;
+    padding: 36px 0 84px;
     border-bottom-left-radius: 36px;
     border-bottom-right-radius: 36px;
+  }
+
+  .dw-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(253, 251, 249, 0.94) 0%,
+      rgba(253, 251, 249, 0.84) 55%,
+      rgba(253, 251, 249, 0.25) 100%
+    );
+  }
+
+  .dw-demo-root[data-dw-theme='dark'] .dw-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 14, 12, 0.94) 0%,
+      rgba(18, 14, 12, 0.84) 55%,
+      rgba(18, 14, 12, 0.35) 100%
+    );
+  }
+
+  .dw-hero-spacer {
+    min-height: 140px;
   }
 
   .dw-search-bar {

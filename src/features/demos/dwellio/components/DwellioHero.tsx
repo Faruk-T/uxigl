@@ -23,6 +23,13 @@ export const DwellioHero: React.FC<DwellioHeroProps> = ({
   return (
     <section id="dwellio-hero" className="dw-hero-wrap">
       <div className="dw-hero-backdrop">
+        <img
+          src="/demos/dwellio/hero-villa.jpg"
+          alt="Modern two-story luxury villa with warm wood accents and glass facade"
+          className="dw-hero-bg-image"
+          decoding="sync"
+        />
+        <div className="dw-hero-scrim" aria-hidden="true" />
         <div className="dw-container dw-hero-grid">
           <div className="dw-hero-copy">
             <div className="dw-hero-pill">
@@ -46,17 +53,7 @@ export const DwellioHero: React.FC<DwellioHeroProps> = ({
               <ArrowRight size={15} aria-hidden="true" />
             </button>
           </div>
-
-          <div className="dw-hero-visual">
-            <div className="dw-hero-image-frame">
-              <img
-                src="/demos/dwellio/hero-villa.jpg"
-                alt="Modern two-story luxury villa with warm wood accents and glass facade"
-                className="dw-hero-image"
-                decoding="sync"
-              />
-            </div>
-          </div>
+          <div className="dw-hero-spacer" aria-hidden="true" />
         </div>
       </div>
 
