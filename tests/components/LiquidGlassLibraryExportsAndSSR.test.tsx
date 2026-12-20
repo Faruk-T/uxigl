@@ -130,10 +130,11 @@ describe('truncgil-uxigl root exports & Node SSR (21 Liquid Glass v3.4.21 compon
   });
 
   it('wraps universal reset & button color rules in @layer base so @layer utilities (text-white, px-*) are never overridden', () => {
-    const tokensCss = fs.readFileSync(path.resolve(__dirname, '../../src/styles/uxu-tokens.css'), 'utf8');
+    const tokensCss = fs.readFileSync(path.resolve(__dirname, '../../src/styles/uxu/tokens-core.css'), 'utf8');
+    const baseResetCss = fs.readFileSync(path.resolve(__dirname, '../../src/styles/uxu/base-reset.css'), 'utf8');
     expect(tokensCss).toMatch(/@layer\s+filemangl,\s*theme,\s*base,\s*utilities;/);
-    expect(tokensCss).toMatch(/@layer\s+base\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{[\s\S]*?padding:\s*0;/);
-    expect(tokensCss).toMatch(/@layer\s+base\s*\{\s*button,\s*input,\s*select,\s*textarea\s*\{[\s\S]*?color:\s*inherit;/);
+    expect(baseResetCss).toMatch(/@layer\s+base\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{[\s\S]*?padding:\s*0;/);
+    expect(baseResetCss).toMatch(/@layer\s+base\s*\{\s*button,\s*input,\s*select,\s*textarea\s*\{[\s\S]*?color:\s*inherit;/);
   });
 
   it('scopes Liquid Glass semantic tokens to [data-liquid-glass-root] and avoids global transform resets', () => {

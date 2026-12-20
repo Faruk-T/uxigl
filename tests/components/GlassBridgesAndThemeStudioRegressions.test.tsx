@@ -212,7 +212,10 @@ describe('Regression Suite — Glass Bridges, Marquee, Theme Studio & GoogleIcon
       expect(darkOption.className).toContain('dark:!text-white');
       expect(darkOption.className).toContain('!text-neutral-900');
 
-      const css = readFileSync(resolve(process.cwd(), 'src/styles/uxu-tokens.css'), 'utf-8');
+      const css =
+        readFileSync(resolve(process.cwd(), 'src/styles/uxu/tokens-core.css'), 'utf-8') +
+        '\n' +
+        readFileSync(resolve(process.cwd(), 'src/styles/uxu/materials-vibrancy.css'), 'utf-8');
       expect(css).toContain('--uxu-segmented-active-bg: var(--uxu-surface-tonal-high);');
       expect(css).toContain('--uxu-segmented-active-bg: #ffffff;');
       expect(css).toContain('.uxu-segmented-glass__highlight');
@@ -470,7 +473,7 @@ describe('Regression Suite — Glass Bridges, Marquee, Theme Studio & GoogleIcon
       expect(buttons[1].style.color).toContain('--uxu-on-primary-container');
       expect(buttons[2].style.color).toContain('--uxu-text-primary');
 
-      const css = readFileSync(resolve(process.cwd(), 'src/styles/uxu-tokens.css'), 'utf-8');
+      const css = readFileSync(resolve(process.cwd(), 'src/styles/uxu/tokens-core.css'), 'utf-8');
       expect(css).toContain('--uxu-primary-container: #dbeafe;');
       expect(css).toContain('--uxu-on-primary-container: #1e3a8a;');
       expect(wcagContrastRatio('#1e3a8a', '#dbeafe')).toBeGreaterThanOrEqual(4.5);
