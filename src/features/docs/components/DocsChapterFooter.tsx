@@ -77,7 +77,7 @@ export const DocsChapterFooter: React.FC<DocsChapterFooterProps> = ({
         >
           <div className="uxu-comp-directory-grid">
             {buildDocsChapters().map((chapter) => {
-              const chapterHref = RouteService.buildDocsPath(chapter.id);
+              const chapterHref = RouteService.buildPath('docs', chapter.id);
               return (
                 <a
                   key={chapter.id}
