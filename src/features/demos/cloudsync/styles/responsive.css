@@ -1,0 +1,64 @@
+@media (max-width: 1024px) {
+  .cs-hero-grid,
+  .cs-why-grid,
+  .cs-cta-banner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cs-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-cta-banner {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-nav-links,
+  .cs-nav-desktop-actions {
+    display: none;
+  }
+
+  .cs-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .cs-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--cs-border);
+    background: var(--cs-surface);
+  }
+
+  .cs-mobile-menu a {
+    padding: 8px 2px;
+    color: var(--cs-ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cs-why-benefits,
+  .cs-features-grid,
+  .cs-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-floating-chip--top,
+  .cs-floating-storage {
+    display: none;
+  }
+
+  .cs-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

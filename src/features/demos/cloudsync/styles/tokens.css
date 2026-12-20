@@ -1,0 +1,128 @@
+.cs-demo-root {
+  --cs-bg: #f9fbff;
+  --cs-surface: #ffffff;
+  --cs-surface-soft: #f2f6ff;
+  --cs-ink: #0f1d3a;
+  --cs-ink-secondary: #536482;
+  --cs-ink-muted: #7b8ba6;
+  --cs-primary: #1a73e8;
+  --cs-primary-hover: #155ec0;
+  --cs-primary-ink: #ffffff;
+  --cs-pill-bg: #e8f1ff;
+  --cs-pill-ink: #1a64d1;
+  --cs-border: rgba(26, 65, 132, 0.1);
+  --cs-border-strong: rgba(26, 65, 132, 0.2);
+  --cs-shadow-sm: 0 4px 16px rgba(15, 29, 58, 0.05);
+  --cs-shadow-md: 0 14px 36px rgba(15, 29, 58, 0.09);
+  --cs-shadow-lg: 0 24px 60px rgba(26, 65, 132, 0.14);
+  --cs-hero-bg: radial-gradient(
+      circle at 82% 24%,
+      rgba(96, 165, 250, 0.22) 0%,
+      rgba(167, 139, 250, 0.14) 32%,
+      transparent 66%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+  --cs-cta-bg: linear-gradient(135deg, #153166 0%, #1d4388 55%, #132c5c 100%);
+  --cs-radius-sm: 12px;
+  --cs-radius-md: 18px;
+  --cs-radius-lg: 24px;
+  --cs-radius-pill: 999px;
+  --cs-font: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+  font-family: var(--cs-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.cs-demo-root[data-cs-theme='dark'] {
+  --cs-bg: #090e1a;
+  --cs-surface: #11182b;
+  --cs-surface-soft: #162039;
+  --cs-ink: #f3f7ff;
+  --cs-ink-secondary: #a8b8d4;
+  --cs-ink-muted: #7c90b2;
+  --cs-primary: #3b82f6;
+  --cs-primary-hover: #2563eb;
+  --cs-primary-ink: #ffffff;
+  --cs-pill-bg: rgba(59, 130, 246, 0.16);
+  --cs-pill-ink: #93c5fd;
+  --cs-border: rgba(148, 179, 235, 0.14);
+  --cs-border-strong: rgba(148, 179, 235, 0.26);
+  --cs-shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --cs-shadow-md: 0 18px 40px rgba(0, 0, 0, 0.44);
+  --cs-shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.56);
+  --cs-hero-bg: radial-gradient(
+      circle at 80% 25%,
+      rgba(59, 130, 246, 0.22) 0%,
+      rgba(99, 102, 241, 0.15) 36%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #0b1121 0%, #090e1a 100%);
+  --cs-cta-bg: linear-gradient(135deg, #10254f 0%, #193b7a 55%, #0f2147 100%);
+}
+
+.cs-demo-root *,
+.cs-demo-root *::before,
+.cs-demo-root *::after {
+  box-sizing: border-box;
+}
+
+.cs-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--cs-radius-pill);
+  border: none;
+  background: var(--cs-primary);
+  color: var(--cs-primary-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(26, 115, 232, 0.25);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cs-btn-primary:hover {
+  background: var(--cs-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(26, 115, 232, 0.34);
+}
+
+.cs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--cs-radius-pill);
+  border: 1px solid var(--cs-border-strong);
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.cs-btn-secondary:hover {
+  background: var(--cs-surface-soft);
+  border-color: var(--cs-primary);
+  transform: translateY(-1px);
+}
