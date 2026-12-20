@@ -76,7 +76,7 @@ export const DocsChapterFooter: React.FC<DocsChapterFooterProps> = ({
           headerIcon={<Layers size={19} />}
         >
           <div className="uxu-comp-directory-grid">
-            {buildDocsChapters().map((chapter) => {
+            {buildDocsChapters(() => {}).map((chapter) => {
               const chapterHref = RouteService.buildPath('docs', chapter.id);
               return (
                 <a
@@ -106,11 +106,11 @@ export const DocsChapterFooter: React.FC<DocsChapterFooterProps> = ({
                     <ArrowRight size={14} className="uxu-comp-dir-card__arrow" />
                   </div>
                   <p className="uxu-comp-dir-card__desc">
-                    {isTR ? chapter.descriptionTr : chapter.descriptionEn}
+                    {isTR ? chapter.subtitleTr : chapter.subtitleEn}
                   </p>
                   <div className="uxu-comp-dir-card__footer">
                     <span className="uxu-comp-dir-card__cat">
-                      {chapter.items.length} {isTR ? 'Alt Başlık' : 'Sections'}
+                      {chapter.subItems.length} {isTR ? 'Alt Başlık' : 'Sections'}
                     </span>
                     <span className="uxu-comp-dir-card__stats">
                       {isTR ? 'Bölüme Git' : 'Open Chapter'}
