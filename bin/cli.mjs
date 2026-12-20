@@ -117,6 +117,72 @@ const TEMPLATE_REGISTRY = {
     importSymbol: 'TesseraGLTemplate',
     description: '4 kolonlu Tessera çalışma alanı, sprint kapasite ve takım performans panosu',
   },
+  projectprogl: {
+    label: 'ProjectProGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'Proje portföyü, zaman çizelgesi ve ekip yönetim çalışma alanı',
+    noNavProps: true,
+  },
+  adlumegl: {
+    label: 'AdlumeGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'Reklam kampanya, ROAS ve kreatif performans paneli',
+    noNavProps: true,
+  },
+  driveprogl: {
+    label: 'DriveProGL',
+    importSymbol: 'AnalyticsDashboardView',
+    description: 'Araç kiralama, filo rezervasyon ve teslimat paneli',
+    noNavProps: true,
+  },
+  haldengl: {
+    label: 'HaldenGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'Nöbet çizelgeleme ve adalet skoru optimizasyonu',
+    noNavProps: true,
+  },
+  plusgapgl: {
+    label: 'PlusgapGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'Öğrenci burs, finansman ve danışmanlık panosu',
+    noNavProps: true,
+  },
+  contentprogl: {
+    label: 'ContentProGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'İçerik şablonları, yayın takvimi ve taslak stüdyosu',
+    noNavProps: true,
+  },
+  taskflowgl: {
+    label: 'TaskFlowGL',
+    importSymbol: 'PageTemplatesShowcaseView',
+    description: 'Kanban görev panosu ve iş yükü takip alanı',
+    noNavProps: true,
+  },
+  havendeskgl: {
+    label: 'HavenDeskGL',
+    importSymbol: 'AnalyticsDashboardView',
+    description: 'Müşteri destek masası, talep kuyruğu ve SLA takibi',
+    noNavProps: true,
+  },
+  livacord: {
+    label: 'LivaCord',
+    importSymbol: 'LandingGLTemplate',
+    description: 'WebRTC iletişim landing sayfası (0 KB WebGL yükü)',
+    isLanding: true,
+  },
+  dwellio: {
+    label: 'Dwellio',
+    importSymbol: 'LandingGLTemplate',
+    description: 'Gayrimenkul ve ilan vitrin landing sayfası',
+    isLanding: true,
+  },
+  cloudsync: {
+    label: 'CloudSync',
+    importSymbol: 'LandingGLTemplate',
+    description: 'Bulut senkronizasyon SaaS landing sayfası',
+    isLanding: true,
+  },
 };
 
 function normalizeTemplateId(raw) {
@@ -129,11 +195,22 @@ function normalizeTemplateId(raw) {
   if (key === 'synth' || key === 'synthgl') return 'synthgl';
   if (key === 'osgl' || key === 'os' || key === 'macos' || key === 'macosgl' || key === 'eduos') return 'osgl';
   if (key === 'tessera' || key === 'tesseragl') return 'tesseragl';
+  if (key === 'projectpro' || key === 'projectprogl') return 'projectprogl';
+  if (key === 'adlume' || key === 'adlumegl') return 'adlumegl';
+  if (key === 'drivepro' || key === 'driveprogl') return 'driveprogl';
+  if (key === 'halden' || key === 'haldengl') return 'haldengl';
+  if (key === 'plusgap' || key === 'plusgapgl') return 'plusgapgl';
+  if (key === 'contentpro' || key === 'contentprogl') return 'contentprogl';
+  if (key === 'taskflow' || key === 'taskflowgl') return 'taskflowgl';
+  if (key === 'havendesk' || key === 'havendeskgl') return 'havendeskgl';
+  if (key === 'livacord' || key === 'livacordgl') return 'livacord';
+  if (key === 'dwellio' || key === 'dwelliogl') return 'dwellio';
+  if (key === 'cloudsync' || key === 'cloudsyncgl') return 'cloudsync';
   return null;
 }
 
 function buildTemplateComponentCode(templateId, componentName) {
-  if (templateId === 'landing') {
+  if (templateId === 'landing' || TEMPLATE_REGISTRY[templateId]?.isLanding) {
     return buildLandingStarterCode(componentName);
   }
   if (templateId === 'osgl') {
@@ -205,7 +282,7 @@ export default ${componentName};
   if (!entry) return STARTER_COMPONENT_TEMPLATE.replace(/UXIWorkspace/g, componentName);
 
   const renderProps =
-    templateId === 'enterprisegl'
+    templateId === 'enterprisegl' || entry.noNavProps
       ? ''
       : `\n          onNavigate={() => {}}\n          onOpenThemeStudio={() => {}}`;
 
