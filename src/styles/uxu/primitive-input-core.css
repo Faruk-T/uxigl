@@ -268,3 +268,4 @@
 .uxu-currency-step-btn:hover:not(:disabled) {
   border-color: var(--uxu-primary);
   color: var(--uxu-primary);
+}
