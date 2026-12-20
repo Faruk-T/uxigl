@@ -35,7 +35,7 @@ describe('DemoCollectionMarquee', () => {
     return { ...utils, onNavigate };
   }
 
-  it('renders 3 infinite copies of all 16 demos with accessible primary copy', () => {
+  it('renders 3 infinite copies of all 17 demos with accessible primary copy', () => {
     renderMarquee();
 
     const marquee = screen.getByTestId('demo-collection-marquee');
@@ -47,8 +47,8 @@ describe('DemoCollectionMarquee', () => {
     expect(sets[1].getAttribute('aria-hidden')).toBeNull();
     expect(sets[2].getAttribute('aria-hidden')).toBe('true');
 
-    // All 16 demo cards exist in each set (48 total)
-    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(48);
+    // All 17 demo cards exist in each set (51 total)
+    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(51);
 
     // Preserved test ids appear once (on the primary copy)
     expect(screen.getByTestId('landing-demo-projectpro')).toBeDefined();
@@ -61,6 +61,7 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-havendesk')).toBeDefined();
     expect(screen.getByTestId('landing-demo-livacord')).toBeDefined();
     expect(screen.getByTestId('landing-demo-dwellio')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-cloudsync')).toBeDefined();
   });
 
   it('navigates when clicking a demo launch button', () => {
@@ -167,9 +168,10 @@ describe('DemoCollectionMarquee', () => {
     expect(landingTab.getAttribute('aria-selected')).toBe('true');
 
     const grid = screen.getByTestId('demo-collection-filtered-grid');
-    expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(2);
+    expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(3);
     expect(screen.getByTestId('landing-demo-livacord')).toBeDefined();
     expect(screen.getByTestId('landing-demo-dwellio')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-cloudsync')).toBeDefined();
     expect(screen.queryByTestId('landing-demo-havendesk')).toBeNull();
 
     const enterpriseTab = screen.getByTestId('demo-category-enterprise');
@@ -187,6 +189,7 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-livacord').querySelector('img')?.getAttribute('src')).toBe('/demos/livacord-light.jpg');
     expect(screen.getByTestId('landing-demo-havendesk').querySelector('img')?.getAttribute('src')).toBe('/demos/havendesk-light.jpg');
     expect(screen.getByTestId('landing-demo-dwellio').querySelector('img')?.getAttribute('src')).toBe('/demos/dwellio-light.jpg');
+    expect(screen.getByTestId('landing-demo-cloudsync').querySelector('img')?.getAttribute('src')).toBe('/demos/cloudsync-light.jpg');
 
     rerender(
       <ThemeProvider initialPreferences={{ mode: 'dark' }}>
@@ -204,5 +207,6 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-livacord').querySelector('img')?.getAttribute('src')).toBe('/demos/livacord-dark.jpg');
     expect(screen.getByTestId('landing-demo-havendesk').querySelector('img')?.getAttribute('src')).toBe('/demos/havendesk-dark.jpg');
     expect(screen.getByTestId('landing-demo-dwellio').querySelector('img')?.getAttribute('src')).toBe('/demos/dwellio-dark.jpg');
+    expect(screen.getByTestId('landing-demo-cloudsync').querySelector('img')?.getAttribute('src')).toBe('/demos/cloudsync-dark.jpg');
   });
 });
