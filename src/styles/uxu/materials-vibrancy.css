@@ -1,0 +1,276 @@
+/* ============================================================================
+ * APPLE HIG MATERIALS & VIBRANCY SYSTEM
+ * Reference: https://developer.apple.com/design/human-interface-guidelines/materials
+ *
+ * Core Architectural Rules Enforced:
+ * 1. "İçerik katmanında Liquid Glass kullanmayın":
+ *    Content-layer elements (`.uxu-card`, `.uxu-stat-card`, tables, sections)
+ *    use Apple Standard Materials (`ultraThin`, `thin`, `regular`, `thick`)
+ *    and Vibrancy (`label`, `secondaryLabel`, `tertiaryLabel`, `fill`, `separator`)
+ *    to establish clean structure and contrast without visual clutter.
+ * 2. "Liquid Glass'ı kontrol ve gezinme öğeleri için kullanın":
+ *    Floating navigation & control elements (`.uxu-sidebar`, `.uxu-dash-header`,
+ *    `.uxu-segmented`, `.uxu-tabs--pill`, modals/popovers) use `Liquid Glass (regular)`,
+ *    while media overlays (`.uxu-media-player`) over rich visual backgrounds use
+ *    `Liquid Glass (clear)` with optional 35% dimming.
+ * 3. "Kaydırıcılar ve geçiş düğmeleri (Sliders & Toggles)":
+ *    Content-layer sliders and switches adopt the Liquid Glass appearance
+ *    transiently when activated/interacted with.
+ * ============================================================================ */
+
+/* --- A. STANDARD MATERIALS (CONTENT LAYER — ZERO-BLUR GPU OPTIMIZED) --- */
+.uxu-material--ultraThin {
+  background: var(--uxu-mat-ultrathin-bg) !important;
+  border: 1px solid var(--uxu-vibrancy-separator) !important;
+}
+
+.uxu-material--thin {
+  background: var(--uxu-mat-thin-bg) !important;
+  border: 1px solid var(--uxu-vibrancy-separator) !important;
+}
+
+.uxu-material--regular,
+:root[data-webgl='true'] .uxu-card--glass,
+:root[data-webgl='true'] .uxu-stat-card {
+  background: var(--uxu-mat-regular-bg) !important;
+  border: 1px solid var(--uxu-vibrancy-separator) !important;
+  box-shadow: var(--uxu-specular-inset), var(--uxu-shadow-md);
+}
+
+.uxu-material--thick,
+:root[data-webgl='true'] .uxu-card--tonal,
+:root[data-webgl='true'] .uxu-card--elevated {
+  background: var(--uxu-mat-thick-bg) !important;
+  border: 1px solid var(--uxu-vibrancy-separator) !important;
+  box-shadow: var(--uxu-specular-inset), var(--uxu-shadow-md);
+}
+
+/* --- B. LIQUID GLASS VARIANTS (FLOATING FUNCTIONAL LAYER) --- */
+/* 1. Liquid Glass: Regular (Top Header uses hardware blur; Sidebar uses translucent surface) */
+.uxu-material--liquid-regular,
+:root[data-webgl='true'] .uxu-sidebar {
+  background: var(--uxu-liquid-regular-bg) !important;
+  box-shadow: var(--uxu-specular-inset), 0 10px 30px -12px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-webgl='true'] .uxu-dash-header {
+  background: var(--uxu-liquid-regular-bg) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  box-shadow: var(--uxu-specular-inset), 0 10px 30px -12px rgba(0, 0, 0, 0.24);
+}
+
+/* 2. Liquid Glass: Clear (Rich Media Overlays + Optional 35% Dimming Layer) */
+.uxu-material--liquid-clear {
+  position: relative;
+  background: var(--uxu-liquid-clear-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 24px -6px rgba(0, 0, 0, 0.28) !important;
+}
+
+.uxu-liquid-glass-dimmed {
+  background: linear-gradient(
+      0deg,
+      var(--uxu-liquid-clear-dimming),
+      var(--uxu-liquid-clear-dimming)
+    ),
+    var(--uxu-liquid-clear-bg) !important;
+  color: #f8fafc !important;
+}
+
+/* Spatial Media Player Banner: Rich Artwork Backdrop + Clear Liquid Glass Overlay */
+.uxu-media-player {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--uxu-primary) 42%, transparent) 0%, transparent 65%),
+    radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--uxu-secondary) 38%, transparent) 0%, transparent 60%),
+    var(--uxu-vibrancy-secondary-fill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.uxu-media-player--dimmed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.uxu-media-player > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. SegmentedControl & Pill Tabs: Recessed Track + High-Contrast Semantic Pill */
+.uxu-segmented,
+:root[data-webgl='true'] .uxu-segmented,
+:root[data-webgl='true'] .uxu-tabs--pill {
+  background: var(--uxu-segmented-track-bg, color-mix(in srgb, var(--uxu-bg-canvas) 72%, var(--uxu-surface-tonal))) !important;
+  border: 1px solid var(--uxu-border-subtle) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.uxu-segmented__thumb,
+:root[data-webgl='true'] .uxu-segmented__thumb {
+  top: 4px;
+  bottom: 4px;
+  border-radius: calc(var(--uxu-radius-md) - 3px);
+  background: var(--uxu-segmented-active-bg, var(--uxu-bg-elevated)) !important;
+  border: 1px solid var(--uxu-segmented-active-border, var(--uxu-border-strong)) !important;
+  box-shadow: var(--uxu-segmented-active-shadow, 0 2px 8px rgba(0, 0, 0, 0.2), var(--uxu-specular-inset)) !important;
+}
+
+.uxu-segmented__item--active,
+:root[data-webgl='true'] .uxu-segmented__item--active {
+  font-weight: 700;
+  color: var(--uxu-segmented-active-fg, var(--uxu-text-primary)) !important;
+}
+
+.uxu-segmented__item--active svg {
+  color: var(--uxu-primary);
+}
+
+/* Liquid Glass SegmentedControl Bridge (WCAG >= 4.5:1 in both Light & Dark themes) */
+.uxu-segmented-glass--full,
+.uxu-segmented-glass__tabs--full {
+  width: 100%;
+  display: flex;
+}
+
+.uxu-segmented-glass__tabs {
+  background: var(--uxu-segmented-track-bg, var(--uxu-surface-tonal)) !important;
+  border: 1px solid var(--uxu-border-subtle);
+}
+
+.uxu-segmented-glass__tabs--full [role='radio'],
+.uxu-segmented-glass__tabs--full [role='tab'] {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.uxu-segmented-glass__tabs [role='radio'],
+.uxu-segmented-glass__tabs [role='tab'] {
+  color: var(--uxu-segmented-inactive-fg, var(--uxu-text-secondary)) !important;
+}
+
+.uxu-segmented-glass__tabs [role='radio']:hover,
+.uxu-segmented-glass__tabs [role='tab']:hover {
+  color: var(--uxu-segmented-active-fg, var(--uxu-text-primary)) !important;
+}
+
+.uxu-segmented-glass__tabs [role='radio'][aria-checked='true'],
+.uxu-segmented-glass__tabs [role='tab'][aria-selected='true'],
+.uxu-segmented-glass__tabs [role='radio'][data-checked],
+.uxu-segmented-glass__tabs [role='tab'][data-selected] {
+  color: var(--uxu-segmented-active-fg, var(--uxu-text-primary)) !important;
+}
+
+.uxu-segmented-glass__highlight {
+  background: var(--uxu-segmented-active-bg, var(--uxu-bg-elevated)) !important;
+  border: 1px solid var(--uxu-segmented-active-border, var(--uxu-border-subtle));
+  box-shadow: var(--uxu-segmented-active-shadow, 0 2px 8px rgba(0, 0, 0, 0.16));
+}
+
+/* --- C. UIVIBRANCYEFFECTSTYLE UTILITY CLASSES --- */
+.uxu-vibrancy-label {
+  color: var(--uxu-vibrancy-label) !important;
+}
+.uxu-vibrancy-secondary-label {
+  color: var(--uxu-vibrancy-secondary-label) !important;
+}
+.uxu-vibrancy-tertiary-label {
+  color: var(--uxu-vibrancy-tertiary-label) !important;
+}
+.uxu-vibrancy-quaternary-label {
+  color: var(--uxu-vibrancy-quaternary-label) !important;
+}
+/* Apple HIG rule: Avoid low-contrast quaternary labels on thin/ultraThin materials */
+.uxu-material--thin .uxu-vibrancy-quaternary-label,
+.uxu-material--ultraThin .uxu-vibrancy-quaternary-label {
+  color: var(--uxu-vibrancy-tertiary-label) !important;
+}
+
+.uxu-vibrancy-fill {
+  background: var(--uxu-vibrancy-fill) !important;
+}
+.uxu-vibrancy-secondary-fill {
+  background: var(--uxu-vibrancy-secondary-fill) !important;
+}
+.uxu-vibrancy-tertiary-fill {
+  background: var(--uxu-vibrancy-tertiary-fill) !important;
+}
+.uxu-vibrancy-separator {
+  border-color: var(--uxu-vibrancy-separator) !important;
+}
+
+/* --- D. INTERACTIVE APPLE HIG MATERIALS SHOWCASE GRID --- */
+.uxu-hig-materials-showcase {
+  position: relative;
+  border-radius: var(--uxu-radius-lg);
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--uxu-vibrancy-separator);
+  background:
+    radial-gradient(circle at 15% 25%, color-mix(in srgb, var(--uxu-primary) 52%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 82% 70%, color-mix(in srgb, var(--uxu-secondary) 48%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.25) 0%, transparent 60%),
+    var(--uxu-bg-elevated);
+}
+
+.uxu-hig-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.uxu-hig-mat-tile {
+  padding: 14px;
+  border-radius: var(--uxu-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--uxu-transition-fast), box-shadow var(--uxu-transition-fast);
+}
+
+.uxu-hig-mat-tile:hover {
+  transform: translateY(-2px);
+}
+
+.uxu-hig-mat-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uxu-hig-mat-tile__badge {
+  font-family: var(--uxu-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: var(--uxu-vibrancy-fill);
+  color: var(--uxu-vibrancy-label);
+}
+
+.uxu-hig-vibrancy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--uxu-vibrancy-separator);
+}
+
+.uxu-hig-vibrancy-pill {
+  font-size: 0.68rem;
+  font-family: var(--uxu-font-mono);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+

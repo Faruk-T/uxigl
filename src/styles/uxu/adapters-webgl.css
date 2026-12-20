@@ -1,0 +1,276 @@
+/* ============================================================================
+ * SHEETGL (WebGL/Canvas DataGrid) & FILEMANGL (WebGL2 File Manager) ADAPTERS
+ * ============================================================================ */
+.uxu-sheetgl-wrapper,
+.uxu-filemangl-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.uxu-sheetgl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--uxu-radius-md);
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border-subtle);
+}
+
+.uxu-sheetgl-toolbar__left,
+.uxu-sheetgl-toolbar__right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.uxu-sheetgl-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--uxu-radius-sm);
+  background: color-mix(in srgb, var(--uxu-bg-canvas) 65%, transparent);
+  border: 1px solid var(--uxu-border-subtle);
+}
+
+.uxu-sheetgl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: calc(var(--uxu-radius-sm) - 2px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--uxu-text-secondary);
+  font-family: var(--uxu-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.uxu-sheetgl-pill:hover {
+  color: var(--uxu-text-primary);
+  background: color-mix(in srgb, var(--uxu-primary) 10%, transparent);
+}
+
+.uxu-sheetgl-pill--active {
+  color: var(--uxu-primary);
+  background: color-mix(in srgb, var(--uxu-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--uxu-primary) 34%, transparent);
+  box-shadow: 0 2px 8px -2px var(--uxu-accent-glow);
+}
+
+.uxu-sheetgl-canvas-host {
+  width: 100%;
+  border-radius: var(--uxu-radius-lg);
+  overflow: hidden;
+  background: var(--uxu-bg-elevated);
+  border: 1px solid var(--uxu-border-subtle);
+  box-shadow: var(--uxu-shadow-elevated);
+  font-family: var(--uxu-font-sans);
+  transition:
+    background-color var(--uxu-transition-normal),
+    border-color var(--uxu-transition-normal);
+}
+
+.uxu-sheetgl-canvas-host > div {
+  background-color: var(--uxu-bg-elevated) !important;
+  color: var(--uxu-text-primary) !important;
+  font-family: var(--uxu-font-sans) !important;
+}
+
+/* Counter-zoom the Canvas 2D viewport & column-aligned summary row so
+   SheetGL's getBoundingClientRect() matches clientWidth 1:1 under html zoom,
+   while rowHeight, headerHeight, column widths and canvas fonts scale natively. */
+.uxu-sheetgl-canvas-host .sheetgl-container > div:has(> canvas),
+.uxu-sheetgl-canvas-host .sheetgl-summary-container {
+  zoom: calc(1 / var(--uxu-display-scale, 1));
+}
+
+.uxu-sheetgl-canvas-host button,
+.uxu-sheetgl-canvas-host input,
+.uxu-sheetgl-canvas-host select {
+  border-radius: calc(var(--uxu-radius-sm) - 2px) !important;
+  font-family: var(--uxu-font-sans);
+}
+
+.uxu-sheetgl-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--uxu-radius-sm);
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border-subtle);
+  font-size: 0.74rem;
+}
+
+.uxu-sheetgl-statusbar__log {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--uxu-text-primary);
+  font-family: var(--uxu-font-mono);
+}
+
+.uxu-sheetgl-statusbar__meta {
+  color: var(--uxu-text-muted);
+  font-weight: 500;
+}
+
+.uxu-filemangl-host {
+  width: 100%;
+  border-radius: var(--uxu-radius-lg);
+  overflow: hidden;
+  background: var(--uxu-bg-elevated);
+  border: 1px solid var(--uxu-border-subtle);
+  box-shadow: var(--uxu-shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--uxu-font-sans);
+  --fm-font-scale: var(--uxu-font-scale, 1);
+  --fm-primary: var(--uxu-primary);
+  --fm-primary-hover: var(--uxu-primary-hover);
+  --fm-primary-soft: color-mix(in srgb, var(--uxu-primary) 16%, transparent);
+  --fm-primary-border: color-mix(in srgb, var(--uxu-primary) 42%, transparent);
+  --fm-radius-xs: calc(var(--uxu-radius-sm, 8px) * 0.65);
+  --fm-radius-sm: var(--uxu-radius-sm, 8px);
+  --fm-radius-md: var(--uxu-radius-md, 12px);
+  --fm-radius-lg: var(--uxu-radius-lg, 18px);
+  --fm-radius-xl: var(--uxu-radius-xl, 24px);
+}
+
+.uxu-filemangl-host > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.uxu-filemangl-host .filemangl-root:not(.fixed) {
+  border: none !important;
+  border-radius: 0 !important;
+  height: 100% !important;
+  box-shadow: none !important;
+}
+
+/* FileManGL Full Theme Inheritance Bridge (Dark & Light Palettes) */
+.uxu-filemangl-host .filemangl-root,
+.uxu-filemangl-host.theme-light .filemangl-root,
+.uxu-filemangl-host .bg-\[\#070b12\],
+.uxu-filemangl-host .bg-\[\#05080e\],
+.uxu-filemangl-host .bg-\[\#060a12\],
+.uxu-filemangl-host .bg-\[\#070b14\],
+.uxu-filemangl-host.theme-light .bg-\[\#070b12\],
+.uxu-filemangl-host.theme-light .bg-\[\#05080e\] {
+  background-color: var(--uxu-bg-canvas) !important;
+  color: var(--uxu-text-primary) !important;
+  font-family: var(--uxu-font-sans) !important;
+}
+
+.uxu-filemangl-host .bg-\[\#0b101b\],
+.uxu-filemangl-host .bg-\[\#090d16\],
+.uxu-filemangl-host .bg-\[\#0c121e\],
+.uxu-filemangl-host .bg-\[\#080d18\],
+.uxu-filemangl-host .bg-\[\#0e1420\],
+.uxu-filemangl-host .bg-\[\#0e1525\],
+.uxu-filemangl-host .bg-\[\#101726\],
+.uxu-filemangl-host .bg-\[\#111827\],
+.uxu-filemangl-host .bg-slate-950,
+.uxu-filemangl-host .bg-slate-950\/95,
+.uxu-filemangl-host .bg-slate-950\/90,
+.uxu-filemangl-host .bg-slate-900,
+.uxu-filemangl-host .bg-slate-900\/95,
+.uxu-filemangl-host .bg-slate-900\/90,
+.uxu-filemangl-host.theme-light .bg-\[\#0b101b\],
+.uxu-filemangl-host.theme-light .bg-\[\#090d16\],
+.uxu-filemangl-host.theme-light .bg-\[\#0c121e\],
+.uxu-filemangl-host.theme-light .bg-\[\#080d18\],
+.uxu-filemangl-host.theme-light .bg-\[\#0e1420\],
+.uxu-filemangl-host.theme-light .bg-\[\#0e1525\],
+.uxu-filemangl-host.theme-light .bg-\[\#101726\],
+.uxu-filemangl-host.theme-light .bg-slate-950,
+.uxu-filemangl-host.theme-light .bg-slate-900 {
+  background-color: var(--uxu-bg-elevated) !important;
+}
+
+.uxu-filemangl-host .bg-\[\#080c14\],
+.uxu-filemangl-host .bg-\[\#080c15\],
+.uxu-filemangl-host .bg-\[\#080d16\],
+.uxu-filemangl-host .bg-\[\#090e1a\],
+.uxu-filemangl-host .bg-\[\#0d131f\],
+.uxu-filemangl-host .bg-\[\#0d1320\],
+.uxu-filemangl-host .bg-\[\#0f1623\],
+.uxu-filemangl-host .bg-\[\#0c1220\],
+.uxu-filemangl-host .bg-\[\#0D111A\],
+.uxu-filemangl-host .bg-slate-900\/80,
+.uxu-filemangl-host .bg-slate-900\/70,
+.uxu-filemangl-host .bg-slate-900\/60,
+.uxu-filemangl-host .bg-slate-900\/55,
+.uxu-filemangl-host .bg-slate-900\/40,
+.uxu-filemangl-host .bg-slate-800,
+.uxu-filemangl-host .bg-slate-800\/90,
+.uxu-filemangl-host .bg-slate-800\/80,
+.uxu-filemangl-host .bg-slate-800\/70,
+.uxu-filemangl-host.theme-light .bg-\[\#080c14\],
+.uxu-filemangl-host.theme-light .bg-\[\#080c15\],
+.uxu-filemangl-host.theme-light .bg-\[\#090e1a\],
+.uxu-filemangl-host.theme-light .bg-\[\#0d131f\],
+.uxu-filemangl-host.theme-light .bg-\[\#0D111A\],
+.uxu-filemangl-host.theme-light .bg-slate-800,
+.uxu-filemangl-host.theme-light .bg-slate-800\/90,
+.uxu-filemangl-host.theme-light .bg-slate-800\/70 {
+  background-color: var(--uxu-surface-tonal) !important;
+}
+
+.uxu-filemangl-host .bg-slate-700,
+.uxu-filemangl-host .bg-slate-700\/50,
+.uxu-filemangl-host.theme-light .bg-slate-700,
+.uxu-filemangl-host.theme-light .bg-slate-700\/50 {
+  background-color: var(--uxu-surface-tonal-high) !important;
+}
+
+.uxu-filemangl-host .border-slate-800,
+.uxu-filemangl-host .border-slate-800\/90,
+.uxu-filemangl-host .border-slate-800\/80,
+.uxu-filemangl-host .border-slate-800\/70,
+.uxu-filemangl-host .border-slate-800\/60,
+.uxu-filemangl-host .border-slate-700,
+.uxu-filemangl-host .border-slate-700\/80,
+.uxu-filemangl-host .border-slate-700\/90,
+.uxu-filemangl-host.theme-light .border-slate-800,
+.uxu-filemangl-host.theme-light .border-slate-800\/90,
+.uxu-filemangl-host.theme-light .border-slate-800\/80,
+.uxu-filemangl-host.theme-light .border-slate-800\/70,
+.uxu-filemangl-host.theme-light .border-slate-800\/60,
+.uxu-filemangl-host.theme-light .border-slate-700 {
+  border-color: var(--uxu-border-subtle) !important;
+}
+
+.uxu-filemangl-host .text-slate-100,
+.uxu-filemangl-host .text-slate-200,
+.uxu-filemangl-host.theme-light .text-slate-100,
+.uxu-filemangl-host.theme-light .text-slate-200 {
+  color: var(--uxu-text-primary) !important;
+}
+
+.uxu-filemangl-host .text-slate-300,
+.uxu-filemangl-host .text-slate-400,
+.uxu-filemangl-host.theme-light .text-slate-300,
+.uxu-filemangl-host.theme-light .text-slate-400 {
+  color: var(--uxu-text-secondary) !important;
+}
+
+.uxu-filemangl-host .text-slate-500,
+.uxu-filemangl-host.theme-light .text-slate-500 {
+  color: var(--uxu-text-muted) !important;
+}
+

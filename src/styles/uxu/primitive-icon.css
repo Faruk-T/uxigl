@@ -1,0 +1,69 @@
+/* ============================================================================
+ * PRIMITIVE: GOOGLE MATERIAL SYMBOLS VARIABLE FONT ICON (.uxu-google-icon)
+ * ============================================================================ */
+/* FOUT Cloak: Web font tam olarak yüklenene kadar ligatür metinlerinin ekrana taşmasını engeller */
+html.uxu-icon-fonts-loading .uxu-google-icon,
+.uxu-icon-fonts-loading .uxu-google-icon,
+.uxu-google-icon--loading {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.uxu-google-icon {
+  font-family: var(--uxu-icon-font-family, 'Material Symbols Rounded');
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga' 1;
+  font-variant-ligatures: normal;
+  font-variation-settings:
+    'FILL' var(--uxu-icon-fill, 0),
+    'wght' var(--uxu-icon-weight, 400),
+    'GRAD' var(--uxu-icon-grade, 0),
+    'opsz' var(--uxu-icon-opsz, 20);
+  overflow: hidden;
+  text-overflow: clip;
+  transition:
+    font-variation-settings 180ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    opacity 140ms ease;
+}
+
+.uxu-google-icon--primary {
+  color: var(--uxu-primary);
+}
+.uxu-google-icon--secondary {
+  color: var(--uxu-secondary);
+}
+.uxu-google-icon--success {
+  color: var(--uxu-success);
+}
+.uxu-google-icon--warning {
+  color: var(--uxu-warning);
+}
+.uxu-google-icon--danger {
+  color: var(--uxu-danger);
+}
+.uxu-google-icon--info {
+  color: var(--uxu-info);
+}
+.uxu-google-icon--neutral,
+.uxu-google-icon--muted {
+  color: var(--uxu-text-secondary);
+}
+

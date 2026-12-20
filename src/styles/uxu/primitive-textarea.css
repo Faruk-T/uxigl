@@ -1,0 +1,114 @@
+/* ============================================================================
+ * PRIMITIVE: TEXTAREA (.uxu-textarea-*)
+ * ============================================================================ */
+.uxu-textarea-templates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.uxu-textarea-templates__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--uxu-text-secondary);
+}
+
+.uxu-textarea-template-chip {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-primary);
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.uxu-textarea-template-chip:hover:not(:disabled) {
+  border-color: var(--uxu-primary);
+  color: var(--uxu-primary);
+}
+
+.uxu-textarea-shell,
+.uxu-textarea-box {
+  position: relative;
+  border-radius: var(--uxu-radius-md);
+  background: var(--uxu-surface-glass);
+  border: 1px solid var(--uxu-border-subtle);
+  padding: 8px 12px;
+  transition:
+    border-color var(--uxu-transition-fast),
+    box-shadow var(--uxu-transition-fast);
+}
+
+.uxu-textarea-shell--tonal,
+.uxu-textarea-box.uxu-input-box--tonal {
+  background: var(--uxu-surface-tonal);
+}
+.uxu-textarea-shell--outlined,
+.uxu-textarea-box.uxu-input-box--outlined {
+  background: transparent;
+  border-color: var(--uxu-border-strong);
+}
+
+.uxu-textarea-shell:focus-within,
+.uxu-textarea-box:focus-within {
+  border-color: var(--uxu-primary);
+  box-shadow: 0 0 0 3px var(--uxu-focus-ring);
+}
+
+.uxu-textarea-field,
+.uxu-textarea-box__native {
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--uxu-text-primary);
+  font-family: var(--uxu-font-sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 0;
+}
+
+.uxu-textarea-field:focus,
+.uxu-textarea-field:focus-visible,
+.uxu-textarea-field:active,
+.uxu-textarea-box__native:focus,
+.uxu-textarea-box__native:focus-visible,
+.uxu-textarea-box__native:active,
+.uxu-textarea-box textarea:focus,
+.uxu-textarea-box textarea:focus-visible,
+.uxu-textarea-box textarea:active,
+.uxu-textarea-shell textarea:focus,
+.uxu-textarea-shell textarea:focus-visible,
+.uxu-textarea-shell textarea:active {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.uxu-textarea-clear {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--uxu-surface-tonal-high);
+  color: var(--uxu-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+

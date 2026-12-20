@@ -1,0 +1,232 @@
+/* ============================================================================
+ * BASE RESET & GLOBAL LAYOUT
+ * ============================================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html {
+  font-size: calc(16px * var(--uxu-font-scale));
+  accent-color: var(--uxu-primary);
+  caret-color: var(--uxu-primary);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--uxu-bg-canvas) !important;
+  color: var(--uxu-text-primary) !important;
+  font-family: var(--uxu-font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 320ms ease, color 220ms ease;
+  overflow-x: hidden;
+}
+
+/* ============================================================================
+ * THEME-ADAPTIVE NATIVE BROWSER OBJECTS (SCROLLBARS, SELECTION, SELECT, FOCUS)
+ * Note: Do NOT set `scrollbar-width` in Chromium, as Chrome 121+ disables
+ * `::-webkit-scrollbar` when `scrollbar-width` is present and falls back to
+ * OS native scrollbars with arrow buttons.
+ * ============================================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.uxu-sidebar__nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.uxu-sidebar__nav::-webkit-scrollbar-track {
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+.uxu-sidebar__nav::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background 150ms ease;
+}
+
+.uxu-sidebar__nav:hover::-webkit-scrollbar-thumb {
+  background: var(--uxu-scrollbar-thumb);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .uxu-sidebar__nav {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .uxu-sidebar__nav:hover {
+    scrollbar-color: var(--uxu-scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--uxu-scrollbar-track);
+  border-radius: 9999px;
+  margin: 4px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--uxu-scrollbar-thumb);
+  border-radius: 9999px;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--uxu-scrollbar-thumb-hover);
+  box-shadow: 0 0 8px var(--uxu-accent-glow);
+}
+
+/* Firefox-only thin scrollbar fallback */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--uxu-scrollbar-thumb) transparent;
+  }
+}
+
+/* Text Selection Highlight */
+::selection {
+  background-color: var(--uxu-selection-bg);
+  color: var(--uxu-text-primary);
+}
+
+@layer base {
+  /* Theme-Aware Keyboard Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--uxu-primary);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+}
+
+/* Native Select, Option, Textarea & Autofill Theme Integration */
+select,
+textarea:not(.uxu-textarea-box__native):not(.uxu-textarea-field) {
+  background-color: var(--uxu-surface-tonal);
+  color: var(--uxu-text-primary);
+  border: 1px solid var(--uxu-border-subtle);
+  border-radius: var(--uxu-radius-md);
+  padding: 6px 10px;
+  transition: border-color var(--uxu-transition-fast),
+    box-shadow var(--uxu-transition-fast);
+}
+
+select:focus,
+textarea:not(.uxu-textarea-box__native):not(.uxu-textarea-field):focus {
+  border-color: var(--uxu-primary);
+  box-shadow: 0 0 0 3px var(--uxu-accent-glow);
+}
+
+option,
+optgroup {
+  background-color: var(--uxu-bg-elevated);
+  color: var(--uxu-text-primary);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--uxu-text-primary);
+  -webkit-box-shadow: 0 0 0px 1000px var(--uxu-bg-elevated) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background-color: var(--uxu-border-subtle);
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--uxu-font-mono);
+}
+
+/* ============================================================================
+ * STATIC ZERO-COST AMBIENT ORBS & OPTIONAL LOW-POWER WEBGL STAGE
+ * ============================================================================ */
+.uxu-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--uxu-bg-canvas);
+}
+
+.uxu-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.uxu-ambient-orb--primary {
+  width: 680px;
+  height: 680px;
+  top: -220px;
+  left: -140px;
+  background: radial-gradient(circle, var(--uxu-accent-glow) 0%, transparent 70%);
+}
+
+.uxu-ambient-orb--secondary {
+  width: 620px;
+  height: 620px;
+  bottom: -200px;
+  right: -120px;
+  background: radial-gradient(circle, var(--uxu-accent-glow) 0%, transparent 70%);
+}
+
+.uxu-webgl-aurora-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.uxu-webgl-aurora-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+

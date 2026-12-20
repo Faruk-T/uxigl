@@ -1,0 +1,365 @@
+/* ============================================================================
+ * PRIMITIVE: AVATAR, PROGRESS, TOOLTIP, SKELETON
+ * ============================================================================ */
+.uxu-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--uxu-primary),
+    var(--uxu-secondary)
+  );
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.uxu-avatar--xs {
+  width: 26px;
+  height: 26px;
+  font-size: 0.68rem;
+}
+.uxu-avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.76rem;
+}
+.uxu-avatar--md {
+  width: 40px;
+  height: 40px;
+  font-size: 0.86rem;
+}
+.uxu-avatar--lg {
+  width: 50px;
+  height: 50px;
+  font-size: 1rem;
+}
+
+.uxu-avatar--squircle {
+  border-radius: var(--uxu-radius-md);
+}
+.uxu-avatar--circle {
+  border-radius: 50%;
+}
+
+.uxu-avatar--success {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+.uxu-avatar--warning {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+}
+.uxu-avatar--danger {
+  background: linear-gradient(135deg, #e11d48, #fb7185);
+}
+.uxu-avatar--info {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+}
+.uxu-avatar--neutral {
+  background: var(--uxu-surface-tonal-high);
+  color: var(--uxu-text-primary);
+}
+
+.uxu-avatar__status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--uxu-bg-canvas);
+}
+.uxu-avatar__status--online {
+  background: var(--uxu-success);
+}
+.uxu-avatar__status--busy {
+  background: var(--uxu-danger);
+}
+.uxu-avatar__status--away {
+  background: var(--uxu-warning);
+}
+.uxu-avatar__status--offline {
+  background: var(--uxu-text-muted);
+}
+
+.uxu-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+.uxu-avatar-group .uxu-avatar + .uxu-avatar {
+  margin-left: -10px;
+  border: 2px solid var(--uxu-bg-canvas);
+}
+
+/* Progress */
+.uxu-progress-linear {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.uxu-progress-linear__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--uxu-text-secondary);
+}
+
+.uxu-progress-linear__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--uxu-surface-tonal-high);
+  overflow: hidden;
+}
+
+.uxu-progress-linear--xs .uxu-progress-linear__track {
+  height: 4px;
+}
+.uxu-progress-linear--sm .uxu-progress-linear__track {
+  height: 6px;
+}
+.uxu-progress-linear--md .uxu-progress-linear__track {
+  height: 9px;
+}
+.uxu-progress-linear--lg .uxu-progress-linear__track {
+  height: 14px;
+}
+
+.uxu-progress-linear__fill {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--uxu-primary);
+  transition: width 300ms var(--uxu-spring);
+}
+
+.uxu-progress-linear__shimmer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation-name: uxu-shimmer-sweep;
+  animation-duration: var(--uxu-anim-duration, 2.6s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.uxu-progress-linear__fill--indeterminate {
+  width: 45% !important;
+  animation-name: uxu-linear-indeterminate;
+  animation-duration: var(--uxu-anim-duration, 2.6s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes uxu-linear-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(125%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.uxu-progress-linear--success .uxu-progress-linear__fill {
+  background: var(--uxu-success);
+}
+.uxu-progress-linear--warning .uxu-progress-linear__fill {
+  background: var(--uxu-warning);
+}
+.uxu-progress-linear--danger .uxu-progress-linear__fill {
+  background: var(--uxu-danger);
+}
+.uxu-progress-linear--info .uxu-progress-linear__fill {
+  background: var(--uxu-info);
+}
+.uxu-progress-circular--danger .uxu-progress-circular__fill {
+  stroke: var(--uxu-danger);
+}
+
+.uxu-progress-circular {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uxu-progress-circular svg {
+  transform: rotate(-90deg);
+}
+
+.uxu-progress-circular__svg--spin {
+  animation-name: uxu-circular-spin;
+  animation-duration: var(--uxu-anim-duration, 2.6s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes uxu-circular-spin {
+  0% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+.uxu-progress-circular__track {
+  stroke: var(--uxu-surface-tonal-high);
+}
+
+.uxu-progress-circular__fill {
+  stroke: var(--uxu-primary);
+  transition: stroke-dashoffset 360ms var(--uxu-spring);
+}
+.uxu-progress-circular--success .uxu-progress-circular__fill {
+  stroke: var(--uxu-success);
+}
+.uxu-progress-circular--warning .uxu-progress-circular__fill {
+  stroke: var(--uxu-warning);
+}
+.uxu-progress-circular--info .uxu-progress-circular__fill {
+  stroke: var(--uxu-info);
+}
+
+.uxu-progress-circular__label {
+  position: absolute;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--uxu-font-mono);
+}
+
+/* Tooltip */
+.uxu-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.uxu-tooltip {
+  position: absolute;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--uxu-radius-sm);
+  background: var(--uxu-bg-elevated);
+  border: 1px solid var(--uxu-border-strong);
+  box-shadow: var(--uxu-shadow-elevated);
+  color: var(--uxu-text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.uxu-tooltip--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.uxu-tooltip--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Skeleton */
+.uxu-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(
+    in srgb,
+    var(--uxu-text-primary) 5%,
+    var(--uxu-surface-tonal-low, rgba(0, 0, 0, 0.03))
+  );
+  border: 1px solid var(--uxu-border-subtle, rgba(0, 0, 0, 0.05));
+  border-radius: var(--uxu-radius-md);
+}
+.uxu-skeleton--text {
+  border-radius: 6px;
+}
+.uxu-skeleton--circular {
+  border-radius: 50%;
+}
+.uxu-skeleton__shimmer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--uxu-primary) 8%, rgba(255, 255, 255, 0.55)) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation-name: uxu-shimmer-sweep;
+  animation-duration: var(--uxu-shimmer-duration, 2.8s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  .uxu-skeleton {
+    background: color-mix(
+      in srgb,
+      var(--uxu-text-primary) 7%,
+      var(--uxu-surface-tonal-high, rgba(255, 255, 255, 0.04))
+    );
+  }
+  .uxu-skeleton__shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--uxu-primary) 12%, rgba(255, 255, 255, 0.08)) 50%,
+      transparent 100%
+    );
+  }
+}
+
+:root[data-theme="dark"] .uxu-skeleton,
+.dark .uxu-skeleton {
+  background: color-mix(
+    in srgb,
+    var(--uxu-text-primary) 7%,
+    var(--uxu-surface-tonal-high, rgba(255, 255, 255, 0.04))
+  );
+}
+
+:root[data-theme="dark"] .uxu-skeleton__shimmer,
+.dark .uxu-skeleton__shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--uxu-primary) 12%, rgba(255, 255, 255, 0.08)) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes uxu-shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+

@@ -1,0 +1,69 @@
+/* ============================================================================
+ * RESPONSIVE BREAKPOINTS (MOBILE / TABLET / FULL-BLEED DESKTOP)
+ * ============================================================================ */
+@media (max-width: 1240px) {
+  .uxu-playground-layout {
+    grid-template-columns: 1fr;
+  }
+  .uxu-catalog-sidebar {
+    position: static;
+  }
+  .uxu-catalog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+  .uxu-stage-and-inspector,
+  .uxu-dash-chart-and-feed {
+    grid-template-columns: 1fr;
+  }
+  .uxu-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .uxu-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uxu-solid-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .uxu-hide-mobile {
+    display: none !important;
+  }
+  .uxu-only-mobile {
+    display: inline-flex !important;
+  }
+  .uxu-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(4, 7, 14, 0.65);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .uxu-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 70;
+    width: 280px !important;
+    transform: translateX(-100%);
+    transition: transform 260ms var(--uxu-spring);
+  }
+  .uxu-sidebar--mobile-open {
+    transform: translateX(0);
+  }
+  .uxu-workspace-viewport {
+    padding: 14px;
+  }
+  .uxu-stage-grid-2,
+  .uxu-inspiration-grid,
+  .uxu-docs-pillars,
+  .uxu-kpi-grid,
+  .uxu-token-swatch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

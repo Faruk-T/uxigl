@@ -1,0 +1,232 @@
+/* ============================================================================
+ * TOP HEADER NOTIFICATION POPOVER & THEME STUDIO CUSTOM HEX / EXPORT
+ * ============================================================================ */
+.uxu-notif-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.uxu-notif-trigger {
+  position: relative;
+}
+
+.uxu-notif-trigger__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--uxu-danger);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uxu-notif-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(360px, calc(100vw - 24px));
+  z-index: 90;
+  border-radius: var(--uxu-radius-lg);
+  background: var(--uxu-bg-elevated);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid var(--uxu-border-strong);
+  box-shadow: var(--uxu-shadow-elevated);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uxu-notif-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uxu-notif-popover__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--uxu-radius-sm);
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-secondary);
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uxu-notif-popover__tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.uxu-notif-popover__tab {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: var(--uxu-radius-sm);
+  border: 1px solid var(--uxu-border-subtle);
+  background: transparent;
+  color: var(--uxu-text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uxu-notif-popover__tab--active {
+  background: var(--uxu-primary-container);
+  border-color: var(--uxu-primary);
+  color: var(--uxu-on-primary-container);
+}
+
+.uxu-notif-popover__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.uxu-notif-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--uxu-radius-md);
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-primary);
+  cursor: pointer;
+}
+
+.uxu-notif-item--unread {
+  border-left: 3px solid var(--uxu-primary);
+  background: var(--uxu-surface-elevated);
+}
+
+.uxu-notif-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.uxu-notif-item p {
+  margin: 4px 0 0;
+  font-size: 0.73rem;
+  color: var(--uxu-text-secondary);
+}
+
+/* Theme Studio Custom Hex Box & Export Pre */
+.uxu-custom-hex-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--uxu-radius-md);
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.uxu-custom-hex-box__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.uxu-custom-hex-box__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.uxu-custom-hex-box__label small {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--uxu-text-secondary);
+}
+
+.uxu-custom-hex-box__picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uxu-custom-hex-box__color-input {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.uxu-custom-hex-box__code {
+  font-family: var(--uxu-font-mono);
+  font-size: 0.73rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--uxu-surface-elevated);
+}
+
+.uxu-custom-hex-box__swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.uxu-custom-hex-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.uxu-custom-hex-swatch--active {
+  border-color: var(--uxu-text-primary);
+  transform: scale(1.12);
+}
+
+.uxu-theme-export-pre {
+  margin: 0;
+  padding: 10px;
+  max-height: 150px;
+  overflow: auto;
+  border-radius: var(--uxu-radius-sm);
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border-subtle);
+  font-family: var(--uxu-font-mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--uxu-text-primary);
+}
+
+@media (max-width: 980px) {
+  .uxu-docs-portal-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+
+
+
+
+
+

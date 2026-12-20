@@ -1,0 +1,270 @@
+@layer filemangl, theme, base, utilities;
+
+/* ============================================================================
+ * uxiGL DESIGN SYSTEM — MASTER TOKEN & COMPONENT STYLESHEET
+ * Apple Human Interface Guidelines (HIG) × Google Material You (M3)
+ * ============================================================================ */
+
+:root {
+  /* Default Seed Tokens (Overridden dynamically by CssVariableThemeEngine) */
+  --uxu-primary: #2997ff;
+  --uxu-primary-hover: #52adff;
+  --uxu-primary-container: #0d2b4e;
+  --uxu-on-primary-container: #b8dfff;
+  --uxu-secondary: #7d7aff;
+  --uxu-accent-glow: rgba(41, 151, 255, 0.32);
+  --uxu-logo-filter: hue-rotate(0deg);
+
+  /* Semantic Status Colors */
+  --uxu-success: #10b981;
+  --uxu-success-bg: rgba(16, 185, 129, 0.15);
+  --uxu-warning: #f59e0b;
+  --uxu-warning-bg: rgba(245, 158, 11, 0.15);
+  --uxu-danger: #f43f5e;
+  --uxu-danger-bg: rgba(244, 63, 94, 0.16);
+  --uxu-info: #06b6d4;
+  --uxu-info-bg: rgba(6, 182, 212, 0.15);
+
+  /* Geometry & Density Tokens */
+  --uxu-radius-xs: 4px;
+  --uxu-radius-sm: 8px;
+  --uxu-radius-md: 10px;
+  --uxu-radius-lg: 16px;
+  --uxu-radius-xl: 24px;
+  --uxu-radius-full: 9999px;
+
+  /* Apple Human Interface Guidelines (HIG) 8-Point Spatial Grid System */
+  --uxu-space-0: 0px;
+  --uxu-space-1: 4px;    /* 0.25rem - Micro / Tight / Icon-to-label in compact badges & rails */
+  --uxu-space-2: 8px;    /* 0.50rem - Standard Element Padding / List Horizontal Gutters */
+  --uxu-space-3: 12px;   /* 0.75rem - Compact Insets / Input Horizontal Padding */
+  --uxu-space-4: 16px;   /* 1.00rem - Standard Component & Card Padding / Layout Insets */
+  --uxu-space-5: 20px;   /* 1.25rem - Modal Insets / Group Padding */
+  --uxu-space-6: 24px;   /* 1.50rem - Page Margins / Large Section Gutters */
+  --uxu-space-8: 32px;   /* 2.00rem - Major View Separation */
+  --uxu-space-10: 40px;  /* 2.50rem */
+  --uxu-space-12: 48px;  /* 3.00rem */
+
+  --uxu-density-scale: 1;
+  --uxu-control-height-md: 38px;
+  --uxu-card-padding: 20px;
+  --uxu-font-scale: 1;
+
+  /* Apple Glassmorphism & Motion Physics */
+  --uxu-glass-blur: 24px;
+  --uxu-glass-saturation: 180%;
+  --uxu-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --uxu-transition-fast: 160ms var(--uxu-spring);
+  --uxu-transition-normal: 280ms var(--uxu-spring);
+
+  /* Typography & Google Material Symbols Variable Font Icons */
+  --uxu-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'Segoe UI', Roboto, sans-serif;
+  --uxu-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --uxu-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  --uxu-icon-font-family: 'Material Symbols Rounded';
+  --uxu-icon-fill: 0;
+  --uxu-icon-weight: 400;
+  --uxu-icon-grade: 0;
+  --uxu-icon-opsz: 20;
+
+  /* Sidebar Dynamic Responsive CSS Variables (Apple HIG Proportions) */
+  --uxu-sidebar-width: 256px;
+  --uxu-sidebar-stacked-width: 88px;
+  --uxu-sidebar-mini-width: 68px;
+  --uxu-sidebar-dual-width: 296px;
+}
+
+/* DARK THEME TOKENS (Apple Pro Dark × Material You Dark Surface Container) */
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+  --uxu-bg-canvas: #07090e;
+  --uxu-bg-elevated: #0f131c;
+  --uxu-surface-glass: rgba(18, 23, 35, 0.72);
+  --uxu-surface-glass-hover: rgba(25, 32, 48, 0.84);
+  --uxu-surface-tonal: rgba(20, 26, 39, 0.88);
+  --uxu-surface-tonal-high: #1b2334;
+  --uxu-surface-elevated: #121722;
+
+  --uxu-text-primary: #f8fafc;
+  --uxu-text-secondary: #94a3b8;
+  --uxu-text-muted: #64748b;
+  --uxu-on-primary: #ffffff;
+
+  --uxu-segmented-track-bg: color-mix(in srgb, var(--uxu-bg-canvas) 72%, var(--uxu-surface-tonal));
+  --uxu-segmented-active-bg: var(--uxu-surface-tonal-high);
+  --uxu-segmented-active-border: color-mix(in srgb, var(--uxu-primary) 42%, rgba(255, 255, 255, 0.14));
+  --uxu-segmented-active-fg: var(--uxu-text-primary);
+  --uxu-segmented-inactive-fg: var(--uxu-text-secondary);
+  --uxu-segmented-active-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.42), 0 0 12px -3px var(--uxu-accent-glow);
+
+  --uxu-border-subtle: rgba(255, 255, 255, 0.09);
+  --uxu-border-strong: rgba(255, 255, 255, 0.17);
+  --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  --uxu-shadow-elevated: 0 18px 40px -12px rgba(0, 0, 0, 0.65),
+    0 4px 12px -2px rgba(0, 0, 0, 0.4);
+  --uxu-code-bg: #0d1117;
+  --uxu-code-text: #e2e8f0;
+  --uxu-code-border: rgba(255, 255, 255, 0.1);
+
+  /* Native Scrollbar & Selection Tokens (Dark) */
+  --uxu-scrollbar-track: rgba(255, 255, 255, 0.025);
+  --uxu-scrollbar-thumb: color-mix(
+    in srgb,
+    var(--uxu-primary) 35%,
+    rgba(255, 255, 255, 0.18)
+  );
+  --uxu-scrollbar-thumb-hover: var(--uxu-primary);
+  --uxu-selection-bg: color-mix(in srgb, var(--uxu-primary) 34%, transparent);
+}
+
+/* LIGHT THEME TOKENS (Apple Daylight Vibrancy × Material You Alabaster Tonal) */
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+  --uxu-bg-canvas: #f6f7f9;
+  --uxu-bg-elevated: #ffffff;
+  --uxu-surface-glass: rgba(255, 255, 255, 0.88);
+  --uxu-surface-glass-hover: rgba(255, 255, 255, 0.96);
+  --uxu-surface-tonal: #f1f3f6;
+  --uxu-surface-tonal-high: #e7eaf0;
+  --uxu-surface-elevated: #ffffff;
+
+  --uxu-text-primary: #0f172a;
+  --uxu-text-secondary: #475569;
+  --uxu-text-muted: #64748b;
+  --uxu-on-primary: #ffffff;
+  --uxu-primary-container: #dbeafe;
+  --uxu-on-primary-container: #1e3a8a;
+
+  --uxu-segmented-track-bg: #eef0f4;
+  --uxu-segmented-active-bg: #ffffff;
+  --uxu-segmented-active-border: color-mix(in srgb, var(--uxu-primary) 30%, rgba(15, 23, 42, 0.1));
+  --uxu-segmented-active-fg: var(--uxu-text-primary);
+  --uxu-segmented-inactive-fg: var(--uxu-text-secondary);
+  --uxu-segmented-active-shadow: inset 0 1px 0 #ffffff, 0 2px 8px -1px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.06);
+
+  --uxu-border-subtle: rgba(15, 23, 42, 0.08);
+  --uxu-border-strong: rgba(15, 23, 42, 0.16);
+  --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --uxu-shadow-elevated: 0 16px 36px -12px rgba(15, 23, 42, 0.1),
+    0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  --uxu-code-bg: #f8fafc;
+  --uxu-code-text: #0f172a;
+  --uxu-code-border: rgba(15, 23, 42, 0.1);
+
+  /* Native Scrollbar & Selection Tokens (Light) */
+  --uxu-scrollbar-track: rgba(15, 23, 42, 0.035);
+  --uxu-scrollbar-thumb: color-mix(
+    in srgb,
+    var(--uxu-primary) 38%,
+    rgba(15, 23, 42, 0.2)
+  );
+  --uxu-scrollbar-thumb-hover: var(--uxu-primary);
+  --uxu-selection-bg: color-mix(in srgb, var(--uxu-primary) 24%, transparent);
+}
+
+/* ============================================================================
+ * APPLE HIG MATERIALS & VIBRANCY SYSTEM (`UIVibrancyEffectStyle` & `Material`)
+ * Reference: https://developer.apple.com/design/human-interface-guidelines/materials
+ *
+ * 1. Liquid Glass (`regular` & `clear`):
+ *    - Floating functional layer ONLY (Sidebar, Top Header, Tab Bars, Segmented
+ *      Controls, Popovers, Modals, and transient Slider/Toggle thumbs).
+ * 2. Standard Materials (`ultraThin`, `thin`, `regular`, `thick`):
+ *    - Content layer ONLY (Cards, StatCards, Grouped Tables, Sections).
+ * 3. Vibrancy (`label` -> `quaternaryLabel`, `fill` -> `tertiaryFill`, `separator`):
+ *    - Adaptive foreground contrast over any material thickness.
+ * ============================================================================ */
+:root[data-theme='dark'] {
+  /* Standard Materials (Content Layer) */
+  --uxu-mat-ultrathin-bg: rgba(15, 21, 34, 0.34);
+  --uxu-mat-ultrathin-blur: 10px;
+  --uxu-mat-thin-bg: rgba(16, 22, 36, 0.52);
+  --uxu-mat-thin-blur: 18px;
+  --uxu-mat-regular-bg: rgba(18, 24, 38, 0.72);
+  --uxu-mat-regular-blur: 28px;
+  --uxu-mat-thick-bg: rgba(20, 27, 42, 0.88);
+  --uxu-mat-thick-blur: 42px;
+
+  /* Liquid Glass Variants (Floating Functional Layer) */
+  --uxu-liquid-regular-bg: rgba(16, 23, 38, 0.62);
+  --uxu-liquid-regular-blur: 32px;
+  --uxu-liquid-clear-bg: rgba(255, 255, 255, 0.08);
+  --uxu-liquid-clear-blur: 16px;
+  --uxu-liquid-clear-dimming: rgba(0, 0, 0, 0.35);
+
+  /* UIVibrancyEffectStyle Labels */
+  --uxu-vibrancy-label: rgba(248, 250, 252, 0.96);
+  --uxu-vibrancy-secondary-label: rgba(203, 213, 225, 0.78);
+  --uxu-vibrancy-tertiary-label: rgba(148, 163, 184, 0.56);
+  --uxu-vibrancy-quaternary-label: rgba(148, 163, 184, 0.34);
+
+  /* UIVibrancyEffectStyle Fills */
+  --uxu-vibrancy-fill: rgba(255, 255, 255, 0.14);
+  --uxu-vibrancy-secondary-fill: rgba(255, 255, 255, 0.085);
+  --uxu-vibrancy-tertiary-fill: rgba(255, 255, 255, 0.045);
+
+  /* UIVibrancyEffectStyle Separator (Single universal level) */
+  --uxu-vibrancy-separator: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='light'] {
+  /* Standard Materials (Content Layer) */
+  --uxu-mat-ultrathin-bg: rgba(255, 255, 255, 0.42);
+  --uxu-mat-ultrathin-blur: 10px;
+  --uxu-mat-thin-bg: rgba(255, 255, 255, 0.62);
+  --uxu-mat-thin-blur: 18px;
+  --uxu-mat-regular-bg: rgba(255, 255, 255, 0.78);
+  --uxu-mat-regular-blur: 28px;
+  --uxu-mat-thick-bg: rgba(255, 255, 255, 0.92);
+  --uxu-mat-thick-blur: 42px;
+
+  /* Liquid Glass Variants (Floating Functional Layer) */
+  --uxu-liquid-regular-bg: rgba(255, 255, 255, 0.68);
+  --uxu-liquid-regular-blur: 32px;
+  --uxu-liquid-clear-bg: rgba(255, 255, 255, 0.24);
+  --uxu-liquid-clear-blur: 16px;
+  --uxu-liquid-clear-dimming: rgba(0, 0, 0, 0.35);
+
+  /* UIVibrancyEffectStyle Labels */
+  --uxu-vibrancy-label: rgba(15, 23, 42, 0.96);
+  --uxu-vibrancy-secondary-label: rgba(51, 65, 85, 0.8);
+  --uxu-vibrancy-tertiary-label: rgba(100, 116, 139, 0.62);
+  --uxu-vibrancy-quaternary-label: rgba(100, 116, 139, 0.4);
+
+  /* UIVibrancyEffectStyle Fills */
+  --uxu-vibrancy-fill: rgba(15, 23, 42, 0.09);
+  --uxu-vibrancy-secondary-fill: rgba(15, 23, 42, 0.055);
+  --uxu-vibrancy-tertiary-fill: rgba(15, 23, 42, 0.03);
+
+  /* UIVibrancyEffectStyle Separator (Single universal level) */
+  --uxu-vibrancy-separator: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme='dark'][data-webgl='true'] {
+  --uxu-surface-glass: var(--uxu-mat-regular-bg);
+  --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme='light'][data-webgl='true'] {
+  --uxu-surface-glass: var(--uxu-mat-regular-bg);
+  --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Contrast-safe text on bright dark-mode primary accents */
+:root[data-theme='dark'][data-seed='graphite-mono'],
+:root[data-theme='dark'][data-seed='material-violet'],
+:root[data-theme='dark'][data-seed='emerald-mint'],
+:root[data-theme='dark'][data-seed='amber-gold'] {
+  --uxu-on-primary: #09090b;
+}
+
+/* Reduced Motion Accessibility */
+:root[data-reduced-motion='true'] * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
