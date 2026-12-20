@@ -4,6 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  buildLandingStarterCode,
+  handleAddModules,
+  handleSmartInstall,
+  printProfilesList,
+} from './lib/installCommand.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,35 +48,45 @@ function printHelp() {
   npmx truncgil-uxigl <command> [options]
 
 ${BOLD}Commands:${RESET}
+  ${GREEN}install${RESET} [options]       Smart parameterized install — downloads only required peer packages
+                          (e.g. --profile=landing|core|saas|enterprise|osgl|full --with=sheet,fileman)
+  ${GREEN}add${RESET} <modules...>        Incrementally add modules & optional peers to an existing project
+  ${GREEN}profiles${RESET}                List all installation profiles, modules and subpath exports
   ${GREEN}init${RESET} [target-file]      Generate a ready-to-use <UXIWorkspace /> component in your React project
-                          (Supports: --template <enterprisegl|flowgl|cargogl|synthgl|osgl|tesseragl>)
+                          (Supports: --template <landing|enterprisegl|flowgl|cargogl|synthgl|osgl|tesseragl>)
   ${GREEN}create${RESET} <project-name>   Scaffold a new Vite + React + TypeScript + uxiGL starter app
-                          (Supports: --template <enterprisegl|flowgl|cargogl|synthgl|osgl|tesseragl>)
+                          (Supports: --template <landing|enterprisegl|flowgl|cargogl|synthgl|osgl|tesseragl>)
   ${GREEN}template${RESET} <name>         Quick-select and generate a template in one command
   ${GREEN}demo${RESET}                    Launch the interactive uxiGL Showcase & Documentation server
   ${GREEN}doctor${RESET}                  Verify Node.js, build artifacts, styles, and environment readiness
   ${GREEN}help${RESET}                    Show this help message
 
-${BOLD}Single-Command Installation:${RESET}
-  ${DIM}# npm / pnpm / yarn / bun (SheetGL & FileManGL included):${RESET}
-  npm install truncgil-uxigl
-  pnpm add truncgil-uxigl
-  yarn add truncgil-uxigl
-  bun add truncgil-uxigl
+${BOLD}Smart Parameterized Installation:${RESET}
+  ${DIM}# Landing page only (ultra-light, zero sheetgl/filemangl download):${RESET}
+  npx truncgil-uxigl install --profile=landing
+  ${DIM}# SaaS app + Liquid Glass:${RESET}
+  npx truncgil-uxigl install --profile=saas --with=liquid-glass
+  ${DIM}# Add SheetGL later without reinstalling everything:${RESET}
+  npx truncgil-uxigl add sheet fileman
 
 ${BOLD}CLI Examples:${RESET}
-  ${DIM}# 1. Generate ready-to-use UXIWorkspace.tsx component:${RESET}
-  npx truncgil-uxigl init
-  npx truncgil-uxigl init --template macosgl
+  ${DIM}# 1. Generate ready-to-use component:${RESET}
+  npx truncgil-uxigl init --template landing
+  npx truncgil-uxigl init --template osgl
   npx truncgil-uxigl template flowgl
 
   ${DIM}# 2. Scaffold a brand-new starter project with a chosen template:${RESET}
-  npx truncgil-uxigl create my-uxigl-app --template macosgl
-  npx truncgil-uxigl create my-flow-app --template flowgl
+  npx truncgil-uxigl create my-landing --template landing
+  npx truncgil-uxigl create my-uxigl-app --template osgl
 `);
 }
 
 const TEMPLATE_REGISTRY = {
+  landing: {
+    label: 'LandingGL',
+    importSymbol: 'LandingGLTemplate',
+    description: 'Sıfır WebGL/Grid yüklü, modüler yüksek performanslı ürün açılış sayfası',
+  },
   enterprisegl: {
     label: 'EnterpriseGL',
     importSymbol: 'EnterpriseGLTemplate',
@@ -106,6 +122,7 @@ const TEMPLATE_REGISTRY = {
 function normalizeTemplateId(raw) {
   if (!raw) return null;
   const key = String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (key === 'landing' || key === 'landinggl' || key === 'landingpage') return 'landing';
   if (key === 'enterprise' || key === 'enterprisegl') return 'enterprisegl';
   if (key === 'flow' || key === 'flowgl') return 'flowgl';
   if (key === 'cargo' || key === 'cargogl') return 'cargogl';
@@ -116,6 +133,9 @@ function normalizeTemplateId(raw) {
 }
 
 function buildTemplateComponentCode(templateId, componentName) {
+  if (templateId === 'landing') {
+    return buildLandingStarterCode(componentName);
+  }
   if (templateId === 'osgl') {
     return `import React from 'react';
 import {
@@ -586,8 +606,27 @@ const args = process.argv.slice(2);
 const invokedBin = path.basename(process.argv[1] || '');
 const cmd = (args[0] || 'help').toLowerCase();
 
-if (invokedBin.includes('create-uxigl') && args[0] && !['init', 'create', 'template', 'use', 'doctor', 'demo', 'help', '-v', '--version'].includes(cmd)) {
+if (invokedBin.includes('create-uxigl') && args[0] && !['install', 'add', 'profiles', 'init', 'create', 'template', 'use', 'doctor', 'demo', 'help', '-v', '--version'].includes(cmd)) {
   handleCreate(args[0], args.slice(1));
+} else if (cmd === 'install' || cmd === 'i') {
+  printBanner();
+  try {
+    handleSmartInstall(args.slice(1));
+  } catch (err) {
+    console.error(`${YELLOW}⚠ ${err.message}${RESET}`);
+    process.exit(1);
+  }
+} else if (cmd === 'add') {
+  printBanner();
+  try {
+    handleAddModules(args.slice(1));
+  } catch (err) {
+    console.error(`${YELLOW}⚠ ${err.message}${RESET}`);
+    process.exit(1);
+  }
+} else if (cmd === 'profiles' || cmd === 'modules') {
+  printBanner();
+  printProfilesList();
 } else if (cmd === 'init' || cmd === 'setup') {
   handleInit(args.slice(1));
 } else if (cmd === 'create') {
