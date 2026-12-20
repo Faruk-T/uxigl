@@ -424,9 +424,11 @@ export function WallpaperTab({
           <StudioFieldLabel>uxiGL Duvar Kağıtları (2 Koyu · 2 Aydınlık)</StudioFieldLabel>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {UXIGL_WALLPAPERS.map((item, idx) => {
+              const trimmedUrl = customBgUrl.trim();
               const active =
-                customBgUrl.trim() === item.image ||
-                (!UXIGL_WALLPAPERS.some((w) => w.image === customBgUrl.trim()) && idx === 0);
+                trimmedUrl === item.image ||
+                trimmedUrl === item.fallbackImage ||
+                (!UXIGL_WALLPAPERS.some((w) => w.image === trimmedUrl || w.fallbackImage === trimmedUrl) && idx === 0);
               return (
                 <button
                   key={item.id}
@@ -463,6 +465,12 @@ export function WallpaperTab({
                     <img
                       src={item.image}
                       alt={item.name}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = item.fallbackImage;
+                      }}
                       style={{
                         width: '100%',
                         height: '100%',

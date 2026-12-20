@@ -16,8 +16,11 @@ export interface UxiGLWallpaperItem {
   name: string;
   description: string;
   image: string;
+  fallbackImage: string;
   isLight: boolean;
 }
+
+const UXIGL_WALLPAPER_CDN = 'https://uxigl.truncgil.com/wallpapers';
 
 export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
   {
@@ -25,6 +28,7 @@ export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
     name: 'Obsidyen Cam',
     description: 'Derin obsidyen ve elektrik mavisi 3D cam dalgalar',
     image: '/wallpapers/uxigl-dark-obsidian.jpg',
+    fallbackImage: `${UXIGL_WALLPAPER_CDN}/uxigl-dark-obsidian.jpg`,
     isLight: false,
   },
   {
@@ -32,6 +36,7 @@ export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
     name: 'Zümrüt Nebula',
     description: 'Koyu antrasit-mor ve zümrüt yeşili akışkan şeritler',
     image: '/wallpapers/uxigl-dark-nebula.jpg',
+    fallbackImage: `${UXIGL_WALLPAPER_CDN}/uxigl-dark-nebula.jpg`,
     isLight: false,
   },
   {
@@ -39,6 +44,7 @@ export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
     name: 'Porselen Buz',
     description: 'Aydınlık porselen beyazı ve buz mavisi cam kıvrımlar',
     image: '/wallpapers/uxigl-light-porcelain.jpg',
+    fallbackImage: `${UXIGL_WALLPAPER_CDN}/uxigl-light-porcelain.jpg`,
     isLight: true,
   },
   {
@@ -46,6 +52,7 @@ export const UXIGL_WALLPAPERS: UxiGLWallpaperItem[] = [
     name: 'Şafak İnci',
     description: 'Sıcak inci kremi ve kehribar-gül kuvarsı dalgalar',
     image: '/wallpapers/uxigl-light-sunrise.jpg',
+    fallbackImage: `${UXIGL_WALLPAPER_CDN}/uxigl-light-sunrise.jpg`,
     isLight: true,
   },
 ];

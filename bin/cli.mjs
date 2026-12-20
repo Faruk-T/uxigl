@@ -437,6 +437,25 @@ export function UXIWorkspace() {
 export default UXIWorkspace;
 `;
 
+function copyOsglWallpapers(targetRoot) {
+  const srcDir = path.join(pkgRoot, 'public', 'wallpapers');
+  if (!fs.existsSync(srcDir)) return 0;
+  const destDir = path.join(targetRoot, 'public', 'wallpapers');
+  if (!fs.existsSync(destDir)) {
+    fs.mkdirSync(destDir, { recursive: true });
+  }
+  let copied = 0;
+  for (const file of fs.readdirSync(srcDir)) {
+    if (!/\.(jpg|jpeg|png|webp)$/i.test(file)) continue;
+    const destFile = path.join(destDir, file);
+    if (!fs.existsSync(destFile)) {
+      fs.copyFileSync(path.join(srcDir, file), destFile);
+      copied += 1;
+    }
+  }
+  return copied;
+}
+
 function handleInit(rawArgs) {
   printBanner();
   let dirOpt = null;
@@ -477,6 +496,12 @@ function handleInit(rawArgs) {
   const customizedTemplate = buildTemplateComponentCode(templateId, componentName);
 
   fs.writeFileSync(outPath, customizedTemplate, 'utf8');
+  if (templateId === 'osgl') {
+    const copied = copyOsglWallpapers(process.cwd());
+    if (copied > 0) {
+      console.log(`${GREEN}✔ Copied ${copied} default OSGL wallpaper(s) to:${RESET} ${BOLD}${path.join(process.cwd(), 'public', 'wallpapers')}${RESET}`);
+    }
+  }
   const label = templateId ? ` (${TEMPLATE_REGISTRY[templateId].label})` : '';
   console.log(`${GREEN}✔ Created uxiGL starter component${label} at:${RESET} ${BOLD}${outPath}${RESET}`);
   console.log(`
@@ -629,6 +654,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   );
 
   console.log(`${GREEN}✔ Scaffolded new uxiGL project in:${RESET} ${BOLD}${targetDir}${RESET}\n`);
+  if (templateId === 'osgl') {
+    const copied = copyOsglWallpapers(targetDir);
+    if (copied > 0) {
+      console.log(`${GREEN}✔ Copied ${copied} default OSGL wallpaper(s) to:${RESET} ${BOLD}${path.join(targetDir, 'public', 'wallpapers')}${RESET}\n`);
+    }
+  }
   console.log(`${BOLD}Run the following commands to start:${RESET}
   ${CYAN}cd ${projectName}${RESET}
   ${CYAN}npm install${RESET}

@@ -102,6 +102,7 @@
     "dist/lib",
     "bin",
     "mcp",
+    "public/wallpapers",
     "README.md",
     "llms.txt",
     "llms-full.txt",
