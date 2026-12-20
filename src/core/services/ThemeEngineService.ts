@@ -1,4 +1,3 @@
-import { ThemeEngine as SheetGLThemeEngine, type IGridThemeTokens } from 'sheetgl';
 import type {
   BorderContrastPreset,
   BrandTokenResolver,
@@ -8,6 +7,90 @@ import type {
   SeedPaletteModeTokens,
   ThemePreferences,
 } from '../contracts/ThemeContract';
+
+/**
+ * Structural SheetGL theme tokens shape so `ThemeEngineService` has zero
+ * hard runtime/compile-time dependency on the optional `sheetgl` package.
+ */
+export interface UXISheetGLThemeTokens {
+  name: string;
+  isDark: boolean;
+  fontFamily: string;
+  fontSize: number;
+  headerFontSize: number;
+  fontFeatureSettings: string;
+  canvas: {
+    bg: string;
+    zebraRowBg?: string;
+    rowHoverBg?: string;
+    gridLine: string;
+    headerBg: string;
+    headerText: string;
+    headerBorder: string;
+    cellText: string;
+    rowNumberBg: string;
+    rowNumberText: string;
+    rowNumberBorder: string;
+    frozenDividerShadow: string;
+    groupRowBg: string;
+    groupRowText: string;
+    groupRowBorder: string;
+    selectionBorder: string;
+    selectionFill: string;
+    fillHandleColor: string;
+    searchHighlight: string;
+    skeletonBar: string;
+  };
+  dom: {
+    toolbarBg: string;
+    toolbarBorder: string;
+    toolbarText: string;
+    glassBackdrop: string;
+    popoverBg: string;
+    popoverBorder: string;
+    popoverShadow: string;
+    popoverText: string;
+    inputBg: string;
+    inputText: string;
+    inputBorder: string;
+    inputFocusBorder: string;
+    accentColor: string;
+    buttonHoverBg: string;
+    badgeBg: string;
+    badgeText: string;
+  };
+}
+
+export type SheetGLThemePresetRegistrar = (
+  presetName: string,
+  tokens: UXISheetGLThemeTokens,
+) => void;
+
+let sheetGLPresetRegistrar: SheetGLThemePresetRegistrar | null = null;
+let lastAppliedPrefsForSheetGL: ThemePreferences | null = null;
+
+function syncSheetGLPresets(prefs: ThemePreferences): void {
+  if (!sheetGLPresetRegistrar) return;
+  try {
+    sheetGLPresetRegistrar('apple-dark', buildInheritedSheetGLTheme(prefs, 'dark', 'apple'));
+    sheetGLPresetRegistrar('apple-light', buildInheritedSheetGLTheme(prefs, 'light', 'apple'));
+    sheetGLPresetRegistrar('google-dark', buildInheritedSheetGLTheme(prefs, 'dark', 'google'));
+    sheetGLPresetRegistrar('google-light', buildInheritedSheetGLTheme(prefs, 'light', 'google'));
+  } catch {
+    // Safe fallback if SheetGL preset registry is unavailable
+  }
+}
+
+/**
+ * Registers the optional SheetGL preset bridge (called by `SheetGLGridAdapter`).
+ * Immediately synchronizes the latest applied theme preferences when registered.
+ */
+export function registerSheetGLThemeBridge(registrar: SheetGLThemePresetRegistrar): void {
+  sheetGLPresetRegistrar = registrar;
+  if (lastAppliedPrefsForSheetGL) {
+    syncSheetGLPresets(lastAppliedPrefsForSheetGL);
+  }
+}
 import {
   DENSITY_SCALE_TOKENS,
   FONT_FAMILY_PRESETS,
@@ -238,7 +321,7 @@ export function buildInheritedSheetGLTheme(
   prefs: ThemePreferences,
   resolvedMode: ResolvedThemeMode,
   styleVariant: 'apple' | 'google' = 'apple',
-): IGridThemeTokens {
+): UXISheetGLThemeTokens {
   const modeTokens: SeedPaletteModeTokens = resolveEffectiveModeTokens(
     prefs,
     resolvedMode,
@@ -503,27 +586,9 @@ export class CssVariableThemeEngine implements IThemeEngine {
     root.style.setProperty('--uxu-mat-thick-bg', hexToRgba(modeTokens.surfaceTonal, resolvedMode === 'dark' ? 0.90 : 0.92));
     root.style.setProperty('--uxu-liquid-regular-bg', hexToRgba(modeTokens.bgElevated, resolvedMode === 'dark' ? 0.68 : 0.78));
 
-    // 3. Synchronize SheetGL Preset Registry so internal toolbar theme switches also inherit palette
-    try {
-      SheetGLThemeEngine.registerPreset(
-        'apple-dark',
-        buildInheritedSheetGLTheme(prefs, 'dark', 'apple'),
-      );
-      SheetGLThemeEngine.registerPreset(
-        'apple-light',
-        buildInheritedSheetGLTheme(prefs, 'light', 'apple'),
-      );
-      SheetGLThemeEngine.registerPreset(
-        'google-dark',
-        buildInheritedSheetGLTheme(prefs, 'dark', 'google'),
-      );
-      SheetGLThemeEngine.registerPreset(
-        'google-light',
-        buildInheritedSheetGLTheme(prefs, 'light', 'google'),
-      );
-    } catch {
-      // Safe fallback if SheetGL preset registry is unavailable
-    }
+    // 3. Synchronize SheetGL Preset Registry (via optional bridge when sheetgl is loaded)
+    lastAppliedPrefsForSheetGL = prefs;
+    syncSheetGLPresets(prefs);
 
     // 4. Corner Radius Tokens (Supports both preset scale and exact customRadiusPx 0px-32px)
     if (typeof prefs.customRadiusPx === 'number') {

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   SheetGL,
+  ThemeEngine as SheetGLThemeEngine,
   type ColumnDef,
   type IGridThemeTokens,
 } from 'sheetgl';
@@ -16,7 +17,14 @@ import {
   Package,
 } from 'lucide-react';
 import { useTheme } from '../../../providers/ThemeProvider';
-import { buildInheritedSheetGLTheme } from '../../../core/services/ThemeEngineService';
+import {
+  buildInheritedSheetGLTheme,
+  registerSheetGLThemeBridge,
+} from '../../../core/services/ThemeEngineService';
+
+registerSheetGLThemeBridge((presetName, tokens) => {
+  SheetGLThemeEngine.registerPreset(presetName, tokens as unknown as IGridThemeTokens);
+});
 
 /**
  * ============================================================================
@@ -586,7 +594,11 @@ export const SheetGLGridAdapter: React.FC<SheetGLGridAdapterProps> = ({
   );
 
   const sheetTheme = useMemo<IGridThemeTokens>(() => {
-    return buildInheritedSheetGLTheme(preferences, resolvedMode, presetStyle);
+    return buildInheritedSheetGLTheme(
+      preferences,
+      resolvedMode,
+      presetStyle,
+    ) as unknown as IGridThemeTokens;
   }, [preferences, resolvedMode, presetStyle]);
 
   const sparkColor =
