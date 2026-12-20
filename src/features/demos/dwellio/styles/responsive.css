@@ -5,10 +5,15 @@
   }
 
   .dw-hero-backdrop {
-    min-height: 460px;
-    padding: 36px 0 84px;
+    height: auto;
+    min-height: 520px;
+    padding: 96px 0 84px;
     border-bottom-left-radius: 36px;
     border-bottom-right-radius: 36px;
+  }
+
+  .dw-hero-bg-image {
+    width: 100%;
   }
 
   .dw-hero-scrim {

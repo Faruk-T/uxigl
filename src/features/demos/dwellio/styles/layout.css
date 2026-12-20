@@ -4,19 +4,21 @@
   top: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(253, 251, 249, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  margin-bottom: -76px;
+  background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.dw-demo-root[data-dw-theme='dark'] .dw-navbar {
-  background: rgba(18, 14, 12, 0.84);
+  transition: background-color 0.22s ease, border-color 0.22s ease, backdrop-filter 0.22s ease;
 }
 
 .dw-navbar--scrolled {
+  background: rgba(253, 251, 249, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom-color: var(--dw-border);
+}
+
+.dw-demo-root[data-dw-theme='dark'] .dw-navbar--scrolled {
+  background: rgba(18, 14, 12, 0.86);
 }
 
 .dw-navbar-inner {
@@ -124,23 +126,25 @@
 .dw-hero-backdrop {
   position: relative;
   width: 100%;
-  min-height: 540px;
+  height: 600px;
   display: flex;
   align-items: center;
   background: var(--dw-hero-grad);
   border-bottom-left-radius: 56px;
   border-bottom-right-radius: 56px;
-  padding: 56px 0 112px;
+  padding: 96px 0 92px;
   overflow: hidden;
 }
 
 .dw-hero-bg-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% center;
+  object-position: center bottom;
   display: block;
   z-index: 0;
 }
@@ -151,25 +155,23 @@
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
-    96deg,
+    94deg,
     #fdfbf9 0%,
-    #fdfbf9 26%,
+    #fdfbf9 33%,
     rgba(253, 251, 249, 0.94) 40%,
-    rgba(253, 251, 249, 0.62) 52%,
-    rgba(253, 251, 249, 0.12) 66%,
-    rgba(253, 251, 249, 0) 78%
+    rgba(253, 251, 249, 0.45) 49%,
+    rgba(253, 251, 249, 0) 60%
   );
 }
 
 .dw-demo-root[data-dw-theme='dark'] .dw-hero-scrim {
   background: linear-gradient(
-    96deg,
+    94deg,
     #120e0c 0%,
-    #120e0c 26%,
-    rgba(18, 14, 12, 0.94) 41%,
-    rgba(18, 14, 12, 0.68) 54%,
-    rgba(18, 14, 12, 0.22) 69%,
-    rgba(18, 14, 12, 0.06) 84%
+    #120e0c 33%,
+    rgba(18, 14, 12, 0.94) 40%,
+    rgba(18, 14, 12, 0.52) 50%,
+    rgba(18, 14, 12, 0.08) 64%
   );
 }
 

@@ -22,9 +22,14 @@ export const DwellioNavbar: React.FC<DwellioNavbarProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const onScroll = (event?: Event) => {
+      const target = event?.target as HTMLElement | Document | null;
+      const scrollTop =
+        target && 'scrollTop' in target ? target.scrollTop : window.scrollY;
+      setScrolled(scrollTop > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener('scroll', onScroll, true);
   }, []);
 
   return (
