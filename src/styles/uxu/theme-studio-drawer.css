@@ -192,8 +192,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.95rem;
+}
+
+.uxu-comp-dir-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.uxu-comp-dir-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--uxu-radius-md);
+  background: var(--uxu-primary-container);
+  color: var(--uxu-on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .uxu-comp-dir-card__arrow {
