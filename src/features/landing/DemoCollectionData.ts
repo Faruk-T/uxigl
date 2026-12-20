@@ -343,5 +343,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#120E0C',
       previewBgLight: '#FDFBF9',
     },
+    {
+      id: 'cloudsync',
+      testId: 'landing-demo-cloudsync',
+      title: 'CloudSync',
+      category: 'landing',
+      href: '/demos/cloudsync',
+      sectionId: 'demo-cloudsync',
+      subItemId: 'cloudsync',
+      badgeLabel: isTR ? 'Bulut SaaS Landing' : 'Cloud SaaS Landing',
+      badgeTone: 'info',
+      description: isTR
+        ? 'Modern ekipler için bulut depolama SaaS vitrini: yüzen senkronizasyon ve depolama kartları, partner logoları, 6 iş akışı özelliği, CTA banner ve bülten aboneliği.'
+        : 'Modern cloud storage SaaS landing page featuring floating sync & storage cards, partner logos, 6 workflow features, deep-navy CTA banner, and newsletter signup.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/cloudsync-dark.jpg',
+      lightImageSrc: '/demos/cloudsync-light.jpg',
+      imageAlt: 'CloudSync — Modern Cloud Storage SaaS Landing Page',
+      imagePosition: 'top center',
+      previewBgDark: '#090E1A',
+      previewBgLight: '#F9FBFF',
+    },
   ];
 }

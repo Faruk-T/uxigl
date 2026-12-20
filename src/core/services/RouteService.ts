@@ -24,6 +24,7 @@ export type RouteMainSectionId =
   | 'demo-havendesk'
   | 'demo-livacord'
   | 'demo-dwellio'
+  | 'demo-cloudsync'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -144,6 +145,8 @@ export class RouteService {
         return '/demos/livacord';
       case 'demo-dwellio':
         return '/demos/dwellio';
+      case 'demo-cloudsync':
+        return '/demos/cloudsync';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -321,6 +324,13 @@ export class RouteService {
           sectionId: 'demo-dwellio',
           subItemId: 'dwellio',
           path: '/demos/dwellio',
+        };
+      }
+      if (second === 'cloudsync' || second === 'cloudsyncgl' || second === 'cloud-sync') {
+        return {
+          sectionId: 'demo-cloudsync',
+          subItemId: 'cloudsync',
+          path: '/demos/cloudsync',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {

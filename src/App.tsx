@@ -85,6 +85,7 @@ import { TaskFlowGLDemo } from './features/demos/TaskFlowGLDemo';
 import { HavenDeskGLDemo } from './features/demos/HavenDeskGLDemo';
 import { LivaCordGLDemo } from './features/demos/LivaCordGLDemo';
 import { DwellioGLDemo } from './features/demos/DwellioGLDemo';
+import { CloudSyncGLDemo } from './features/demos/CloudSyncGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -103,6 +104,7 @@ export type MainSectionId =
   | 'demo-havendesk'
   | 'demo-livacord'
   | 'demo-dwellio'
+  | 'demo-cloudsync'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1078,6 +1080,15 @@ export const App: React.FC = () => {
         shortcut: 'D W',
         onSelect: () => handleSidebarSelect('demo-dwellio', 'dwellio'),
       },
+      {
+        id: 'view-demo-cloudsync',
+        title: 'CloudSync — Modern Bulut Depolama SaaS Landing Page',
+        subtitle: 'Nano Banana logo/hero/illüstrasyonlar, yüzen senkronizasyon kartları, 6 özellik vitrini ve bülten aboneliği',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D C',
+        onSelect: () => handleSidebarSelect('demo-cloudsync', 'cloudsync'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1313,6 +1324,18 @@ export const App: React.FC = () => {
           }}
         >
           <DwellioGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-cloudsync' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <CloudSyncGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div
