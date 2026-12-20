@@ -84,6 +84,7 @@ import { ContentProGLDemo } from './features/demos/ContentProGLDemo';
 import { TaskFlowGLDemo } from './features/demos/TaskFlowGLDemo';
 import { HavenDeskGLDemo } from './features/demos/HavenDeskGLDemo';
 import { LivaCordGLDemo } from './features/demos/LivaCordGLDemo';
+import { DwellioGLDemo } from './features/demos/DwellioGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -101,6 +102,7 @@ export type MainSectionId =
   | 'demo-taskflow'
   | 'demo-havendesk'
   | 'demo-livacord'
+  | 'demo-dwellio'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1067,6 +1069,15 @@ export const App: React.FC = () => {
         shortcut: 'D L',
         onSelect: () => handleSidebarSelect('demo-livacord', 'livacord'),
       },
+      {
+        id: 'view-demo-dwellio',
+        title: 'Dwellio — Modern Gayrimenkul & Konut Landing Page',
+        subtitle: 'Sıcak espresso-krem paletli emlak vitrini, canlı arama/filtre çubuğu, konut detay modalı ve SSS akordiyonu',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D W',
+        onSelect: () => handleSidebarSelect('demo-dwellio', 'dwellio'),
+      },
     ];
 
     const themeActions: CommandActionItem[] = [
@@ -1290,6 +1301,18 @@ export const App: React.FC = () => {
           }}
         >
           <LivaCordGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-dwellio' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <DwellioGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-projectpro' ? (
         <div

@@ -23,6 +23,7 @@ export type RouteMainSectionId =
   | 'demo-taskflow'
   | 'demo-havendesk'
   | 'demo-livacord'
+  | 'demo-dwellio'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -141,6 +142,8 @@ export class RouteService {
         return '/demos/havendesk';
       case 'demo-livacord':
         return '/demos/livacord';
+      case 'demo-dwellio':
+        return '/demos/dwellio';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -311,6 +314,13 @@ export class RouteService {
           sectionId: 'demo-livacord',
           subItemId: 'livacord',
           path: '/demos/livacord',
+        };
+      }
+      if (second === 'dwellio' || second === 'dwelliogl') {
+        return {
+          sectionId: 'demo-dwellio',
+          subItemId: 'dwellio',
+          path: '/demos/dwellio',
         };
       }
       if (second === 'projectpro' || second === 'projectprogl' || second === 'project-pro') {

@@ -322,5 +322,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#0A0D16',
       previewBgLight: '#F3F6FC',
     },
+    {
+      id: 'dwellio',
+      testId: 'landing-demo-dwellio',
+      title: 'Dwellio',
+      category: 'landing',
+      href: '/demos/dwellio',
+      sectionId: 'demo-dwellio',
+      subItemId: 'dwellio',
+      badgeLabel: isTR ? 'Emlak & Landing' : 'Real Estate Landing',
+      badgeTone: 'warning',
+      description: isTR
+        ? 'Sıcak espresso ve krem paletli modern gayrimenkul vitrini: canlı lokasyon/tip/fiyat arama çubuğu, favorileme, konut detay modalı, müşteri yorumları ve SSS.'
+        : 'Warm espresso-and-cream real estate landing page featuring live location/type/price search, favorite toggles, property detail modal, testimonials, and FAQ.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/dwellio-dark.jpg',
+      lightImageSrc: '/demos/dwellio-light.jpg',
+      imageAlt: 'Dwellio — Modern Real Estate Landing Page',
+      imagePosition: 'top center',
+      previewBgDark: '#120E0C',
+      previewBgLight: '#FDFBF9',
+    },
   ];
 }
