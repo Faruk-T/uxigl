@@ -94,11 +94,13 @@ export const DocsChapterFooter: React.FC<DocsChapterFooterProps> = ({
                     <strong>{isTR ? comp.turkishTitle : comp.name}</strong>
                     <ArrowRight size={14} className="uxu-comp-dir-card__arrow" />
                   </div>
-                  <span className="uxu-comp-dir-card__tr">{comp.name}</span>
+                  {isTR && comp.turkishTitle !== comp.name && (
+                    <span className="uxu-comp-dir-card__tr">{comp.name}</span>
+                  )}
                   <p className="uxu-comp-dir-card__desc">{comp.summary}</p>
                   <div className="uxu-comp-dir-card__footer">
-                    <code>{compHref}</code>
-                    <span>
+                    <span className="uxu-comp-dir-card__cat">{comp.category}</span>
+                    <span className="uxu-comp-dir-card__stats">
                       {comp.propsTable.length} Prop • {comp.examples.length}{' '}
                       {isTR ? 'Örnek' : 'Examples'}
                     </span>

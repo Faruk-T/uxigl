@@ -171,40 +171,51 @@
 .uxu-comp-dir-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  border-radius: var(--uxu-radius-md);
-  background: var(--uxu-surface-tonal);
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--uxu-radius-lg);
+  background: var(--uxu-bg-elevated);
   border: 1px solid var(--uxu-border-subtle);
   cursor: pointer;
-  transition: all var(--uxu-transition-fast);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--uxu-transition-fast), transform var(--uxu-transition-fast), box-shadow var(--uxu-transition-fast);
 }
 
 .uxu-comp-dir-card:hover {
   border-color: var(--uxu-primary);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px var(--uxu-accent-glow);
+  box-shadow: 0 12px 24px -12px var(--uxu-accent-glow);
 }
 
 .uxu-comp-dir-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.96rem;
+  gap: 8px;
+  font-size: 0.95rem;
 }
 
 .uxu-comp-dir-card__arrow {
   color: var(--uxu-primary);
+  flex-shrink: 0;
+  transition: transform var(--uxu-transition-fast);
+}
+
+.uxu-comp-dir-card:hover .uxu-comp-dir-card__arrow {
+  transform: translateX(2px);
 }
 
 .uxu-comp-dir-card__tr {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--uxu-primary);
 }
 
 .uxu-comp-dir-card__desc {
-  font-size: 0.79rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: var(--uxu-text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -217,11 +228,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
-  padding-top: 8px;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
   border-top: 1px solid var(--uxu-border-subtle);
   font-size: 0.72rem;
   color: var(--uxu-text-muted);
+}
+
+.uxu-comp-dir-card__cat {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-secondary);
+  white-space: nowrap;
+}
+
+.uxu-comp-dir-card__stats {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Mobile Bottom Nav (Hidden on Desktop) */
