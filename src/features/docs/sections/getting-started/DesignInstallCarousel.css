@@ -1,0 +1,215 @@
+.uxu-design-installer {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.uxu-design-installer__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.uxu-design-installer__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.uxu-design-installer__cat-btn {
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-secondary);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.uxu-design-installer__cat-btn:hover {
+  color: var(--uxu-text-primary);
+  border-color: var(--uxu-border-strong);
+}
+
+.uxu-design-installer__cat-btn.is-active {
+  background: var(--uxu-primary);
+  color: var(--uxu-on-primary, #ffffff);
+  border-color: var(--uxu-primary);
+}
+
+.uxu-design-installer__arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uxu-design-installer__track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+}
+
+.uxu-design-installer__card {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--uxu-radius-md, 14px);
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-surface-tonal);
+  color: var(--uxu-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.uxu-design-installer__card:hover {
+  transform: translateY(-2px);
+  border-color: var(--uxu-border-strong);
+}
+
+.uxu-design-installer__card.is-selected {
+  border-color: var(--uxu-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--uxu-primary) 28%, transparent);
+  background: var(--uxu-surface-tonal-high, var(--uxu-surface-tonal));
+}
+
+.uxu-design-installer__thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--uxu-radius-md, 14px) - 4px);
+  overflow: hidden;
+  border: 1px solid var(--uxu-border-subtle);
+}
+
+.uxu-design-installer__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.uxu-design-installer__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.uxu-design-installer__card-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uxu-design-installer__card-profile {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--uxu-primary);
+  font-family: var(--uxu-font-mono, monospace);
+}
+
+.uxu-design-installer__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+  padding: 16px;
+  border-radius: var(--uxu-radius-lg, 18px);
+  border: 1px solid var(--uxu-border-subtle);
+  background: var(--uxu-bg-elevated, var(--uxu-surface-tonal));
+}
+
+.uxu-design-installer__preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.uxu-design-installer__preview-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--uxu-radius-md, 14px);
+  overflow: hidden;
+  border: 1px solid var(--uxu-border-strong);
+}
+
+.uxu-design-installer__preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.uxu-design-installer__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uxu-design-installer__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--uxu-text-secondary);
+}
+
+.uxu-design-installer__code-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.uxu-design-installer__pm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uxu-design-installer__pm-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border-subtle);
+}
+
+.uxu-design-installer__pm-btn {
+  border: none;
+  background: transparent;
+  color: var(--uxu-text-secondary);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uxu-design-installer__pm-btn.is-active {
+  background: var(--uxu-primary);
+  color: var(--uxu-on-primary, #ffffff);
+}
+
+@media (max-width: 960px) {
+  .uxu-design-installer__detail {
+    grid-template-columns: 1fr;
+  }
+}

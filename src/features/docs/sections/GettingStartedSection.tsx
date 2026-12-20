@@ -1,4 +1,5 @@
 import React from 'react';
+import { DesignInstallCarousel } from './getting-started/DesignInstallCarousel';
 import { InstallAndProviderCards } from './getting-started/InstallAndProviderCards';
 import { LatestUpdatesCard } from './getting-started/LatestUpdatesCard';
 import { LayersAndModulesCard } from './getting-started/LayersAndModulesCard';
@@ -13,6 +14,7 @@ export const GettingStartedSection: React.FC<GettingStartedSectionProps> = ({
 }) => (
   <div className="uxu-stack-md">
     <InstallAndProviderCards isTR={isTR} />
+    <DesignInstallCarousel isTR={isTR} />
     <LiveStarterCard isTR={isTR} />
     <LatestUpdatesCard isTR={isTR} />
     <LayersAndModulesCard isTR={isTR} />

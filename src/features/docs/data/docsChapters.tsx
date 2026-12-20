@@ -36,6 +36,7 @@ export function buildDocsChapters(
       icon: <Rocket size={15} />,
       subItems: [
         { id: 'doc-sec-install', labelTr: 'Kurulum', labelEn: 'Installation' },
+        { id: 'doc-sec-design-installer', labelTr: 'Tasarıma Göre Kurulum', labelEn: 'Design Install Picker' },
         { id: 'doc-sec-live-starter', labelTr: 'İlk Bileşen Örneği', labelEn: 'Starter Example' },
         { id: 'doc-sec-osgl-features', labelTr: 'Son Geliştirmeler & OSGL', labelEn: 'Recent Updates & OSGL' },
         { id: 'doc-sec-solid', labelTr: 'Katmanlar & Modüller', labelEn: 'Layers & Modules' },
