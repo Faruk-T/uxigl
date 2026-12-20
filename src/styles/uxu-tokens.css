@@ -105,13 +105,9 @@
   --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
   --uxu-shadow-elevated: 0 18px 40px -12px rgba(0, 0, 0, 0.65),
     0 4px 12px -2px rgba(0, 0, 0, 0.4);
-  --uxu-code-bg: color-mix(in srgb, var(--uxu-primary) 7%, #0a0e17);
+  --uxu-code-bg: #0d1117;
   --uxu-code-text: #e2e8f0;
-  --uxu-code-border: color-mix(
-    in srgb,
-    var(--uxu-primary) 24%,
-    rgba(255, 255, 255, 0.1)
-  );
+  --uxu-code-border: rgba(255, 255, 255, 0.1);
 
   /* Native Scrollbar & Selection Tokens (Dark) */
   --uxu-scrollbar-track: rgba(255, 255, 255, 0.025);
@@ -155,13 +151,9 @@
   --uxu-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
   --uxu-shadow-elevated: 0 16px 36px -12px rgba(15, 23, 42, 0.1),
     0 4px 12px -2px rgba(15, 23, 42, 0.05);
-  --uxu-code-bg: color-mix(in srgb, var(--uxu-primary) 7%, #f1f5fc);
+  --uxu-code-bg: #f8fafc;
   --uxu-code-text: #0f172a;
-  --uxu-code-border: color-mix(
-    in srgb,
-    var(--uxu-primary) 28%,
-    rgba(15, 23, 42, 0.1)
-  );
+  --uxu-code-border: rgba(15, 23, 42, 0.1);
 
   /* Native Scrollbar & Selection Tokens (Light) */
   --uxu-scrollbar-track: rgba(15, 23, 42, 0.035);
@@ -5609,7 +5601,8 @@ pre {
 }
 
 .uxu-code-block {
-  padding: 14px 16px;
+  margin: 0;
+  padding: 12px 14px;
   border-radius: var(--uxu-radius-md);
   background: var(--uxu-code-bg);
   color: var(--uxu-code-text);
@@ -5617,7 +5610,7 @@ pre {
   box-shadow: var(--uxu-specular-inset);
   font-size: 0.8rem;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: auto;
 }
 
@@ -5888,11 +5881,19 @@ pre {
   border: 1px solid var(--uxu-border-subtle);
 }
 
+.uxu-code-panel-wrapper .uxu-code-block {
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--uxu-border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .uxu-code-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: 8px 12px;
   background: var(--uxu-surface-tonal);
   font-size: 0.78rem;
   font-weight: 600;
