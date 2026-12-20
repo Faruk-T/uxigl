@@ -18,7 +18,8 @@ export * from './components/primitives';
 export * from './components/composites';
 export * from './components/liquid-glass';
 
-// 3. Showcase & Demo Templates
+// 3. Showcase, Landing & Demo Templates
+export * from './features/landing-template';
 export { SidebarShowcaseView } from './features/showcase/SidebarShowcaseView';
 export {
   PageTemplatesShowcaseView,
@@ -126,6 +127,9 @@ export { CodeGeneratorService } from './core/services/CodeGeneratorService';
 export {
   CssVariableThemeEngine,
   type CssVariableThemeEngineOptions,
+  type UXISheetGLThemeTokens,
+  type SheetGLThemePresetRegistrar,
+  registerSheetGLThemeBridge,
   buildInheritedSheetGLTheme,
   resolveEffectiveModeTokens,
   generateThemeCssExport,

@@ -19,11 +19,23 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist/lib',
+    copyPublicDir: false,
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'UXIGL',
+      entry: {
+        uxigl: resolve(__dirname, 'src/index.ts'),
+        core: resolve(__dirname, 'src/entries/core.ts'),
+        landing: resolve(__dirname, 'src/entries/landing.ts'),
+        'liquid-glass': resolve(__dirname, 'src/entries/liquid-glass.ts'),
+        osgl: resolve(__dirname, 'src/entries/osgl.ts'),
+        'theme-studio': resolve(__dirname, 'src/entries/theme-studio.ts'),
+        sheet: resolve(__dirname, 'src/entries/sheet.ts'),
+        fileman: resolve(__dirname, 'src/entries/fileman.ts'),
+        templates: resolve(__dirname, 'src/entries/templates.ts'),
+        demos: resolve(__dirname, 'src/entries/demos.ts'),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => `uxigl.${format === 'es' ? 'js' : 'cjs'}`,
+      fileName: (format, entryName) =>
+        `${entryName}.${format === 'es' ? 'js' : 'cjs'}`,
       cssFileName: 'style',
     },
     rollupOptions: {
@@ -49,7 +61,7 @@ export default defineConfig({
         },
       },
     },
-    sourcemap: true,
+    sourcemap: false,
     emptyOutDir: false,
   },
 });

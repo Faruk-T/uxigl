@@ -26,6 +26,9 @@
     "ui-components"
   ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "bin": {
     "truncgil-uxigl": "bin/cli.mjs",
     "uxigl": "bin/cli.mjs",
@@ -40,11 +43,57 @@
       "import": "./dist/lib/uxigl.js",
       "require": "./dist/lib/uxigl.cjs"
     },
+    "./core": {
+      "types": "./dist/lib/types/entries/core.d.ts",
+      "import": "./dist/lib/core.js",
+      "require": "./dist/lib/core.cjs"
+    },
+    "./landing": {
+      "types": "./dist/lib/types/entries/landing.d.ts",
+      "import": "./dist/lib/landing.js",
+      "require": "./dist/lib/landing.cjs"
+    },
+    "./liquid-glass": {
+      "types": "./dist/lib/types/entries/liquid-glass.d.ts",
+      "import": "./dist/lib/liquid-glass.js",
+      "require": "./dist/lib/liquid-glass.cjs"
+    },
+    "./osgl": {
+      "types": "./dist/lib/types/entries/osgl.d.ts",
+      "import": "./dist/lib/osgl.js",
+      "require": "./dist/lib/osgl.cjs"
+    },
+    "./theme-studio": {
+      "types": "./dist/lib/types/entries/theme-studio.d.ts",
+      "import": "./dist/lib/theme-studio.js",
+      "require": "./dist/lib/theme-studio.cjs"
+    },
+    "./sheet": {
+      "types": "./dist/lib/types/entries/sheet.d.ts",
+      "import": "./dist/lib/sheet.js",
+      "require": "./dist/lib/sheet.cjs"
+    },
+    "./fileman": {
+      "types": "./dist/lib/types/entries/fileman.d.ts",
+      "import": "./dist/lib/fileman.js",
+      "require": "./dist/lib/fileman.cjs"
+    },
+    "./templates": {
+      "types": "./dist/lib/types/entries/templates.d.ts",
+      "import": "./dist/lib/templates.js",
+      "require": "./dist/lib/templates.cjs"
+    },
+    "./demos": {
+      "types": "./dist/lib/types/entries/demos.d.ts",
+      "import": "./dist/lib/demos.js",
+      "require": "./dist/lib/demos.cjs"
+    },
     "./styles": "./dist/lib/style.css",
     "./style.css": "./dist/lib/style.css",
     "./uxu-tokens.css": "./dist/lib/style.css",
     "./llms.txt": "./llms.txt",
     "./osgl-guide": "./docs/OSGL_GUIDE.md",
+    "./install-guide": "./docs/INSTALLATION_AND_PROFILES.md",
     "./package.json": "./package.json"
   },
   "files": [
@@ -57,7 +106,7 @@
   "scripts": {
     "dev": "vite",
     "build:demo": "tsc -b && vite build",
-    "build:lib": "tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts",
+    "build:lib": "node -e \"require('node:fs').rmSync('dist/lib',{recursive:true,force:true})\" && tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts",
     "build": "npm run build:demo && npm run build:lib",
     "prepublishOnly": "npm run build:lib",
     "cli": "node ./bin/cli.mjs",
@@ -72,14 +121,28 @@
   },
   "peerDependencies": {
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
-  },
-  "dependencies": {
+    "react-dom": ">=18.0.0",
     "@ui-sdk/core": "^0.1.0-beta.25",
     "@ui-sdk/react": "^0.1.0-beta.25",
-    "filemangl": "^1.0.9",
-    "lucide-react": "^1.16.0",
-    "sheetgl": "^2.4.4"
+    "sheetgl": "^2.4.4",
+    "filemangl": "^1.0.9"
+  },
+  "peerDependenciesMeta": {
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/react": {
+      "optional": true
+    },
+    "sheetgl": {
+      "optional": true
+    },
+    "filemangl": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -89,11 +152,15 @@
     "@testing-library/user-event": "^14.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.0",
+    "filemangl": "^1.0.9",
     "jsdom": "^31.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sheetgl": "^2.4.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.7.2",
     "vite": "^6.2.0",

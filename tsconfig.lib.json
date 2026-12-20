@@ -19,10 +19,12 @@
   "include": [
     "src/vite-env.d.ts",
     "src/index.ts",
+    "src/entries/**/*",
     "src/components/**/*",
     "src/core/**/*",
     "src/hooks/**/*",
     "src/providers/**/*",
+    "src/features/landing-template/**/*",
     "src/features/osgl/**/*",
     "src/features/theme-studio/**/*"
   ],
