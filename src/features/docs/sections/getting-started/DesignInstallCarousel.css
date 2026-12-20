@@ -120,6 +120,8 @@
   font-weight: 600;
   color: var(--uxu-primary);
   font-family: var(--uxu-font-mono, monospace);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .uxu-design-installer__detail {
