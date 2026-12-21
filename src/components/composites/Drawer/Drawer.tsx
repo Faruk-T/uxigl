@@ -2,6 +2,7 @@ import React, { useEffect, useId } from 'react';
 import { X } from 'lucide-react';
 import type { IdentifiableProps } from '../../../core/contracts/ComponentContracts';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { GlassButton } from '../../liquid-glass/glass-button';
 
 /**
  * ============================================================================
@@ -140,14 +141,18 @@ export const Drawer: React.FC<DrawerProps> = ({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="button"
-            className="uxu-modal__close"
+            size="sm"
+            material="tinted"
+            className="uxu-modal__close uxu-modal__close--glass rounded-full bg-rose-600 text-white h-9 w-9 px-0"
+            data-uxu-glass-close="true"
             onClick={onClose}
             aria-label="Çekmeceyi kapat"
+            title="Kapat"
           >
-            <X size={18} />
-          </button>
+            <X size={16} strokeWidth={2.2} aria-hidden="true" />
+          </GlassButton>
         </div>
 
         <div className="uxu-drawer-panel__body">{children}</div>

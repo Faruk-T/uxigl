@@ -113,4 +113,43 @@ describe('Drawer', () => {
     await user.click(overlay!);
     expect(onClose).toHaveBeenCalledTimes(3);
   });
+
+  it('renders a red circular tinted GlassButton close control with accessible metadata and invokes onClose', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+
+    render(
+      <Drawer open={true} onClose={onClose} title="Liquid Glass Çekmece">
+        <p>Çekmece cam buton testi</p>
+      </Drawer>
+    );
+
+    const closeBtn = screen.getByRole('button', { name: 'Çekmeceyi kapat' });
+    expect(closeBtn).toHaveAttribute('type', 'button');
+    expect(closeBtn).toHaveAttribute('aria-label', 'Çekmeceyi kapat');
+    expect(closeBtn).toHaveAttribute('title', 'Kapat');
+    expect(closeBtn).toHaveAttribute('data-glass-host');
+    expect(closeBtn).toHaveAttribute('data-uxu-glass-close', 'true');
+    expect(closeBtn).toHaveClass(
+      'uxu-modal__close',
+      'uxu-modal__close--glass',
+      'rounded-full',
+      'bg-rose-600',
+      'text-white',
+      'h-9',
+      'w-9',
+      'px-0'
+    );
+
+    const glassCanvas = closeBtn.querySelector('canvas');
+    expect(glassCanvas).not.toBeNull();
+    expect(glassCanvas).toHaveAttribute('aria-hidden', 'true');
+
+    const icon = closeBtn.querySelector('svg');
+    expect(icon).not.toBeNull();
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+
+    await user.click(closeBtn);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { GlassButton } from '../../liquid-glass/glass-button';
 import type {
   IdentifiableProps,
   SemanticTone,
@@ -213,15 +214,18 @@ export const Modal: React.FC<ModalProps> = ({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="button"
-            className="uxu-modal__close uxu-modal__close--glass rounded-full"
+            size="sm"
+            material="tinted"
+            className="uxu-modal__close uxu-modal__close--glass rounded-full bg-rose-600 text-white h-9 w-9 px-0"
             data-uxu-glass-close="true"
             onClick={onClose}
             aria-label="Pencereyi kapat"
+            title="Kapat"
           >
             <X size={16} strokeWidth={2.2} aria-hidden="true" />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="uxu-modal__body">{children}</div>

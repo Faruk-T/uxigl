@@ -149,76 +149,101 @@
   color: var(--uxu-text-secondary);
 }
 
-.uxu-modal__close {
-  --uxu-close-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.72));
-  --uxu-close-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.98), color-mix(in srgb, var(--uxu-primary, #2997ff) 12%, rgba(241, 245, 249, 0.88)));
-  --uxu-close-border: rgba(15, 23, 42, 0.12);
-  --uxu-close-border-hover: color-mix(in srgb, var(--uxu-primary, #2997ff) 36%, rgba(15, 23, 42, 0.16));
-  --uxu-close-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.06);
-  --uxu-close-shadow-hover: inset 0 1px 0 #ffffff, 0 4px 12px -2px rgba(15, 23, 42, 0.16), 0 0 0 1px color-mix(in srgb, var(--uxu-primary, #2997ff) 14%, transparent);
-  --uxu-close-fg: var(--uxu-text-secondary, #475569);
-  --uxu-close-fg-hover: var(--uxu-text-primary, #0f172a);
+.uxu-modal__close,
+.uxu-modal__close--glass {
+  --uxu-close-bg: #e11d48;
+  --uxu-close-bg-hover: #be123c;
+  --uxu-close-bg-active: #9f1239;
+  --uxu-close-border: rgba(255, 255, 255, 0.28);
+  --uxu-close-border-hover: rgba(255, 255, 255, 0.42);
+  --uxu-close-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(136, 19, 55, 0.28), 0 4px 12px -3px rgba(225, 29, 72, 0.42), 0 1px 2px rgba(15, 23, 42, 0.12);
+  --uxu-close-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(136, 19, 55, 0.34), 0 6px 16px -3px rgba(190, 18, 60, 0.52), 0 2px 4px rgba(15, 23, 42, 0.16);
+  --uxu-close-fg: #ffffff;
+  --uxu-close-ring: rgba(225, 29, 72, 0.55);
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 0;
   flex-shrink: 0;
   border-radius: var(--uxu-radius-full, 9999px);
   border: 1px solid var(--uxu-close-border);
-  background: var(--uxu-close-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
+  background-color: var(--uxu-close-bg, #e11d48);
+  background-image: none;
   box-shadow: var(--uxu-close-shadow);
-  color: var(--uxu-close-fg);
+  color: var(--uxu-close-fg, #ffffff);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   user-select: none;
-  transition: transform 180ms var(--uxu-spring, cubic-bezier(0.22, 1, 0.36, 1)), background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms var(--uxu-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.uxu-modal__close svg {
+.uxu-modal__close svg,
+.uxu-modal__close--glass svg {
   display: block;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-.uxu-modal__close:hover {
-  background: var(--uxu-close-bg-hover);
+.uxu-modal__close:hover,
+.uxu-modal__close--glass:hover {
+  background-color: var(--uxu-close-bg-hover);
   border-color: var(--uxu-close-border-hover);
-  color: var(--uxu-close-fg-hover);
+  color: var(--uxu-close-fg);
   box-shadow: var(--uxu-close-shadow-hover);
+}
+
+.uxu-modal__close:not([data-glass-ready]):hover,
+.uxu-modal__close--glass:not([data-glass-ready]):hover {
   transform: translateY(-0.5px) scale(1.04);
 }
 
-.uxu-modal__close:active {
+.uxu-modal__close:active,
+.uxu-modal__close--glass:active {
+  background-color: var(--uxu-close-bg-active);
+}
+
+.uxu-modal__close:not([data-glass-ready]):active,
+.uxu-modal__close--glass:not([data-glass-ready]):active {
   transform: scale(0.94);
 }
 
-.uxu-modal__close:focus-visible {
-  outline: 2px solid var(--uxu-primary, #3291ff);
+.uxu-modal__close:focus-visible,
+.uxu-modal__close--glass:focus-visible {
+  outline: 2px solid var(--uxu-close-ring);
   outline-offset: 2px;
 }
 
 :root[data-theme='dark'] .uxu-modal__close,
 [data-theme='dark'] .uxu-modal__close,
-.dark .uxu-modal__close {
-  --uxu-close-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-  --uxu-close-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.22), color-mix(in srgb, var(--uxu-primary, #2997ff) 20%, rgba(255, 255, 255, 0.1)));
-  --uxu-close-border: rgba(255, 255, 255, 0.18);
-  --uxu-close-border-hover: color-mix(in srgb, var(--uxu-primary, #2997ff) 48%, rgba(255, 255, 255, 0.28));
-  --uxu-close-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.24), 0 4px 12px -3px rgba(0, 0, 0, 0.48);
-  --uxu-close-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 16px -3px rgba(0, 0, 0, 0.56), 0 0 12px -2px var(--uxu-accent-glow, rgba(41, 151, 255, 0.32));
-  --uxu-close-fg: rgba(241, 245, 249, 0.86);
-  --uxu-close-fg-hover: #ffffff;
+.dark .uxu-modal__close,
+:root[data-theme='dark'] .uxu-modal__close--glass,
+[data-theme='dark'] .uxu-modal__close--glass,
+.dark .uxu-modal__close--glass {
+  --uxu-close-bg: #e11d48;
+  --uxu-close-bg-hover: #be123c;
+  --uxu-close-bg-active: #9f1239;
+  --uxu-close-border: rgba(255, 255, 255, 0.24);
+  --uxu-close-border-hover: rgba(255, 255, 255, 0.38);
+  --uxu-close-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 6px 16px -3px rgba(0, 0, 0, 0.55), 0 0 14px -4px rgba(225, 29, 72, 0.45);
+  --uxu-close-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.4), 0 8px 20px -3px rgba(0, 0, 0, 0.62), 0 0 18px -3px rgba(244, 63, 94, 0.55);
+  --uxu-close-fg: #ffffff;
+  --uxu-close-ring: rgba(251, 113, 133, 0.72);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uxu-modal__close {
+  .uxu-modal__close,
+  .uxu-modal__close--glass {
     transition: none;
   }
   .uxu-modal__close:hover,
-  .uxu-modal__close:active {
+  .uxu-modal__close:active,
+  .uxu-modal__close--glass:hover,
+  .uxu-modal__close--glass:active {
     transform: none;
   }
 }
