@@ -246,40 +246,7 @@
   font-family: var(--uxu-font-mono);
 }
 
-/* Tooltip */
-.uxu-tooltip-wrapper {
-  position: relative;
-  display: inline-flex;
-}
-
-.uxu-tooltip {
-  position: absolute;
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: var(--uxu-radius-sm);
-  background: var(--uxu-bg-elevated);
-  border: 1px solid var(--uxu-border-strong);
-  box-shadow: var(--uxu-shadow-elevated);
-  color: var(--uxu-text-primary);
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.uxu-tooltip--top {
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-}
-.uxu-tooltip--bottom {
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-}
+/* Tooltip styles moved to ./primitive-tooltip.css */
 
 /* Skeleton */
 .uxu-skeleton {
