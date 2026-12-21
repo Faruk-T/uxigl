@@ -1,0 +1,514 @@
+/* Skillora Widgets — Topbar, Hero Row, Sprint, Telemetry, Calendar, Table & Notifications */
+
+/* Topbar */
+.skillora-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.skillora-cat-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-bg-subtle);
+  border: 1px solid var(--sk-border);
+}
+
+.skillora-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--sk-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.skillora-cat-btn--active {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+.skillora-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  max-width: 300px;
+  min-width: 160px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--sk-radius-sm);
+  border: 1px solid var(--sk-border);
+  background: var(--sk-bg-subtle);
+  color: var(--sk-text-soft);
+}
+
+.skillora-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--sk-text);
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+}
+
+.skillora-kbd {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-bg-surface);
+  color: var(--sk-text-soft);
+  font-weight: 600;
+}
+
+.skillora-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skillora-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-bg-subtle);
+  border: 1px solid var(--sk-border);
+  gap: 2px;
+}
+
+.skillora-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--sk-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skillora-mode-btn--active {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+/* Help Center card */
+.skillora-help-card {
+  background: linear-gradient(155deg, var(--sk-bg-dark-card) 0%, var(--sk-bg-dark-card-alt) 100%);
+  color: #f7f4f1;
+  border-radius: var(--sk-radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.skillora-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skillora-help-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--sk-accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skillora-help-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e9e4df;
+}
+
+.skillora-help-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.skillora-help-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(247, 244, 241, 0.72);
+  margin: 0;
+}
+
+/* Hero Row */
+.skillora-hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 0.95fr);
+  overflow: hidden;
+}
+
+.skillora-hero-welcome {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-right: 1px solid var(--sk-border);
+  min-width: 0;
+}
+
+.skillora-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sk-accent);
+}
+
+.skillora-eyebrow-meta {
+  color: var(--sk-text-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.skillora-hero-title {
+  font-size: 27px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 4px 0 0;
+  font-weight: 800;
+}
+
+.skillora-hero-title span {
+  color: var(--sk-accent);
+}
+
+.skillora-hero-sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--sk-text-muted);
+  margin: 0;
+}
+
+.skillora-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--sk-border);
+  border-bottom: 1px solid var(--sk-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-metric-label {
+  font-size: 11px;
+  color: var(--sk-text-soft);
+}
+
+.skillora-metric-val {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.skillora-metric-val--accent {
+  color: var(--sk-accent);
+}
+
+.skillora-pace-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-pace-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.skillora-pace-dot {
+  width: 10px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sk-track);
+}
+
+.skillora-pace-dot--on {
+  background: var(--sk-accent);
+}
+
+.skillora-spotlight {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid var(--sk-border);
+  background: var(--sk-bg-subtle);
+  min-width: 0;
+}
+
+.skillora-spotlight-art {
+  position: relative;
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-bg-warm);
+  border: 1px solid var(--sk-border);
+  overflow: hidden;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skillora-spotlight-badge-row {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.skillora-pill-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sk-bg-surface);
+  color: var(--sk-text);
+  border: 1px solid var(--sk-border);
+}
+
+.skillora-curr-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.skillora-curr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sk-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--sk-text-soft);
+}
+
+.skillora-curr-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid var(--sk-border);
+  background: transparent;
+  color: var(--sk-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.skillora-curr-item:last-child {
+  border-bottom: none;
+}
+
+.skillora-curr-item:hover {
+  background: var(--sk-bg-subtle);
+}
+
+.skillora-curr-item--active {
+  background: var(--sk-bg-warm);
+}
+
+.skillora-curr-idx {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sk-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-curr-item--active .skillora-curr-idx,
+.skillora-curr-item--active .skillora-curr-title {
+  color: var(--sk-accent);
+}
+
+.skillora-curr-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.skillora-curr-meta {
+  font-size: 11.5px;
+  color: var(--sk-text-muted);
+}
+
+/* Sprint & Telemetry */
+.skillora-pad {
+  padding: 18px;
+}
+
+.skillora-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--sk-border);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.skillora-task-row:last-of-type {
+  border-bottom: none;
+}
+
+.skillora-task-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sk-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--sk-bg-surface);
+  color: transparent;
+}
+
+.skillora-task-check--done {
+  background: var(--sk-accent);
+  border-color: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+.skillora-telemetry-val {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calendar & Timeline */
+.skillora-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.skillora-day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sk-text);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-day-btn:hover {
+  background: var(--sk-bg-subtle);
+}
+
+.skillora-day-btn--active {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+.skillora-event-featured {
+  border: 1px solid var(--sk-border);
+  border-left: 3px solid var(--sk-accent);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-bg-warm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Assignments Table */
+.skillora-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.skillora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 560px;
+}
+
+.skillora-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sk-text-soft);
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.skillora-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--sk-border);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-table tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 1024px) {
+  .skillora-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skillora-hero-welcome,
+  .skillora-spotlight {
+    border-right: none;
+    border-bottom: 1px solid var(--sk-border);
+  }
+}

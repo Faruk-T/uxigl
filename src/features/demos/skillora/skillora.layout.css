@@ -1,0 +1,334 @@
+/* Skillora Studio Learning Dashboard — App Shell & Responsive Grid */
+
+.skillora-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 18px;
+  width: 100%;
+}
+
+/* Sidebar */
+.skillora-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--sk-bg-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-xl);
+  padding: 18px 16px;
+  box-shadow: var(--sk-shadow-card);
+  min-width: 0;
+  height: fit-content;
+}
+
+.skillora-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skillora-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sk-text);
+}
+
+.skillora-brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--sk-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sk-bg-surface);
+}
+
+.skillora-root--dark .skillora-brand-mark {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+.skillora-pro-pill {
+  padding: 3px 9px;
+  border-radius: var(--sk-radius-pill);
+  background: var(--sk-accent-soft);
+  color: var(--sk-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Profile card in sidebar */
+.skillora-profile-card {
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-md);
+  padding: 12px;
+  background: var(--sk-bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skillora-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skillora-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sk-accent-soft);
+  color: var(--sk-accent);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--sk-border);
+}
+
+.skillora-avatar--sm {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+
+.skillora-profile-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.skillora-profile-loc {
+  font-size: 11.5px;
+  color: var(--sk-text-muted);
+}
+
+.skillora-streak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--sk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sk-track);
+  overflow: hidden;
+}
+
+.skillora-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sk-accent);
+  transition: width 240ms ease;
+}
+
+.skillora-progress-fill--charcoal {
+  background: var(--sk-charcoal);
+}
+
+.skillora-progress-fill--muted {
+  background: var(--sk-text-soft);
+}
+
+/* Nav groups */
+.skillora-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skillora-nav-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sk-text-soft);
+}
+
+.skillora-nav-label-accent {
+  color: var(--sk-accent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.skillora-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--sk-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--sk-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.skillora-nav-item:hover {
+  background: var(--sk-bg-subtle);
+  color: var(--sk-text);
+}
+
+.skillora-nav-item--active {
+  background: var(--sk-charcoal);
+  color: var(--sk-bg-surface);
+  font-weight: 600;
+}
+
+.skillora-root--dark .skillora-nav-item--active {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+.skillora-nav-spacer {
+  margin-left: auto;
+}
+
+.skillora-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sk-accent);
+}
+
+.skillora-nav-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.skillora-nav-count--accent {
+  background: var(--sk-accent);
+  color: var(--sk-accent-text);
+}
+
+/* Main workspace area */
+.skillora-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.skillora-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  min-width: 0;
+  align-items: start;
+}
+
+.skillora-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.skillora-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.skillora-mid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.skillora-mobile-menu-btn {
+  display: none;
+}
+
+.skillora-sidebar-backdrop {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .skillora-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skillora-right-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .skillora-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .skillora-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .skillora-sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: 264px;
+    z-index: 60;
+    overflow-y: auto;
+    height: auto;
+    transform: translateX(-115%);
+    transition: transform 200ms ease;
+  }
+
+  .skillora-sidebar--open {
+    transform: translateX(0);
+  }
+
+  .skillora-sidebar-backdrop--open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.36);
+    z-index: 50;
+  }
+
+  .skillora-mid-row,
+  .skillora-right-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

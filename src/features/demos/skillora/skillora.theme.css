@@ -1,0 +1,156 @@
+/* Skillora Studio Learning Dashboard — Theme & Surface Tokens */
+
+.skillora-root {
+  --sk-bg-outer: #ecebe8;
+  --sk-bg-surface: #ffffff;
+  --sk-bg-subtle: #f7f5f2;
+  --sk-bg-warm: #fbf2ec;
+  --sk-bg-dark-card: #1f1c1a;
+  --sk-bg-dark-card-alt: #2b2724;
+  --sk-border: rgba(29, 27, 26, 0.08);
+  --sk-border-strong: rgba(29, 27, 26, 0.14);
+  --sk-text: #1d1b1a;
+  --sk-text-muted: #6e6964;
+  --sk-text-soft: #96908a;
+  --sk-accent: #c8551d;
+  --sk-accent-hover: #b34916;
+  --sk-accent-soft: #f9e6dc;
+  --sk-accent-text: #ffffff;
+  --sk-charcoal: #22201e;
+  --sk-track: #ebe7e3;
+  --sk-shadow-card: 0 1px 2px rgba(29, 27, 26, 0.04), 0 8px 24px rgba(29, 27, 26, 0.03);
+  --sk-shadow-accent: 0 6px 18px rgba(200, 85, 29, 0.24);
+  --sk-radius-xl: 22px;
+  --sk-radius-lg: 18px;
+  --sk-radius-md: 12px;
+  --sk-radius-sm: 10px;
+  --sk-radius-pill: 999px;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--sk-bg-outer);
+  color: var(--sk-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skillora-root *,
+.skillora-root *::before,
+.skillora-root *::after {
+  box-sizing: border-box;
+}
+
+.skillora-root--dark {
+  --sk-bg-outer: #11100f;
+  --sk-bg-surface: #1b1918;
+  --sk-bg-subtle: #24211f;
+  --sk-bg-warm: #2c1f19;
+  --sk-bg-dark-card: #121110;
+  --sk-bg-dark-card-alt: #252220;
+  --sk-border: rgba(255, 248, 242, 0.09);
+  --sk-border-strong: rgba(255, 248, 242, 0.16);
+  --sk-text: #f5f2ef;
+  --sk-text-muted: #b0a8a0;
+  --sk-text-soft: #857d76;
+  --sk-accent: #e56b32;
+  --sk-accent-hover: #f07b42;
+  --sk-accent-soft: rgba(229, 107, 50, 0.18);
+  --sk-accent-text: #141210;
+  --sk-charcoal: #e5dfd9;
+  --sk-track: #2e2a27;
+  --sk-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --sk-shadow-accent: 0 6px 18px rgba(229, 107, 50, 0.25);
+}
+
+.skillora-card {
+  background: var(--sk-bg-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  box-shadow: var(--sk-shadow-card);
+  min-width: 0;
+}
+
+.skillora-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--sk-radius-sm);
+  border: 1px solid var(--sk-border-strong);
+  background: var(--sk-bg-surface);
+  color: var(--sk-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+  white-space: nowrap;
+}
+
+.skillora-btn:hover {
+  background: var(--sk-bg-subtle);
+}
+
+.skillora-btn:active {
+  transform: translateY(1px);
+}
+
+.skillora-btn--primary {
+  background: var(--sk-accent);
+  border-color: var(--sk-accent);
+  color: var(--sk-accent-text);
+  box-shadow: var(--sk-shadow-accent);
+}
+
+.skillora-btn--primary:hover {
+  background: var(--sk-accent-hover);
+  border-color: var(--sk-accent-hover);
+}
+
+.skillora-btn--sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.skillora-btn:focus-visible,
+.skillora-icon-btn:focus-visible,
+.skillora-nav-item:focus-visible,
+.skillora-day-btn:focus-visible,
+.skillora-curr-item:focus-visible,
+.skillora-cat-btn:focus-visible {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 2px;
+}
+
+.skillora-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sk-radius-sm);
+  border: 1px solid var(--sk-border);
+  background: var(--sk-bg-surface);
+  color: var(--sk-text);
+  cursor: pointer;
+  position: relative;
+  transition: background 140ms ease;
+}
+
+.skillora-icon-btn:hover {
+  background: var(--sk-bg-subtle);
+}
+
+.skillora-dot-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sk-accent);
+  border: 1.5px solid var(--sk-bg-surface);
+}
