@@ -21,6 +21,10 @@ export const WorkspaceShellGallery: React.FC<{
   const isAuto = !value || value === 'auto';
   const effectiveConcrete = normalizeConcreteShellId(value, defaultRoleShell);
   const trackRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{ active: boolean; pointerId: number; startX: number; startScrollLeft: number; moved: boolean }>({
+    active: false, pointerId: -1, startX: 0, startScrollLeft: 0, moved: false,
+  });
+  const [isDragging, setIsDragging] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -53,6 +57,51 @@ export const WorkspaceShellGallery: React.FC<{
     const el = trackRef.current;
     if (!el) return;
     el.scrollBy({ left: direction * (cardWidth + cardGap), behavior: 'smooth' });
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = trackRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+    dragStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    const el = trackRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId || !el) return;
+    const dx = e.clientX - drag.startX;
+    if (Math.abs(dx) > 5) drag.moved = true;
+    if (drag.moved) {
+      el.scrollLeft = drag.startScrollLeft - dx;
+    }
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+    drag.active = false;
+    drag.pointerId = -1;
+    setIsDragging(false);
+    if (drag.moved) {
+      window.setTimeout(() => { dragStateRef.current.moved = false; }, 60);
+    }
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const el = trackRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 2) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      el.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
   };
 
   const hasScrollOverflow = canScrollLeft || canScrollRight;
@@ -144,13 +193,22 @@ export const WorkspaceShellGallery: React.FC<{
           ref={trackRef}
           data-testid="uxigl-shell-gallery-track"
           onScroll={updateScrollButtons}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          onPointerLeave={handlePointerEnd}
+          onWheel={handleWheel}
           style={{
             display: 'flex',
             flexWrap: 'nowrap',
             gap: cardGap,
             overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
+            scrollSnapType: isDragging ? 'none' : 'x mandatory',
             WebkitOverflowScrolling: 'touch',
+            touchAction: 'pan-x',
+            userSelect: isDragging ? 'none' : undefined,
+            cursor: hasScrollOverflow ? (isDragging ? 'grabbing' : 'grab') : undefined,
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',
             paddingBottom: 4,
@@ -166,7 +224,10 @@ export const WorkspaceShellGallery: React.FC<{
                 type="button"
                 data-testid={`uxigl-shell-card-${item.id}`}
                 aria-pressed={isActive}
-                onClick={() => onChange(item.id)}
+                onClick={() => {
+                  if (dragStateRef.current.moved) return;
+                  onChange(item.id);
+                }}
                 style={{
                   position: 'relative', display: 'flex', flexDirection: 'column',
                   flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'start',
