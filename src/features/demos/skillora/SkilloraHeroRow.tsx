@@ -70,10 +70,10 @@ export const SkilloraHeroRow: React.FC<SkilloraHeroRowProps> = ({
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
           <button
             type="button"
-            className="skillora-btn skillora-btn--primary"
+            className="skillora-btn skillora-btn--primary skillora-btn--sm"
             onClick={() => onResumeClick(active)}
           >
             <span>Resume {active.title}</span>
@@ -82,7 +82,7 @@ export const SkilloraHeroRow: React.FC<SkilloraHeroRowProps> = ({
           <button
             type="button"
             className="skillora-btn skillora-btn--sm"
-            style={{ border: 'none', color: 'var(--sk-accent)', background: 'transparent' }}
+            style={{ border: 'none', color: 'var(--sk-accent)', background: 'transparent', padding: '0 4px' }}
             onClick={() => onSelectTrack(items[0].id)}
           >
             All {items.length} tracks

@@ -167,7 +167,7 @@
 /* Hero Row */
 .skillora-hero-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr) minmax(0, 0.88fr);
   overflow: hidden;
 }
 
@@ -301,13 +301,14 @@
 }
 
 .skillora-pill-chip {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: var(--sk-bg-surface);
   color: var(--sk-text);
   border: 1px solid var(--sk-border);
+  white-space: nowrap;
 }
 
 .skillora-curr-list {
