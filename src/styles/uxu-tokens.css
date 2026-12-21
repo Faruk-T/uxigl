@@ -18,6 +18,8 @@
 @import "./uxu/primitive-slider.css";
 @import "./uxu/primitive-badge-chip.css";
 @import "./uxu/primitive-feedback.css";
+@import "./uxu/primitive-tooltip.css";
+@import "./uxu/primitive-popover.css";
 @import "./uxu/composite-card-segmented.css";
 @import "./uxu/composite-tabs-accordion.css";
 @import "./uxu/composite-modal.css";
