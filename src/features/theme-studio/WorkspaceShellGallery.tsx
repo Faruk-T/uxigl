@@ -26,12 +26,35 @@ export const WorkspaceShellGallery: React.FC<{
   const isAuto = !value || value === 'auto';
   const effectiveConcrete = normalizeConcreteShellId(value, defaultRoleShell);
   const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const hasCenteredOnMountRef = useRef(false);
   const dragStateRef = useRef<{ active: boolean; pointerId: number; startX: number; startScrollLeft: number; moved: boolean }>({
     active: false, pointerId: -1, startX: 0, startScrollLeft: 0, moved: false,
   });
   const [isDragging, setIsDragging] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const centerCard = useCallback((cardEl: HTMLElement | null | undefined, behavior: ScrollBehavior = 'smooth') => {
+    const track = trackRef.current;
+    if (!track || !cardEl || track.scrollWidth <= track.clientWidth + 2) return;
+    const targetLeft = cardEl.offsetLeft - (track.clientWidth - cardEl.offsetWidth) / 2;
+    const maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+    const clamped = Math.max(0, Math.min(maxLeft, targetLeft));
+    if (typeof track.scrollTo === 'function') {
+      track.scrollTo({ left: clamped, behavior });
+    } else {
+      track.scrollLeft = clamped;
+    }
+  }, []);
+
+  useEffect(() => {
+    const activeEl = cardRefs.current.get(effectiveConcrete);
+    if (!activeEl) return;
+    const behavior: ScrollBehavior = hasCenteredOnMountRef.current ? 'smooth' : 'auto';
+    hasCenteredOnMountRef.current = true;
+    centerCard(activeEl, behavior);
+  }, [effectiveConcrete, centerCard]);
 
   const updateScrollButtons = useCallback(() => {
     const el = trackRef.current;
@@ -226,16 +249,21 @@ export const WorkspaceShellGallery: React.FC<{
             return (
               <button
                 key={item.id}
+                ref={(node) => {
+                  if (node) cardRefs.current.set(item.id, node);
+                  else cardRefs.current.delete(item.id);
+                }}
                 type="button"
                 data-testid={`uxigl-shell-card-${item.id}`}
                 aria-pressed={isActive}
-                onClick={() => {
+                onClick={(e) => {
                   if (dragStateRef.current.moved) return;
+                  centerCard(e.currentTarget, 'smooth');
                   onChange(item.id);
                 }}
                 style={{
                   position: 'relative', display: 'flex', flexDirection: 'column',
-                  flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'start',
+                  flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'center',
                   minWidth: 0, overflow: 'hidden',
                   gap: compact ? 6 : 7, padding: compact ? 8 : 9, borderRadius: compact ? 10 : 12,
                   border: isActive ? '2px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
@@ -247,46 +275,46 @@ export const WorkspaceShellGallery: React.FC<{
                   transition: 'border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease',
                 }}
               >
-              <ShellMiniThumbnail id={item.id} compact={compact} />
+                <ShellMiniThumbnail id={item.id} compact={compact} />
 
-              <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 5, minWidth: 0 }}>
-                <strong style={{ fontSize: compact ? 11 : 11.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
-                  {item.name}
-                </strong>
-                <span style={{ flexShrink: 0, display: 'inline-flex' }}>
-                  <Badge size="xs" variant="tonal" tone={isActive ? 'primary' : 'neutral'}>
-                    {item.badge}
-                  </Badge>
-                </span>
-              </div>
+                <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 5, minWidth: 0 }}>
+                  <strong style={{ fontSize: compact ? 11 : 11.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+                    {item.name}
+                  </strong>
+                  <span style={{ flexShrink: 0, display: 'inline-flex' }}>
+                    <Badge size="xs" variant="tonal" tone={isActive ? 'primary' : 'neutral'}>
+                      {item.badge}
+                    </Badge>
+                  </span>
+                </div>
 
-              {!compact && (
-                <span
-                  style={{
-                    fontSize: 10.5, color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.32,
-                    display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-                  }}
-                >
-                  {item.shortDesc}
-                </span>
-              )}
+                {!compact && (
+                  <span
+                    style={{
+                      fontSize: 10.5, color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.32,
+                      display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                    }}
+                  >
+                    {item.shortDesc}
+                  </span>
+                )}
 
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute', top: compact ? 10 : 12, right: compact ? 10 : 12, width: 16, height: 16,
-                    borderRadius: 999, background: 'var(--uxu-primary)', color: 'var(--uxu-on-primary)',
-                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
-                  }}
-                >
-                  <Check size={10} strokeWidth={3} />
-                </span>
-              )}
-            </button>
-          );
-        })}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute', top: compact ? 10 : 12, right: compact ? 10 : 12, width: 16, height: 16,
+                      borderRadius: 999, background: 'var(--uxu-primary)', color: 'var(--uxu-on-primary)',
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
+                    }}
+                  >
+                    <Check size={10} strokeWidth={3} />
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
