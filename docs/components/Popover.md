@@ -50,7 +50,7 @@ import {
 | `role` | `'dialog' \| 'menu' \| 'listbox' \| 'region'` | `'dialog'` | ARIA rolü. |
 | `width` | `number \| string` | — | Özel genişlik değeri. |
 
-## Kullanım Örneği
+## Kullanım / Usage
 
 ```tsx
 <Popover

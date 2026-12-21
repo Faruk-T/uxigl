@@ -42,6 +42,8 @@ import 'truncgil-uxigl/styles';
 | [BadgeAndChip.md](./components/BadgeAndChip.md) | `Badge`, `Chip` | Durum rozeti (opsiyonel `marquee`) ve etkileşimli filtre yongası / Status badge and interactive filter chip |
 | [Avatar.md](./components/Avatar.md) | `Avatar`, `AvatarGroup` | Görsel/baş harf avatarı, çevrimiçi durum ve `+N` yığılmış grup / User avatar, presence & stacked group |
 | [ProgressAndSkeleton.md](./components/ProgressAndSkeleton.md) | `Progress`, `Skeleton`, `Tooltip` | Doğrusal/dairesel ilerleme, parıltılı iskelet ve kısayol ipucu / Progress, shimmer skeleton & tooltip |
+| [Tooltip.md](./components/Tooltip.md) | `Tooltip`, `RichTooltip` | 12 yönlü, yön oklu, kısayol rozetli ve zengin ipucu balonu / 12-direction, arrowed & rich tooltip |
+| [Popover.md](./components/Popover.md) | `Popover`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverBody`, `PopoverFooter`, `PopoverAction` | 12 yönlü, click/hover/focus tetiklemeli etkileşimli açılır panel / 12-direction interactive popover |
 
 ---
 

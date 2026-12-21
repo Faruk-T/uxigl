@@ -40,7 +40,7 @@ Tüm 12 yön desteklenir:
 | `maxWidth` | `number \| string` | — | Maksimum genişlik sınırı. |
 | `disabled` | `boolean` | `false` | Tooltip'i devre dışı bırakır. |
 
-## Kullanım Örnekleri
+## Kullanım / Usage
 
 ### Basit Tooltip (Sol / Sağ / Üst / Alt)
 
