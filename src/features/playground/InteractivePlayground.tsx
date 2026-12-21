@@ -66,6 +66,9 @@ import {
   AvatarGroup,
   Progress,
   Tooltip,
+  RichTooltip,
+  Popover,
+  PopoverAction,
   Skeleton,
   Checkbox,
 } from '../../components/primitives';
@@ -386,6 +389,28 @@ notify({
           },
           childrenCode: 'Liquid Glass & Dinamik Ton',
         });
+      case 'tooltip-popover':
+        return `import { Tooltip, RichTooltip, Popover, PopoverAction } from '@/components/primitives';
+
+<Tooltip content="Üst Tooltip" shortcut="⌘K" placement="top">
+  <Button variant="tonal">Üst</Button>
+</Tooltip>
+
+<Popover
+  trigger={<Button variant="filled">Paylaş</Button>}
+  title="Bağlantıyı Paylaş"
+  showCloseButton
+  placement="bottom-start"
+  variant="glass"
+  content={<span>https://uxigl.dev/tooltip-popover</span>}
+  footer={
+    <>
+      <PopoverAction>İptal</PopoverAction>
+      <PopoverAction variant="primary">Kopyala</PopoverAction>
+    </>
+  }
+/>`;
+
       case 'progress-avatar':
         return CodeGeneratorService.generateSnippet({
           componentName: 'Progress',
@@ -1612,6 +1637,90 @@ export function CloudFileManagerExample() {
                 v2.5 Spatial
               </Badge>
             </div>
+          </div>
+        );
+
+      case 'tooltip-popover':
+        return (
+          <div className="uxu-stage-showcase">
+            <Card
+              variant="glass"
+              title="12 Yönlü Tooltip & RichTooltip"
+              subtitle="Üst, alt, sol, sağ ve köşe hizalamaları, klavye kısayolları ve zengin içerik"
+            >
+              <div className="uxu-stage-row" style={{ flexWrap: 'wrap', gap: 14, padding: '18px 8px' }}>
+                <Tooltip content="Üst Tooltip" shortcut="⌘K" placement="top">
+                  <Button variant="tonal" size="sm">Üst</Button>
+                </Tooltip>
+                <Tooltip content="Alt Tooltip" placement="bottom" variant="dark">
+                  <Button variant="tonal" size="sm">Alt</Button>
+                </Tooltip>
+                <Tooltip content="Sol Tooltip" placement="left" variant="primary">
+                  <Button variant="tonal" size="sm">Sol</Button>
+                </Tooltip>
+                <Tooltip content="Sağ Tooltip" placement="right" variant="success">
+                  <Button variant="tonal" size="sm">Sağ</Button>
+                </Tooltip>
+                <Tooltip content="Uyarı ipucu" placement="top-start" variant="warning">
+                  <Button variant="outlined" size="sm">Top-Start</Button>
+                </Tooltip>
+                <Tooltip content="Hata detayı" placement="bottom-end" variant="danger">
+                  <Button variant="outlined" size="sm">Bottom-End</Button>
+                </Tooltip>
+                <RichTooltip
+                  title="Liquid Glass"
+                  description="Yarı saydam derinlik ve yüksek kontrastlı bilgi balonu."
+                  badge="Yeni"
+                  shortcut="Alt+G"
+                  placement="right-start"
+                  variant="glass"
+                  footer="Detaylar için tıklayın"
+                  interactive
+                >
+                  <Button variant="glass" size="sm">Rich Tooltip</Button>
+                </RichTooltip>
+              </div>
+            </Card>
+            <Card
+              variant="glass"
+              title="Etkileşimli Popover Varyantları"
+              subtitle="Glass, Dark, Bordered ve aksiyonlu Popover örnekleri (dışarı tıklama & Escape destekli)"
+            >
+              <div className="uxu-stage-row" style={{ flexWrap: 'wrap', gap: 14, padding: '18px 8px' }}>
+                <Popover
+                  trigger={<Button variant="filled" size="sm">Glass Popover</Button>}
+                  title="Bağlantıyı Paylaş"
+                  subtitle="Ekip üyeleriyle anında paylaşın."
+                  showCloseButton
+                  placement="bottom-start"
+                  variant="glass"
+                  content={<span>https://uxigl.dev/tooltip-popover</span>}
+                  footer={
+                    <>
+                      <PopoverAction>İptal</PopoverAction>
+                      <PopoverAction variant="primary">Kopyala</PopoverAction>
+                    </>
+                  }
+                />
+                <Popover
+                  trigger={<Button variant="tonal" size="sm">Dark Popover</Button>}
+                  title="Hızlı İşlem"
+                  showCloseButton
+                  placement="top"
+                  variant="dark"
+                  size="sm"
+                  content={<span>Koyu tema yüzeyi ile yüksek kontrast.</span>}
+                />
+                <Popover
+                  trigger={<Button variant="outlined" size="sm">Sağ Popover</Button>}
+                  title="Bilgi Kartı"
+                  placement="right"
+                  variant="bordered"
+                  size="sm"
+                  content={<span>Sağ yönde ok işaretli bordered popover.</span>}
+                />
+              </div>
+            </Card>
           </div>
         );
 

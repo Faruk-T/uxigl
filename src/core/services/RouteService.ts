@@ -59,6 +59,7 @@ export const SURFACE_COMPONENT_IDS = new Set([
 export const FEEDBACK_COMPONENT_IDS = new Set([
   'chips-badges',
   'progress-avatar',
+  'tooltip-popover',
   'datatable-statcard',
   'filemangl-explorer',
 ]);

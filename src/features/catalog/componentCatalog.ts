@@ -1516,4 +1516,114 @@ export function TeamChat() {
       },
     ],
   },
+  {
+    id: 'tooltip-popover',
+    name: 'Tooltip & Popover',
+    turkishTitle: '12 Yönlü Tooltip, RichTooltip & Popover',
+    category: 'feedback',
+    summary:
+      'Sol, sağ, üst, alt ve köşe hizalamaları (12 yön), yön oku (arrow), klavye kısayol rozeti, semantik/glass varyantları, zengin içerikli RichTooltip ve etkileşimli Popover bileşenleri.',
+    importPath: '@/components/primitives',
+    importStatement:
+      "import { Tooltip, RichTooltip, Popover, PopoverAction } from '@/components/primitives';",
+    dos: [
+      'Kısa etiket ve klavye kısayolları için Tooltip kullanın.',
+      'Başlık, rozet, açıklama ve alt bilgi içeren ipuçları için RichTooltip tercih edin.',
+      'Kullanıcının tıklayıp işlem yapacağı formlar ve menüler için Popover kullanın.',
+    ],
+    donts: [
+      'Kritik veya uzun form içeriklerini Tooltip içine gizlemeyin.',
+      'Aynı anda çok sayıda açık Popover veya çakışan overlay bırakmayın.',
+    ],
+    accessibilityNotes: [
+      'Tooltip role="tooltip" ve aria-describedby ile tetikleyiciye bağlanır.',
+      'Popover aria-expanded, aria-haspopup ve aria-controls özniteliklerini yönetir.',
+      'Escape tuşu açık Tooltip ve Popover panellerini kapatır.',
+    ],
+    examples: [
+      {
+        id: 'tooltip-placements',
+        title: '1. Yönler (Üst, Alt, Sol, Sağ) & RichTooltip',
+        description: 'Tüm 12 yerleşim yönü, kısayol rozeti ve zengin glass tooltip.',
+        code: `<div className="uxu-stage-row">
+  <Tooltip content="Üst Tooltip" shortcut="⌘K" placement="top">
+    <Button variant="tonal">Üst</Button>
+  </Tooltip>
+  <Tooltip content="Alt Tooltip" placement="bottom" variant="dark">
+    <Button variant="tonal">Alt</Button>
+  </Tooltip>
+  <Tooltip content="Sol Tooltip" placement="left" variant="primary">
+    <Button variant="tonal">Sol</Button>
+  </Tooltip>
+  <Tooltip content="Sağ Tooltip" placement="right" variant="success">
+    <Button variant="tonal">Sağ</Button>
+  </Tooltip>
+  <RichTooltip
+    title="Liquid Glass"
+    description="Yarı saydam derinlik ve kontrast efekti."
+    badge="Yeni"
+    shortcut="Alt+G"
+    placement="top-start"
+    variant="glass"
+    footer="Detaylar için tıklayın"
+    interactive
+  >
+    <Button variant="glass">Rich Tooltip</Button>
+  </RichTooltip>
+</div>`,
+      },
+      {
+        id: 'popover-examples',
+        title: '2. Etkileşimli Popover (Glass, Dark, Aksiyonlu)',
+        description: 'Başlık, açıklama, kapatma butonu ve aksiyon içeren Popover.',
+        code: `<Popover
+  trigger={<Button variant="filled">Paylaş</Button>}
+  title="Bağlantıyı Paylaş"
+  subtitle="Ekip üyeleriyle anında paylaşın."
+  showCloseButton
+  placement="bottom-start"
+  variant="glass"
+  content={<span>https://uxigl.dev/demo</span>}
+  footer={
+    <>
+      <PopoverAction>İptal</PopoverAction>
+      <PopoverAction variant="primary">Kopyala</PopoverAction>
+    </>
+  }
+/>`,
+      },
+    ],
+    propsTable: [
+      {
+        name: 'placement',
+        type: 'top | bottom | left | right | *-start | *-end',
+        defaultValue: "'top' / 'bottom'",
+        description: 'Tetikleyiciye göre 12 farklı yerleşim yönü.',
+      },
+      {
+        name: 'variant',
+        type: 'default | glass | dark | light | primary | success | warning | danger | info',
+        defaultValue: "'default' / 'glass'",
+        description: 'Görsel yüzey ve renk varyantı.',
+      },
+      {
+        name: 'arrow',
+        type: 'boolean',
+        defaultValue: 'true',
+        description: 'Yön okunu gösterir veya gizler.',
+      },
+      {
+        name: 'triggerMode',
+        type: 'click | hover | focus | manual',
+        defaultValue: "'click'",
+        description: 'Popover açılma/kapanma tetikleme modu.',
+      },
+      {
+        name: 'interactive',
+        type: 'boolean',
+        defaultValue: 'false',
+        description: 'Tooltip üzerine gelindiğinde açık kalmasını sağlar.',
+      },
+    ],
+  },
 ];
