@@ -8,7 +8,7 @@ import {
 import { DEFAULT_THEME_PREFERENCES } from '../../src/core/tokens/designTokens';
 
 describe('workspaceShellPresets', () => {
-  it('exposes all 8 concrete workspace shells with unique ids and demo routes', () => {
+  it('exposes all 14 concrete workspace shells with unique ids and demo routes', () => {
     const ids = WORKSPACE_SHELL_CATALOG.map((s) => s.id);
     expect(ids).toEqual([
       'osgl',
@@ -19,6 +19,12 @@ describe('workspaceShellPresets', () => {
       'synthgl',
       'projectprogl',
       'adlumegl',
+      'driveprogl',
+      'haldengl',
+      'plusgapgl',
+      'contentprogl',
+      'taskflowgl',
+      'havendeskgl',
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     for (const spec of WORKSPACE_SHELL_CATALOG) {

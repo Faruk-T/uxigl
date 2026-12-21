@@ -123,6 +123,12 @@ const SHELL_TO_SECTION: Record<
   synthgl: { sectionId: 'demo-synth', subItemId: 'overview' },
   projectprogl: { sectionId: 'demo-projectpro', subItemId: 'overview' },
   adlumegl: { sectionId: 'demo-adlume', subItemId: 'overview' },
+  driveprogl: { sectionId: 'demo-drivepro', subItemId: 'overview' },
+  haldengl: { sectionId: 'demo-halden', subItemId: 'overview' },
+  plusgapgl: { sectionId: 'demo-plusgap', subItemId: 'overview' },
+  contentprogl: { sectionId: 'demo-contentpro', subItemId: 'overview' },
+  taskflowgl: { sectionId: 'demo-taskflow', subItemId: 'overview' },
+  havendeskgl: { sectionId: 'demo-havendesk', subItemId: 'overview' },
 };
 
 export const App: React.FC = () => {

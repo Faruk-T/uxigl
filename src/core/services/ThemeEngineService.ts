@@ -538,6 +538,8 @@ export class CssVariableThemeEngine implements IThemeEngine {
     root.setAttribute('data-seed', prefs.seedPalette);
     root.setAttribute('data-density', prefs.density);
     root.setAttribute('data-border-contrast', prefs.borderContrast ?? 'standard');
+    root.setAttribute('data-workspace-shell', prefs.workspaceShell ?? 'auto');
+    root.setAttribute('data-sidebar-variant', prefs.sidebarVariant ?? 'standard');
     root.setAttribute('data-reduced-motion', String(prefs.reducedMotion));
     root.setAttribute('data-webgl', String(Boolean(prefs.webglEnabled)));
     root.style.colorScheme = resolvedMode;
