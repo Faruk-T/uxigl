@@ -7,9 +7,9 @@ const C_SUBTLE = 'var(--uxu-surface-tonal, rgba(148, 163, 184, 0.22))';
 const C_CANVAS = 'var(--uxu-bg-canvas, rgba(15, 23, 42, 0.55))';
 const C_MUTED = 'var(--uxu-text-muted, #94a3b8)';
 
-export function ShellMiniThumbnail({ id }: { id: ConcreteWorkspaceShellId }) {
+export function ShellMiniThumbnail({ id, compact = false }: { id: ConcreteWorkspaceShellId; compact?: boolean }) {
   const frameStyle: React.CSSProperties = {
-    position: 'relative', height: 64, borderRadius: 9, overflow: 'hidden',
+    position: 'relative', height: compact ? 42 : 52, borderRadius: compact ? 7 : 9, overflow: 'hidden',
     border: `1px solid ${C_BORDER}`, background: C_CANVAS, display: 'flex',
   };
 

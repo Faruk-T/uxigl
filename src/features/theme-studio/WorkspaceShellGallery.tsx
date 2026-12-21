@@ -46,10 +46,13 @@ export const WorkspaceShellGallery: React.FC<{
     };
   }, [updateScrollButtons]);
 
+  const cardWidth = compact ? 176 : 216;
+  const cardGap = compact ? 8 : 10;
+
   const scrollByCard = (direction: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * 297, behavior: 'smooth' });
+    el.scrollBy({ left: direction * (cardWidth + cardGap), behavior: 'smooth' });
   };
 
   const hasScrollOverflow = canScrollLeft || canScrollRight;
@@ -144,7 +147,7 @@ export const WorkspaceShellGallery: React.FC<{
           style={{
             display: 'flex',
             flexWrap: 'nowrap',
-            gap: 12,
+            gap: cardGap,
             overflowX: 'auto',
             scrollSnapType: 'x mandatory',
             WebkitOverflowScrolling: 'touch',
@@ -166,9 +169,9 @@ export const WorkspaceShellGallery: React.FC<{
                 onClick={() => onChange(item.id)}
                 style={{
                   position: 'relative', display: 'flex', flexDirection: 'column',
-                  flex: '0 0 285px', scrollSnapAlign: 'start',
+                  flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'start',
                   minWidth: 0, overflow: 'hidden',
-                  gap: 8, padding: 11, borderRadius: 12,
+                  gap: compact ? 6 : 7, padding: compact ? 8 : 9, borderRadius: compact ? 10 : 12,
                   border: isActive ? '2px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
                   background:
                     isActive
@@ -178,10 +181,10 @@ export const WorkspaceShellGallery: React.FC<{
                   transition: 'border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease',
                 }}
               >
-              <ShellMiniThumbnail id={item.id} />
+              <ShellMiniThumbnail id={item.id} compact={compact} />
 
-              <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 6, minWidth: 0 }}>
-                <strong style={{ fontSize: 12, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+              <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', gap: 5, minWidth: 0 }}>
+                <strong style={{ fontSize: compact ? 11 : 11.5, fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
                   {item.name}
                 </strong>
                 <span style={{ flexShrink: 0, display: 'inline-flex' }}>
@@ -194,7 +197,7 @@ export const WorkspaceShellGallery: React.FC<{
               {!compact && (
                 <span
                   style={{
-                    fontSize: 11, color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.35,
+                    fontSize: 10.5, color: 'var(--uxu-text-secondary, var(--text-secondary))', lineHeight: 1.32,
                     display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                   }}
                 >
@@ -206,13 +209,13 @@ export const WorkspaceShellGallery: React.FC<{
                 <span
                   aria-hidden="true"
                   style={{
-                    position: 'absolute', top: 13, right: 13, width: 18, height: 18,
+                    position: 'absolute', top: compact ? 10 : 12, right: compact ? 10 : 12, width: 16, height: 16,
                     borderRadius: 999, background: 'var(--uxu-primary)', color: 'var(--uxu-on-primary)',
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
                   }}
                 >
-                  <Check size={11} strokeWidth={3} />
+                  <Check size={10} strokeWidth={3} />
                 </span>
               )}
             </button>
