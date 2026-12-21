@@ -71,6 +71,7 @@ import 'truncgil-uxigl/styles';
 | [DataTableAndStatCard.md](./components/DataTableAndStatCard.md) | `DataTable`, `Pagination`, `StatCard` | Sıfır WebGL semantik veri tablosu, sayfalama ve KPI kartı / Semantic HTML table, pagination & sparkline KPI card |
 | [EnterpriseModules.md](./components/EnterpriseModules.md) | `Calendar`, `Messenger`, `Kanban`, `Profile`, `Reports`, `Analytics`, `AnalogDigitalClock` | 7 hazır çift dilli (`tr`/`en`) kurumsal uygulama modülü / 7 turnkey bilingual enterprise modules |
 | [LandingGLTemplate.md](./components/LandingGLTemplate.md) | `LandingGLTemplate` | Sıfır WebGL/Grid yüklü modüler ürün açılış sayfası şablonu / Zero-WebGL-overhead modular landing page template |
+| [SkilloraGLDemo.md](./components/SkilloraGLDemo.md) | `SkilloraGLDemo` | Sıcak editoryal stüdyo öğrenme paneli demosu / Warm editorial studio learning dashboard demo |
 
 ---
 
