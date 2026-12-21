@@ -26,35 +26,12 @@ export const WorkspaceShellGallery: React.FC<{
   const isAuto = !value || value === 'auto';
   const effectiveConcrete = normalizeConcreteShellId(value, defaultRoleShell);
   const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const hasCenteredOnMountRef = useRef(false);
   const dragStateRef = useRef<{ active: boolean; pointerId: number; startX: number; startScrollLeft: number; moved: boolean }>({
     active: false, pointerId: -1, startX: 0, startScrollLeft: 0, moved: false,
   });
   const [isDragging, setIsDragging] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-
-  const centerCard = useCallback((cardEl: HTMLElement | null | undefined, behavior: ScrollBehavior = 'smooth') => {
-    const track = trackRef.current;
-    if (!track || !cardEl || track.scrollWidth <= track.clientWidth + 2) return;
-    const targetLeft = cardEl.offsetLeft - (track.clientWidth - cardEl.offsetWidth) / 2;
-    const maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
-    const clamped = Math.max(0, Math.min(maxLeft, targetLeft));
-    if (typeof track.scrollTo === 'function') {
-      track.scrollTo({ left: clamped, behavior });
-    } else {
-      track.scrollLeft = clamped;
-    }
-  }, []);
-
-  useEffect(() => {
-    const activeEl = cardRefs.current.get(effectiveConcrete);
-    if (!activeEl) return;
-    const behavior: ScrollBehavior = hasCenteredOnMountRef.current ? 'smooth' : 'auto';
-    hasCenteredOnMountRef.current = true;
-    centerCard(activeEl, behavior);
-  }, [effectiveConcrete, centerCard]);
 
   const updateScrollButtons = useCallback(() => {
     const el = trackRef.current;
@@ -249,21 +226,16 @@ export const WorkspaceShellGallery: React.FC<{
             return (
               <button
                 key={item.id}
-                ref={(node) => {
-                  if (node) cardRefs.current.set(item.id, node);
-                  else cardRefs.current.delete(item.id);
-                }}
                 type="button"
                 data-testid={`uxigl-shell-card-${item.id}`}
                 aria-pressed={isActive}
-                onClick={(e) => {
+                onClick={() => {
                   if (dragStateRef.current.moved) return;
-                  centerCard(e.currentTarget, 'smooth');
                   onChange(item.id);
                 }}
                 style={{
                   position: 'relative', display: 'flex', flexDirection: 'column',
-                  flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'center',
+                  flex: `0 0 ${cardWidth}px`, scrollSnapAlign: 'start',
                   minWidth: 0, overflow: 'hidden',
                   gap: compact ? 6 : 7, padding: compact ? 8 : 9, borderRadius: compact ? 10 : 12,
                   border: isActive ? '2px solid var(--uxu-primary)' : '1px solid var(--uxu-border-subtle, rgba(148,163,184,0.25))',
