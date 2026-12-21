@@ -215,11 +215,12 @@ export const Modal: React.FC<ModalProps> = ({
 
           <button
             type="button"
-            className="uxu-modal__close"
+            className="uxu-modal__close uxu-modal__close--glass rounded-full"
+            data-uxu-glass-close="true"
             onClick={onClose}
             aria-label="Pencereyi kapat"
           >
-            <X size={18} />
+            <X size={16} strokeWidth={2.2} aria-hidden="true" />
           </button>
         </div>
 
