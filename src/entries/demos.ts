@@ -32,4 +32,9 @@ export {
   TesseraGLDemo,
   type TesseraGLDemoProps,
 } from '../features/demos/TesseraGLDemo';
+export {
+  SkilloraGLDemo as SkilloraGLTemplate,
+  SkilloraGLDemo,
+  type SkilloraGLDemoProps,
+} from '../features/demos/SkilloraGLDemo';
 export * from '../features/landing-template';

@@ -364,5 +364,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#090E1A',
       previewBgLight: '#F9FBFF',
     },
+    {
+      id: 'skillora',
+      testId: 'landing-demo-skillora',
+      title: 'SkilloraGL',
+      category: 'specialized',
+      href: '/demos/skillora',
+      sectionId: 'demo-skillora',
+      subItemId: 'skillora',
+      badgeLabel: isTR ? 'Eğitim & Stüdyo' : 'Studio Learning',
+      badgeTone: 'warning',
+      description: isTR
+        ? 'Sıcak terracotta paletli stüdyo öğrenme paneli: Spotlight müfredat indeksi, aktif sprint checklist, skill telemetry sparkline, haftalık ajanda/RSVP ve ödev tablosu.'
+        : 'Warm terracotta studio learning dashboard featuring a Spotlight curriculum index, active sprint checklist, skill telemetry sparkline, weekly schedule/RSVP, and assignments table.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/skillora-dark.jpg',
+      lightImageSrc: '/demos/skillora-light.jpg',
+      imageAlt: 'SkilloraGL — Studio Learning Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#11100F',
+      previewBgLight: '#ECEBE8',
+    },
   ];
 }

@@ -86,6 +86,7 @@ import { HavenDeskGLDemo } from './features/demos/HavenDeskGLDemo';
 import { LivaCordGLDemo } from './features/demos/LivaCordGLDemo';
 import { DwellioGLDemo } from './features/demos/DwellioGLDemo';
 import { CloudSyncGLDemo } from './features/demos/CloudSyncGLDemo';
+import { SkilloraGLDemo } from './features/demos/SkilloraGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -105,6 +106,7 @@ export type MainSectionId =
   | 'demo-livacord'
   | 'demo-dwellio'
   | 'demo-cloudsync'
+  | 'demo-skillora'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1033,6 +1035,15 @@ export const App: React.FC = () => {
         onSelect: () => handleSidebarSelect('demo-halden', 'halden'),
       },
       {
+        id: 'view-demo-skillora',
+        title: 'SkilloraGL — Stüdyo Öğrenme & Müfredat Paneli',
+        subtitle: 'Sıcak terracotta palet, Spotlight müfredat indeksi, aktif sprint checklist, skill telemetry, haftalık takvim ve ödev tablosu',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D S',
+        onSelect: () => handleSidebarSelect('demo-skillora', 'skillora'),
+      },
+      {
         id: 'view-demo-plusgap',
         title: 'PlusgapGL — Üniversite Burs & Aid Office Yönetim Paneli',
         subtitle: 'Dönem bazlı burs açığı KPI kartları, 4 yıllık plan halkası, koyu son tarihler kartı ve danışmanlık panosu',
@@ -1258,6 +1269,18 @@ export const App: React.FC = () => {
           }}
         >
           <HaldenGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-skillora' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <SkilloraGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-plusgap' ? (
         <div
