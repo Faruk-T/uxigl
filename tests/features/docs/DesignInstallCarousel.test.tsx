@@ -22,14 +22,14 @@ describe('DesignInstallCarousel', () => {
     window.localStorage.clear();
   });
 
-  it('renders all 17 showcase designs with TR labels and Dark screenshots in dark mode', () => {
+  it('renders all 18 showcase designs with TR labels and Dark screenshots in dark mode', () => {
     renderCarousel('dark', true);
 
     expect(screen.getByText('Tasarıma Göre Parametreli Kurulum Seçici')).toBeInTheDocument();
     expect(screen.getByText('Koyu Önizleme')).toBeInTheDocument();
 
     const options = screen.getAllByRole('option');
-    expect(options).toHaveLength(17);
+    expect(options).toHaveLength(18);
 
     const previewImg = screen.getByAltText(/LivaCord — Dark Preview/i) as HTMLImageElement;
     expect(previewImg.getAttribute('src')).toBe('/demos/livacord-dark.jpg');

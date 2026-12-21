@@ -5,6 +5,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
 import { ToastProvider } from '../../src/providers/ToastProvider';
 import { SkilloraGLDemo } from '../../src/features/demos/SkilloraGLDemo';
+import { RouteService } from '../../src/core/services/RouteService';
 
 afterEach(() => {
   cleanup();
@@ -77,5 +78,14 @@ describe('SkilloraGLDemo', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
     expect(screen.getByText('You are all caught up.')).toBeTruthy();
+  });
+
+  it('registers /demos/skillora in RouteService', () => {
+    expect(RouteService.buildPath('demo-skillora')).toBe('/demos/skillora');
+    expect(RouteService.parsePath('/demos/skillora')).toEqual({
+      sectionId: 'demo-skillora',
+      subItemId: 'skillora',
+      path: '/demos/skillora',
+    });
   });
 });
