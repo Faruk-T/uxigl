@@ -3,7 +3,12 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import React, { useState } from 'react';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import { buildOpenedWindowList } from '../../src/features/osgl/windowStateReducers';
+import {
+  buildOpenedWindowList,
+  sanitizePersistedWindows,
+  WINDOW_Z_BASE,
+  WINDOW_Z_MAX,
+} from '../../src/features/osgl/windowStateReducers';
 import { resolveWindowHeaderStyle, shouldUseTrafficLightPill } from '../../src/features/osgl/windowHeaderStyle';
 import { WindowBehaviorsTab } from '../../src/features/osgl/theme-studio/WindowBehaviorsTab';
 import { useWindowManager } from '../../src/features/osgl/useWindowManager';
@@ -345,6 +350,134 @@ describe('OSGL Window Behaviors & Open Modes', () => {
     fireEvent.mouseLeave(group);
     for (const svg of svgs) {
       expect(svg).toHaveStyle({ opacity: '0' });
+    }
+  });
+
+  it('sanitizePersistedWindows normalizes runaway persisted zIndex values below TopMenuBar', () => {
+    const sanitized = sanitizePersistedWindows({
+      rawWindows: [
+        {
+          id: 'win-notes',
+          appId: 'notes',
+          x: 40,
+          y: 40,
+          width: 640,
+          height: 480,
+          zIndex: 3500,
+          minimized: false,
+          maximized: false,
+        },
+        {
+          id: 'win-crm',
+          appId: 'crm',
+          x: 60,
+          y: 60,
+          width: 800,
+          height: 540,
+          zIndex: 2450,
+          minimized: false,
+          maximized: false,
+        },
+      ],
+      allowedIds: new Set(['crm', 'notes']),
+      winMaxVer: 99,
+      vw: 1440,
+      vh: 900,
+    });
+
+    const crm = sanitized.find((w) => w.appId === 'crm')!;
+    const notes = sanitized.find((w) => w.appId === 'notes')!;
+    expect(crm.zIndex).toBe(WINDOW_Z_BASE + 1);
+    expect(notes.zIndex).toBe(WINDOW_Z_BASE + 2);
+    expect(notes.zIndex).toBeGreaterThan(crm.zIndex);
+    expect(notes.zIndex).toBeLessThan(WINDOW_Z_MAX);
+  });
+
+  it('useWindowManager keeps topZ bounded below TopMenuBar and skips no-op focusWindow clicks', () => {
+    function FocusZHarness() {
+      const mgr = useWindowManager({
+        apps: TEST_APPS,
+        savedState: {
+          windows: [
+            {
+              id: 'win-crm',
+              appId: 'crm',
+              x: 40,
+              y: 40,
+              width: 800,
+              height: 540,
+              zIndex: 2800,
+              minimized: false,
+              maximized: false,
+            },
+            {
+              id: 'win-notes',
+              appId: 'notes',
+              x: 80,
+              y: 80,
+              width: 640,
+              height: 480,
+              zIndex: 2900,
+              minimized: false,
+              maximized: false,
+            },
+          ],
+          topZ: 2900,
+          windowMaxVersion: 99,
+        } as never,
+        scopeKey: 'z-ceiling-test',
+        showMobileLayout: false,
+        setMobileOpenAppId: () => {},
+        windowAnimation: false,
+        qualityMode: 'performance',
+        notify: () => {},
+      });
+
+      return (
+        <div>
+          <button type="button" onClick={() => mgr.focusWindow('win-notes')}>
+            Focus Notes
+          </button>
+          <button type="button" onClick={() => mgr.focusWindow('win-crm')}>
+            Focus CRM
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              for (let i = 0; i < 2000; i += 1) {
+                mgr.focusWindow(i % 2 === 0 ? 'win-crm' : 'win-notes');
+              }
+            }}
+          >
+            Hammer Focus
+          </button>
+          <div data-testid="top-z">{mgr.topZ}</div>
+          <div data-testid="win-z">
+            {mgr.windows.map((w) => `${w.appId}:${w.zIndex}`).join(',')}
+          </div>
+        </div>
+      );
+    }
+
+    render(<FocusZHarness />);
+    const initialTopZ = Number(screen.getByTestId('top-z').textContent);
+    expect(initialTopZ).toBe(WINDOW_Z_BASE + 2);
+    expect(initialTopZ).toBeLessThan(WINDOW_Z_MAX);
+
+    // Clicking already-topmost window must not increment topZ
+    fireEvent.click(screen.getByText('Focus Notes'));
+    fireEvent.click(screen.getByText('Focus Notes'));
+    expect(Number(screen.getByTestId('top-z').textContent)).toBe(initialTopZ);
+
+    // Switching focus 2000 times must re-normalize and never exceed WINDOW_Z_MAX (1800)
+    fireEvent.click(screen.getByText('Hammer Focus'));
+    const afterHammerTopZ = Number(screen.getByTestId('top-z').textContent);
+    expect(afterHammerTopZ).toBeLessThanOrEqual(WINDOW_Z_MAX);
+    const zValues = (screen.getByTestId('win-z').textContent || '')
+      .split(',')
+      .map((pair) => Number(pair.split(':')[1]));
+    for (const z of zValues) {
+      expect(z).toBeLessThanOrEqual(WINDOW_Z_MAX);
     }
   });
 });

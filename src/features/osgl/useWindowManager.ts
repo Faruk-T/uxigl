@@ -19,7 +19,10 @@ import {
   applyToggleMaximize,
   buildOpenedWindowList,
   buildSideBySideWindowList,
+  normalizeWindowZIndices,
   sanitizePersistedWindows,
+  WINDOW_Z_BASE,
+  WINDOW_Z_MAX,
 } from './windowStateReducers';
 
 export { clampWindowToViewport };
@@ -86,21 +89,32 @@ export function useWindowManager({
     [allowedIds]
   );
 
-  const [windows, setWindows] = useState<FloatingWindowState[]>(() =>
-    sanitizeWindows(savedState?.windows, savedState?.windowMaxVersion)
+  const initialWindows = useMemo(
+    () => sanitizeWindows(savedState?.windows, savedState?.windowMaxVersion),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
   );
+  const [windows, setWindows] = useState<FloatingWindowState[]>(initialWindows);
   const [windowBoundsByApp, setWindowBoundsByApp] = useState<Record<string, WindowBounds>>(
     () => savedState?.windowBoundsByApp ?? {}
   );
-  const initialTopZ = savedState?.topZ ?? 24;
+  const initialTopZ = initialWindows.reduce((maxZ, w) => Math.max(maxZ, w.zIndex), WINDOW_Z_BASE);
   const [topZ, setTopZ] = useState(initialTopZ);
   const topZRef = useRef(initialTopZ);
+  const windowsRef = useRef(windows);
+  windowsRef.current = windows;
   const [closingWindowIds, setClosingWindowIds] = useState<string[]>([]);
   const [minimizingWindowIds, setMinimizingWindowIds] = useState<string[]>([]);
   const [highlightedWindowId, setHighlightedWindowId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
 
   const allocateZ = useCallback((count = 1): number => {
+    if (topZRef.current + count > WINDOW_Z_MAX) {
+      const normalized = normalizeWindowZIndices(windowsRef.current);
+      windowsRef.current = normalized.windows;
+      setWindows(normalized.windows);
+      topZRef.current = normalized.topZ;
+    }
     const start = topZRef.current + 1;
     topZRef.current += count;
     setTopZ(topZRef.current);
@@ -111,9 +125,10 @@ export function useWindowManager({
   useEffect(() => {
     if (prevScopeRef.current !== scopeKey) {
       prevScopeRef.current = scopeKey;
-      const resetZ = savedState?.topZ ?? 24;
+      const nextSanitized = sanitizeWindows(savedState?.windows, savedState?.windowMaxVersion);
+      const resetZ = nextSanitized.reduce((maxZ, w) => Math.max(maxZ, w.zIndex), WINDOW_Z_BASE);
       topZRef.current = resetZ;
-      setWindows(sanitizeWindows(savedState?.windows, savedState?.windowMaxVersion));
+      setWindows(nextSanitized);
       setWindowBoundsByApp(savedState?.windowBoundsByApp ?? {});
       setTopZ(resetZ);
     } else {
@@ -233,6 +248,14 @@ export function useWindowManager({
   );
 
   const focusWindow = (winId: string) => {
+    const visible = windowsRef.current.filter((w) => !w.minimized);
+    const currentTop =
+      visible.length > 0
+        ? visible.reduce((best, cur) => (cur.zIndex >= best.zIndex ? cur : best))
+        : null;
+    if (currentTop?.id === winId && currentTop.zIndex <= WINDOW_Z_MAX) {
+      return;
+    }
     const nextZ = allocateZ(1);
     setWindows((prev) => prev.map((w) => (w.id === winId ? { ...w, zIndex: nextZ } : w)));
   };

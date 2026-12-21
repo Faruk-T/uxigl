@@ -113,6 +113,9 @@ export function DesktopGrid({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    // React portal (document.body) içinden bubble eden olayları yok say:
+    // aksi halde setPointerCapture portal menülerinin click olayını yutar.
+    if (!(e.target instanceof Node) || !e.currentTarget.contains(e.target)) return;
     if ((e.target as HTMLElement).closest(
       'button, input, [data-osgl-folder-id], [data-macos-window="true"], [data-macos-dock="true"], [data-macos-context="true"], [data-desktop-widget]'
     )) return;

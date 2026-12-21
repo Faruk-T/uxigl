@@ -21,6 +21,7 @@ import { PersistedWindowBody } from './useWindowBodyPersistence';
 import { useFloatingWindowPointer } from './useFloatingWindowPointer';
 import { getLogicalViewportSize } from './displayScaleUtils';
 import { computeSnapBounds, RESIZE_HANDLE_SPECS, type SnapZone } from './windowGeometry';
+import { WINDOW_Z_MAX } from './windowStateReducers';
 
 export function FloatingWindows({
   apps, windows, setWindows, closingWindowIds, minimizingWindowIds = [], highlightedWindowId,
@@ -245,7 +246,7 @@ export function FloatingWindows({
                 height: isFullscreen ? '100dvh' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : win.height,
                 maxWidth: isFullscreen ? '100vw' : isMaximized ? 'calc(100% - 24px)' : '100%',
                 maxHeight: isFullscreen ? '100dvh' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : '100%',
-                zIndex: isFullscreen ? 3100 + (win.zIndex % 200) : win.zIndex,
+                zIndex: isFullscreen ? 3100 + (win.zIndex % 200) : Math.min(win.zIndex, WINDOW_Z_MAX),
                 borderRadius: radius,
                 border: isFullscreen
                   ? 'none'

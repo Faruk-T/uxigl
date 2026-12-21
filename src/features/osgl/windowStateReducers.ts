@@ -19,6 +19,32 @@ import {
 } from './windowGeometry';
 
 export const MAX_OPEN_WINDOWS = 8;
+export const WINDOW_Z_BASE = 24;
+/** Upper bound for normal/maximized windows: always below Dock (1950/2100), TopMenuBar (2200) & menus. */
+export const WINDOW_Z_MAX = 1800;
+
+export function normalizeWindowZIndices(windows: FloatingWindowState[]): {
+  windows: FloatingWindowState[];
+  topZ: number;
+} {
+  if (windows.length === 0) {
+    return { windows, topZ: WINDOW_Z_BASE };
+  }
+  const orderedIds = windows
+    .map((w, idx) => ({ id: w.id, zIndex: Number.isFinite(w.zIndex) ? w.zIndex : WINDOW_Z_BASE, idx }))
+    .sort((a, b) => (a.zIndex !== b.zIndex ? a.zIndex - b.zIndex : a.idx - b.idx));
+  const rankById = new Map<string, number>();
+  orderedIds.forEach((entry, rank) => {
+    rankById.set(entry.id, WINDOW_Z_BASE + 1 + rank);
+  });
+  return {
+    windows: windows.map((w) => ({
+      ...w,
+      zIndex: rankById.get(w.id) ?? WINDOW_Z_BASE + 1,
+    })),
+    topZ: WINDOW_Z_BASE + orderedIds.length,
+  };
+}
 
 export function sanitizePersistedWindows(params: {
   rawWindows?: FloatingWindowState[];
@@ -30,7 +56,7 @@ export function sanitizePersistedWindows(params: {
   const { rawWindows, allowedIds, winMaxVer, vw, vh } = params;
   if (!rawWindows || rawWindows.length === 0) return [];
   const upgradeMaximized = (winMaxVer ?? 0) < CURRENT_WINDOW_MAX_VERSION;
-  return rawWindows
+  const clamped = rawWindows
     .filter((w) => allowedIds.has(w.appId))
     .slice(-MAX_OPEN_WINDOWS)
     .map((w) => {
@@ -44,6 +70,7 @@ export function sanitizePersistedWindows(params: {
           : w;
       return clampWindowToViewport(next, vw, vh);
     });
+  return normalizeWindowZIndices(clamped).windows;
 }
 
 export function buildOpenedWindowList(params: {
