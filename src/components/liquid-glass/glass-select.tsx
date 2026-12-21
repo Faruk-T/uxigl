@@ -18,6 +18,8 @@ import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from './glass-popu
 
 export type GlassSelectOption = { value: string; label: ReactNode; disabled?: boolean }
 
+export type GlassSelectSize = 'sm' | 'md' | 'lg'
+
 export type GlassSelectProps = {
   label: ReactNode
   options: GlassSelectOption[]
@@ -27,6 +29,10 @@ export type GlassSelectProps = {
   placeholder?: string
   disabled?: boolean
   name?: string
+  /** Trigger pill height matching `GlassInput` & `GlassButton` (`sm`: 32px, `md`: 40px, `lg`: 48px). Default `'lg'`. */
+  size?: GlassSelectSize
+  /** Visually hides the label without reserving vertical flex gap above the trigger. Default `false`. */
+  hideLabel?: boolean
   /** Text alignment inside the trigger pill. Default `'start'`. Set `'center'` for balanced centered labels. */
   align?: 'start' | 'center'
   /** `quick`: it opens in 250 ms and shuts in 200 (Emil Kowalski's timings for a list that opens), the same motion played faster. Default: the page's tempo (`setGlassTempo`), else `default`, the time it was made with. */
@@ -34,11 +40,18 @@ export type GlassSelectProps = {
   className?: string
 }
 
-export function GlassSelect({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, align = 'start', tempo, className = '' }: GlassSelectProps) {
+const selectSizes: Record<GlassSelectSize, { trigger: string; padStart: string; padCenter: string; icon: string }> = {
+  sm: { trigger: 'h-8 text-[13px] gap-1.5', padStart: 'pl-3.5 pr-3', padCenter: 'px-3', icon: 'size-3.5' },
+  md: { trigger: 'h-10 text-sm gap-2', padStart: 'pl-4 pr-3.5', padCenter: 'px-3.5', icon: 'size-4' },
+  lg: { trigger: 'h-12 text-[15px] gap-2', padStart: 'pl-5 pr-4', padCenter: 'px-4', icon: 'size-4' },
+}
+
+export function GlassSelect({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, size = 'lg', hideLabel = false, align = 'start', tempo, className = '' }: GlassSelectProps) {
   const popup = useGlassPopup({ matchWidth: true, tempo })
   const controlled = value !== undefined ? { value } : {}
   const initial = defaultValue !== undefined ? { defaultValue } : {}
   const centered = align === 'center'
+  const sz = selectSizes[size]
 
   return (
     <Select
@@ -49,18 +62,18 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       disabled={disabled}
       name={name}
     >
-      <div className={`flex w-64 min-w-0 flex-col gap-2 ${className}`}>
-        <SelectLabel className="truncate text-sm font-medium text-neutral-900 dark:text-white">{label}</SelectLabel>
+      <div className={`flex w-64 min-w-0 flex-col ${hideLabel ? 'gap-0' : 'gap-2'} ${className}`}>
+        <SelectLabel className={hideLabel ? 'sr-only' : 'truncate text-sm font-medium text-neutral-900 dark:text-white'}>{label}</SelectLabel>
         <SelectTrigger
           data-glass-host=""
-          className={`flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-full border border-black/10 bg-white/60 ${centered ? 'px-4' : 'pr-4 pl-5'} text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900`}
+          className={`flex ${sz.trigger} w-full min-w-0 cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 ${centered ? sz.padCenter : sz.padStart} font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900`}
         >
           <GlassPopupAnchor popup={popup} />
-          {centered && <span aria-hidden className="size-4 shrink-0" />}
+          {centered && <span aria-hidden className={`${sz.icon} shrink-0`} />}
           <span className={`min-w-0 flex-1 truncate whitespace-nowrap ${centered ? 'text-center' : 'text-left'}`}>
             <SelectValue />
           </span>
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-60">
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`${sz.icon} shrink-0 opacity-60`}>
             <path d="m6 9 6 6 6-6" />
           </svg>
         </SelectTrigger>

@@ -64,6 +64,7 @@ import { drawAround, drawDom } from './dom-snapshot'
 import { GLOW, GLOW_SMALL, GOOEY, HANDED_ON, MENU, MORPH, MORPH_GLOW, MORPH_GLOW_SMALL, QUICK, SPRINGS, TEMPO_CSS, clamp, getGlassEngine, lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf, type GlassEngine, type GlassTempo, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'
 import { GlassStyles, whenSettled, type GlassOptics } from './glass-layer'
 import { lightSurfaceShadowScale } from './glass-shadow'
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
 
 const DESIGN_HEIGHT = 120
 /** The control is GlassButton's glass: its tint, no frost, its light and shadow. */
@@ -1709,10 +1710,11 @@ const canvasStyle = { position: 'absolute', zIndex: -1, maxWidth: 'none', pointe
 
 /** The surface's share of the glass: the first child of the popup's content. */
 export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
+  const liquidGlassActive = useLiquidGlassActive()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const holdRef = useRef<HTMLSpanElement>(null)
   const shadowRef = useRef<HTMLSpanElement>(null)
-  useEffect(() => morph.setPanel(canvasRef.current, holdRef.current, shadowRef.current), [morph])
+  useEffect(() => (liquidGlassActive ? morph.setPanel(canvasRef.current, holdRef.current, shadowRef.current) : undefined), [morph, liquidGlassActive])
   return (
     <>
       <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
@@ -1724,8 +1726,9 @@ export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
 
 /** The anchor's share of the glass: the first child of the control that opens the popup. */
 export function GlassPopupAnchor({ popup }: { popup: GlassPopup }) {
+  const liquidGlassActive = useLiquidGlassActive()
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  useEffect(() => popup.setTrigger(canvasRef.current), [popup])
+  useEffect(() => (liquidGlassActive ? popup.setTrigger(canvasRef.current) : undefined), [popup, liquidGlassActive])
   return (
     <>
       <GlassStyles />

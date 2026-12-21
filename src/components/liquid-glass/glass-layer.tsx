@@ -68,6 +68,7 @@ import {
   type Spring,
 } from './engine'
 import { lightSurfaceShadowScale } from './glass-shadow'
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
 
 export type GlassMaterial = 'clear' | 'tinted'
 export type GlassDroplet = 'none' | 'apart' | 'merged'
@@ -525,6 +526,8 @@ export function GlassLayer({
   restHeight,
   optics,
 }: GlassLayerProps) {
+  const liquidGlassActive = useLiquidGlassActive()
+  const effectiveDisabled = disabled || !liquidGlassActive
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // The droplet mode changes without rebuilding the glass, so the change itself animates.
   const dropletRef = useRef(droplet)
@@ -561,7 +564,7 @@ export function GlassLayer({
     const canvas = canvasRef.current
     const host = canvas?.parentElement
     const ctx = canvas?.getContext('2d')
-    const engine = disabled ? null : getGlassEngine()
+    const engine = effectiveDisabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
@@ -1323,7 +1326,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, effectiveDisabled, swell, pull])
 
   return (
     <>
