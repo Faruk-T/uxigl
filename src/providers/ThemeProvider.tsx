@@ -10,6 +10,7 @@ import React, {
 import type {
   BorderContrastPreset,
   BuiltinSeedPaletteId,
+  ConcreteWorkspaceShellId,
   FontFamilyPreset,
   GoogleIconStyle,
   IThemeEngine,
@@ -65,6 +66,8 @@ export interface ThemeProviderProps {
   defaultShell?: WorkspaceShellPreset;
   /** Optional custom palettes registered by the host application */
   extraPalettes?: SeedPaletteDefinition[];
+  /** Optional allowlist of selectable workspace shells (e.g. `['osgl', 'enterprisegl', 'flowgl']`) */
+  availableShells?: ReadonlyArray<ConcreteWorkspaceShellId>;
   /** Optional initial per-user storage scope key */
   initialUserScopeKey?: string;
 }
@@ -111,6 +114,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   defaultRadius,
   defaultShell,
   extraPalettes,
+  availableShells,
   initialUserScopeKey,
 }) => {
   const [systemMode, setSystemMode] = useState<ResolvedThemeMode>(() =>
@@ -527,6 +531,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       activePalette,
       availablePalettes,
       availableFontPresets,
+      availableShells,
       userScopeKey,
       setUserScopeKey,
       setMode,
@@ -566,6 +571,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       activePalette,
       availablePalettes,
       availableFontPresets,
+      availableShells,
       userScopeKey,
       setUserScopeKey,
       setMode,

@@ -226,6 +226,67 @@ export function ShellMiniThumbnail({ id, compact = false }: { id: ConcreteWorksp
     );
   }
 
+  if (id === 'driveprogl') {
+    return (
+      <div style={frameStyle}>
+        <div style={{ width: 28, background: C_SURFACE, borderRight: `1px solid ${C_BORDER}`, padding: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <span style={{ height: 5, borderRadius: 3, background: 'var(--uxu-primary)' }} />
+          <span style={{ height: 3, borderRadius: 2, background: C_SUBTLE }} />
+          <span style={{ height: 3, borderRadius: 2, background: C_SUBTLE }} />
+        </div>
+        <div style={{ flex: 1, padding: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <div style={{ display: 'flex', gap: 3, height: 11 }}>
+            <span style={{ flex: 1, borderRadius: 3, background: 'color-mix(in srgb, var(--uxu-primary) 22%, transparent)', border: `1px solid ${C_BORDER}` }} />
+            <span style={{ flex: 1, borderRadius: 3, background: C_SURFACE, border: `1px solid ${C_BORDER}` }} />
+          </div>
+          <div style={{ flex: 1, borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}`, padding: 3, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <span style={{ height: 3, width: '75%', borderRadius: 99, background: 'var(--uxu-primary)', opacity: 0.7 }} />
+            <span style={{ height: 3, width: '55%', borderRadius: 99, background: C_SUBTLE }} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'taskflowgl' || id === 'haldengl' || id === 'contentprogl' || id === 'plusgapgl' || id === 'havendeskgl') {
+    return (
+      <div style={frameStyle}>
+        <div
+          style={{
+            width: id === 'havendeskgl' ? 30 : 24,
+            background: id === 'havendeskgl' ? 'color-mix(in srgb, var(--uxu-primary) 35%, #0f172a)' : C_SURFACE,
+            borderRight: `1px solid ${C_BORDER}`,
+            padding: 4, display: 'flex', flexDirection: 'column', gap: 3,
+          }}
+        >
+          <span style={{ height: 4.5, borderRadius: 2, background: id === 'havendeskgl' ? '#ffffff' : 'var(--uxu-primary)' }} />
+          <span style={{ height: 3, borderRadius: 2, background: C_SUBTLE, opacity: 0.7 }} />
+          <span style={{ height: 3, borderRadius: 2, background: C_SUBTLE, opacity: 0.5 }} />
+        </div>
+        <div style={{ flex: 1, padding: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+          {id === 'contentprogl' ? (
+            <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 3 }}>
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <span key={i} style={{ borderRadius: 3, background: i === 0 ? 'color-mix(in srgb, var(--uxu-primary) 26%, transparent)' : C_SURFACE, border: `1px solid ${C_BORDER}` }} />
+              ))}
+            </div>
+          ) : id === 'taskflowgl' ? (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 3.5 }}>
+              <span style={{ height: 5, width: '58%', marginLeft: '8%', borderRadius: 99, background: 'var(--uxu-primary)' }} />
+              <span style={{ height: 5, width: '48%', marginLeft: '28%', borderRadius: 99, background: C_MUTED, opacity: 0.75 }} />
+              <span style={{ height: 5, width: '62%', marginLeft: '14%', borderRadius: 99, background: 'var(--uxu-primary)', opacity: 0.55 }} />
+            </div>
+          ) : (
+            <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 3 }}>
+              <span style={{ borderRadius: 4, background: C_SURFACE, border: `1px solid ${C_BORDER}` }} />
+              <span style={{ borderRadius: 4, background: 'color-mix(in srgb, var(--uxu-primary) 18%, transparent)', border: `1px solid ${C_BORDER}` }} />
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={frameStyle}>
       <div

@@ -52,7 +52,13 @@ export type ConcreteWorkspaceShellId =
   | 'cargogl'
   | 'synthgl'
   | 'projectprogl'
-  | 'adlumegl';
+  | 'adlumegl'
+  | 'driveprogl'
+  | 'haldengl'
+  | 'plusgapgl'
+  | 'contentprogl'
+  | 'taskflowgl'
+  | 'havendeskgl';
 
 /** Pluggable multi-shell workspace skin ('auto' picks host default; 'classic' aliases 'enterprisegl') */
 export type WorkspaceShellPreset = 'auto' | ConcreteWorkspaceShellId | 'classic';
@@ -184,6 +190,8 @@ export interface ThemeContextContract {
   activePalette: SeedPaletteDefinition;
   availablePalettes: SeedPaletteDefinition[];
   availableFontPresets: FontFamilyPresetDefinition[];
+  /** Optional allowlist of selectable workspace shells configured by the host application */
+  availableShells?: ReadonlyArray<ConcreteWorkspaceShellId>;
   userScopeKey?: string;
   setUserScopeKey: (scopeKey?: string) => void;
   setMode: (mode: ThemeMode) => void;

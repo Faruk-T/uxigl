@@ -6,18 +6,23 @@ import type {
   WorkspaceShellPreset,
 } from '../../core/contracts/ThemeContract';
 import {
+  filterWorkspaceShellCatalog,
   normalizeConcreteShellId,
-  WORKSPACE_SHELL_CATALOG,
 } from '../../core/tokens/workspaceShellPresets';
+import { useOptionalTheme } from '../../providers/ThemeProvider';
 import { ShellMiniThumbnail } from './ShellMiniThumbnail';
 
 export const WorkspaceShellGallery: React.FC<{
   value: WorkspaceShellPreset | undefined;
   onChange: (next: WorkspaceShellPreset) => void;
   defaultRoleShell?: ConcreteWorkspaceShellId;
+  /** Optional per-gallery shell allowlist; falls back to `ThemeProvider`'s `availableShells`. */
+  availableShells?: ReadonlyArray<ConcreteWorkspaceShellId>;
   compact?: boolean;
   hideHeader?: boolean;
-}> = ({ value = 'auto', onChange, defaultRoleShell = 'enterprisegl', compact = false, hideHeader = false }) => {
+}> = ({ value = 'auto', onChange, defaultRoleShell = 'enterprisegl', availableShells, compact = false, hideHeader = false }) => {
+  const themeCtx = useOptionalTheme();
+  const visibleCatalog = filterWorkspaceShellCatalog(availableShells ?? themeCtx?.availableShells);
   const isAuto = !value || value === 'auto';
   const effectiveConcrete = normalizeConcreteShellId(value, defaultRoleShell);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -214,7 +219,7 @@ export const WorkspaceShellGallery: React.FC<{
             paddingBottom: 4,
           }}
         >
-          {WORKSPACE_SHELL_CATALOG.map((item) => {
+          {visibleCatalog.map((item) => {
             const isSelected = !isAuto && effectiveConcrete === item.id;
             const isEffectiveViaAuto = isAuto && effectiveConcrete === item.id;
             const isActive = isSelected || isEffectiveViaAuto;
