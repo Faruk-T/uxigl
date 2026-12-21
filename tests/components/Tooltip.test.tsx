@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { Tooltip } from '../../src/components/primitives/Tooltip/Tooltip';
+import { Tooltip, RichTooltip } from '../../src/components/primitives/Tooltip';
 
 describe('Tooltip Primitive Component', () => {
   it('should render children and toggle tooltip visibility on hover and focus', () => {
@@ -57,5 +57,45 @@ describe('Tooltip Primitive Component', () => {
     );
     tooltip = screen.getByRole('tooltip');
     expect(tooltip.classList.contains('uxu-tooltip--left')).toBe(true);
+  });
+
+  it('should render RichTooltip with title, description, badge, footer and glass variant', () => {
+    render(
+      <RichTooltip
+        title="Liquid Glass"
+        description="Yarı saydam derinlik efekti."
+        badge="Yeni"
+        shortcut="Alt+G"
+        placement="right-start"
+        variant="glass"
+        footer="Detaylar"
+        defaultOpen
+      >
+        <button type="button">Bilgi</button>
+      </RichTooltip>
+    );
+
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip.classList.contains('uxu-tooltip--rich')).toBe(true);
+    expect(tooltip.classList.contains('uxu-tooltip--right-start')).toBe(true);
+    expect(tooltip.classList.contains('uxu-tooltip--variant-glass')).toBe(true);
+    expect(screen.getByText('Liquid Glass')).toBeDefined();
+    expect(screen.getByText('Yarı saydam derinlik efekti.')).toBeDefined();
+    expect(screen.getByText('Yeni')).toBeDefined();
+    expect(screen.getByText('Alt+G')).toBeDefined();
+    expect(screen.getByText('Detaylar')).toBeDefined();
+  });
+
+  it('should close tooltip on Escape key', () => {
+    render(
+      <Tooltip content="İpucu" defaultOpen>
+        <button type="button">Hedef</button>
+      </Tooltip>
+    );
+
+    expect(screen.getByRole('tooltip')).toBeDefined();
+    const wrapper = screen.getByRole('button').closest('.uxu-tooltip-wrapper') as HTMLElement;
+    fireEvent.keyDown(wrapper, { key: 'Escape' });
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 });
