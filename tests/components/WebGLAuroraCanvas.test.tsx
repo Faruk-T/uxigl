@@ -92,6 +92,11 @@ describe('WebGLAuroraCanvas Composite Component', () => {
     const stage = container.querySelector('.uxu-webgl-aurora-stage');
     expect(stage).not.toBeNull();
     expect(stage?.getAttribute('aria-hidden')).toBe('true');
+    expect(stage?.hasAttribute('data-glass-skip')).toBe(true);
+    expect(getContextSpy).toHaveBeenCalledWith(
+      'webgl',
+      expect.objectContaining({ preserveDrawingBuffer: true })
+    );
     expect(container.querySelector('canvas.uxu-webgl-aurora-canvas')).not.toBeNull();
     expect(container.querySelector('.uxu-webgl-aurora-vignette')).not.toBeNull();
 
