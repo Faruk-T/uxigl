@@ -153,7 +153,7 @@ export const WebGLAuroraCanvas: React.FC = () => {
       antialias: false,
       depth: false,
       stencil: false,
-      preserveDrawingBuffer: false,
+      preserveDrawingBuffer: true,
       powerPreference: 'low-power',
     });
 
@@ -265,7 +265,7 @@ export const WebGLAuroraCanvas: React.FC = () => {
   }
 
   return (
-    <div className="uxu-webgl-aurora-stage" aria-hidden="true">
+    <div className="uxu-webgl-aurora-stage" aria-hidden="true" data-glass-skip="">
       <canvas ref={canvasRef} className="uxu-webgl-aurora-canvas" />
       <div className="uxu-webgl-aurora-vignette" />
     </div>
