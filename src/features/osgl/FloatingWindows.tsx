@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useMemo } from 'react';
 import { Badge } from '../../components/primitives';
 import { GoogleIcon } from '../../components/primitives';
 import { GlassLayer, type GlassOptics } from '../../components/liquid-glass';
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext';
 import { TrafficLights } from './WindowChrome';
 import {
   OS_THEME_STUDIO_APP_ID,
@@ -52,6 +53,8 @@ export function FloatingWindows({
   renderWindowContent: (appId: string) => React.ReactNode;
   renderThemeStudio: () => React.ReactNode;
 }) {
+  const liquidGlassActive = useLiquidGlassActive();
+  const useGlassWindowLayer = qualityMode !== 'performance' && liquidGlassActive;
   const ptr = useFloatingWindowPointer({ windows, dockVisible, windowSnapEnabled, setWindows, onFocus, onSnapWindow });
 
   useLayoutEffect(() => {
@@ -226,7 +229,7 @@ export function FloatingWindows({
             data-osgl-window-focused={isFocused ? 'true' : 'false'}
             data-osgl-window-maximized={isMaximized ? 'true' : 'false'}
             data-osgl-window-fullscreen={isFullscreen ? 'true' : 'false'}
-            data-glass-host={qualityMode !== 'performance' ? '' : undefined}
+            data-glass-host={useGlassWindowLayer ? '' : undefined}
             className={winClasses}
             ref={(el) => {
               ptr.windowRefs.current[win.id] = el;
@@ -271,7 +274,7 @@ export function FloatingWindows({
             }
           >
             {/* GlassCard methodology: WebGL2 GlassLayer as the host's first child */}
-            {qualityMode !== 'performance' ? (
+            {useGlassWindowLayer ? (
               <GlassLayer
                 material="clear"
                 tint={glassOpacity}
@@ -452,7 +455,7 @@ export function FloatingWindows({
               />
             )}
 
-            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
+            {isMinimizing && windowAnimation && useGlassWindowLayer && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
               <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
                 <WebGLWindowFxCanvas
                   mode="minimize"

@@ -128,7 +128,20 @@ export function useDesktopState({
   const [customBgUrl, setCustomBgUrl] = useState(savedState?.customBgUrl ?? '');
   const [uploadedBgDataUrl, setUploadedBgDataUrl] = useState<string>(savedState?.uploadedBgDataUrl ?? '');
   const [customAppIcons, setCustomAppIcons] = useState<Record<string, string>>(savedState?.customAppIcons ?? {});
-  const [qualityMode, setQualityMode] = useState<QualityMode>(savedState?.qualityMode ?? 'quality');
+  const [qualityMode, setQualityModeState] = useState<QualityMode>(() =>
+    theme.preferences.webglEnabled ? 'quality' : 'performance'
+  );
+  const setQualityMode = useCallback(
+    (next: QualityMode) => {
+      setQualityModeState(next);
+      theme.setWebglEnabled(next === 'quality');
+    },
+    [theme.setWebglEnabled]
+  );
+  useEffect(() => {
+    const synced: QualityMode = theme.preferences.webglEnabled ? 'quality' : 'performance';
+    setQualityModeState((prev) => (prev === synced ? prev : synced));
+  }, [theme.preferences.webglEnabled]);
   const [dockVisible, setDockVisible] = useState<boolean>(savedState?.dockVisible ?? true);
   const [widgetsVisible, setWidgetsVisible] = useState<boolean>(savedState?.widgetsVisible ?? true);
 

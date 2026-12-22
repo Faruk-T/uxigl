@@ -73,24 +73,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
   }, [activeCategory]);
 
   useEffect(() => {
-    const handleConfirmResetAll = () => {
-    setResetConfirmOpen(false);
-    resetTabToDefaults(activeCategory);
-    props.theme.resetPreferences();
-    props.onResetIcons?.();
-    props.onResetWidgets?.();
-    clearUxiGLOSGLStorage();
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.location?.reload === 'function' &&
-      typeof navigator !== 'undefined' &&
-      !navigator.userAgent.includes('jsdom')
-    ) {
-      window.location.reload();
-    }
-  };
-
-  return () => {
+    return () => {
       if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
     };
   }, []);
@@ -119,6 +102,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
     saveChanges,
     discardChanges,
     resetTabToDefaults,
+    markResetApplied,
   } = useThemeStudioDraft(props);
   const tabIdPrefix = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -148,7 +132,9 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
 
   const handleConfirmResetAll = () => {
     setResetConfirmOpen(false);
+    markResetApplied();
     resetTabToDefaults(activeCategory);
+    props.setQualityMode('performance');
     props.theme.resetPreferences();
     props.onResetIcons?.();
     props.onResetWidgets?.();
@@ -194,24 +180,7 @@ export function OSThemeStudioPanel(props: OSThemeStudioProps) {
       >
         {OS_THEME_CATEGORIES.map((cat, idx) => {
           const active = cat.id === activeCategory;
-          const handleConfirmResetAll = () => {
-    setResetConfirmOpen(false);
-    resetTabToDefaults(activeCategory);
-    props.theme.resetPreferences();
-    props.onResetIcons?.();
-    props.onResetWidgets?.();
-    clearUxiGLOSGLStorage();
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.location?.reload === 'function' &&
-      typeof navigator !== 'undefined' &&
-      !navigator.userAgent.includes('jsdom')
-    ) {
-      window.location.reload();
-    }
-  };
-
-  return (
+          return (
             <button
               key={cat.id}
               ref={(el) => {

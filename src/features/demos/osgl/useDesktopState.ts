@@ -69,6 +69,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     setIconFilled,
     setCustomRadiusPx,
     setWorkspaceShell,
+    setWebglEnabled,
     resetPreferences,
   } = useTheme();
   const isDark = resolvedMode === 'dark';
@@ -95,9 +96,20 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
   const [uploadedBgDataUrl, setUploadedBgDataUrl] = useState<string>(
     savedState?.uploadedBgDataUrl ?? ''
   );
-  const [qualityMode, setQualityMode] = useState<QualityMode>(
-    savedState?.qualityMode ?? 'quality'
+  const [qualityMode, setQualityModeState] = useState<QualityMode>(() =>
+    preferences.webglEnabled ? 'quality' : 'performance'
   );
+  const setQualityMode = useCallback(
+    (next: QualityMode) => {
+      setQualityModeState(next);
+      setWebglEnabled(next === 'quality');
+    },
+    [setWebglEnabled]
+  );
+  useEffect(() => {
+    const synced: QualityMode = preferences.webglEnabled ? 'quality' : 'performance';
+    setQualityModeState((prev) => (prev === synced ? prev : synced));
+  }, [preferences.webglEnabled]);
   const [dockVisible, setDockVisible] = useState<boolean>(savedState?.dockVisible ?? true);
   const [dockAppIds, setDockAppIds] = useState<string[]>(() =>
     Array.isArray(savedState?.dockAppIds) && savedState.dockAppIds.length > 0
@@ -482,7 +494,7 @@ export function useDesktopState(initialWallpaper: OSWallpaperId) {
     themePreviewActiveRef.current = false;
   }, []);
 
-  const useWebGLAurora = bgMode === 'aurora' && qualityMode === 'quality';
+  const useWebGLAurora = bgMode === 'aurora' && qualityMode === 'quality' && !preferences.reducedMotion;
 
   useEffect(() => {
     if (!canvasRef.current || !useWebGLAurora) return;

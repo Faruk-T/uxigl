@@ -112,7 +112,8 @@ function areSnapshotsEqual(a: ThemeStudioDraftValues, b: ThemeStudioDraftValues)
     a.themePrefs.iconStyle === b.themePrefs.iconStyle &&
     a.themePrefs.iconFilled === b.themePrefs.iconFilled &&
     a.themePrefs.density === b.themePrefs.density &&
-    a.themePrefs.reducedMotion === b.themePrefs.reducedMotion
+    a.themePrefs.reducedMotion === b.themePrefs.reducedMotion &&
+    Boolean(a.themePrefs.webglEnabled) === Boolean(b.themePrefs.webglEnabled)
   );
 }
 
@@ -143,9 +144,15 @@ function applyFieldToProps<K extends keyof Omit<ThemeStudioDraftValues, 'themePr
     case 'uploadedBgDataUrl':
       props.setUploadedBgDataUrl(value as string);
       break;
-    case 'qualityMode':
-      props.setQualityMode(value as QualityMode);
+    case 'qualityMode': {
+      const nextMode = value as QualityMode;
+      props.setQualityMode(nextMode);
+      const nextWebgl = nextMode === 'quality';
+      if (Boolean(props.theme.preferences.webglEnabled) !== nextWebgl) {
+        props.theme.setWebglEnabled(nextWebgl);
+      }
       break;
+    }
     case 'dockVisible':
       props.setDockVisible(value as boolean);
       break;
@@ -242,6 +249,9 @@ function applyThemePrefToProps<K extends keyof ThemePreferences>(
     case 'reducedMotion':
       theme.setReducedMotion(value as boolean);
       break;
+    case 'webglEnabled':
+      theme.setWebglEnabled(value as boolean);
+      break;
   }
 }
 
@@ -257,7 +267,13 @@ function applySnapshotDiff(
   if (next.bgGradColor2 !== prev.bgGradColor2) props.setBgGradColor2(next.bgGradColor2);
   if (next.customBgUrl !== prev.customBgUrl) props.setCustomBgUrl(next.customBgUrl);
   if (next.uploadedBgDataUrl !== prev.uploadedBgDataUrl) props.setUploadedBgDataUrl(next.uploadedBgDataUrl);
-  if (next.qualityMode !== prev.qualityMode) props.setQualityMode(next.qualityMode);
+  if (next.qualityMode !== prev.qualityMode) {
+    props.setQualityMode(next.qualityMode);
+    const nextWebgl = next.qualityMode === 'quality';
+    if (Boolean(props.theme.preferences.webglEnabled) !== nextWebgl) {
+      props.theme.setWebglEnabled(nextWebgl);
+    }
+  }
   if (next.dockVisible !== prev.dockVisible) props.setDockVisible(next.dockVisible);
   if (next.widgetsVisible !== prev.widgetsVisible) props.setWidgetsVisible(next.widgetsVisible);
   if (next.windowAnimation !== prev.windowAnimation) props.setWindowAnimation(next.windowAnimation);
@@ -314,6 +330,9 @@ function applySnapshotDiff(
   }
   if (nextTp.density !== prevTp.density) props.theme.setDensity(nextTp.density);
   if (nextTp.reducedMotion !== prevTp.reducedMotion) props.theme.setReducedMotion(nextTp.reducedMotion);
+  if (Boolean(nextTp.webglEnabled) !== Boolean(prevTp.webglEnabled)) {
+    props.theme.setWebglEnabled(Boolean(nextTp.webglEnabled));
+  }
 }
 
 export function useThemeStudioDraft(props: OSThemeStudioProps) {
@@ -324,11 +343,36 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
 
   const draftRef = useRef(draft);
   draftRef.current = draft;
+  const savedSnapshotRef = useRef(savedSnapshot);
+  savedSnapshotRef.current = savedSnapshot;
+  const propsRef = useRef(props);
+  propsRef.current = props;
+  const resetAppliedRef = useRef(false);
+  const discardingRef = useRef(false);
 
   const isDirty = useMemo(() => !areSnapshotsEqual(draft, savedSnapshot), [draft, savedSnapshot]);
+  const isDirtyRef = useRef(isDirty);
+  isDirtyRef.current = isDirty;
+
+  // Roll back unsaved live-preview changes (including qualityMode / webglEnabled) if panel unmounts without saving
+  useEffect(() => {
+    return () => {
+      if (isDirtyRef.current && !resetAppliedRef.current) {
+        applySnapshotDiff(savedSnapshotRef.current, draftRef.current, propsRef.current);
+        propsRef.current.onDiscardThemeChanges?.();
+        propsRef.current.theme.setAutoPersist?.(true);
+      }
+    };
+  }, []);
 
   // Keep draft and baseline synced when clean and external props change
   useEffect(() => {
+    if (discardingRef.current) {
+      if (areSnapshotsEqual(liveSnapshot, savedSnapshotRef.current)) {
+        discardingRef.current = false;
+      }
+      return;
+    }
     if (!isDirty) {
       setDraft(liveSnapshot);
       setSavedSnapshot(liveSnapshot);
@@ -354,9 +398,21 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       key: K,
       value: ThemeStudioDraftValues[K]
     ) => {
+      resetAppliedRef.current = false;
       setSavedNotice(false);
+      if (key === 'qualityMode') {
+        props.theme.setAutoPersist?.(false);
+      }
       props.onThemePreviewChange?.();
-      setDraft((prev) => ({ ...prev, [key]: value }));
+      setDraft((prev) =>
+        key === 'qualityMode'
+          ? {
+              ...prev,
+              qualityMode: value as QualityMode,
+              themePrefs: { ...prev.themePrefs, webglEnabled: value === 'quality' },
+            }
+          : { ...prev, [key]: value }
+      );
       applyFieldToProps(key, value, props);
     },
     [props]
@@ -364,14 +420,21 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
 
   const updateThemePref = useCallback(
     <K extends keyof ThemePreferences>(key: K, value: ThemePreferences[K]) => {
+      resetAppliedRef.current = false;
       setSavedNotice(false);
       props.theme.setAutoPersist?.(false);
       props.onThemePreviewChange?.();
       setDraft((prev) => ({
         ...prev,
+        ...(key === 'webglEnabled'
+          ? { qualityMode: (value ? 'quality' : 'performance') as QualityMode }
+          : null),
         themePrefs: { ...prev.themePrefs, [key]: value },
       }));
       applyThemePrefToProps(key, value, props.theme);
+      if (key === 'webglEnabled') {
+        props.setQualityMode(value ? 'quality' : 'performance');
+      }
     },
     [props]
   );
@@ -393,12 +456,14 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
       setGlassIntensity: (intensity) => updateThemePref('glassIntensity', intensity),
       setWorkspaceShell: (shell) => updateThemePref('workspaceShell', shell),
       setReducedMotion: (reduced) => updateThemePref('reducedMotion', reduced),
+      setWebglEnabled: (enabled) => updateThemePref('webglEnabled', enabled),
       resetPreferences: () => {
         setSavedNotice(false);
         props.theme.setAutoPersist?.(false);
         props.onThemePreviewChange?.();
         setDraft((prev) => ({
           ...prev,
+          qualityMode: 'performance',
           themePrefs: {
             ...prev.themePrefs,
             mode: 'light',
@@ -413,19 +478,24 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             iconFilled: false,
             density: 'comfortable',
             reducedMotion: false,
+            webglEnabled: false,
           },
         }));
         props.theme.resetPreferences();
+        props.setQualityMode('performance');
       },
     }),
     [props, draft.themePrefs, updateThemePref]
   );
 
   const saveChanges = useCallback(() => {
+    resetAppliedRef.current = false;
     const nextShell = draftRef.current.themePrefs.workspaceShell;
     if (nextShell && nextShell !== props.theme.preferences.workspaceShell) {
       props.theme.setWorkspaceShell(nextShell);
     }
+    savedSnapshotRef.current = draftRef.current;
+    isDirtyRef.current = false;
     setSavedSnapshot(draftRef.current);
     props.onSaveThemeChanges?.();
     props.theme.persistNow?.();
@@ -434,12 +504,19 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
   }, [props]);
 
   const discardChanges = useCallback(() => {
+    resetAppliedRef.current = false;
+    discardingRef.current = true;
     setSavedNotice(false);
     applySnapshotDiff(savedSnapshot, draftRef.current, props);
+    isDirtyRef.current = false;
     setDraft(savedSnapshot);
     props.onDiscardThemeChanges?.();
     props.theme.setAutoPersist?.(true);
   }, [savedSnapshot, props]);
+
+  const markResetApplied = useCallback(() => {
+    resetAppliedRef.current = true;
+  }, []);
 
   const resetTabToDefaults = useCallback(
     (category: OSThemeCategory) => {
@@ -521,11 +598,11 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
         case 'performance':
           next = {
             ...prev,
-            qualityMode: 'quality',
+            qualityMode: 'performance',
             windowAnimation: true,
             windowMinimizeAnimation: 'scale',
             windowAnimationIntensity: 100,
-            themePrefs: { ...prev.themePrefs, reducedMotion: false },
+            themePrefs: { ...prev.themePrefs, reducedMotion: false, webglEnabled: false },
           };
           break;
       }
@@ -600,5 +677,6 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
     saveChanges,
     discardChanges,
     resetTabToDefaults,
+    markResetApplied,
   };
 }
