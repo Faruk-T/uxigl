@@ -1,4 +1,4 @@
-﻿import { SegmentedControl } from '../../components/composites';
+import { SegmentedControl } from '../../components/composites';
 import { Badge, Button, Slider } from '../../components/primitives';
 import { GoogleIcon, Switch } from '../../components/primitives';
 import type {
