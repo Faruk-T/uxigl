@@ -1,0 +1,154 @@
+.nv-shell {
+  --nv-bg: #f4f7fc;
+  --nv-surface: #ffffff;
+  --nv-surface-alt: #f8fafd;
+  --nv-surface-hover: #eff4fb;
+  --nv-border: #e3eaf4;
+  --nv-border-strong: #cbd5e1;
+  --nv-text: #0f172a;
+  --nv-text-secondary: #475569;
+  --nv-muted: #64748b;
+  --nv-primary: #2563eb;
+  --nv-primary-hover: #1d4ed8;
+  --nv-primary-soft: #eaf1ff;
+  --nv-primary-ink: #1d4ed8;
+  --nv-success-bg: #e7f8ef;
+  --nv-success-ink: #15803d;
+  --nv-warning: #f59e0b;
+  --nv-badge-bg: #f1f5f9;
+  --nv-map-bg: #eaf1fa;
+  --nv-map-park: #d9efe4;
+  --nv-map-water: #cfe2fa;
+  --nv-map-road: #ffffff;
+  --nv-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nv-shadow-card: 0 4px 16px rgba(15, 23, 42, 0.045);
+  --nv-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.2);
+
+  background: var(--nv-bg);
+  color: var(--nv-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  min-height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nv-shell.is-dark {
+  color-scheme: dark;
+  --nv-bg: #0b101b;
+  --nv-surface: #121926;
+  --nv-surface-alt: #182132;
+  --nv-surface-hover: #1f2a3f;
+  --nv-border: rgba(148, 163, 184, 0.16);
+  --nv-border-strong: rgba(148, 163, 184, 0.3);
+  --nv-text: #f1f5f9;
+  --nv-text-secondary: #cbd5e1;
+  --nv-muted: #94a3b8;
+  --nv-primary: #3b82f6;
+  --nv-primary-hover: #60a5fa;
+  --nv-primary-soft: rgba(59, 130, 246, 0.18);
+  --nv-primary-ink: #93c5fd;
+  --nv-success-bg: rgba(34, 197, 94, 0.16);
+  --nv-success-ink: #4ade80;
+  --nv-warning: #fbbf24;
+  --nv-badge-bg: rgba(148, 163, 184, 0.12);
+  --nv-map-bg: #151f30;
+  --nv-map-park: #17302a;
+  --nv-map-water: #142842;
+  --nv-map-road: #243248;
+  --nv-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --nv-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --nv-shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.28);
+}
+
+.nv-shell *,
+.nv-shell *::before,
+.nv-shell *::after {
+  box-sizing: border-box;
+}
+
+.nv-shell button,
+.nv-shell input,
+.nv-shell select {
+  font-family: inherit;
+}
+
+.nv-shell button:focus-visible,
+.nv-shell input:focus-visible,
+.nv-shell select:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-shadow-focus);
+}
+
+.nv-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--nv-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, transform 120ms ease;
+}
+
+.nv-btn-primary:hover {
+  background: var(--nv-primary-hover);
+}
+
+.nv-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--nv-border-strong);
+  background: var(--nv-surface);
+  color: var(--nv-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.nv-btn-outline:hover {
+  background: var(--nv-surface-hover);
+}
+
+.nv-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nv-text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.nv-icon-btn:hover {
+  background: var(--nv-surface-hover);
+  color: var(--nv-text);
+}
+
+.nv-icon-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ef4444;
+  border: 1.5px solid var(--nv-surface);
+}
