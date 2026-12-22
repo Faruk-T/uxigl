@@ -117,7 +117,7 @@
 
 .uxu-app-body {
   position: relative;
-  z-index: 1;
+  /* Stacking context oluşturmaması için z-index verilmez; içerideki position: fixed tam ekran modallar ve datagrid'ler .uxu-sidebar üzerinde çıkabilmelidir. */
   flex: 1;
   min-width: 0;
   height: 100vh;
