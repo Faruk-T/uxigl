@@ -23,6 +23,8 @@
 @import "./uxu/composite-card-segmented.css";
 @import "./uxu/composite-tabs-accordion.css";
 @import "./uxu/composite-modal.css";
+@import "./uxu/composite-overlay-close.css";
+@import "./uxu/primitive-alert.css";
 @import "./uxu/composite-palette-toast.css";
 @import "./uxu/composite-table-stat.css";
 @import "./uxu/showcase-layout.css";
