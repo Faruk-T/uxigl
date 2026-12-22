@@ -1714,7 +1714,15 @@ export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const holdRef = useRef<HTMLSpanElement>(null)
   const shadowRef = useRef<HTMLSpanElement>(null)
-  useEffect(() => (liquidGlassActive ? morph.setPanel(canvasRef.current, holdRef.current, shadowRef.current) : undefined), [morph, liquidGlassActive])
+  useEffect(() => {
+    const panel = canvasRef.current?.parentElement
+    if (!liquidGlassActive) {
+      if (panel) panel.dataset.glassOff = ''
+      return
+    }
+    if (panel) delete panel.dataset.glassOff
+    return morph.setPanel(canvasRef.current, holdRef.current, shadowRef.current)
+  }, [morph, liquidGlassActive])
   return (
     <>
       <canvas ref={canvasRef} aria-hidden style={canvasStyle} />

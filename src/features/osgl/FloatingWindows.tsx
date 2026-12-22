@@ -466,35 +466,6 @@ export function FloatingWindows({
               </div>
             )}
 
-            {launchingWindowIds.includes(win.id) && (
-              <WindowLaunchPreloader
-                app={app}
-                iconBgStyle={iconBgStyle}
-                primaryColor={paletteTokens.primary}
-                isDark={isDark}
-                iconColor={iconColor}
-                iconBgColor={iconBgColor}
-                iconGradColor1={iconGradColor1}
-                iconGradColor2={iconGradColor2}
-                preloaderDurMs={preloaderDurMs}
-                radius={radius}
-              />
-            )}
-
-            {isMinimizing && windowAnimation && qualityMode === 'quality' && windowMinimizeAnimation !== 'none' && windowAnimationIntensity > 0 && (
-              <div style={{ position: 'absolute', inset: 0, zIndex: 25, pointerEvents: 'none', borderRadius: radius }}>
-                <WebGLWindowFxCanvas
-                  mode="minimize"
-                  variant={windowMinimizeAnimation}
-                  gradient={app.gradient}
-                  fallbackColor={paletteTokens.primary}
-                  durationMs={animDurMs}
-                  intensity={windowAnimationIntensity}
-                  borderRadius={radius}
-                />
-              </div>
-            )}
-
             {!isFullscreen && !isMaximized &&
               RESIZE_HANDLE_SPECS.map((spec) => (
                 <div

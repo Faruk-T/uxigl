@@ -19,6 +19,24 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
   type = 'button',
   id,
   'aria-label': ariaLabel,
+  toggleable: _toggleable,
+  pressed: _pressed,
+  defaultPressed: _defaultPressed,
+  onPressedChange: _onPressedChange,
+  onToggle: _onToggle,
+  statusDot: _statusDot,
+  collapsible: _collapsible,
+  expanded: _expanded,
+  defaultExpanded: _defaultExpanded,
+  onExpandedChange: _onExpandedChange,
+  onExpandChange: _onExpandChange,
+  splitAction: _splitAction,
+  splitItems: _splitItems,
+  onSplitSelect: _onSplitSelect,
+  badgeCount: _badgeCount,
+  disableLiquidGlass: _disableLiquidGlass,
+  pill: _pill,
+  ...rest
 }) => {
   const material =
     variant === 'filled' ||
@@ -74,6 +92,7 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
         ...style,
       }}
       className={className}
+      {...(rest as Record<string, unknown>)}
     >
       {!loading && leadingIcon}
       {(!iconOnly || loadingText) && (loading && loadingText ? loadingText : children)}
