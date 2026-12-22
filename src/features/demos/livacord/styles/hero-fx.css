@@ -23,6 +23,11 @@
 }
 
 
+.lc-demo-root .hero-webgl-wrap .uxu-webgl-aurora-stage {
+  position: absolute;
+}
+
+
 /* Flowing Aurora Orbs (complements WebGLAuroraCanvas) */
 .lc-demo-root .hero-aurora-layer {
   position: absolute;
