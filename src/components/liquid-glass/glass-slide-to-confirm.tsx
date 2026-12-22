@@ -35,6 +35,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { drawAround, drawDom } from './dom-snapshot'
 import { GlassStyles } from './glass-layer'
 import { SPRINGS, clamp, getGlassEngine, lerp, mixRgb, smooth, stepSpring, surfaceColorOf, type GlassView, type Rgb, type Spring } from './engine'
+import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
 
 export type GlassSlideState = 'idle' | 'pending' | 'success'
 export type GlassSlideSize = 'sm' | 'md' | 'lg' | 'xl'
@@ -216,6 +217,7 @@ export function GlassSlideToConfirm({
   className = '',
 }: GlassSlideToConfirmProps) {
   const s = sizes[size]
+  const liquidGlassActive = useLiquidGlassActive()
   const [state, setState] = useState<GlassSlideState>('idle')
   const [failed, setFailed] = useState(false)
   // Swaps animate only after the first slide, never on page load.
@@ -268,9 +270,9 @@ export function GlassSlideToConfirm({
 
   useEffect(() => {
     const root = rootRef.current
-    const canvas = canvasRef.current
-    const ctx = canvas?.getContext('2d')
-    if (!root || !canvas || !ctx) return
+    const canvas = liquidGlassActive ? canvasRef.current : null
+    const ctx = canvas?.getContext('2d') ?? null
+    if (!root) return
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-glass-slide="${name}"]`)
     const track = part('track')
     const bed = part('bed')
@@ -289,8 +291,11 @@ export function GlassSlideToConfirm({
     // The default chevron bends into the check; a custom `icon` fades to it instead.
     const ink = mark.querySelector('[data-glass-slide="ink"]')
     const checkPath = check.querySelector('path')
-    let engine = getGlassEngine()
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let engine = liquidGlassActive && canvas && ctx ? getGlassEngine() : null
+    const reduced =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : ({ matches: false } as MediaQueryList)
 
     // Geometry (CSS px): track width and height, thumb diameter and inset, the thumb's travel.
     let W = 0
@@ -744,8 +749,8 @@ export function GlassSlideToConfirm({
     }
 
     const view: GlassView = {
-      canvas,
-      ctx,
+      canvas: canvas as HTMLCanvasElement,
+      ctx: ctx as CanvasRenderingContext2D,
       dirty: false,
       visible: false,
       step: tick,
@@ -953,24 +958,30 @@ export function GlassSlideToConfirm({
     root.addEventListener('keydown', onKeyDown)
     root.addEventListener('keyup', onKeyUp)
     root.addEventListener('blur', letGo)
-    const io = new IntersectionObserver(([entry]) => {
-      view.visible = entry.isIntersecting
-      // The thumb is glass at rest too: white, then the fill's colour once confirmed.
-      if (view.visible) {
-        startLens()
-        view.dirty = true
-        wake()
-      }
-      syncShimmer()
-    })
-    io.observe(root)
-    const ro = new ResizeObserver(() => {
-      measure()
-      write()
-      if (lensOn) view.dirty = true
-      wake()
-    })
-    ro.observe(root)
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            view.visible = entry.isIntersecting
+            // The thumb is glass at rest too: white, then the fill's colour once confirmed.
+            if (view.visible) {
+              startLens()
+              view.dirty = true
+              wake()
+            }
+            syncShimmer()
+          })
+        : null
+    io?.observe(root)
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            measure()
+            write()
+            if (lensOn) view.dirty = true
+            wake()
+          })
+        : null
+    ro?.observe(root)
     // A font that has loaded draws the lit label anew: its kept picture is taken again on the next frame drawn.
     document.fonts?.addEventListener('loadingdone', forgetLit)
     // The idle nudge: a small push the spring returns, until the thumb has been touched.
@@ -988,9 +999,9 @@ export function GlassSlideToConfirm({
       cancelAnimationFrame(raf)
       clearInterval(nudge)
       bands.forEach((one) => one.cancel())
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      io.disconnect()
-      ro.disconnect()
+      if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height)
+      io?.disconnect()
+      ro?.disconnect()
       document.fonts?.removeEventListener('loadingdone', forgetLit)
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('pointermove', onMove)
@@ -1005,7 +1016,7 @@ export function GlassSlideToConfirm({
       root.style.removeProperty('--glass-slide-ink')
       controller.current = null
     }
-  }, [])
+  }, [liquidGlassActive])
 
   const swap = touched ? { 'data-glass-in': '' } : {}
   const statusText = state === 'pending' ? (pendingLabel ?? '') : state === 'success' ? (successLabel ?? '') : ''
@@ -1032,7 +1043,9 @@ export function GlassSlideToConfirm({
       className={`relative isolate block w-full cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full font-medium whitespace-nowrap text-neutral-600 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 aria-disabled:cursor-default data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 dark:text-neutral-300 ${s.host} ${className}`}
     >
       <GlassStyles />
-      <canvas ref={canvasRef} aria-hidden style={{ position: 'absolute', zIndex: 30, maxWidth: 'none', pointerEvents: 'none', width: 0, height: 0 }} />
+      {liquidGlassActive && (
+        <canvas ref={canvasRef} aria-hidden style={{ position: 'absolute', zIndex: 30, maxWidth: 'none', pointerEvents: 'none', width: 0, height: 0 }} />
+      )}
       {/* The track. Once confirmed its left edge retreats into the thumb, carrying the status text. */}
       <span aria-hidden data-glass-slide="track" className="absolute inset-y-0 right-0 left-0">
         <span data-glass-slide="bed" className="absolute inset-x-0 -inset-y-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1]" style={{ clipPath: REST }} />

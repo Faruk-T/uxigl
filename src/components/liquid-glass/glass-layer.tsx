@@ -1331,11 +1331,13 @@ export function GlassLayer({
   return (
     <>
       <GlassStyles />
-      <canvas
-        ref={canvasRef}
-        aria-hidden
-        style={{ position: 'absolute', zIndex: -1, maxWidth: 'none', pointerEvents: 'none', width: 0, height: 0 }}
-      />
+      {!effectiveDisabled && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden
+          style={{ position: 'absolute', zIndex: -1, maxWidth: 'none', pointerEvents: 'none', width: 0, height: 0 }}
+        />
+      )}
     </>
   )
 }

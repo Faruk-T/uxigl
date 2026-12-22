@@ -14,6 +14,7 @@ import { PRESS, pressedLens, sliderOptics, stepSpring, saturate, type Spring } f
 import { useGlassCanvas } from './glass/useGlassCanvas'
 import { Icon, type IconName } from './Icon'
 import { useElementSize, useSyncedState, type Theme } from './shared'
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext'
 
 export type RangeSliderProps = {
   value?: number
@@ -82,6 +83,7 @@ export function RangeSlider({
   pressSpeed = PRESS.omega,
   pressBounce = 1 - PRESS.zeta,
 }: RangeSliderProps) {
+  const liquidGlassActive = useLiquidGlassActive()
   const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
   const [current, setCurrent] = useSyncedState(value, onChange)
   const [areaRef, { width: areaW }] = useElementSize<HTMLDivElement>()
@@ -108,54 +110,57 @@ export function RangeSlider({
     return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - PRESS_LEAD * scale * pc)) }
   }
 
-  const { canvasRef } = useGlassCanvas({
-    width: areaW + MARGIN.x * 2 * unit,
-    height: (MARGIN.top + MARGIN.bottom) * unit,
-    unit,
-    cursorLight: true,
-    step(dt, reduced) {
-      const s = sim.current
-      const pressTarget = s.pressed ? 1 : 0
-      if (reduced) {
-        s.value = { x: fraction, v: 0 }
-        s.press = { x: pressTarget, v: 0 }
-        s.stretch = 0
-        return false
-      }
-      const moving = stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt)
-      // Velocity-driven squash & stretch
-      const speed = s.value.v * length
-      const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * motionStretch))
-      s.stretch += (stretch - s.stretch) * Math.min(1, dt * 18)
-      const zeta = Math.min(1, Math.max(0.05, 1 - pressBounce))
-      const pressing = stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt)
-      return moving || pressing || Math.abs(s.stretch) > 1e-4
+  const { canvasRef } = useGlassCanvas(
+    {
+      width: areaW + MARGIN.x * 2 * unit,
+      height: (MARGIN.top + MARGIN.bottom) * unit,
+      unit,
+      cursorLight: true,
+      step(dt, reduced) {
+        const s = sim.current
+        const pressTarget = s.pressed ? 1 : 0
+        if (reduced) {
+          s.value = { x: fraction, v: 0 }
+          s.press = { x: pressTarget, v: 0 }
+          s.stretch = 0
+          return false
+        }
+        const moving = stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt)
+        // Velocity-driven squash & stretch
+        const speed = s.value.v * length
+        const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * motionStretch))
+        s.stretch += (stretch - s.stretch) * Math.min(1, dt * 18)
+        const zeta = Math.min(1, Math.max(0.05, 1 - pressBounce))
+        const pressing = stepSpring(s.press, pressTarget, Math.max(pressSpeed, 0.01), zeta, dt)
+        return moving || pressing || Math.abs(s.stretch) > 1e-4
+      },
+      draw(bg, _fg, tokens) {
+        const s = sim.current
+        drawTrack(bg, {
+          x: MARGIN.x * unit,
+          y: MARGIN.top * unit,
+          length: areaW,
+          height: TRACK * unit,
+          fillEnd: (MARGIN.x + s.value.x * length) * unit,
+          track: tokens.track,
+          accent: color ?? tokens.accent,
+        })
+        const { lens, x } = glassCenter()
+        return {
+          ...lens,
+          x: MARGIN.x + x,
+          y: MARGIN.top,
+          stretchX: 1 + Math.abs(s.stretch),
+          stretchY: 1 - Math.abs(s.stretch) * 0.45,
+          shiftX: s.stretch * -60,
+          // The resting thumb is a white pill in both themes; it turns to glass only while held.
+          frostCenter: '#ffffff',
+          frostEdge: '#e9ebef',
+        }
+      },
     },
-    draw(bg, _fg, tokens) {
-      const s = sim.current
-      drawTrack(bg, {
-        x: MARGIN.x * unit,
-        y: MARGIN.top * unit,
-        length: areaW,
-        height: TRACK * unit,
-        fillEnd: (MARGIN.x + s.value.x * length) * unit,
-        track: tokens.track,
-        accent: color ?? tokens.accent,
-      })
-      const { lens, x } = glassCenter()
-      return {
-        ...lens,
-        x: MARGIN.x + x,
-        y: MARGIN.top,
-        stretchX: 1 + Math.abs(s.stretch),
-        stretchY: 1 - Math.abs(s.stretch) * 0.45,
-        shiftX: s.stretch * -60,
-        // The resting thumb is a white pill in both themes; it turns to glass only while held.
-        frostCenter: '#ffffff',
-        frostEdge: '#e9ebef',
-      }
-    },
-  })
+    liquidGlassActive,
+  )
 
   const setFraction = (f: number) => {
     const raw = min + saturate(f) * (max - min)
@@ -228,17 +233,49 @@ export function RangeSlider({
           className="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
           style={{ height: areaH }}
         >
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute"
-            style={{
-              left: -MARGIN.x * unit,
-              top: areaH / 2 - MARGIN.top * unit,
-              width: areaW + MARGIN.x * 2 * unit,
-              height: (MARGIN.top + MARGIN.bottom) * unit,
-            }}
-          />
+          {liquidGlassActive ? (
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute"
+              style={{
+                left: -MARGIN.x * unit,
+                top: areaH / 2 - MARGIN.top * unit,
+                width: areaW + MARGIN.x * 2 * unit,
+                height: (MARGIN.top + MARGIN.bottom) * unit,
+              }}
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              data-glass-fallback=""
+              className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-full"
+              style={{
+                height: trackHeights[size],
+                backgroundColor: 'var(--uxu-surface-tonal-high, rgba(148, 163, 184, 0.34))',
+              }}
+            >
+              <span
+                className="block h-full rounded-full"
+                style={{
+                  width: `${(fraction * 100).toFixed(2)}%`,
+                  backgroundColor: color ?? 'var(--uxu-primary, #3291FF)',
+                }}
+              />
+              <span
+                className="block rounded-full bg-white shadow-sm"
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: `${(fraction * 100).toFixed(2)}%`,
+                  width: Math.max(16, Math.round(REST.w * unit * 0.68)),
+                  height: Math.max(16, Math.round(REST.h * unit)),
+                  transform: 'translate(-50%, -50%)',
+                  border: '1px solid var(--uxu-border-subtle, rgba(15, 23, 42, 0.14))',
+                }}
+              />
+            </span>
+          )}
           {/* The thumb carries the input that takes focus; the canvas draws the glass. */}
           <SliderThumb aria-label={ariaLabel} className="pointer-events-none size-px" />
         </SliderTrack>

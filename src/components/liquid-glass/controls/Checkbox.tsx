@@ -11,6 +11,7 @@ import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } f
 import type { GlassTokens } from './glass/tokens'
 import { useGlassCanvas } from './glass/useGlassCanvas'
 import { focusRing, useSyncedState, type Theme } from './shared'
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext'
 
 export type CheckboxProps = {
   checked?: boolean
@@ -47,6 +48,7 @@ export function useGlassCap({
   swell,
   color,
   drawMark,
+  enabled = true,
 }: {
   box: number
   radius: number
@@ -55,52 +57,58 @@ export function useGlassCap({
   swell: number
   color?: string
   drawMark: (ctx: CanvasRenderingContext2D, progress: number, cx: number, cy: number, box: number, tokens: GlassTokens) => void
+  enabled?: boolean
 }) {
   const unit = box / BOX
   const sim = useRef({ fill: { x: on ? 1 : 0, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring })
   const size = { width: (BOX + MARGIN.x * 2) * unit, height: (BOX + MARGIN.top + MARGIN.bottom) * unit }
 
-  const { canvasRef } = useGlassCanvas({
-    ...size,
-    unit,
-    cursorLight: true,
-    step(dt, reduced) {
-      const s = sim.current
-      if (reduced) {
-        s.fill = { x: on ? 1 : 0, v: 0 }
-        s.press = { x: pressed() ? 1 : 0, v: 0 }
-        return false
-      }
-      const a = stepSpring(s.fill, on ? 1 : 0, 18, 1, dt)
-      const b = stepSpring(s.press, pressed() ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
-      return a || b
-    },
-    draw(bg, _fg, tokens) {
-      const s = sim.current
-      const x = MARGIN.x * unit
-      const y = MARGIN.top * unit
-      const r = (radius / BOX) * box
-      // Recessed box, accent fill, then the mark — all beneath the glass.
-      roundRect(bg, x, y, box, box, r)
-      bg.fillStyle = tokens.well
-      bg.fill()
-      const p = saturate(s.fill.x)
-      if (p > 0) {
-        bg.save()
-        bg.globalAlpha = p
+  const { canvasRef } = useGlassCanvas(
+    {
+      ...size,
+      unit,
+      cursorLight: true,
+      step(dt, reduced) {
+        const s = sim.current
+        if (reduced) {
+          s.fill = { x: on ? 1 : 0, v: 0 }
+          s.press = { x: pressed() ? 1 : 0, v: 0 }
+          return false
+        }
+        const a = stepSpring(s.fill, on ? 1 : 0, 18, 1, dt)
+        const b = stepSpring(s.press, pressed() ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
+        return a || b
+      },
+      draw(bg, _fg, tokens) {
+        const s = sim.current
+        const x = MARGIN.x * unit
+        const y = MARGIN.top * unit
+        const r = (radius / BOX) * box
+        // Recessed box, accent fill, then the mark — all beneath the glass.
         roundRect(bg, x, y, box, box, r)
-        bg.fillStyle = color ?? tokens.accent
+        bg.fillStyle = tokens.well
         bg.fill()
-        drawMark(bg, p, x + box / 2, y + box / 2, box, tokens)
-        bg.restore()
-      }
-      const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120)
-      const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
-      const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o)
-      lens.radius = radius * (lens.hy / (BOX / 2))
-      return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
+        const p = saturate(s.fill.x)
+        if (p > 0) {
+          bg.save()
+          bg.globalAlpha = p
+          roundRect(bg, x, y, box, box, r)
+          bg.fillStyle = color ?? tokens.accent
+          bg.fill()
+          drawMark(bg, p, x + box / 2, y + box / 2, box, tokens)
+          bg.restore()
+        }
+        const scaled = scaleOptics(sliderOptics, (BOX * CAP * swell) / 120)
+        const o = { ...scaled, restRefraction: scaled.refraction * REST_BEND, cornerRadius: radius * CAP * swell }
+        const lens = pressedLens(s.press.x, { w: BOX * CAP, h: BOX * CAP }, { w: BOX * CAP * swell, h: BOX * CAP * swell }, 0, o)
+        lens.radius = radius * (lens.hy / (BOX / 2))
+        return { ...lens, x: MARGIN.x + BOX / 2, y: MARGIN.top + BOX / 2, stretchX: 1, stretchY: 1, shiftX: 0 }
+      },
     },
-  })
+    enabled,
+  )
+
+  if (!enabled) return null
 
   const canvas: ReactNode = (
     <canvas
@@ -128,10 +136,12 @@ export function Checkbox({
   swell = 1.18,
 }: CheckboxProps) {
   const id = useId()
+  const liquidGlassActive = useLiquidGlassActive()
   const [on, setOn] = useSyncedState(checked, onChange)
   const box = boxSizes[size]
   const pressedRef = useRef(false)
   const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
+  const boxRadius = shape === 'circle' ? box / 2 : box * 0.3
   const canvas = useGlassCap({
     box,
     radius: shape === 'circle' ? BOX / 2 : 30,
@@ -139,6 +149,7 @@ export function Checkbox({
     pressed: () => pressedRef.current,
     swell,
     color,
+    enabled: liquidGlassActive,
     drawMark(ctx, progress, cx, cy, b) {
       if (progress <= 0.02) return
       // The check stroke draws itself in as the fill arrives.
@@ -179,9 +190,29 @@ export function Checkbox({
         onPointerLeave={() => (pressedRef.current = false)}
         onPointerCancel={() => (pressedRef.current = false)}
         className={`relative shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
-        style={{ width: box, height: box, borderRadius: shape === 'circle' ? box / 2 : box * 0.3 }}
+        style={{ width: box, height: box, borderRadius: boxRadius }}
       >
-        {canvas}
+        {liquidGlassActive ? (
+          canvas
+        ) : (
+          <span
+            aria-hidden="true"
+            data-glass-fallback=""
+            className="pointer-events-none inline-flex h-full w-full items-center justify-center transition-colors duration-150"
+            style={{
+              borderRadius: boxRadius,
+              backgroundColor: on ? (color ?? 'var(--uxu-primary, #3291FF)') : 'var(--uxu-surface-tonal, rgba(148, 163, 184, 0.16))',
+              border: on ? '1.5px solid transparent' : '1.5px solid var(--uxu-border-strong, rgba(148, 163, 184, 0.55))',
+              boxSizing: 'border-box',
+            }}
+          >
+            {on && (
+              <svg width={Math.round(box * 0.62)} height={Math.round(box * 0.62)} viewBox="0 0 14 14" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2.8 7.3L5.6 10.1L11.2 4.1" />
+              </svg>
+            )}
+          </span>
+        )}
       </CheckboxControl>
       {hasVisibleLabel && (
         <label htmlFor={id} className="relative flex cursor-pointer flex-col justify-center select-none" style={{ minHeight: box }}>

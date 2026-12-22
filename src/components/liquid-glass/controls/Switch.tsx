@@ -10,6 +10,7 @@ import { drawTrack, scaleOptics } from './glass/draw'
 import { PRESS, pressedLens, saturate, sliderOptics, stepSpring, type Spring } from './glass/physics'
 import { useGlassCanvas } from './glass/useGlassCanvas'
 import { focusRing, useSyncedState, type Theme } from './shared'
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext'
 
 export type SwitchProps = {
   checked?: boolean
@@ -57,6 +58,7 @@ export function Switch({
   knobBounce = 0.3,
 }: SwitchProps) {
   const id = useId()
+  const liquidGlassActive = useLiquidGlassActive()
   const hasVisibleLabel = typeof label === 'string' && label.trim().length > 0
   const [on, setOn] = useSyncedState(checked, onChange)
   const unit = heights[size] / TRACK.h
@@ -74,53 +76,56 @@ export function Switch({
   const drag = useRef<{ id: number; startX: number; startPos: number; moved: boolean; trail: { x: number; t: number }[] } | null>(null)
   const pointerToggled = useRef(false)
 
-  const { canvasRef } = useGlassCanvas({
-    width: (TRACK.w + MARGIN.x * 2) * unit,
-    height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
-    unit,
-    cursorLight: true,
-    step(dt, reduced) {
-      const s = sim.current
-      const target = s.dragPos ?? (on ? 1 : 0)
-      if (reduced) {
-        s.pos = { x: target, v: 0 }
-        s.press = { x: s.pressed ? 1 : 0, v: 0 }
-        return false
-      }
-      // The knob swells into the clear lens while it crosses the track, then settles.
-      const travelling = s.dragPos === null && Math.abs(s.pos.x - target) > 0.08
-      const a = s.dragPos !== null ? stepSpring(s.pos, target, 40, 1, dt) : stepSpring(s.pos, target, 15, 1 - knobBounce, dt)
-      const b = stepSpring(s.press, s.pressed || travelling ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
-      return a || b
+  const { canvasRef } = useGlassCanvas(
+    {
+      width: (TRACK.w + MARGIN.x * 2) * unit,
+      height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
+      unit,
+      cursorLight: true,
+      step(dt, reduced) {
+        const s = sim.current
+        const target = s.dragPos ?? (on ? 1 : 0)
+        if (reduced) {
+          s.pos = { x: target, v: 0 }
+          s.press = { x: s.pressed ? 1 : 0, v: 0 }
+          return false
+        }
+        // The knob swells into the clear lens while it crosses the track, then settles.
+        const travelling = s.dragPos === null && Math.abs(s.pos.x - target) > 0.08
+        const a = s.dragPos !== null ? stepSpring(s.pos, target, 40, 1, dt) : stepSpring(s.pos, target, 15, 1 - knobBounce, dt)
+        const b = stepSpring(s.press, s.pressed || travelling ? 1 : 0, PRESS.omega, PRESS.zeta, dt)
+        return a || b
+      },
+      draw(bg, _fg, tokens) {
+        const s = sim.current
+        drawTrack(bg, {
+          x: MARGIN.x * unit,
+          y: (MARGIN.top + TRACK.h / 2) * unit,
+          length: w,
+          height: h,
+          fillEnd: (MARGIN.x + TRACK.w) * unit,
+          track: tokens.track,
+          accent: color ?? tokens.accent,
+          fillOpacity: saturate(s.pos.x),
+        })
+        const k = (KNOB.h * lensScale) / 120
+        const o = { ...scaleOptics(sliderOptics, k), refraction, cornerRadius: 999 }
+        const lens = pressedLens(s.press.x, KNOB, { w: KNOB.w * lensScale, h: KNOB.h * lensScale }, 1, o)
+        return {
+          ...lens,
+          x: MARGIN.x + PAD + KNOB.w / 2 + s.pos.x * travel,
+          y: MARGIN.top + TRACK.h / 2,
+          stretchX: 1,
+          stretchY: 1,
+          shiftX: 0,
+          // The resting knob stays a white pill in both themes.
+          frostCenter: '#ffffff',
+          frostEdge: '#e9ebef',
+        }
+      },
     },
-    draw(bg, _fg, tokens) {
-      const s = sim.current
-      drawTrack(bg, {
-        x: MARGIN.x * unit,
-        y: (MARGIN.top + TRACK.h / 2) * unit,
-        length: w,
-        height: h,
-        fillEnd: (MARGIN.x + TRACK.w) * unit,
-        track: tokens.track,
-        accent: color ?? tokens.accent,
-        fillOpacity: saturate(s.pos.x),
-      })
-      const k = (KNOB.h * lensScale) / 120
-      const o = { ...scaleOptics(sliderOptics, k), refraction, cornerRadius: 999 }
-      const lens = pressedLens(s.press.x, KNOB, { w: KNOB.w * lensScale, h: KNOB.h * lensScale }, 1, o)
-      return {
-        ...lens,
-        x: MARGIN.x + PAD + KNOB.w / 2 + s.pos.x * travel,
-        y: MARGIN.top + TRACK.h / 2,
-        stretchX: 1,
-        stretchY: 1,
-        shiftX: 0,
-        // The resting knob stays a white pill in both themes.
-        frostCenter: '#ffffff',
-        frostEdge: '#e9ebef',
-      }
-    },
-  })
+    liquidGlassActive,
+  )
 
   const localX = (e: PointerEvent<HTMLButtonElement>) => e.clientX - e.currentTarget.getBoundingClientRect().left
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
@@ -180,17 +185,41 @@ export function Switch({
       className={`relative shrink-0 cursor-pointer touch-none rounded-full disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
       style={{ width: w, height: h }}
     >
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute"
-        style={{
-          left: -MARGIN.x * unit,
-          top: -MARGIN.top * unit,
-          width: (TRACK.w + MARGIN.x * 2) * unit,
-          height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
-        }}
-      />
+      {liquidGlassActive ? (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute"
+          style={{
+            left: -MARGIN.x * unit,
+            top: -MARGIN.top * unit,
+            width: (TRACK.w + MARGIN.x * 2) * unit,
+            height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
+          }}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          data-glass-fallback=""
+          className="pointer-events-none absolute inset-0 rounded-full transition-colors duration-150"
+          style={{
+            backgroundColor: on ? (color ?? 'var(--uxu-primary, #3291FF)') : 'var(--uxu-surface-tonal-high, rgba(148, 163, 184, 0.36))',
+            border: '1px solid var(--uxu-border-subtle, rgba(148, 163, 184, 0.25))',
+          }}
+        >
+          <span
+            className="block rounded-full bg-white shadow-sm transition-transform duration-150"
+            style={{
+              position: 'absolute',
+              top: PAD * unit,
+              left: PAD * unit,
+              width: KNOB.w * unit,
+              height: KNOB.h * unit,
+              transform: `translateX(${on ? travel * unit : 0}px)`,
+            }}
+          />
+        </span>
+      )}
     </SwitchControl>
   )
 

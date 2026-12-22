@@ -1715,7 +1715,7 @@ export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
   const holdRef = useRef<HTMLSpanElement>(null)
   const shadowRef = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    const panel = canvasRef.current?.parentElement
+    const panel = holdRef.current?.parentElement ?? canvasRef.current?.parentElement
     if (!liquidGlassActive) {
       if (panel) panel.dataset.glassOff = ''
       return
@@ -1725,7 +1725,7 @@ export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
   }, [morph, liquidGlassActive])
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
+      {liquidGlassActive && <canvas ref={canvasRef} aria-hidden style={canvasStyle} />}
       <span ref={holdRef} aria-hidden data-glass-hold="" />
       <span ref={shadowRef} aria-hidden data-glass-card-shadow="" />
     </>
@@ -1743,7 +1743,7 @@ export function GlassPopupAnchor({ popup }: { popup: GlassPopup }) {
       <style href="liquid-glass-popup" precedence="default">
         {CSS}
       </style>
-      <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
+      {liquidGlassActive && <canvas ref={canvasRef} aria-hidden style={canvasStyle} />}
     </>
   )
 }
