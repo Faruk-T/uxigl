@@ -31,7 +31,7 @@ const CONTENT_BY_LOCALE = {
 };
 
 export const LivaCordGLDemo: React.FC<LivaCordGLDemoProps> = () => {
-  const { resolvedMode, toggleMode, setMode } = useTheme();
+  const { preferences, resolvedMode, toggleMode, setMode } = useTheme();
   const [locale, setLocale] = useState<LocaleCode>('tr');
 
   const forcedTheme =
@@ -57,7 +57,7 @@ export const LivaCordGLDemo: React.FC<LivaCordGLDemoProps> = () => {
   const { copiedKey, copyText } = useCopySnippet(content.ui.copyToastTitle);
 
   return (
-    <LiquidGlassProvider active>
+    <LiquidGlassProvider active={Boolean(preferences.webglEnabled && !preferences.reducedMotion)}>
       <div
         className="lc-demo-root"
         data-lc-theme={theme}

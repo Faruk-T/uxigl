@@ -39,7 +39,7 @@ function matchesPriceRange(price: number, range: DwellioSearchFilter['priceRange
 }
 
 export const DwellioGLDemo: React.FC<DwellioGLDemoProps> = () => {
-  const { resolvedMode, toggleMode, setMode } = useTheme();
+  const { preferences, resolvedMode, toggleMode, setMode } = useTheme();
   const [activeNav, setActiveNav] = useState('home');
   const [filter, setFilter] = useState<DwellioSearchFilter>(DEFAULT_FILTER);
   const [showAllProperties, setShowAllProperties] = useState(false);
@@ -98,7 +98,7 @@ export const DwellioGLDemo: React.FC<DwellioGLDemoProps> = () => {
   };
 
   return (
-    <LiquidGlassProvider active>
+    <LiquidGlassProvider active={Boolean(preferences.webglEnabled && !preferences.reducedMotion)}>
       <div
         className="dw-demo-root"
         data-dw-theme={theme}

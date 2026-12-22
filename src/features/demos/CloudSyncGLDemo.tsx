@@ -20,7 +20,8 @@ export interface CloudSyncGLDemoProps {
 }
 
 export const CloudSyncGLDemo: React.FC<CloudSyncGLDemoProps> = () => {
-  const { resolvedMode, toggleMode, setMode } = useTheme();
+  const { preferences, resolvedMode, toggleMode, setMode } = useTheme();
+  const isQualityMode = Boolean(preferences.webglEnabled && !preferences.reducedMotion);
   const [modal, setModal] = useState<CloudSyncModalKind | null>(null);
 
   const forcedTheme =
@@ -44,7 +45,7 @@ export const CloudSyncGLDemo: React.FC<CloudSyncGLDemoProps> = () => {
       : 'light';
 
   return (
-    <LiquidGlassProvider active>
+    <LiquidGlassProvider active={isQualityMode}>
       <div
         className="cs-demo-root"
         data-cs-theme={theme}
