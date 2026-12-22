@@ -196,7 +196,7 @@ export const CORNER_RADIUS_OPTIONS: SelectOptionItem[] = [
   {
     value: 'squircle',
     label: 'Squircle (12px)',
-    description: 'Balanced Apple HIG continuous corner geometry',
+    description: 'Balanced continuous corner geometry',
     badge: '12px',
     badgeTone: 'primary',
   },

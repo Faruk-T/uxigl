@@ -53,7 +53,7 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
       </div>
 
       <div>
-        <StudioFieldLabel>Arayüz Boşluk Yoğunluğu (Apple HIG 8pt Grid)</StudioFieldLabel>
+        <StudioFieldLabel>Arayüz Boşluk Yoğunluğu</StudioFieldLabel>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {(
             [

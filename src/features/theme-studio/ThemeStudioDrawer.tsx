@@ -81,7 +81,7 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
                 }}
               >
                 <GripHorizontal size={13} style={{ opacity: 0.7 }} />
-                Apple HIG 2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin
+                2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin
               </span>
             </div>
           </div>

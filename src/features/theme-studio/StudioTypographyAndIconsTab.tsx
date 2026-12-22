@@ -77,7 +77,7 @@ export function StudioTypographyAndIconsTab({ theme }: { theme: ThemeContextCont
 
       <div className="uxu-studio-section">
         <div className="uxu-studio-section__header">
-          <span>Arayüz Boşluk Yoğunluğu (Apple HIG 8pt Grid)</span>
+          <span>Arayüz Boşluk Yoğunluğu</span>
         </div>
         <SegmentedControl<UIDensity>
           value={preferences.density}
