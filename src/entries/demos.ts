@@ -37,4 +37,9 @@ export {
   SkilloraGLDemo,
   type SkilloraGLDemoProps,
 } from '../features/demos/SkilloraGLDemo';
+export {
+  NuvestaGLDemo as NuvestaGLTemplate,
+  NuvestaGLDemo,
+  type NuvestaGLDemoProps,
+} from '../features/demos/NuvestaGLDemo';
 export * from '../features/landing-template';

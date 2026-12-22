@@ -87,6 +87,7 @@ import { LivaCordGLDemo } from './features/demos/LivaCordGLDemo';
 import { DwellioGLDemo } from './features/demos/DwellioGLDemo';
 import { CloudSyncGLDemo } from './features/demos/CloudSyncGLDemo';
 import { SkilloraGLDemo } from './features/demos/SkilloraGLDemo';
+import { NuvestaGLDemo } from './features/demos/NuvestaGLDemo';
 
 export type MainSectionId =
   | 'landing'
@@ -107,6 +108,7 @@ export type MainSectionId =
   | 'demo-dwellio'
   | 'demo-cloudsync'
   | 'demo-skillora'
+  | 'demo-nuvesta'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -1044,6 +1046,15 @@ export const App: React.FC = () => {
         onSelect: () => handleSidebarSelect('demo-skillora', 'skillora'),
       },
       {
+        id: 'view-demo-nuvesta',
+        title: 'NuvestaGL — Emlak Pazaryeri & Konut Keşif Arayüzü',
+        subtitle: '3 kolonlu emlak keşif deneyimi: özel filtre rayı, histogramlı fiyat kaydırıcı, öne çıkan konut kartı, interaktif mahalle haritası ve detay paneli',
+        category: 'Hazır Uygulama Şablonları',
+        icon: <LayoutDashboard size={16} />,
+        shortcut: 'D N',
+        onSelect: () => handleSidebarSelect('demo-nuvesta', 'nuvesta'),
+      },
+      {
         id: 'view-demo-plusgap',
         title: 'PlusgapGL — Üniversite Burs & Aid Office Yönetim Paneli',
         subtitle: 'Dönem bazlı burs açığı KPI kartları, 4 yıllık plan halkası, koyu son tarihler kartı ve danışmanlık panosu',
@@ -1281,6 +1292,18 @@ export const App: React.FC = () => {
           }}
         >
           <SkilloraGLDemo onNavigate={handleSidebarSelect} />
+        </div>
+      ) : activeSectionId === 'demo-nuvesta' ? (
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            width: '100%',
+            height: '100vh',
+            overflowY: 'auto',
+          }}
+        >
+          <NuvestaGLDemo onNavigate={handleSidebarSelect} />
         </div>
       ) : activeSectionId === 'demo-plusgap' ? (
         <div

@@ -385,5 +385,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#11100F',
       previewBgLight: '#ECEBE8',
     },
+    {
+      id: 'nuvesta',
+      testId: 'landing-demo-nuvesta',
+      title: 'NuvestaGL',
+      category: 'enterprise',
+      href: '/demos/nuvesta',
+      sectionId: 'demo-nuvesta',
+      subItemId: 'nuvesta',
+      badgeLabel: isTR ? 'Emlak Pazaryeri' : 'Real Estate Discovery',
+      badgeTone: 'info',
+      description: isTR
+        ? '3 kolonlu modern emlak pazaryeri: histogramlı fiyat ve çoklu filtre rayı, öne çıkan konut kartı, galeri destekli detay paneli ve etkileşimli mahalle haritası.'
+        : '3-column modern real estate marketplace with histogram price & multi-facet filters, featured residence card, gallery inspector panel, and interactive neighborhood map.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/nuvesta-dark.jpg',
+      lightImageSrc: '/demos/nuvesta-light.jpg',
+      imageAlt: 'NuvestaGL — Real Estate Marketplace Demo',
+      imagePosition: 'top left',
+      previewBgDark: '#0B101B',
+      previewBgLight: '#F4F7FC',
+    },
   ];
 }

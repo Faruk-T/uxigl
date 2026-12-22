@@ -156,6 +156,14 @@ const META_BY_DEMO_ID: Record<string, DesignInstallMeta> = {
     bundleNoteTr: 'Bulut senkronizasyon SaaS landing sayfası',
     bundleNoteEn: 'Cloud sync SaaS product landing page',
   },
+  nuvesta: {
+    profile: 'enterprise',
+    templateId: 'nuvestagl',
+    subpath: 'truncgil-uxigl/demos',
+    importSymbol: 'NuvestaGLTemplate',
+    bundleNoteTr: '3 kolonlu emlak pazaryeri, filtre & harita',
+    bundleNoteEn: '3-column real estate marketplace, filters & map',
+  },
 };
 
 function resolveFallbackMeta(category: DemoCategoryId): DesignInstallMeta {

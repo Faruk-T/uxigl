@@ -26,6 +26,7 @@ export type RouteMainSectionId =
   | 'demo-dwellio'
   | 'demo-cloudsync'
   | 'demo-skillora'
+  | 'demo-nuvesta'
   | 'docs-guide'
   | 'dashboard'
   | 'components-inputs'
@@ -151,6 +152,8 @@ export class RouteService {
         return '/demos/cloudsync';
       case 'demo-skillora':
         return '/demos/skillora';
+      case 'demo-nuvesta':
+        return '/demos/nuvesta';
       case 'docs-guide': {
         const sub =
           subItemId && DOCS_TOPIC_IDS.has(subItemId)
@@ -293,6 +296,13 @@ export class RouteService {
           sectionId: 'demo-skillora',
           subItemId: 'skillora',
           path: '/demos/skillora',
+        };
+      }
+      if (second === 'nuvesta' || second === 'nuvestagl') {
+        return {
+          sectionId: 'demo-nuvesta',
+          subItemId: 'nuvesta',
+          path: '/demos/nuvesta',
         };
       }
       if (second === 'plusgap' || second === 'plusgapgl') {

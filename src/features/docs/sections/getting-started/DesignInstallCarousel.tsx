@@ -70,8 +70,8 @@ export const DesignInstallCarousel: React.FC<DesignInstallCarouselProps> = ({ is
       }
       subtitle={
         isTR
-          ? 'Ana sayfadaki 17 tasarımdan birini seçin — Light/Dark önizlemesini görün ve anında özel kurulum komutunu kopyalayın'
-          : 'Pick any of the 17 showcase designs — inspect its live Light/Dark preview and copy its tailored install command'
+          ? 'Ana sayfadaki 19 tasarımdan birini seçin — Light/Dark önizlemesini görün ve anında özel kurulum komutunu kopyalayın'
+          : 'Pick any of the 19 showcase designs — inspect its live Light/Dark preview and copy its tailored install command'
       }
       headerIcon={<Layers size={19} />}
     >
