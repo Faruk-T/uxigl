@@ -58,6 +58,13 @@ export interface UXISheetGLThemeTokens {
     buttonHoverBg: string;
     badgeBg: string;
     badgeText: string;
+    /** Backward-compatible Liquid Glass / Quality Mode bridge tokens for SheetGL toolbar & overlays */
+    glassActive?: boolean;
+    buttonAppearance?: 'glass' | 'default';
+    buttonGlassBg?: string;
+    buttonGlassBorder?: string;
+    buttonGlassHoverBg?: string;
+    buttonGlassShadow?: string;
   };
 }
 
@@ -382,6 +389,7 @@ export function buildInheritedSheetGLTheme(
 
   const blurPx = Math.max(8, Math.round((prefs.glassIntensity / 100) * 24));
   const saturation = Math.round(110 + (prefs.glassIntensity / 100) * 70);
+  const glassActive = Boolean(prefs.webglEnabled && !prefs.reducedMotion);
 
   return {
     name: `${styleVariant}-${resolvedMode}`,
@@ -439,6 +447,26 @@ export function buildInheritedSheetGLTheme(
       buttonHoverBg: hexToRgba(modeTokens.primary, isDark ? 0.15 : 0.09),
       badgeBg: hexToRgba(modeTokens.primary, isDark ? 0.22 : 0.14),
       badgeText: isDark ? modeTokens.onPrimaryContainer : modeTokens.primary,
+      glassActive,
+      buttonAppearance: glassActive ? 'glass' : 'default',
+      buttonGlassBg: glassActive
+        ? isDark
+          ? 'rgba(255, 255, 255, 0.10)'
+          : 'rgba(255, 255, 255, 0.72)'
+        : modeTokens.surfaceTonal,
+      buttonGlassBorder: glassActive
+        ? isDark
+          ? 'rgba(255, 255, 255, 0.18)'
+          : 'rgba(15, 23, 42, 0.12)'
+        : modeTokens.borderSubtle,
+      buttonGlassHoverBg: glassActive
+        ? hexToRgba(modeTokens.primary, isDark ? 0.22 : 0.12)
+        : hexToRgba(modeTokens.primary, isDark ? 0.15 : 0.09),
+      buttonGlassShadow: glassActive
+        ? isDark
+          ? 'inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.28)'
+          : 'inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 8px rgba(15, 23, 42, 0.08)'
+        : 'none',
     },
   };
 }
