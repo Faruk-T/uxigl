@@ -5,10 +5,12 @@ import { render, screen, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { Drawer } from '../../src/components/composites/Drawer/Drawer';
+import * as LiquidGlassContext from '../../src/providers/LiquidGlassContext';
 
 describe('Drawer', () => {
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
     document.body.style.overflow = '';
   });
 
@@ -114,42 +116,44 @@ describe('Drawer', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
-  it('renders a red circular tinted GlassButton close control with accessible metadata and invokes onClose', async () => {
+  it('renders a zero-canvas crimson circular close button in Performance Mode and upgrades to tinted GlassButton in Quality Mode', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
-    render(
+    const { rerender } = render(
+      <Drawer open={true} onClose={onClose} title="Performans Çekmece">
+        <p>Çekmece cam buton testi</p>
+      </Drawer>
+    );
+
+    const perfCloseBtn = screen.getByRole('button', { name: 'Çekmeceyi kapat' });
+    expect(perfCloseBtn).toHaveAttribute('type', 'button');
+    expect(perfCloseBtn).toHaveAttribute('aria-label', 'Çekmeceyi kapat');
+    expect(perfCloseBtn).toHaveAttribute('title', 'Kapat');
+    expect(perfCloseBtn).toHaveAttribute('data-uxu-glass-close', 'false');
+    expect(perfCloseBtn).not.toHaveAttribute('data-glass-host');
+    expect(perfCloseBtn).toHaveClass('uxu-modal__close', 'rounded-full', 'bg-rose-600', 'text-white', 'h-9', 'w-9', 'px-0');
+    expect(perfCloseBtn.querySelector('canvas')).toBeNull();
+    expect(perfCloseBtn.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    await user.click(perfCloseBtn);
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+    rerender(
       <Drawer open={true} onClose={onClose} title="Liquid Glass Çekmece">
         <p>Çekmece cam buton testi</p>
       </Drawer>
     );
 
-    const closeBtn = screen.getByRole('button', { name: 'Çekmeceyi kapat' });
-    expect(closeBtn).toHaveAttribute('type', 'button');
-    expect(closeBtn).toHaveAttribute('aria-label', 'Çekmeceyi kapat');
-    expect(closeBtn).toHaveAttribute('title', 'Kapat');
-    expect(closeBtn).toHaveAttribute('data-glass-host');
-    expect(closeBtn).toHaveAttribute('data-uxu-glass-close', 'true');
-    expect(closeBtn).toHaveClass(
-      'uxu-modal__close',
-      'uxu-modal__close--glass',
-      'rounded-full',
-      'bg-rose-600',
-      'text-white',
-      'h-9',
-      'w-9',
-      'px-0'
-    );
-
-    const glassCanvas = closeBtn.querySelector('canvas');
+    const glassCloseBtn = screen.getByRole('button', { name: 'Çekmeceyi kapat' });
+    expect(glassCloseBtn).toHaveAttribute('data-glass-host');
+    expect(glassCloseBtn).toHaveAttribute('data-uxu-glass-close', 'true');
+    const glassCanvas = glassCloseBtn.querySelector('canvas');
     expect(glassCanvas).not.toBeNull();
     expect(glassCanvas).toHaveAttribute('aria-hidden', 'true');
 
-    const icon = closeBtn.querySelector('svg');
-    expect(icon).not.toBeNull();
-    expect(icon).toHaveAttribute('aria-hidden', 'true');
-
-    await user.click(closeBtn);
-    expect(onClose).toHaveBeenCalledTimes(1);
+    await user.click(glassCloseBtn);
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

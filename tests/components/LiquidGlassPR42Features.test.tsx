@@ -341,6 +341,7 @@ describe('Liquid Glass PR #42 features', () => {
         expect(input.style.color).toBe('transparent');
         expect(input.style.caretColor).toBe('transparent');
         expect(input.style.backgroundColor).toBe('transparent');
+        expect(input.style.backgroundImage).toBe('none');
         expect(input.style.boxShadow).toBe('none');
         expect(input.style.outlineStyle === 'none' || input.style.outline === 'none').toBe(true);
         expect(input.style.userSelect).toBe('none');
@@ -348,6 +349,8 @@ describe('Liquid Glass PR #42 features', () => {
         expect(input.style.borderStyle === 'none' || input.style.border === 'none' || input.style.border === '').toBe(true);
         expect(input.className).toContain('selection:bg-transparent');
         expect(input.className).toContain('selection:text-transparent');
+        expect(input.className).not.toContain('focus-visible:not-data-pressed:ring-2');
+        expect(input.className).not.toContain('focus-visible:not-data-pressed:ring-[#3291FF]');
       }
 
       // Keyboard stepping must continue to update the date value cleanly
