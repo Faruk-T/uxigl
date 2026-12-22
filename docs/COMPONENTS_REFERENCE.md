@@ -74,6 +74,7 @@ import 'truncgil-uxigl/styles';
 | [EnterpriseModules.md](./components/EnterpriseModules.md) | `Calendar`, `Messenger`, `Kanban`, `Profile`, `Reports`, `Analytics`, `AnalogDigitalClock` | 7 hazır çift dilli (`tr`/`en`) kurumsal uygulama modülü / 7 turnkey bilingual enterprise modules |
 | [LandingGLTemplate.md](./components/LandingGLTemplate.md) | `LandingGLTemplate` | Sıfır WebGL/Grid yüklü modüler ürün açılış sayfası şablonu / Zero-WebGL-overhead modular landing page template |
 | [SkilloraGLDemo.md](./components/SkilloraGLDemo.md) | `SkilloraGLDemo` | Sıcak editoryal stüdyo öğrenme paneli demosu / Warm editorial studio learning dashboard demo |
+| [NuvestaGLDemo.md](./components/NuvestaGLDemo.md) | `NuvestaGLDemo` | 3 kolonlu modern emlak pazaryeri ve konut keşif arayüzü / 3-column modern real estate marketplace demo |
 
 ---
 
