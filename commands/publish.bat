@@ -182,7 +182,6 @@ ssh truncgil_ubuntu "/home/truncgil/web/uxigl.truncgil.com/deploy.sh"
 if errorlevel 1 (
     echo [HATA] uxigl.truncgil.com uzaktan deploy islemi basarisiz oldu!
     popd
-    pause
     exit /b 1
 )
 echo [OK] uxigl.truncgil.com basariyla guncellendi!

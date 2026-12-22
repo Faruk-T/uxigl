@@ -136,7 +136,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
       notify({
         title: exists ? 'Removed from favorites' : 'Saved to favorites',
         description: prop?.title ?? 'Residence updated.',
-        tone: exists ? 'default' : 'primary',
+        tone: exists ? 'neutral' : 'primary',
         durationMs: 2200,
       });
       return next;
@@ -151,7 +151,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
     setFilters(NUVESTA_INITIAL_FILTERS);
     setSearchQuery('');
     setActiveMode('buy');
-    notify({ title: 'Filters reset', description: 'Showing curated verified homes.', tone: 'default' });
+    notify({ title: 'Filters reset', description: 'Showing curated verified homes.', tone: 'neutral' });
   };
 
   return (
