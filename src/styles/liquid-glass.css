@@ -163,7 +163,6 @@
 /* Guard GlassDateReel's hidden spinbutton <input> against unlayered ::selection rules
    and preserve the keyboard focus ring on the reel column when inline input chrome is cleared. */
 [data-reel-input]::selection {
-  background: transparent;
   background-color: transparent;
   color: transparent;
   -webkit-text-fill-color: transparent;

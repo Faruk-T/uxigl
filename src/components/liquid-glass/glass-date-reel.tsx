@@ -123,8 +123,8 @@ const NODES = SIDE * 2 + 1
 const HIDDEN_SEGMENT_INPUT_STYLE: CSSProperties = {
   color: 'transparent',
   caretColor: 'transparent',
-  background: 'transparent',
   backgroundColor: 'transparent',
+  backgroundImage: 'none',
   border: 'none',
   boxShadow: 'none',
   outline: 'none',
@@ -896,7 +896,7 @@ function ReelColumn({
         onFocus={onFocus}
         onBlur={onBlur}
         style={HIDDEN_SEGMENT_INPUT_STYLE}
-        className="absolute inset-0 z-[3] size-full cursor-[inherit] appearance-none rounded-xl bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent selection:text-transparent data-pressed:opacity-0 focus-visible:not-data-pressed:ring-2 focus-visible:not-data-pressed:ring-[#3291FF]"
+        className="absolute inset-0 z-[3] size-full cursor-[inherit] appearance-none rounded-xl bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent selection:text-transparent data-pressed:opacity-0"
       />
     </div>
   )
