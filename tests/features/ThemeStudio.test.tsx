@@ -92,8 +92,9 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(tablist).toHaveAttribute('aria-orientation', 'vertical');
 
     const tabs = within(tablist).getAllByRole('tab');
-    expect(tabs).toHaveLength(4);
+    expect(tabs).toHaveLength(5);
     expect(tabs[0]).toHaveTextContent('Kabuk & Görünüm');
+    expect(tabs[3]).toHaveTextContent('Performans');
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
     expect(tabs[0]).toHaveAttribute('tabindex', '0');
 
@@ -141,12 +142,12 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
 
     await user.keyboard('{ArrowUp}');
-    expect(tabs[3]).toHaveFocus();
-    expect(tabs[3]).toHaveAttribute('aria-selected', 'true');
-    expect(tabs[3]).toHaveAttribute('tabindex', '0');
+    expect(tabs[4]).toHaveFocus();
+    expect(tabs[4]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs[4]).toHaveAttribute('tabindex', '0');
     panel = screen.getByRole('tabpanel');
-    expect(panel).toHaveAttribute('id', tabs[3].getAttribute('aria-controls'));
-    expect(panel).toHaveAttribute('aria-labelledby', tabs[3].getAttribute('id'));
+    expect(panel).toHaveAttribute('id', tabs[4].getAttribute('aria-controls'));
+    expect(panel).toHaveAttribute('aria-labelledby', tabs[4].getAttribute('id'));
 
     // Home -> jumps to first tab
     await user.keyboard('{Home}');
@@ -155,8 +156,8 @@ describe('Theme Studio & OS Theme Studio — WAI-ARIA & Keyboard Navigation', ()
 
     // End -> jumps to last tab
     await user.keyboard('{End}');
-    expect(tabs[3]).toHaveFocus();
-    expect(tabs[3]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs[4]).toHaveFocus();
+    expect(tabs[4]).toHaveAttribute('aria-selected', 'true');
 
     // Escape -> invokes onClose
     await user.keyboard('{Escape}');

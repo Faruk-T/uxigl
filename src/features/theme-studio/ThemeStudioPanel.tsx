@@ -8,10 +8,11 @@ import type {
 import { useOptionalTheme } from '../../providers/ThemeProvider';
 import { StudioColorsAndBordersTab } from './StudioColorsAndBordersTab';
 import { StudioEffectsAndExportTab } from './StudioEffectsAndExportTab';
+import { StudioPerformanceTab } from './StudioPerformanceTab';
 import { StudioShellAndAppearanceTab } from './StudioShellAndAppearanceTab';
 import { StudioTypographyAndIconsTab } from './StudioTypographyAndIconsTab';
 
-export type StudioDrawerTabId = 'appearance' | 'colors' | 'typography' | 'effects';
+export type StudioDrawerTabId = 'appearance' | 'colors' | 'typography' | 'performance' | 'effects';
 
 export interface ThemeStudioPanelProps {
   /**
@@ -58,6 +59,12 @@ export const STUDIO_DRAWER_CATEGORIES: Array<{
     label: 'Yazı Tipi & İkonlar',
     googleIcon: 'text_fields',
     badgeBg: 'linear-gradient(135deg, #f59e0b, #d97706)',
+  },
+  {
+    id: 'performance',
+    label: 'Performans',
+    googleIcon: 'speed',
+    badgeBg: 'linear-gradient(135deg, #6366f1, #4f46e5)',
   },
   {
     id: 'effects',
@@ -235,6 +242,7 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
         />
       )}
       {activeTab === 'typography' && <StudioTypographyAndIconsTab theme={theme} />}
+      {activeTab === 'performance' && <StudioPerformanceTab theme={theme} />}
       {activeTab === 'effects' && <StudioEffectsAndExportTab theme={theme} />}
     </div>
   );
