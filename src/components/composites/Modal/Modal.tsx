@@ -1,7 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  X,
   CheckCircle2,
   AlertTriangle,
   XCircle,
@@ -9,7 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
-import { GlassButton } from '../../liquid-glass/glass-button';
+import { OverlayCloseButton } from '../OverlayCloseButton/OverlayCloseButton';
 import type {
   IdentifiableProps,
   SemanticTone,
@@ -214,18 +213,10 @@ export const Modal: React.FC<ModalProps> = ({
             </div>
           </div>
 
-          <GlassButton
-            type="button"
-            size="sm"
-            material="tinted"
-            className="uxu-modal__close uxu-modal__close--glass rounded-full bg-rose-600 text-white h-9 w-9 px-0"
-            data-uxu-glass-close="true"
+          <OverlayCloseButton
             onClick={onClose}
-            aria-label="Pencereyi kapat"
-            title="Kapat"
-          >
-            <X size={16} strokeWidth={2.2} aria-hidden="true" />
-          </GlassButton>
+            ariaLabel="Pencereyi kapat"
+          />
         </div>
 
         <div className="uxu-modal__body">{children}</div>

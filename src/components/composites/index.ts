@@ -4,6 +4,7 @@ export * from './Tabs/Tabs';
 export * from './Accordion/Accordion';
 export * from './Modal/Modal';
 export * from './Drawer/Drawer';
+export * from './OverlayCloseButton/OverlayCloseButton';
 export * from './Stepper/Stepper';
 export * from './CommandPalette/CommandPalette';
 export * from './DataTable/DataTable';
