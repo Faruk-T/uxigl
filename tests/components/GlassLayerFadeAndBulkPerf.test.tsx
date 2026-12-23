@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 import { GlassLayer } from '../../src/components/liquid-glass/glass-layer';
 import * as engineModule from '../../src/components/liquid-glass/engine';
 import type { GlassEngine, GlassView } from '../../src/components/liquid-glass/engine';
@@ -98,13 +98,19 @@ function createMockEngine() {
   return { mockEngine, views, wake };
 }
 
+async function renderWithAct(ui: React.ReactElement) {
+  let view!: ReturnType<typeof render>;
+  await act(async () => { view = render(ui); await Promise.resolve(); });
+  return view;
+}
+
 describe('GlassLayer fade-in dark repaint & bulk mount optimization (#448)', () => {
-  it('marks host stale and repaints on ancestor animationend/transitionend, ignores canvas & siblings, and cleans up', () => {
+  it('marks host stale and repaints on ancestor animationend/transitionend, ignores canvas & siblings, and cleans up', async () => {
     const { mockEngine, views, wake } = createMockEngine();
     vi.spyOn(engineModule, 'getGlassEngine').mockReturnValue(mockEngine);
     const removeSpy = vi.spyOn(document, 'removeEventListener');
 
-    const { container, unmount } = render(
+    const { container, unmount } = await renderWithAct(
       <LiquidGlassProvider active>
         <div data-testid="modal" className="uxu-modal" style={{ backgroundColor: 'rgb(255, 255, 255)' }}>
           <button data-glass-host="" type="button" style={{ width: 120, height: 40 }}>
@@ -149,12 +155,12 @@ describe('GlassLayer fade-in dark repaint & bulk mount optimization (#448)', () 
     expect(removeSpy).toHaveBeenCalledWith('transitionend', expect.any(Function), { capture: true });
   });
 
-  it('arms at most one fallback safety repaint when an ancestor has opacity < 0.99 and cancels it if animationend arrives early', () => {
+  it('arms at most one fallback safety repaint when an ancestor has opacity < 0.99 and cancels it if animationend arrives early', async () => {
     vi.useFakeTimers();
     const { mockEngine, views, wake } = createMockEngine();
     vi.spyOn(engineModule, 'getGlassEngine').mockReturnValue(mockEngine);
 
-    const { container, unmount } = render(
+    const { container, unmount } = await renderWithAct(
       <LiquidGlassProvider active>
         <div data-testid="fading-modal" style={{ backgroundColor: 'rgb(255, 255, 255)', opacity: 0.2 }}>
           <button data-glass-host="" type="button">
@@ -194,7 +200,7 @@ describe('GlassLayer fade-in dark repaint & bulk mount optimization (#448)', () 
 
     // Early animationend cancels the fallback timer (no duplicate repaint)
     unmount();
-    const early = render(
+    const early = await renderWithAct(
       <LiquidGlassProvider active>
         <div data-testid="early-modal" style={{ backgroundColor: 'rgb(255, 255, 255)', opacity: 0.1 }}>
           <button data-glass-host="" type="button"><GlassLayer material="clear" />OK</button>
