@@ -2,7 +2,7 @@
 
 > **Uniting User Experience (UX), User Interface (UI), and Hardware-Accelerated WebGL (`SheetGL` + `FileManGL`) into a Single Enterprise Architecture.**
 
-[![Version](https://img.shields.io/badge/version-2.8.5-0284c7.svg)](https://github.com/umitunc/uxigl)
+[![Version](https://img.shields.io/badge/version-3.6.6-0284c7.svg)](https://github.com/umitunc/uxigl)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](https://opensource.org/licenses/MIT)
 
@@ -47,6 +47,20 @@ The [`UXILogo`](src/components/brand/UXILogo.tsx) emblem reduces the three lette
    - **Kanban Sprint Board (`page-kanban`):** 4-column agile board (`Backlog`, `In Progress`, `Code Review`, `Completed`) with instant search filter, task creation & column movement.
    - **404, 500 & Live SLA Status (`page-status`):** 404 Not Found, 500 Planned Cluster Maintenance with Trace ID, and 90-day Uptime SLA Telemetry monitor.
    - **Enterprise Settings & Preferences (`page-settings`):** Tabbed workspace configuration (`Appearance`, `Account`, `Notifications`) directly wired to `ThemeEngineService`, `StorageService` (`uxigl.workspace.settings.v1`), and persistent workspace preferences.
+8. **Scalable Lazy Demo Architecture & Selective UI Registry (v3.6.6):**
+   - **Route-Based `React.lazy()` Code-Splitting:** Centralized `src/core/registry/demoRoutes.ts` + `src/features/demos/demoRegistry.ts` splits every showcase demo and its CSS into an isolated on-demand chunk — reducing the initial landing JS bundle by **93.1%** (`1,333 KB -> 91 KB`, `27 KB` gzip) and keeping startup time constant at 100+ demos.
+   - **Selective Screen & Atomic Block CLI (`npx truncgil-uxigl add screen:<id> / block:<id>`):** Powered by `registry/ui-registry.json` (**19 screens, 107 atomic blocks**), consumers copy only the exact screens or sub-blocks they want into their own project with automatic `truncgil-uxigl/core` import rewriting and zero unused demo bloat.
+   - **Landing Marquee Image & DOM Scaling:** Priority-aware `loading="lazy" decoding="async"` image loading, a 20+ demo marquee cap (14 featured highlights + full category grids), one-click CLI copy buttons per card, and `npm run optimize:previews` WebP audit tooling.
+   - **100% Backward-Compatible:** All existing `truncgil-uxigl` imports, subpath exports, `RouteService` aliases, and CLI profile commands work with zero breaking changes.
+
+---
+
+## 🆕 Recent Architectural Changes (v3.6.6)
+
+- **Centralized Demo Registry & Lazy Loading:** Removed all 18 static demo imports from `src/App.tsx` (reduced from 1,610 lines to ~430 lines) in favor of `demoRoutes.ts`, `demoRegistry.ts`, `DemoSuspenseFallback`, `AppSidebarConfig`, and `AppCommandActions`.
+- **Selective UI Registry & CLI (`bin/lib/registryCommand.mjs`):** Added `npx truncgil-uxigl list screens|blocks` and `npx truncgil-uxigl add screen:<id> block:<id>` with `--dir`, `--dry-run`, and `--overwrite` support, plus `npm run generate:registry`.
+- **Props-First Pilot Demos:** Updated `SkilloraGLDemo` and `NuvestaGLDemo` to accept optional live data props (`curriculum`, `assignments`, `properties`, etc.) with built-in showcase defaults.
+- **Full Technical Specification (TR / EN):** See [Scalable Demo Architecture & Selective UI Registry Guide](docs/SCALABLE_DEMOS_AND_UI_REGISTRY.md).
 
 ---
 
@@ -103,9 +117,15 @@ npx truncgil-uxigl install --profile=osgl
 
 # Add modules later anytime
 npx truncgil-uxigl add sheet fileman
+
+# Or selectively copy ONLY the screens / atomic blocks you want (zero unused demo code)
+npx truncgil-uxigl list screens
+npx truncgil-uxigl list blocks skillora
+npx truncgil-uxigl add screen:skillora
+npx truncgil-uxigl add block:skillora-calendar-panel block:nuvesta-filter-rail --dir=src/ui
 ```
 
-See the full [Parameterized Installation, Profiles & Subpath Exports Guide](docs/INSTALLATION_AND_PROFILES.md) and [LandingGLTemplate Guide](docs/components/LandingGLTemplate.md).
+See the full [Parameterized Installation, Profiles & Subpath Exports Guide](docs/INSTALLATION_AND_PROFILES.md), [Scalable Demo Architecture & Selective UI Registry Guide](docs/SCALABLE_DEMOS_AND_UI_REGISTRY.md), and [LandingGLTemplate Guide](docs/components/LandingGLTemplate.md).
 
 ### 2. Scaffold Ready-to-Use Workspace via NPX
 

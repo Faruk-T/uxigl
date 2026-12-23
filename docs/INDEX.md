@@ -9,6 +9,9 @@ Welcome to the official documentation for **`truncgil-uxigl` (`uxiGL`)** — the
 0. [**Parameterized Installation, Profiles & Performance Guide (`INSTALLATION_AND_PROFILES.md`)**](./INSTALLATION_AND_PROFILES.md)
    Smart CLI installer (`npx truncgil-uxigl install --profile=landing|core|saas|enterprise|osgl|full`), optional peer dependency management, subpath exports (`truncgil-uxigl/core`, `/landing`, `/osgl`, `/sheet`, `/fileman`), and tree-shaking best practices.
 
+0.5. [**Scalable Demo Architecture & Selective UI Registry Guide (`SCALABLE_DEMOS_AND_UI_REGISTRY.md`)**](./SCALABLE_DEMOS_AND_UI_REGISTRY.md)
+   Bilingual TR/EN specification for route-based `React.lazy()` demo code-splitting (`demoRoutes.ts` + `demoRegistry.ts`), props-first (`View` + `Demo`) separation, marquee image/DOM scaling, and selective `npx truncgil-uxigl add screen:<id> / block:<id>` installation (**19 screens, 107 atomic blocks**).
+
 1. [**Master Component & Engine Directory (`COMPONENTS_REFERENCE.md`)**](./COMPONENTS_REFERENCE.md)
    Central TR/EN directory linking all **20 modular per-component guides** under `docs/components/` (Form Primitives, Feedback, Surfaces & Overlays, Layout Shell, Enterprise Modules, WebGL Engines, Liquid Glass, and Providers).
 

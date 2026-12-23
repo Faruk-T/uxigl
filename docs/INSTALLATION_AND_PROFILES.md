@@ -81,6 +81,27 @@ npx truncgil-uxigl add sheet fileman
 npx truncgil-uxigl profiles
 ```
 
+### Seçici Ekran & Atomik Blok Ekleme (`list` & `add screen:/block:`)
+
+Tüm demoları projeye dahil etmek yerine **yalnızca beğendiğiniz ekranları veya tekil alt blokları** kaynak kodu olarak kendi projenize kopyalayabilirsiniz (import yolları otomatik olarak `truncgil-uxigl/core` biçimine dönüştürülür):
+
+```bash
+# Kullanılabilir 19 ekranı ve 107 atomik bloğu listele
+npx truncgil-uxigl list screens
+npx truncgil-uxigl list blocks skillora
+
+# Yalnızca Skillora ekranını kopyala (diğer demolar 0 KB)
+npx truncgil-uxigl add screen:skillora
+
+# Yalnızca belirli alt blokları özel klasöre kopyala
+npx truncgil-uxigl add block:skillora-calendar-panel block:nuvesta-filter-rail --dir=src/ui
+
+# Değişiklik yapmadan kopyalanacak dosyaları önizle
+npx truncgil-uxigl add screen:nuvesta --dry-run
+```
+
+Ayrıntılı mimari prensipler için bkz: [Ölçeklenebilir Demo Mimarisi & Seçici UI Registry Rehberi](./SCALABLE_DEMOS_AND_UI_REGISTRY.md).
+
 ---
 
 ## 4. Modüler Alt Yol (Subpath Exports) Haritası
