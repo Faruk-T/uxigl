@@ -30,15 +30,15 @@ export function buildDocsChapters(
       titleTr: '1. Kurulum & Başlangıç',
       titleEn: '1. Setup & Quick Start',
       subtitleTr:
-        'Kurulum adımları, temel yapı, tam uygulama şablonları ve son geliştirmeler.',
+        'Kurulum adımları, temel yapı, seçici CLI, kabuk kısıtlama ve platform yetenekleri.',
       subtitleEn:
-        'Installation steps, core structure, full app templates, and recent updates.',
+        'Installation steps, core structure, selective CLI, shell scoping, and platform capabilities.',
       icon: <Rocket size={15} />,
       subItems: [
         { id: 'doc-sec-install', labelTr: 'Kurulum', labelEn: 'Installation' },
         { id: 'doc-sec-design-installer', labelTr: 'Tasarıma Göre Kurulum', labelEn: 'Design Install Picker' },
         { id: 'doc-sec-live-starter', labelTr: 'İlk Bileşen Örneği', labelEn: 'Starter Example' },
-        { id: 'doc-sec-osgl-features', labelTr: 'Son Geliştirmeler & OSGL', labelEn: 'Recent Updates & OSGL' },
+        { id: 'doc-sec-osgl-features', labelTr: 'Platform Yetenekleri & OSGL', labelEn: 'Platform Capabilities & OSGL' },
         { id: 'doc-sec-shell-scoping', labelTr: 'uxigl.config.json & Kabuk Kısıtlama', labelEn: 'uxigl.config.json & Shell Scoping' },
         { id: 'doc-sec-solid', labelTr: 'Katmanlar & Modüller', labelEn: 'Layers & Modules' },
       ],

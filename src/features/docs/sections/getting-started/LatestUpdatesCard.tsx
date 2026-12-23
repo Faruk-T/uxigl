@@ -50,11 +50,11 @@ export const LatestUpdatesCard: React.FC<LatestUpdatesCardProps> = ({ isTR }) =>
       id="doc-sec-osgl-features"
       variant="glass"
       padding="md"
-      eyebrow={isTR ? 'YENİ ÖZELLİKLER • SÜRÜM NOTLARI' : 'NEW FEATURES • RELEASE NOTES'}
+      eyebrow={isTR ? 'PLATFORM YETENEKLERİ • MİMARİ' : 'PLATFORM CAPABILITIES • ARCHITECTURE'}
       title={
         isTR
-          ? 'Son Geliştirmeler: Lazy Registry, Seçici CLI, OSGL & Tema Stüdyosu'
-          : 'Recent Updates: Lazy Registry, Selective CLI, OSGL & Theme Studio'
+          ? 'Temel Yetenekler: Lazy Registry, Seçici CLI, OSGL & Tema Stüdyosu'
+          : 'Core Capabilities: Lazy Registry, Selective CLI, OSGL & Theme Studio'
       }
       subtitle={
         isTR
