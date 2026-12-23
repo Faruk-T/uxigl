@@ -31,6 +31,8 @@ export interface DemoCollectionItem {
   imagePosition?: string;
   previewBgDark: string;
   previewBgLight: string;
+  /** When total demos exceed 20, controls whether this item stays in the featured marquee */
+  featured?: boolean;
 }
 
 export interface DemoCollectionColors {

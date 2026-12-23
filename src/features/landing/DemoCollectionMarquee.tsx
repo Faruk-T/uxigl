@@ -7,6 +7,14 @@ import type { DemoCategoryId, DemoCollectionMarqueeProps } from './DemoCollectio
 import './DemoCollectionMarquee.css';
 
 const COPY_INDICES = [0, 1, 2] as const;
+/**
+ * Scalability guardrail: Once the catalog grows beyond 20 demos, cap the
+ * 3x-cloned marquee strip to featured highlights (max 14) so DOM node count
+ * stays bounded, while all demos remain browsable in category/grid views.
+ */
+export const MAX_UNBOUNDED_MARQUEE_ITEMS = 20;
+export const MARQUEE_FEATURED_CAP = 14;
+const PRIORITY_CARD_COUNT = 3;
 
 export const DemoCollectionMarquee: React.FC<DemoCollectionMarqueeProps> = ({
   isTR,
@@ -39,6 +47,12 @@ export const DemoCollectionMarquee: React.FC<DemoCollectionMarqueeProps> = ({
   );
 
   const isFiltered = activeCategory !== 'all';
+
+  const marqueeItems = useMemo(() => {
+    if (items.length <= MAX_UNBOUNDED_MARQUEE_ITEMS) return items;
+    const featured = items.filter((item) => item.featured !== false);
+    return featured.slice(0, MARQUEE_FEATURED_CAP);
+  }, [items]);
 
   const {
     sectionRef,
@@ -214,11 +228,12 @@ export const DemoCollectionMarquee: React.FC<DemoCollectionMarqueeProps> = ({
                   className="uxi-demo-marquee-set"
                   aria-hidden={isPrimaryCopy ? undefined : true}
                 >
-                  {items.map((item) => (
+                  {marqueeItems.map((item, idx) => (
                     <DemoCollectionCard
                       key={`${copyIdx}-${item.id}`}
                       item={item}
                       isPrimaryCopy={isPrimaryCopy}
+                      isPriority={isPrimaryCopy && idx < PRIORITY_CARD_COUNT}
                       isTR={isTR}
                       isDark={isDark}
                       isMobile={isMobile}
