@@ -215,6 +215,29 @@ export function handleRegistryAdd(rawArgs, { cwd = process.cwd() } = {}) {
   }
 
   console.log(`\n${GREEN}✔ Copied ${written} file(s)${skipped ? ` (${skipped} existing skipped; pass --overwrite to replace)` : ''}.${RESET}`);
+
+  // Persist added screens into project uxigl.config.json so <ThemeProvider config={uxiglConfig} />
+  // only exposes shells/screens installed in this project.
+  const addedScreenIds = resolved
+    .filter((r) => r.kind === 'screen')
+    .map((r) => r.id);
+  if (addedScreenIds.length > 0) {
+    const configPath = path.join(cwd, 'uxigl.config.json');
+    let cfg = {};
+    if (fs.existsSync(configPath)) {
+      try {
+        cfg = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+      } catch {
+        cfg = {};
+      }
+    }
+    const prevScreens = Array.isArray(cfg.screens) ? cfg.screens : [];
+    const nextScreens = Array.from(new Set([...prevScreens, ...addedScreenIds]));
+    cfg.screens = nextScreens;
+    fs.writeFileSync(configPath, `${JSON.stringify(cfg, null, 2)}\n`, 'utf8');
+    console.log(`${GREEN}✔ Updated project manifest:${RESET} ${BOLD}${configPath}${RESET} (screens: ${nextScreens.join(', ')})`);
+  }
+
   if (optionalPeers.size > 0) {
     console.log(`${YELLOW}ℹ Install required peers if missing:${RESET} npm install ${Array.from(optionalPeers).join(' ')}`);
   }

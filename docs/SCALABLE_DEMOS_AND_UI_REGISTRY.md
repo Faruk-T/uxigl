@@ -79,7 +79,38 @@ npx truncgil-uxigl add screen:skillora --overwrite
 
 ---
 
-## 4. Props-First Kullanım Örneği / Props-First Consumer Usage
+## 4. Uygulama İçi Tema Ayarlarında Sadece Seçilen Kabukları Gösterme (`uxigl.config.json`)
+
+Canlı vitrinde tüm demolar listelenebilir; ancak **kendi uygulamanızda yalnızca 2 kabuk/tema ayarladıysanız Tema Ayarları → Görünüm (`WorkspaceShellGallery`) ekranında 3.sü asla görünmemelidir.**
+
+Bunu `uxigl.config.json` dosyanızı doğrudan `<ThemeProvider>` veya `<OSGLApp>` içine vererek tek satırda sağlarsınız (`npx truncgil-uxigl install` ve `npx truncgil-uxigl add screen:...` bu dosyayı otomatik günceller):
+
+```json
+// uxigl.config.json
+{
+  "profile": "osgl",
+  "availableShells": ["osgl", "flowgl"],
+  "screens": ["flow-workspace"]
+}
+```
+
+```tsx
+import React from 'react';
+import { OSGLApp } from 'truncgil-uxigl/osgl';
+import uxiglConfig from './uxigl.config.json';
+import 'truncgil-uxigl/styles';
+
+export function App() {
+  // Tema Ayarları -> Görünüm altında yalnızca uxigl.config.json'daki 2 kabuk görünür
+  return <OSGLApp config={uxiglConfig} apps={APPS} />;
+}
+```
+
+Alternatif olarak doğrudan `availableShells={['osgl', 'enterprisegl']}` prop'u da geçebilirsiniz.
+
+---
+
+## 5. Props-First Kullanım Örneği / Props-First Consumer Usage
 
 Kopyaladığınız veya import ettiğiniz ekranları kendi API verinizle doğrudan bağlayabilirsiniz:
 

@@ -143,12 +143,24 @@ export function handleSmartInstall(rawArgs, { cwd = process.cwd() } = {}) {
   console.log(`  • Packages         : ${YELLOW}${plan.packagesToInstall.join(' ')}${RESET}`);
   console.log(`  • Command          : ${BOLD}${plan.command.display}${RESET}\n`);
 
+  const defaultShellsByProfile = {
+    osgl: ['osgl', 'enterprisegl'],
+    enterprise: ['enterprisegl'],
+    saas: ['enterprisegl'],
+    core: ['enterprisegl'],
+    landing: [],
+  };
+
   const configPayload = {
     $schema: 'https://uxigl.truncgil.com/schemas/uxigl.config.json',
     profile: plan.profile,
     modules: plan.modules,
     subpaths: plan.subpaths,
     optionalPackages: plan.optionalPackages,
+    ...(plan.profile !== 'full'
+      ? { availableShells: defaultShellsByProfile[plan.profile] ?? ['enterprisegl'] }
+      : {}),
+    screens: [],
     packageManager: plan.packageManager,
   };
 
