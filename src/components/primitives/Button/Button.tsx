@@ -82,7 +82,9 @@ export interface ButtonProps
   onSplitSelect?: (itemId: string) => void;
   /** Optional counter or status badge inside the button */
   badgeCount?: number | string;
-  /** Opt out of automatic WebGL2 Liquid Glass mode even when Kalite Modu is active */
+  /** Opt in to WebGL2 Liquid Glass surface when Kalite Modu is active (ideal for prominent hero/CTA buttons) */
+  liquidGlass?: boolean;
+  /** Opt out of WebGL2 Liquid Glass mode even when `liquidGlass` is true */
   disableLiquidGlass?: boolean;
 }
 
@@ -115,6 +117,7 @@ export const Button: React.FC<ButtonProps> = ({
   splitItems,
   onSplitSelect,
   badgeCount,
+  liquidGlass = false,
   disableLiquidGlass = false,
   type = 'button',
   onClick,
@@ -128,6 +131,7 @@ export const Button: React.FC<ButtonProps> = ({
   const isLiquidGlassActive = useLiquidGlassActive();
 
   const shouldUseLiquidGlass =
+    liquidGlass &&
     isLiquidGlassActive &&
     !disableLiquidGlass &&
     !splitAction &&

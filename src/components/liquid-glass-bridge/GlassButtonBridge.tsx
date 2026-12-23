@@ -1,6 +1,11 @@
 import React from 'react';
 import { GlassButton } from '../liquid-glass/glass-button';
+import type { GlassOptics } from '../liquid-glass/glass-layer';
 import type { ButtonProps } from '../primitives/Button/Button';
+
+const BRIDGE_BUTTON_OPTICS: GlassOptics = {
+  cursorLight: false,
+};
 
 export const GlassButtonBridge: React.FC<ButtonProps> = ({
   variant = 'filled',
@@ -34,6 +39,7 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
   splitItems: _splitItems,
   onSplitSelect: _onSplitSelect,
   badgeCount: _badgeCount,
+  liquidGlass: _liquidGlass,
   disableLiquidGlass: _disableLiquidGlass,
   pill: _pill,
   ...rest
@@ -83,6 +89,7 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
       type={type}
       material={material}
       size={mappedSize}
+      optics={BRIDGE_BUTTON_OPTICS}
       disabled={disabled || loading}
       aria-label={ariaLabel}
       onClick={(e) => onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement>)}
