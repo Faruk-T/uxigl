@@ -429,6 +429,7 @@ export function DesktopWidgets({
             isDark,
             effectiveAccent,
             prefs,
+            glassOpacity,
           }),
           width: size.width,
           height: size.height,

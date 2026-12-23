@@ -110,13 +110,14 @@ export function computeDesktopAppearance({
       : wp.fallbackCss;
   const barTextColor = effectiveIsLightBg ? '#0f172a' : '#f8fafc';
 
-  const glassFactor = glassIntensity / 100;
-  const glassOpacity =
-    qualityMode === 'performance'
-      ? 0.94
-      : Math.max(0.55, Math.min(0.96, 0.58 + glassFactor * 0.36));
+  const glassFactor = Math.max(0, Math.min(1, glassIntensity / 100));
+  const glassOpacity = isDark
+    ? Math.max(0.28, Math.min(1, 0.28 + glassFactor * 0.72))
+    : Math.max(0.35, Math.min(1, 0.35 + glassFactor * 0.65));
   const glassBlur =
-    qualityMode === 'performance' ? 0 : Math.min(20, Math.round(10 + glassFactor * 10));
+    qualityMode === 'performance'
+      ? Math.min(12, Math.round(2 + glassFactor * 10))
+      : Math.min(20, Math.round(3 + glassFactor * 15));
 
   const chromeBarBg = isDark
     ? `rgba(10, 15, 28, ${(0.36 + glassFactor * 0.38).toFixed(2)})`
