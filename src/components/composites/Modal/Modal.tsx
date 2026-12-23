@@ -1,7 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  X,
   CheckCircle2,
   AlertTriangle,
   XCircle,
@@ -9,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { OverlayCloseButton } from '../OverlayCloseButton/OverlayCloseButton';
 import type {
   IdentifiableProps,
   SemanticTone,
@@ -213,14 +213,10 @@ export const Modal: React.FC<ModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            className="uxu-modal__close"
+          <OverlayCloseButton
             onClick={onClose}
-            aria-label="Pencereyi kapat"
-          >
-            <X size={18} />
-          </button>
+            ariaLabel="Pencereyi kapat"
+          />
         </div>
 
         <div className="uxu-modal__body">{children}</div>

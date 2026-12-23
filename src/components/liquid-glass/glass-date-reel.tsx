@@ -115,6 +115,26 @@ export const DATE_REEL = {
 const SIDE = 5
 const NODES = SIDE * 2 + 1
 
+/**
+ * Inline style guard (specificity 1,0,0,0) for UI SDK's hidden spinbutton <input>.
+ * Prevents host element selectors (e.g. `.modal input { color; background; border }`)
+ * from leaking raw date text, caret, or input chrome over the 3D reel drum.
+ */
+const HIDDEN_SEGMENT_INPUT_STYLE: CSSProperties = {
+  color: 'transparent',
+  caretColor: 'transparent',
+  backgroundColor: 'transparent',
+  backgroundImage: 'none',
+  border: 'none',
+  boxShadow: 'none',
+  outline: 'none',
+  userSelect: 'none',
+  WebkitUserSelect: 'none',
+  WebkitTextFillColor: 'transparent',
+  padding: 0,
+  margin: 0,
+}
+
 /** Tracks recent keyboard navigation so programmatic popover/dialog auto-focus does not draw a blue focus ring on open. */
 let lastKeyboardNavAt = -Infinity
 let keyboardNavListeners = 0
@@ -871,10 +891,12 @@ function ReelColumn({
       <Segment
         mode={mode}
         segment={segment}
+        data-reel-input=""
         inputMode="none"
         onFocus={onFocus}
         onBlur={onBlur}
-        className="absolute inset-0 z-[3] size-full cursor-[inherit] appearance-none rounded-xl bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent data-pressed:opacity-0 focus-visible:not-data-pressed:ring-2 focus-visible:not-data-pressed:ring-[#3291FF]"
+        style={HIDDEN_SEGMENT_INPUT_STYLE}
+        className="absolute inset-0 z-[3] size-full cursor-[inherit] appearance-none rounded-xl bg-transparent text-transparent caret-transparent outline-none! selection:bg-transparent selection:text-transparent data-pressed:opacity-0"
       />
     </div>
   )

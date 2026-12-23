@@ -1,7 +1,7 @@
 import React, { useEffect, useId } from 'react';
-import { X } from 'lucide-react';
 import type { IdentifiableProps } from '../../../core/contracts/ComponentContracts';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { OverlayCloseButton } from '../OverlayCloseButton/OverlayCloseButton';
 
 /**
  * ============================================================================
@@ -140,14 +140,10 @@ export const Drawer: React.FC<DrawerProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            className="uxu-modal__close"
+          <OverlayCloseButton
             onClick={onClose}
-            aria-label="Çekmeceyi kapat"
-          >
-            <X size={18} />
-          </button>
+            ariaLabel="Çekmeceyi kapat"
+          />
         </div>
 
         <div className="uxu-drawer-panel__body">{children}</div>

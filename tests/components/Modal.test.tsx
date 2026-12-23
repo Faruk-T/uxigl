@@ -5,10 +5,12 @@ import { render, screen, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { Modal } from '../../src/components/composites/Modal/Modal';
+import * as LiquidGlassContext from '../../src/providers/LiquidGlassContext';
 
 describe('Modal', () => {
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
     document.body.style.overflow = '';
   });
 
@@ -149,6 +151,48 @@ describe('Modal', () => {
       document.body.querySelector('.uxu-modal-backdrop');
     expect(backdrop).not.toBeNull();
     await user.click(backdrop!);
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it('renders a zero-canvas crimson circular close button in Performance Mode and upgrades to tinted GlassButton in Quality Mode', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+
+    const { rerender } = render(
+      <Modal open={true} onClose={onClose} title="Performans Modu Kapatma">
+        <p>Cam buton testi</p>
+      </Modal>
+    );
+
+    const perfCloseBtn = screen.getByRole('button', { name: 'Pencereyi kapat' });
+    expect(perfCloseBtn).toHaveAttribute('type', 'button');
+    expect(perfCloseBtn).toHaveAttribute('aria-label', 'Pencereyi kapat');
+    expect(perfCloseBtn).toHaveAttribute('title', 'Kapat');
+    expect(perfCloseBtn).toHaveAttribute('data-uxu-glass-close', 'false');
+    expect(perfCloseBtn).not.toHaveAttribute('data-glass-host');
+    expect(perfCloseBtn).toHaveClass('uxu-modal__close', 'rounded-full', 'bg-rose-600', 'text-white', 'h-9', 'w-9', 'px-0');
+    expect(perfCloseBtn.querySelector('canvas')).toBeNull();
+    expect(perfCloseBtn.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    await user.click(perfCloseBtn);
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // Quality Mode upgrades cleanly to tinted GlassButton
+    vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+    rerender(
+      <Modal open={true} onClose={onClose} title="Liquid Glass Kapatma">
+        <p>Cam buton testi</p>
+      </Modal>
+    );
+
+    const glassCloseBtn = screen.getByRole('button', { name: 'Pencereyi kapat' });
+    expect(glassCloseBtn).toHaveAttribute('data-glass-host');
+    expect(glassCloseBtn).toHaveAttribute('data-uxu-glass-close', 'true');
+    const glassCanvas = glassCloseBtn.querySelector('canvas');
+    expect(glassCanvas).not.toBeNull();
+    expect(glassCanvas).toHaveAttribute('aria-hidden', 'true');
+
+    await user.click(glassCloseBtn);
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 });
