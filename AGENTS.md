@@ -66,5 +66,10 @@ Code review sırasında çalışma zamanı ve render performansını olumsuz etk
   - **Full-Bleed (`width: 100%`) Yerleşim:** Sayfanın solundan sağına tam genişlik gereken marquee/vitrin bölümleri `width: 100vw` hack'i kullanmak yerine üstteki `maxWidth` kapsayıcısının dışına çıkarılıp doğrudan `width: 100%` olarak yerleştirilir; yalnızca başlık ve kontrol satırı iç `maxWidth` ile hizalanır.
   - **Boşta Sıfır Yük & Erişilebilirlik:** Tek kopya genişliği yalnızca `ResizeObserver` ile ölçülür (`rAF` içinde layout ölçümü yapılmaz); `IntersectionObserver` ile ekran dışındayken `rAF` tamamen durdurulur; `prefers-reduced-motion: reduce`, hover, focus, drag, touch ve wheel anlarında otomatik kayma duraklatılır; sürükleme (> 6px) sonrası kazara link tıklaması bastırılır; klon kopyalara `aria-hidden="true"` ve `tabIndex={-1}` verilir.
 - **Gerçek Light & Dark Demo Önizlemeleri:** Demo vitrin kartlarında sahte CSS/wireframe maketler yerine canlı demoların hem **Light** hem **Dark** modda alınmış yüksek çözünürlüklü (`2880×1800` Retina 16:10) gerçek ekran görüntüleri (`public/demos/<demo>-light.jpg` & `<demo>-dark.jpg`) tema durumuna (`isDark`) bağlı olarak kullanılmalıdır.
+- **Ölçeklenebilir Demo & Seçilebilir Ekran/Blok Standardı:**
+  - **Sıfır Eager Import:** Yeni demolar asla `src/App.tsx` veya root `src/index.ts` içine statik import edilmez. Yalnızca `src/core/registry/demoRoutes.ts` ve `src/features/demos/demoRegistry.ts` (lazy-loaded) kayıtlarına eklenir; böylece her demo kendi izole JS + CSS chunk'ına bölünür.
+  - **Props-First (`View` + `Demo` Ayrımı):** Her demo ekranı ve alt bloğu, dışarıdan kendi API verisini `props` ile alabilecek şekilde (varsayılan olarak showcase mock verisine düşerek) tasarlanmalı; kendi sınıf önekine sahip izole CSS dosyalarıyla `npx truncgil-uxigl add screen:<id>` ve `block:<id>` seçici kurulumuna uyumlu olmalıdır.
+  - **Görsel Lazy Loading:** Vitrin kartlarında yalnızca ilk görünür öncelikli kartlar eager, diğer tüm kartlar ve marquee klonları `loading="lazy" decoding="async"` ile yüklenmelidir.
+
 
 
