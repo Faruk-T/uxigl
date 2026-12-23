@@ -320,5 +320,46 @@ describe('Liquid Glass PR #42 features', () => {
       fireEvent.focus(input);
       expect('pressed' in input.dataset).toBe(false);
     });
+
+    it('guards hidden segment inputs with inline transparent styles against host CSS leaks while preserving keyboard interaction', () => {
+      const onValueChange = vi.fn();
+      const { container } = render(
+        <div data-glass-popup="">
+          <GlassDateReel
+            mode="date"
+            defaultValue="2026-12-10"
+            onValueChange={onValueChange}
+            aria-label="Invoice date"
+          />
+        </div>,
+      );
+
+      const inputs = Array.from(container.querySelectorAll<HTMLInputElement>('input[data-reel-input]'));
+      expect(inputs.length).toBeGreaterThanOrEqual(3);
+
+      for (const input of inputs) {
+        expect(input.style.color).toBe('transparent');
+        expect(input.style.caretColor).toBe('transparent');
+        expect(input.style.backgroundColor).toBe('transparent');
+        expect(input.style.backgroundImage).toBe('none');
+        expect(input.style.boxShadow).toBe('none');
+        expect(input.style.outlineStyle === 'none' || input.style.outline === 'none').toBe(true);
+        expect(input.style.userSelect).toBe('none');
+        expect(input.style.getPropertyValue('-webkit-text-fill-color')).toBe('transparent');
+        expect(input.style.borderStyle === 'none' || input.style.border === 'none' || input.style.border === '').toBe(true);
+        expect(input.className).toContain('selection:bg-transparent');
+        expect(input.className).toContain('selection:text-transparent');
+        expect(input.className).not.toContain('focus-visible:not-data-pressed:ring-2');
+        expect(input.className).not.toContain('focus-visible:not-data-pressed:ring-[#3291FF]');
+      }
+
+      // Keyboard stepping must continue to update the date value cleanly
+      const dayInput = container.querySelector<HTMLInputElement>('[data-reel="day"] input[data-reel-input]');
+      expect(dayInput).toBeTruthy();
+      fireEvent.focus(dayInput!);
+      fireEvent.keyDown(dayInput!, { key: 'ArrowUp' });
+      expect(onValueChange).toHaveBeenCalled();
+      expect(onValueChange.mock.calls.at(-1)?.[0]).toBe('2026-12-11');
+    });
   });
 });

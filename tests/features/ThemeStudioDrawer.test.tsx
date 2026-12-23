@@ -1,13 +1,19 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { ThemeStudioDrawer } from '../../src/features/theme-studio/ThemeStudioDrawer';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
+import * as LiquidGlassContext from '../../src/providers/LiquidGlassContext';
 
 describe('ThemeStudioDrawer Feature Component', () => {
   beforeEach(() => {
     window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
   });
 
   function renderStudio(open = true, onClose = vi.fn()) {
@@ -32,6 +38,21 @@ describe('ThemeStudioDrawer Feature Component', () => {
     expect(screen.getByText('Aktif: DARK')).toBeDefined();
 
     const closeBtn = screen.getByRole('button', { name: /Paneli kapat/i });
+    expect(closeBtn.className).toContain('uxu-modal__close');
+    expect(closeBtn.getAttribute('data-uxu-glass-close')).toBe('false');
+    expect(closeBtn.querySelector('canvas')).toBeNull();
+    fireEvent.click(closeBtn);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('should upgrade ThemeStudioDrawer close button to tinted GlassButton in Quality Mode', () => {
+    vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+    const { onClose } = renderStudio(true);
+
+    const closeBtn = screen.getByRole('button', { name: /Paneli kapat/i });
+    expect(closeBtn.getAttribute('data-uxu-glass-close')).toBe('true');
+    expect(closeBtn.hasAttribute('data-glass-host')).toBe(true);
+    expect(closeBtn.querySelector('canvas')).not.toBeNull();
     fireEvent.click(closeBtn);
     expect(onClose).toHaveBeenCalledTimes(1);
   });

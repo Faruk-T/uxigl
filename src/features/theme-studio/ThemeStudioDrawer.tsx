@@ -1,6 +1,7 @@
 import React from 'react';
-import { GripHorizontal, Palette, RotateCcw, X } from 'lucide-react';
+import { GripHorizontal, Palette, RotateCcw } from 'lucide-react';
 import { Badge } from '../../components/primitives';
+import { OverlayCloseButton } from '../../components/composites/OverlayCloseButton/OverlayCloseButton';
 import type { SidebarVariant } from '../../core/contracts/NavigationContract';
 import type { ConcreteWorkspaceShellId } from '../../core/contracts/ThemeContract';
 import { ThemeStudioPanel } from './ThemeStudioPanel';
@@ -95,15 +96,11 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
             >
               <RotateCcw size={13} />
             </button>
-            <button
-              type="button"
-              className="uxu-modal__close"
+            <OverlayCloseButton
               onClick={onClose}
-              aria-label="Paneli kapat (Esc)"
+              ariaLabel="Paneli kapat (Esc)"
               title="Kapat (Esc)"
-            >
-              <X size={18} />
-            </button>
+            />
           </div>
         </div>
 
