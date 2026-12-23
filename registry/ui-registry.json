@@ -1,0 +1,2035 @@
+{
+  "version": "3.6.6",
+  "generatedAt": "2026-12-23",
+  "screenCount": 19,
+  "blockCount": 107,
+  "screens": {
+    "cloudsync": {
+      "id": "cloudsync",
+      "title": "CloudSyncGLDemo",
+      "entry": "src/features/demos/CloudSyncGLDemo.tsx",
+      "files": [
+        "src/features/demos/CloudSyncGLDemo.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncCtaBanner.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncFeatures.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncFooter.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncHero.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncLogos.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncModal.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncNavbar.tsx",
+        "src/features/demos/cloudsync/components/CloudSyncWhySection.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "blocks": [
+        "cloudsync-cloud-sync-cta-banner",
+        "cloudsync-cloud-sync-features",
+        "cloudsync-cloud-sync-footer",
+        "cloudsync-cloud-sync-hero",
+        "cloudsync-cloud-sync-logos",
+        "cloudsync-cloud-sync-modal",
+        "cloudsync-cloud-sync-navbar",
+        "cloudsync-cloud-sync-why-section"
+      ],
+      "optionalPeers": []
+    },
+    "contentpro": {
+      "id": "contentpro",
+      "title": "ContentProGLDemo",
+      "entry": "src/features/demos/ContentProGLDemo.tsx",
+      "files": [
+        "src/features/demos/ContentProGLDemo.tsx",
+        "src/features/demos/contentpro/ContentProHeader.tsx",
+        "src/features/demos/contentpro/ContentProPostGrid.tsx",
+        "src/features/demos/contentpro/ContentProSidebar.tsx",
+        "src/features/demos/contentpro/ContentProTemplateModal.tsx",
+        "src/features/demos/contentpro/contentpro.cards.css",
+        "src/features/demos/contentpro/contentpro.layout.css",
+        "src/features/demos/contentpro/data.ts",
+        "src/features/demos/contentpro/types.ts"
+      ],
+      "blocks": [
+        "contentpro-content-pro-header",
+        "contentpro-content-pro-post-grid",
+        "contentpro-content-pro-sidebar",
+        "contentpro-content-pro-template-modal"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro": {
+      "id": "drivepro",
+      "title": "DriveProGLDemo",
+      "entry": "src/features/demos/DriveProGLDemo.tsx",
+      "files": [
+        "src/features/demos/DriveProGLDemo.tsx",
+        "src/features/demos/drivepro/DriveProAiCard.tsx",
+        "src/features/demos/drivepro/DriveProBottomGrid.tsx",
+        "src/features/demos/drivepro/DriveProFleetCard.tsx",
+        "src/features/demos/drivepro/DriveProKpiStrip.tsx",
+        "src/features/demos/drivepro/DriveProSidebar.tsx",
+        "src/features/demos/drivepro/DriveProTopBar.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "blocks": [
+        "drivepro-drive-pro-ai-card",
+        "drivepro-drive-pro-bottom-grid",
+        "drivepro-drive-pro-fleet-card",
+        "drivepro-drive-pro-kpi-strip",
+        "drivepro-drive-pro-sidebar",
+        "drivepro-drive-pro-top-bar"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio": {
+      "id": "dwellio",
+      "title": "DwellioGLDemo",
+      "entry": "src/features/demos/DwellioGLDemo.tsx",
+      "files": [
+        "src/features/demos/DwellioGLDemo.tsx",
+        "src/features/demos/dwellio/components/DwellioAbout.tsx",
+        "src/features/demos/dwellio/components/DwellioFaq.tsx",
+        "src/features/demos/dwellio/components/DwellioFeatures.tsx",
+        "src/features/demos/dwellio/components/DwellioFooter.tsx",
+        "src/features/demos/dwellio/components/DwellioHero.tsx",
+        "src/features/demos/dwellio/components/DwellioNavbar.tsx",
+        "src/features/demos/dwellio/components/DwellioPropertyModal.tsx",
+        "src/features/demos/dwellio/components/DwellioResidences.tsx",
+        "src/features/demos/dwellio/components/DwellioTestimonials.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "blocks": [
+        "dwellio-about",
+        "dwellio-faq",
+        "dwellio-features",
+        "dwellio-footer",
+        "dwellio-hero",
+        "dwellio-navbar",
+        "dwellio-property-modal",
+        "dwellio-residences",
+        "dwellio-testimonials"
+      ],
+      "optionalPeers": []
+    },
+    "halden": {
+      "id": "halden",
+      "title": "HaldenGLDemo",
+      "entry": "src/features/demos/HaldenGLDemo.tsx",
+      "files": [
+        "src/features/demos/HaldenGLDemo.tsx",
+        "src/features/demos/halden/HaldenBottomGrid.tsx",
+        "src/features/demos/halden/HaldenFairnessChart.tsx",
+        "src/features/demos/halden/HaldenHeader.tsx",
+        "src/features/demos/halden/HaldenKpiStrip.tsx",
+        "src/features/demos/halden/HaldenNightsCard.tsx",
+        "src/features/demos/halden/HaldenSidebar.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "blocks": [
+        "halden-bottom-grid",
+        "halden-fairness-chart",
+        "halden-header",
+        "halden-kpi-strip",
+        "halden-nights-card",
+        "halden-sidebar"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk": {
+      "id": "havendesk",
+      "title": "HavenDeskGLDemo",
+      "entry": "src/features/demos/HavenDeskGLDemo.tsx",
+      "files": [
+        "src/features/demos/HavenDeskGLDemo.tsx",
+        "src/features/demos/havendesk/HavenDeskAnalyticsRow.tsx",
+        "src/features/demos/havendesk/HavenDeskKpiRow.tsx",
+        "src/features/demos/havendesk/HavenDeskRightRail.tsx",
+        "src/features/demos/havendesk/HavenDeskSidebar.tsx",
+        "src/features/demos/havendesk/HavenDeskWorkOrdersTable.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "blocks": [
+        "havendesk-haven-desk-analytics-row",
+        "havendesk-haven-desk-kpi-row",
+        "havendesk-haven-desk-right-rail",
+        "havendesk-haven-desk-sidebar",
+        "havendesk-haven-desk-work-orders-table"
+      ],
+      "optionalPeers": []
+    },
+    "livacord": {
+      "id": "livacord",
+      "title": "LivaCordGLDemo",
+      "entry": "src/features/demos/LivaCordGLDemo.tsx",
+      "files": [
+        "src/features/demos/LivaCordGLDemo.tsx",
+        "src/features/demos/livacord/components/common/Badge.tsx",
+        "src/features/demos/livacord/components/common/LightboxModal.tsx",
+        "src/features/demos/livacord/components/common/SectionHeader.tsx",
+        "src/features/demos/livacord/components/layout/Footer.tsx",
+        "src/features/demos/livacord/components/layout/Navbar.tsx",
+        "src/features/demos/livacord/components/sections/ArchitectureSection.tsx",
+        "src/features/demos/livacord/components/sections/CtaSection.tsx",
+        "src/features/demos/livacord/components/sections/DualModeSection.tsx",
+        "src/features/demos/livacord/components/sections/FaqSection.tsx",
+        "src/features/demos/livacord/components/sections/FeaturesSection.tsx",
+        "src/features/demos/livacord/components/sections/HeroBackdrop.tsx",
+        "src/features/demos/livacord/components/sections/HeroSection.tsx",
+        "src/features/demos/livacord/components/sections/MockupGallerySection.tsx",
+        "src/features/demos/livacord/content.en.ts",
+        "src/features/demos/livacord/content.shared.ts",
+        "src/features/demos/livacord/content.tr.ts",
+        "src/features/demos/livacord/highlightCode.tsx",
+        "src/features/demos/livacord/hooks/useCopySnippet.ts",
+        "src/features/demos/livacord/navigation.ts",
+        "src/features/demos/livacord/resolveThemedMockup.ts",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "blocks": [
+        "livacord-architecture-section",
+        "livacord-badge",
+        "livacord-cta-section",
+        "livacord-dual-mode-section",
+        "livacord-faq-section",
+        "livacord-features-section",
+        "livacord-footer",
+        "livacord-hero-backdrop",
+        "livacord-hero-section",
+        "livacord-highlight-code",
+        "livacord-lightbox-modal",
+        "livacord-mockup-gallery-section",
+        "livacord-navbar",
+        "livacord-section-header"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta": {
+      "id": "nuvesta",
+      "title": "NuvestaGLDemo",
+      "entry": "src/features/demos/NuvestaGLDemo.tsx",
+      "files": [
+        "src/features/demos/NuvestaGLDemo.tsx",
+        "src/features/demos/nuvesta/NuvestaDetailPanel.tsx",
+        "src/features/demos/nuvesta/NuvestaFeaturedCard.tsx",
+        "src/features/demos/nuvesta/NuvestaFilterRail.tsx",
+        "src/features/demos/nuvesta/NuvestaMapCard.tsx",
+        "src/features/demos/nuvesta/NuvestaPropertyCard.tsx",
+        "src/features/demos/nuvesta/NuvestaTopbar.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "blocks": [
+        "nuvesta-detail-panel",
+        "nuvesta-featured-card",
+        "nuvesta-filter-rail",
+        "nuvesta-map-card",
+        "nuvesta-property-card",
+        "nuvesta-topbar"
+      ],
+      "optionalPeers": []
+    },
+    "osgl": {
+      "id": "osgl",
+      "title": "OsglScreen",
+      "entry": "src/features/demos/osgl/BackgroundSettingsSection.tsx",
+      "files": [
+        "src/features/demos/osgl/BackgroundSettingsSection.tsx",
+        "src/features/demos/osgl/ContextMenu.tsx",
+        "src/features/demos/osgl/DesktopGrid.tsx",
+        "src/features/demos/osgl/DesktopIconTile.tsx",
+        "src/features/demos/osgl/DesktopWidgets.tsx",
+        "src/features/demos/osgl/Dock.tsx",
+        "src/features/demos/osgl/FloatingWindows.tsx",
+        "src/features/demos/osgl/IconSettingsSection.tsx",
+        "src/features/demos/osgl/MobileLauncher.tsx",
+        "src/features/demos/osgl/MobileWidgetsView.tsx",
+        "src/features/demos/osgl/ThemeStudioPanel.tsx",
+        "src/features/demos/osgl/TopMenuBar.tsx",
+        "src/features/demos/osgl/TopMenuDropdowns.tsx",
+        "src/features/demos/osgl/TopMenuTray.tsx",
+        "src/features/demos/osgl/WindowChrome.tsx",
+        "src/features/demos/osgl/WindowContent.tsx",
+        "src/features/demos/osgl/desktopGridUtils.ts",
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/useDesktopPersistence.ts",
+        "src/features/demos/osgl/useDesktopState.ts",
+        "src/features/demos/osgl/useWindowManager.ts",
+        "src/features/demos/osgl/widgets/TimeFlowWidgetCard.tsx",
+        "src/features/demos/osgl/widgets/TodoWidgetCard.tsx",
+        "src/features/demos/osgl/widgets/WidgetCustomizePopover.tsx",
+        "src/features/demos/osgl/widgets/renderWidgetCard.tsx",
+        "src/features/demos/osgl/widgets/widgetCards.tsx",
+        "src/features/demos/osgl/widgets/widgetCustomization.ts",
+        "src/features/demos/osgl/widgets/widgetLayoutSolver.ts",
+        "src/features/demos/osgl/widgets/widgetProductivityCards.tsx"
+      ],
+      "blocks": [
+        "osgl-background-settings-section",
+        "osgl-context-menu",
+        "osgl-desktop-grid",
+        "osgl-desktop-icon-tile",
+        "osgl-desktop-widgets",
+        "osgl-dock",
+        "osgl-floating-windows",
+        "osgl-icon-settings-section",
+        "osgl-mobile-launcher",
+        "osgl-mobile-widgets-view",
+        "osgl-render-widget-card",
+        "osgl-theme-studio-panel",
+        "osgl-time-flow-widget-card",
+        "osgl-todo-widget-card",
+        "osgl-top-menu-bar",
+        "osgl-top-menu-dropdowns",
+        "osgl-top-menu-tray",
+        "osgl-widget-cards",
+        "osgl-widget-customize-popover",
+        "osgl-widget-productivity-cards",
+        "osgl-window-chrome",
+        "osgl-window-content"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "filemangl",
+        "sheetgl"
+      ]
+    },
+    "plusgap": {
+      "id": "plusgap",
+      "title": "PlusgapGLDemo",
+      "entry": "src/features/demos/PlusgapGLDemo.tsx",
+      "files": [
+        "src/features/demos/PlusgapGLDemo.tsx",
+        "src/features/demos/plusgap/PlusgapBottomRow.tsx",
+        "src/features/demos/plusgap/PlusgapKpiRow.tsx",
+        "src/features/demos/plusgap/PlusgapMiddleRow.tsx",
+        "src/features/demos/plusgap/PlusgapSidebar.tsx",
+        "src/features/demos/plusgap/PlusgapTopBar.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "blocks": [
+        "plusgap-bottom-row",
+        "plusgap-kpi-row",
+        "plusgap-middle-row",
+        "plusgap-sidebar",
+        "plusgap-top-bar"
+      ],
+      "optionalPeers": []
+    },
+    "skillora": {
+      "id": "skillora",
+      "title": "SkilloraGLDemo",
+      "entry": "src/features/demos/SkilloraGLDemo.tsx",
+      "files": [
+        "src/features/demos/SkilloraGLDemo.tsx",
+        "src/features/demos/skillora/SkilloraAssignments.tsx",
+        "src/features/demos/skillora/SkilloraCalendarPanel.tsx",
+        "src/features/demos/skillora/SkilloraHeroRow.tsx",
+        "src/features/demos/skillora/SkilloraNotifications.tsx",
+        "src/features/demos/skillora/SkilloraSidebar.tsx",
+        "src/features/demos/skillora/SkilloraSpotlightArt.tsx",
+        "src/features/demos/skillora/SkilloraSprintCard.tsx",
+        "src/features/demos/skillora/SkilloraTelemetryCard.tsx",
+        "src/features/demos/skillora/SkilloraTopbar.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "blocks": [
+        "skillora-assignments",
+        "skillora-calendar-panel",
+        "skillora-hero-row",
+        "skillora-notifications",
+        "skillora-sidebar",
+        "skillora-spotlight-art",
+        "skillora-sprint-card",
+        "skillora-telemetry-card",
+        "skillora-topbar"
+      ],
+      "optionalPeers": []
+    },
+    "taskflow": {
+      "id": "taskflow",
+      "title": "TaskFlowGLDemo",
+      "entry": "src/features/demos/TaskFlowGLDemo.tsx",
+      "files": [
+        "src/features/demos/TaskFlowGLDemo.tsx",
+        "src/features/demos/taskflow/TaskFlowBottomRow.tsx",
+        "src/features/demos/taskflow/TaskFlowSidebar.tsx",
+        "src/features/demos/taskflow/TaskFlowTimeline.tsx",
+        "src/features/demos/taskflow/data.ts",
+        "src/features/demos/taskflow/taskflow.cards.css",
+        "src/features/demos/taskflow/taskflow.layout.css",
+        "src/features/demos/taskflow/types.ts"
+      ],
+      "blocks": [
+        "taskflow-task-flow-bottom-row",
+        "taskflow-task-flow-sidebar",
+        "taskflow-task-flow-timeline"
+      ],
+      "optionalPeers": []
+    },
+    "tessera": {
+      "id": "tessera",
+      "title": "TesseraGLDemo",
+      "entry": "src/features/demos/TesseraGLDemo.tsx",
+      "files": [
+        "src/features/demos/TesseraGLDemo.tsx",
+        "src/features/demos/tessera/TesseraActivityFeed.tsx",
+        "src/features/demos/tessera/TesseraAnalyticsCharts.tsx",
+        "src/features/demos/tessera/TesseraIconRail.tsx",
+        "src/features/demos/tessera/TesseraIcons.tsx",
+        "src/features/demos/tessera/TesseraInteractiveViews.tsx",
+        "src/features/demos/tessera/TesseraOverviewGrid.tsx",
+        "src/features/demos/tessera/TesseraProfilePanel.tsx",
+        "src/features/demos/tessera/TesseraProjectsSidebar.tsx",
+        "src/features/demos/tessera/TesseraTopBar.tsx",
+        "src/features/demos/tessera/TesseraWorkloadStrip.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/index.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "blocks": [
+        "tessera-activity-feed",
+        "tessera-analytics-charts",
+        "tessera-icon-rail",
+        "tessera-icons",
+        "tessera-interactive-views",
+        "tessera-overview-grid",
+        "tessera-profile-panel",
+        "tessera-projects-sidebar",
+        "tessera-top-bar",
+        "tessera-workload-strip"
+      ],
+      "optionalPeers": []
+    },
+    "adlume": {
+      "id": "adlume",
+      "title": "AdlumeGLDemo",
+      "entry": "src/features/demos/AdlumeGLDemo.tsx",
+      "files": [
+        "src/features/demos/AdlumeGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "cargo": {
+      "id": "cargo",
+      "title": "CargoGLDemo",
+      "entry": "src/features/demos/CargoGLDemo.tsx",
+      "files": [
+        "src/features/demos/CargoGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "flow-workspace": {
+      "id": "flow-workspace",
+      "title": "FlowWorkspaceDemo",
+      "entry": "src/features/demos/FlowWorkspaceDemo.tsx",
+      "files": [
+        "src/features/demos/FlowWorkspaceDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "os": {
+      "id": "os",
+      "title": "OSGLDemo",
+      "entry": "src/features/demos/OSGLDemo.tsx",
+      "files": [
+        "src/features/demos/OSGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "project-pro": {
+      "id": "project-pro",
+      "title": "ProjectProGLDemo",
+      "entry": "src/features/demos/ProjectProGLDemo.tsx",
+      "files": [
+        "src/features/demos/ProjectProGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "synth": {
+      "id": "synth",
+      "title": "SynthGLDemo",
+      "entry": "src/features/demos/SynthGLDemo.tsx",
+      "files": [
+        "src/features/demos/SynthGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    }
+  },
+  "blocks": {
+    "cloudsync-cloud-sync-cta-banner": {
+      "id": "cloudsync-cloud-sync-cta-banner",
+      "screenId": "cloudsync",
+      "name": "CloudSyncCtaBanner",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncCtaBanner.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncCtaBanner.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-features": {
+      "id": "cloudsync-cloud-sync-features",
+      "screenId": "cloudsync",
+      "name": "CloudSyncFeatures",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncFeatures.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncFeatures.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-footer": {
+      "id": "cloudsync-cloud-sync-footer",
+      "screenId": "cloudsync",
+      "name": "CloudSyncFooter",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncFooter.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncFooter.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-hero": {
+      "id": "cloudsync-cloud-sync-hero",
+      "screenId": "cloudsync",
+      "name": "CloudSyncHero",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncHero.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncHero.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-logos": {
+      "id": "cloudsync-cloud-sync-logos",
+      "screenId": "cloudsync",
+      "name": "CloudSyncLogos",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncLogos.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncLogos.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-modal": {
+      "id": "cloudsync-cloud-sync-modal",
+      "screenId": "cloudsync",
+      "name": "CloudSyncModal",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncModal.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncModal.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-navbar": {
+      "id": "cloudsync-cloud-sync-navbar",
+      "screenId": "cloudsync",
+      "name": "CloudSyncNavbar",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncNavbar.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncNavbar.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "cloudsync-cloud-sync-why-section": {
+      "id": "cloudsync-cloud-sync-why-section",
+      "screenId": "cloudsync",
+      "name": "CloudSyncWhySection",
+      "entry": "src/features/demos/cloudsync/components/CloudSyncWhySection.tsx",
+      "files": [
+        "src/features/demos/cloudsync/components/CloudSyncWhySection.tsx",
+        "src/features/demos/cloudsync/data.ts",
+        "src/features/demos/cloudsync/styles/layout.css",
+        "src/features/demos/cloudsync/styles/responsive.css",
+        "src/features/demos/cloudsync/styles/sections.css",
+        "src/features/demos/cloudsync/styles/tokens.css",
+        "src/features/demos/cloudsync/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "contentpro-content-pro-header": {
+      "id": "contentpro-content-pro-header",
+      "screenId": "contentpro",
+      "name": "ContentProHeader",
+      "entry": "src/features/demos/contentpro/ContentProHeader.tsx",
+      "files": [
+        "src/features/demos/contentpro/ContentProHeader.tsx",
+        "src/features/demos/contentpro/contentpro.cards.css",
+        "src/features/demos/contentpro/contentpro.layout.css",
+        "src/features/demos/contentpro/data.ts",
+        "src/features/demos/contentpro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "contentpro-content-pro-post-grid": {
+      "id": "contentpro-content-pro-post-grid",
+      "screenId": "contentpro",
+      "name": "ContentProPostGrid",
+      "entry": "src/features/demos/contentpro/ContentProPostGrid.tsx",
+      "files": [
+        "src/features/demos/contentpro/ContentProPostGrid.tsx",
+        "src/features/demos/contentpro/contentpro.cards.css",
+        "src/features/demos/contentpro/contentpro.layout.css",
+        "src/features/demos/contentpro/data.ts",
+        "src/features/demos/contentpro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "contentpro-content-pro-sidebar": {
+      "id": "contentpro-content-pro-sidebar",
+      "screenId": "contentpro",
+      "name": "ContentProSidebar",
+      "entry": "src/features/demos/contentpro/ContentProSidebar.tsx",
+      "files": [
+        "src/features/demos/contentpro/ContentProSidebar.tsx",
+        "src/features/demos/contentpro/contentpro.cards.css",
+        "src/features/demos/contentpro/contentpro.layout.css",
+        "src/features/demos/contentpro/data.ts",
+        "src/features/demos/contentpro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "contentpro-content-pro-template-modal": {
+      "id": "contentpro-content-pro-template-modal",
+      "screenId": "contentpro",
+      "name": "ContentProTemplateModal",
+      "entry": "src/features/demos/contentpro/ContentProTemplateModal.tsx",
+      "files": [
+        "src/features/demos/contentpro/ContentProTemplateModal.tsx",
+        "src/features/demos/contentpro/contentpro.cards.css",
+        "src/features/demos/contentpro/contentpro.layout.css",
+        "src/features/demos/contentpro/data.ts",
+        "src/features/demos/contentpro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-ai-card": {
+      "id": "drivepro-drive-pro-ai-card",
+      "screenId": "drivepro",
+      "name": "DriveProAiCard",
+      "entry": "src/features/demos/drivepro/DriveProAiCard.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProAiCard.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-bottom-grid": {
+      "id": "drivepro-drive-pro-bottom-grid",
+      "screenId": "drivepro",
+      "name": "DriveProBottomGrid",
+      "entry": "src/features/demos/drivepro/DriveProBottomGrid.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProBottomGrid.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-fleet-card": {
+      "id": "drivepro-drive-pro-fleet-card",
+      "screenId": "drivepro",
+      "name": "DriveProFleetCard",
+      "entry": "src/features/demos/drivepro/DriveProFleetCard.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProFleetCard.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-kpi-strip": {
+      "id": "drivepro-drive-pro-kpi-strip",
+      "screenId": "drivepro",
+      "name": "DriveProKpiStrip",
+      "entry": "src/features/demos/drivepro/DriveProKpiStrip.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProKpiStrip.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-sidebar": {
+      "id": "drivepro-drive-pro-sidebar",
+      "screenId": "drivepro",
+      "name": "DriveProSidebar",
+      "entry": "src/features/demos/drivepro/DriveProSidebar.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProSidebar.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "drivepro-drive-pro-top-bar": {
+      "id": "drivepro-drive-pro-top-bar",
+      "screenId": "drivepro",
+      "name": "DriveProTopBar",
+      "entry": "src/features/demos/drivepro/DriveProTopBar.tsx",
+      "files": [
+        "src/features/demos/drivepro/DriveProTopBar.tsx",
+        "src/features/demos/drivepro/data.ts",
+        "src/features/demos/drivepro/drivepro.css",
+        "src/features/demos/drivepro/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-about": {
+      "id": "dwellio-about",
+      "screenId": "dwellio",
+      "name": "DwellioAbout",
+      "entry": "src/features/demos/dwellio/components/DwellioAbout.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioAbout.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-faq": {
+      "id": "dwellio-faq",
+      "screenId": "dwellio",
+      "name": "DwellioFaq",
+      "entry": "src/features/demos/dwellio/components/DwellioFaq.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioFaq.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-features": {
+      "id": "dwellio-features",
+      "screenId": "dwellio",
+      "name": "DwellioFeatures",
+      "entry": "src/features/demos/dwellio/components/DwellioFeatures.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioFeatures.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-footer": {
+      "id": "dwellio-footer",
+      "screenId": "dwellio",
+      "name": "DwellioFooter",
+      "entry": "src/features/demos/dwellio/components/DwellioFooter.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioFooter.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-hero": {
+      "id": "dwellio-hero",
+      "screenId": "dwellio",
+      "name": "DwellioHero",
+      "entry": "src/features/demos/dwellio/components/DwellioHero.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioHero.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-navbar": {
+      "id": "dwellio-navbar",
+      "screenId": "dwellio",
+      "name": "DwellioNavbar",
+      "entry": "src/features/demos/dwellio/components/DwellioNavbar.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioNavbar.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-property-modal": {
+      "id": "dwellio-property-modal",
+      "screenId": "dwellio",
+      "name": "DwellioPropertyModal",
+      "entry": "src/features/demos/dwellio/components/DwellioPropertyModal.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioPropertyModal.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-residences": {
+      "id": "dwellio-residences",
+      "screenId": "dwellio",
+      "name": "DwellioResidences",
+      "entry": "src/features/demos/dwellio/components/DwellioResidences.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioResidences.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "dwellio-testimonials": {
+      "id": "dwellio-testimonials",
+      "screenId": "dwellio",
+      "name": "DwellioTestimonials",
+      "entry": "src/features/demos/dwellio/components/DwellioTestimonials.tsx",
+      "files": [
+        "src/features/demos/dwellio/components/DwellioTestimonials.tsx",
+        "src/features/demos/dwellio/data.ts",
+        "src/features/demos/dwellio/styles/layout.css",
+        "src/features/demos/dwellio/styles/responsive.css",
+        "src/features/demos/dwellio/styles/sections.css",
+        "src/features/demos/dwellio/styles/tokens.css",
+        "src/features/demos/dwellio/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-bottom-grid": {
+      "id": "halden-bottom-grid",
+      "screenId": "halden",
+      "name": "HaldenBottomGrid",
+      "entry": "src/features/demos/halden/HaldenBottomGrid.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenBottomGrid.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-fairness-chart": {
+      "id": "halden-fairness-chart",
+      "screenId": "halden",
+      "name": "HaldenFairnessChart",
+      "entry": "src/features/demos/halden/HaldenFairnessChart.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenFairnessChart.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-header": {
+      "id": "halden-header",
+      "screenId": "halden",
+      "name": "HaldenHeader",
+      "entry": "src/features/demos/halden/HaldenHeader.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenHeader.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-kpi-strip": {
+      "id": "halden-kpi-strip",
+      "screenId": "halden",
+      "name": "HaldenKpiStrip",
+      "entry": "src/features/demos/halden/HaldenKpiStrip.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenKpiStrip.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-nights-card": {
+      "id": "halden-nights-card",
+      "screenId": "halden",
+      "name": "HaldenNightsCard",
+      "entry": "src/features/demos/halden/HaldenNightsCard.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenNightsCard.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "halden-sidebar": {
+      "id": "halden-sidebar",
+      "screenId": "halden",
+      "name": "HaldenSidebar",
+      "entry": "src/features/demos/halden/HaldenSidebar.tsx",
+      "files": [
+        "src/features/demos/halden/HaldenSidebar.tsx",
+        "src/features/demos/halden/data.ts",
+        "src/features/demos/halden/halden.css",
+        "src/features/demos/halden/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk-haven-desk-analytics-row": {
+      "id": "havendesk-haven-desk-analytics-row",
+      "screenId": "havendesk",
+      "name": "HavenDeskAnalyticsRow",
+      "entry": "src/features/demos/havendesk/HavenDeskAnalyticsRow.tsx",
+      "files": [
+        "src/features/demos/havendesk/HavenDeskAnalyticsRow.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk-haven-desk-kpi-row": {
+      "id": "havendesk-haven-desk-kpi-row",
+      "screenId": "havendesk",
+      "name": "HavenDeskKpiRow",
+      "entry": "src/features/demos/havendesk/HavenDeskKpiRow.tsx",
+      "files": [
+        "src/features/demos/havendesk/HavenDeskKpiRow.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk-haven-desk-right-rail": {
+      "id": "havendesk-haven-desk-right-rail",
+      "screenId": "havendesk",
+      "name": "HavenDeskRightRail",
+      "entry": "src/features/demos/havendesk/HavenDeskRightRail.tsx",
+      "files": [
+        "src/features/demos/havendesk/HavenDeskRightRail.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk-haven-desk-sidebar": {
+      "id": "havendesk-haven-desk-sidebar",
+      "screenId": "havendesk",
+      "name": "HavenDeskSidebar",
+      "entry": "src/features/demos/havendesk/HavenDeskSidebar.tsx",
+      "files": [
+        "src/features/demos/havendesk/HavenDeskSidebar.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "havendesk-haven-desk-work-orders-table": {
+      "id": "havendesk-haven-desk-work-orders-table",
+      "screenId": "havendesk",
+      "name": "HavenDeskWorkOrdersTable",
+      "entry": "src/features/demos/havendesk/HavenDeskWorkOrdersTable.tsx",
+      "files": [
+        "src/features/demos/havendesk/HavenDeskWorkOrdersTable.tsx",
+        "src/features/demos/havendesk/data.ts",
+        "src/features/demos/havendesk/havendesk.charts.css",
+        "src/features/demos/havendesk/havendesk.layout.css",
+        "src/features/demos/havendesk/havendesk.rail.css",
+        "src/features/demos/havendesk/havendesk.sidebar.css",
+        "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-badge": {
+      "id": "livacord-badge",
+      "screenId": "livacord",
+      "name": "Badge",
+      "entry": "src/features/demos/livacord/components/common/Badge.tsx",
+      "files": [
+        "src/features/demos/livacord/components/common/Badge.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-lightbox-modal": {
+      "id": "livacord-lightbox-modal",
+      "screenId": "livacord",
+      "name": "LightboxModal",
+      "entry": "src/features/demos/livacord/components/common/LightboxModal.tsx",
+      "files": [
+        "src/features/demos/livacord/components/common/LightboxModal.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-section-header": {
+      "id": "livacord-section-header",
+      "screenId": "livacord",
+      "name": "SectionHeader",
+      "entry": "src/features/demos/livacord/components/common/SectionHeader.tsx",
+      "files": [
+        "src/features/demos/livacord/components/common/SectionHeader.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-footer": {
+      "id": "livacord-footer",
+      "screenId": "livacord",
+      "name": "Footer",
+      "entry": "src/features/demos/livacord/components/layout/Footer.tsx",
+      "files": [
+        "src/features/demos/livacord/components/layout/Footer.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-navbar": {
+      "id": "livacord-navbar",
+      "screenId": "livacord",
+      "name": "Navbar",
+      "entry": "src/features/demos/livacord/components/layout/Navbar.tsx",
+      "files": [
+        "src/features/demos/livacord/components/layout/Navbar.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-architecture-section": {
+      "id": "livacord-architecture-section",
+      "screenId": "livacord",
+      "name": "ArchitectureSection",
+      "entry": "src/features/demos/livacord/components/sections/ArchitectureSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/ArchitectureSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-cta-section": {
+      "id": "livacord-cta-section",
+      "screenId": "livacord",
+      "name": "CtaSection",
+      "entry": "src/features/demos/livacord/components/sections/CtaSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/CtaSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-dual-mode-section": {
+      "id": "livacord-dual-mode-section",
+      "screenId": "livacord",
+      "name": "DualModeSection",
+      "entry": "src/features/demos/livacord/components/sections/DualModeSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/DualModeSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-faq-section": {
+      "id": "livacord-faq-section",
+      "screenId": "livacord",
+      "name": "FaqSection",
+      "entry": "src/features/demos/livacord/components/sections/FaqSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/FaqSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-features-section": {
+      "id": "livacord-features-section",
+      "screenId": "livacord",
+      "name": "FeaturesSection",
+      "entry": "src/features/demos/livacord/components/sections/FeaturesSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/FeaturesSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-hero-backdrop": {
+      "id": "livacord-hero-backdrop",
+      "screenId": "livacord",
+      "name": "HeroBackdrop",
+      "entry": "src/features/demos/livacord/components/sections/HeroBackdrop.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/HeroBackdrop.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-hero-section": {
+      "id": "livacord-hero-section",
+      "screenId": "livacord",
+      "name": "HeroSection",
+      "entry": "src/features/demos/livacord/components/sections/HeroSection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/HeroSection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-mockup-gallery-section": {
+      "id": "livacord-mockup-gallery-section",
+      "screenId": "livacord",
+      "name": "MockupGallerySection",
+      "entry": "src/features/demos/livacord/components/sections/MockupGallerySection.tsx",
+      "files": [
+        "src/features/demos/livacord/components/sections/MockupGallerySection.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "livacord-highlight-code": {
+      "id": "livacord-highlight-code",
+      "screenId": "livacord",
+      "name": "highlightCode",
+      "entry": "src/features/demos/livacord/highlightCode.tsx",
+      "files": [
+        "src/features/demos/livacord/highlightCode.tsx",
+        "src/features/demos/livacord/styles/base.css",
+        "src/features/demos/livacord/styles/hero-fx.css",
+        "src/features/demos/livacord/styles/layout.css",
+        "src/features/demos/livacord/styles/mobile.css",
+        "src/features/demos/livacord/styles/sections.css",
+        "src/features/demos/livacord/styles/tokens.css",
+        "src/features/demos/livacord/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-detail-panel": {
+      "id": "nuvesta-detail-panel",
+      "screenId": "nuvesta",
+      "name": "NuvestaDetailPanel",
+      "entry": "src/features/demos/nuvesta/NuvestaDetailPanel.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaDetailPanel.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-featured-card": {
+      "id": "nuvesta-featured-card",
+      "screenId": "nuvesta",
+      "name": "NuvestaFeaturedCard",
+      "entry": "src/features/demos/nuvesta/NuvestaFeaturedCard.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaFeaturedCard.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-filter-rail": {
+      "id": "nuvesta-filter-rail",
+      "screenId": "nuvesta",
+      "name": "NuvestaFilterRail",
+      "entry": "src/features/demos/nuvesta/NuvestaFilterRail.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaFilterRail.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-map-card": {
+      "id": "nuvesta-map-card",
+      "screenId": "nuvesta",
+      "name": "NuvestaMapCard",
+      "entry": "src/features/demos/nuvesta/NuvestaMapCard.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaMapCard.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-property-card": {
+      "id": "nuvesta-property-card",
+      "screenId": "nuvesta",
+      "name": "NuvestaPropertyCard",
+      "entry": "src/features/demos/nuvesta/NuvestaPropertyCard.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaPropertyCard.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "nuvesta-topbar": {
+      "id": "nuvesta-topbar",
+      "screenId": "nuvesta",
+      "name": "NuvestaTopbar",
+      "entry": "src/features/demos/nuvesta/NuvestaTopbar.tsx",
+      "files": [
+        "src/features/demos/nuvesta/NuvestaTopbar.tsx",
+        "src/features/demos/nuvesta/nuvesta.cards.css",
+        "src/features/demos/nuvesta/nuvesta.detail.css",
+        "src/features/demos/nuvesta/nuvesta.filters.css",
+        "src/features/demos/nuvesta/nuvesta.layout.css",
+        "src/features/demos/nuvesta/nuvesta.theme.css",
+        "src/features/demos/nuvesta/nuvestaData.ts",
+        "src/features/demos/nuvesta/nuvestaTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-background-settings-section": {
+      "id": "osgl-background-settings-section",
+      "screenId": "osgl",
+      "name": "BackgroundSettingsSection",
+      "entry": "src/features/demos/osgl/BackgroundSettingsSection.tsx",
+      "files": [
+        "src/features/demos/osgl/BackgroundSettingsSection.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-context-menu": {
+      "id": "osgl-context-menu",
+      "screenId": "osgl",
+      "name": "ContextMenu",
+      "entry": "src/features/demos/osgl/ContextMenu.tsx",
+      "files": [
+        "src/features/demos/osgl/ContextMenu.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-desktop-grid": {
+      "id": "osgl-desktop-grid",
+      "screenId": "osgl",
+      "name": "DesktopGrid",
+      "entry": "src/features/demos/osgl/DesktopGrid.tsx",
+      "files": [
+        "src/features/demos/osgl/DesktopGrid.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-desktop-icon-tile": {
+      "id": "osgl-desktop-icon-tile",
+      "screenId": "osgl",
+      "name": "DesktopIconTile",
+      "entry": "src/features/demos/osgl/DesktopIconTile.tsx",
+      "files": [
+        "src/features/demos/osgl/DesktopIconTile.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "osgl-desktop-widgets": {
+      "id": "osgl-desktop-widgets",
+      "screenId": "osgl",
+      "name": "DesktopWidgets",
+      "entry": "src/features/demos/osgl/DesktopWidgets.tsx",
+      "files": [
+        "src/features/demos/osgl/DesktopWidgets.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-dock": {
+      "id": "osgl-dock",
+      "screenId": "osgl",
+      "name": "Dock",
+      "entry": "src/features/demos/osgl/Dock.tsx",
+      "files": [
+        "src/features/demos/osgl/Dock.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "osgl-floating-windows": {
+      "id": "osgl-floating-windows",
+      "screenId": "osgl",
+      "name": "FloatingWindows",
+      "entry": "src/features/demos/osgl/FloatingWindows.tsx",
+      "files": [
+        "src/features/demos/osgl/FloatingWindows.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-icon-settings-section": {
+      "id": "osgl-icon-settings-section",
+      "screenId": "osgl",
+      "name": "IconSettingsSection",
+      "entry": "src/features/demos/osgl/IconSettingsSection.tsx",
+      "files": [
+        "src/features/demos/osgl/IconSettingsSection.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-mobile-launcher": {
+      "id": "osgl-mobile-launcher",
+      "screenId": "osgl",
+      "name": "MobileLauncher",
+      "entry": "src/features/demos/osgl/MobileLauncher.tsx",
+      "files": [
+        "src/features/demos/osgl/MobileLauncher.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-mobile-widgets-view": {
+      "id": "osgl-mobile-widgets-view",
+      "screenId": "osgl",
+      "name": "MobileWidgetsView",
+      "entry": "src/features/demos/osgl/MobileWidgetsView.tsx",
+      "files": [
+        "src/features/demos/osgl/MobileWidgetsView.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-theme-studio-panel": {
+      "id": "osgl-theme-studio-panel",
+      "screenId": "osgl",
+      "name": "ThemeStudioPanel",
+      "entry": "src/features/demos/osgl/ThemeStudioPanel.tsx",
+      "files": [
+        "src/features/demos/osgl/ThemeStudioPanel.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-top-menu-bar": {
+      "id": "osgl-top-menu-bar",
+      "screenId": "osgl",
+      "name": "TopMenuBar",
+      "entry": "src/features/demos/osgl/TopMenuBar.tsx",
+      "files": [
+        "src/features/demos/osgl/TopMenuBar.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-top-menu-dropdowns": {
+      "id": "osgl-top-menu-dropdowns",
+      "screenId": "osgl",
+      "name": "TopMenuDropdowns",
+      "entry": "src/features/demos/osgl/TopMenuDropdowns.tsx",
+      "files": [
+        "src/features/demos/osgl/TopMenuDropdowns.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-top-menu-tray": {
+      "id": "osgl-top-menu-tray",
+      "screenId": "osgl",
+      "name": "TopMenuTray",
+      "entry": "src/features/demos/osgl/TopMenuTray.tsx",
+      "files": [
+        "src/features/demos/osgl/TopMenuTray.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-render-widget-card": {
+      "id": "osgl-render-widget-card",
+      "screenId": "osgl",
+      "name": "renderWidgetCard",
+      "entry": "src/features/demos/osgl/widgets/renderWidgetCard.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/renderWidgetCard.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-time-flow-widget-card": {
+      "id": "osgl-time-flow-widget-card",
+      "screenId": "osgl",
+      "name": "TimeFlowWidgetCard",
+      "entry": "src/features/demos/osgl/widgets/TimeFlowWidgetCard.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/TimeFlowWidgetCard.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-todo-widget-card": {
+      "id": "osgl-todo-widget-card",
+      "screenId": "osgl",
+      "name": "TodoWidgetCard",
+      "entry": "src/features/demos/osgl/widgets/TodoWidgetCard.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/TodoWidgetCard.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-widget-cards": {
+      "id": "osgl-widget-cards",
+      "screenId": "osgl",
+      "name": "widgetCards",
+      "entry": "src/features/demos/osgl/widgets/widgetCards.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/widgetCards.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-widget-customize-popover": {
+      "id": "osgl-widget-customize-popover",
+      "screenId": "osgl",
+      "name": "WidgetCustomizePopover",
+      "entry": "src/features/demos/osgl/widgets/WidgetCustomizePopover.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/WidgetCustomizePopover.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-widget-productivity-cards": {
+      "id": "osgl-widget-productivity-cards",
+      "screenId": "osgl",
+      "name": "widgetProductivityCards",
+      "entry": "src/features/demos/osgl/widgets/widgetProductivityCards.tsx",
+      "files": [
+        "src/features/demos/osgl/types.ts",
+        "src/features/demos/osgl/widgets/widgetProductivityCards.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-window-chrome": {
+      "id": "osgl-window-chrome",
+      "screenId": "osgl",
+      "name": "WindowChrome",
+      "entry": "src/features/demos/osgl/WindowChrome.tsx",
+      "files": [
+        "src/features/demos/osgl/WindowChrome.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "osgl-window-content": {
+      "id": "osgl-window-content",
+      "screenId": "osgl",
+      "name": "WindowContent",
+      "entry": "src/features/demos/osgl/WindowContent.tsx",
+      "files": [
+        "src/features/demos/osgl/WindowContent.tsx",
+        "src/features/demos/osgl/types.ts"
+      ],
+      "optionalPeers": [
+        "filemangl",
+        "sheetgl"
+      ]
+    },
+    "plusgap-bottom-row": {
+      "id": "plusgap-bottom-row",
+      "screenId": "plusgap",
+      "name": "PlusgapBottomRow",
+      "entry": "src/features/demos/plusgap/PlusgapBottomRow.tsx",
+      "files": [
+        "src/features/demos/plusgap/PlusgapBottomRow.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "plusgap-kpi-row": {
+      "id": "plusgap-kpi-row",
+      "screenId": "plusgap",
+      "name": "PlusgapKpiRow",
+      "entry": "src/features/demos/plusgap/PlusgapKpiRow.tsx",
+      "files": [
+        "src/features/demos/plusgap/PlusgapKpiRow.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "plusgap-middle-row": {
+      "id": "plusgap-middle-row",
+      "screenId": "plusgap",
+      "name": "PlusgapMiddleRow",
+      "entry": "src/features/demos/plusgap/PlusgapMiddleRow.tsx",
+      "files": [
+        "src/features/demos/plusgap/PlusgapMiddleRow.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "plusgap-sidebar": {
+      "id": "plusgap-sidebar",
+      "screenId": "plusgap",
+      "name": "PlusgapSidebar",
+      "entry": "src/features/demos/plusgap/PlusgapSidebar.tsx",
+      "files": [
+        "src/features/demos/plusgap/PlusgapSidebar.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "plusgap-top-bar": {
+      "id": "plusgap-top-bar",
+      "screenId": "plusgap",
+      "name": "PlusgapTopBar",
+      "entry": "src/features/demos/plusgap/PlusgapTopBar.tsx",
+      "files": [
+        "src/features/demos/plusgap/PlusgapTopBar.tsx",
+        "src/features/demos/plusgap/data.ts",
+        "src/features/demos/plusgap/plusgap.cards.css",
+        "src/features/demos/plusgap/plusgap.layout.css",
+        "src/features/demos/plusgap/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-assignments": {
+      "id": "skillora-assignments",
+      "screenId": "skillora",
+      "name": "SkilloraAssignments",
+      "entry": "src/features/demos/skillora/SkilloraAssignments.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraAssignments.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-calendar-panel": {
+      "id": "skillora-calendar-panel",
+      "screenId": "skillora",
+      "name": "SkilloraCalendarPanel",
+      "entry": "src/features/demos/skillora/SkilloraCalendarPanel.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraCalendarPanel.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-hero-row": {
+      "id": "skillora-hero-row",
+      "screenId": "skillora",
+      "name": "SkilloraHeroRow",
+      "entry": "src/features/demos/skillora/SkilloraHeroRow.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraHeroRow.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-notifications": {
+      "id": "skillora-notifications",
+      "screenId": "skillora",
+      "name": "SkilloraNotifications",
+      "entry": "src/features/demos/skillora/SkilloraNotifications.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraNotifications.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-sidebar": {
+      "id": "skillora-sidebar",
+      "screenId": "skillora",
+      "name": "SkilloraSidebar",
+      "entry": "src/features/demos/skillora/SkilloraSidebar.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraSidebar.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-spotlight-art": {
+      "id": "skillora-spotlight-art",
+      "screenId": "skillora",
+      "name": "SkilloraSpotlightArt",
+      "entry": "src/features/demos/skillora/SkilloraSpotlightArt.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraSpotlightArt.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-sprint-card": {
+      "id": "skillora-sprint-card",
+      "screenId": "skillora",
+      "name": "SkilloraSprintCard",
+      "entry": "src/features/demos/skillora/SkilloraSprintCard.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraSprintCard.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-telemetry-card": {
+      "id": "skillora-telemetry-card",
+      "screenId": "skillora",
+      "name": "SkilloraTelemetryCard",
+      "entry": "src/features/demos/skillora/SkilloraTelemetryCard.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraTelemetryCard.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "skillora-topbar": {
+      "id": "skillora-topbar",
+      "screenId": "skillora",
+      "name": "SkilloraTopbar",
+      "entry": "src/features/demos/skillora/SkilloraTopbar.tsx",
+      "files": [
+        "src/features/demos/skillora/SkilloraTopbar.tsx",
+        "src/features/demos/skillora/skillora.layout.css",
+        "src/features/demos/skillora/skillora.theme.css",
+        "src/features/demos/skillora/skillora.widgets.css",
+        "src/features/demos/skillora/skilloraData.ts",
+        "src/features/demos/skillora/skilloraTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "taskflow-task-flow-bottom-row": {
+      "id": "taskflow-task-flow-bottom-row",
+      "screenId": "taskflow",
+      "name": "TaskFlowBottomRow",
+      "entry": "src/features/demos/taskflow/TaskFlowBottomRow.tsx",
+      "files": [
+        "src/features/demos/taskflow/TaskFlowBottomRow.tsx",
+        "src/features/demos/taskflow/data.ts",
+        "src/features/demos/taskflow/taskflow.cards.css",
+        "src/features/demos/taskflow/taskflow.layout.css",
+        "src/features/demos/taskflow/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "taskflow-task-flow-sidebar": {
+      "id": "taskflow-task-flow-sidebar",
+      "screenId": "taskflow",
+      "name": "TaskFlowSidebar",
+      "entry": "src/features/demos/taskflow/TaskFlowSidebar.tsx",
+      "files": [
+        "src/features/demos/taskflow/TaskFlowSidebar.tsx",
+        "src/features/demos/taskflow/data.ts",
+        "src/features/demos/taskflow/taskflow.cards.css",
+        "src/features/demos/taskflow/taskflow.layout.css",
+        "src/features/demos/taskflow/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "taskflow-task-flow-timeline": {
+      "id": "taskflow-task-flow-timeline",
+      "screenId": "taskflow",
+      "name": "TaskFlowTimeline",
+      "entry": "src/features/demos/taskflow/TaskFlowTimeline.tsx",
+      "files": [
+        "src/features/demos/taskflow/TaskFlowTimeline.tsx",
+        "src/features/demos/taskflow/data.ts",
+        "src/features/demos/taskflow/taskflow.cards.css",
+        "src/features/demos/taskflow/taskflow.layout.css",
+        "src/features/demos/taskflow/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-activity-feed": {
+      "id": "tessera-activity-feed",
+      "screenId": "tessera",
+      "name": "TesseraActivityFeed",
+      "entry": "src/features/demos/tessera/TesseraActivityFeed.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraActivityFeed.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-analytics-charts": {
+      "id": "tessera-analytics-charts",
+      "screenId": "tessera",
+      "name": "TesseraAnalyticsCharts",
+      "entry": "src/features/demos/tessera/TesseraAnalyticsCharts.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraAnalyticsCharts.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-icon-rail": {
+      "id": "tessera-icon-rail",
+      "screenId": "tessera",
+      "name": "TesseraIconRail",
+      "entry": "src/features/demos/tessera/TesseraIconRail.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraIconRail.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-icons": {
+      "id": "tessera-icons",
+      "screenId": "tessera",
+      "name": "TesseraIcons",
+      "entry": "src/features/demos/tessera/TesseraIcons.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraIcons.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-interactive-views": {
+      "id": "tessera-interactive-views",
+      "screenId": "tessera",
+      "name": "TesseraInteractiveViews",
+      "entry": "src/features/demos/tessera/TesseraInteractiveViews.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraInteractiveViews.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-overview-grid": {
+      "id": "tessera-overview-grid",
+      "screenId": "tessera",
+      "name": "TesseraOverviewGrid",
+      "entry": "src/features/demos/tessera/TesseraOverviewGrid.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraOverviewGrid.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-profile-panel": {
+      "id": "tessera-profile-panel",
+      "screenId": "tessera",
+      "name": "TesseraProfilePanel",
+      "entry": "src/features/demos/tessera/TesseraProfilePanel.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraProfilePanel.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-projects-sidebar": {
+      "id": "tessera-projects-sidebar",
+      "screenId": "tessera",
+      "name": "TesseraProjectsSidebar",
+      "entry": "src/features/demos/tessera/TesseraProjectsSidebar.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraProjectsSidebar.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-top-bar": {
+      "id": "tessera-top-bar",
+      "screenId": "tessera",
+      "name": "TesseraTopBar",
+      "entry": "src/features/demos/tessera/TesseraTopBar.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraTopBar.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "tessera-workload-strip": {
+      "id": "tessera-workload-strip",
+      "screenId": "tessera",
+      "name": "TesseraWorkloadStrip",
+      "entry": "src/features/demos/tessera/TesseraWorkloadStrip.tsx",
+      "files": [
+        "src/features/demos/tessera/TesseraWorkloadStrip.tsx",
+        "src/features/demos/tessera/data.ts",
+        "src/features/demos/tessera/theme.ts",
+        "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    }
+  }
+}

@@ -10,6 +10,12 @@ import {
   handleSmartInstall,
   printProfilesList,
 } from './lib/installCommand.mjs';
+import { normalizeModuleId } from './lib/profiles.mjs';
+import {
+  handleRegistryAdd,
+  printRegistryList,
+  resolveRegistryTarget,
+} from './lib/registryCommand.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,7 +56,9 @@ function printHelp() {
 ${BOLD}Commands:${RESET}
   ${GREEN}install${RESET} [options]       Smart parameterized install — downloads only required peer packages
                           (e.g. --profile=landing|core|saas|enterprise|osgl|full --with=sheet,fileman)
-  ${GREEN}add${RESET} <modules...>        Incrementally add modules & optional peers to an existing project
+  ${GREEN}add${RESET} <targets...>        Add modules (sheet, fileman) OR selective UI screens/blocks
+                          (e.g. screen:skillora, block:nuvesta-filter-rail --dir=src/ui)
+  ${GREEN}list${RESET} [screens|blocks]   List selectable screens and atomic UI blocks from registry
   ${GREEN}profiles${RESET}                List all installation profiles, modules and subpath exports
   ${GREEN}init${RESET} [target-file]      Generate a ready-to-use <UXIWorkspace /> component in your React project
                           (Supports: --template <landing|enterprisegl|flowgl|cargogl|synthgl|osgl|tesseragl>)
@@ -727,7 +735,28 @@ if (invokedBin.includes('create-uxigl') && args[0] && !['install', 'add', 'profi
 } else if (cmd === 'add') {
   printBanner();
   try {
-    handleAddModules(args.slice(1));
+    const addArgs = args.slice(1);
+    const positional = addArgs.filter((a) => !a.startsWith('-'));
+    const hasRegistryTarget = positional.some(
+      (token) =>
+        token.startsWith('screen:') ||
+        token.startsWith('block:') ||
+        (!normalizeModuleId(token) && Boolean(resolveRegistryTarget(token))),
+    );
+    if (hasRegistryTarget) {
+      handleRegistryAdd(addArgs);
+    } else {
+      handleAddModules(addArgs);
+    }
+  } catch (err) {
+    console.error(`${YELLOW}⚠ ${err.message}${RESET}`);
+    process.exit(1);
+  }
+} else if (cmd === 'list' || cmd === 'ls') {
+  printBanner();
+  try {
+    const sub = (args[1] || 'screens').toLowerCase();
+    printRegistryList(sub === 'blocks' ? 'blocks' : 'screens', args[2] || null);
   } catch (err) {
     console.error(`${YELLOW}⚠ ${err.message}${RESET}`);
     process.exit(1);
