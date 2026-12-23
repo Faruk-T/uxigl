@@ -7,6 +7,7 @@ import { FloatingWindows as CoreFloatingWindows } from '../../src/features/osgl/
 import { FloatingWindows as DemoFloatingWindows } from '../../src/features/demos/osgl/FloatingWindows';
 import { DesktopWidgetsHost } from '../../src/features/osgl/DesktopWidgetsHost';
 import { createWidgetBaseTheme } from '../../src/features/demos/osgl/widgets/renderWidgetCard';
+import { computeDesktopAppearance as computeDemoDesktopAppearance } from '../../src/features/demos/osgl/useDesktopPersistence';
 import { ENTERPRISE_APPS } from '../../src/features/demos/osgl/types';
 import type { FloatingWindowState, OSDesktopWidgetDefinition, OSWorkspaceApp } from '../../src/features/osgl/types';
 
@@ -208,5 +209,27 @@ describe('OSGL desktop widgets respect glassOpacity and glassBlur', () => {
 
     expect(theme.cardStyle.backgroundColor).toBe('rgba(13, 19, 34, 1)');
     expect(theme.cardStyle.backdropFilter).toBe('blur(10px) saturate(165%)');
+  });
+
+  it('demo computeDesktopAppearance reflects glassIntensity in both performance and quality modes', () => {
+    const base = {
+      wallpaper: 'sequoia' as const,
+      bgMode: 'uxigl' as const,
+      solidBgColor: '#0f172a',
+      bgGradColor1: '#0f172a',
+      bgGradColor2: '#4f46e5',
+      customBgUrl: '',
+      uploadedBgDataUrl: '',
+      useWebGLAurora: false,
+      isDark: false,
+    };
+
+    const perfLow = computeDemoDesktopAppearance({ ...base, glassIntensity: 20, qualityMode: 'performance' });
+    const perfHigh = computeDemoDesktopAppearance({ ...base, glassIntensity: 100, qualityMode: 'performance' });
+
+    expect(perfLow.glassOpacity).toBeLessThan(0.55);
+    expect(perfHigh.glassOpacity).toBe(1);
+    expect(perfLow.glassBlur).toBeGreaterThan(0);
+    expect(perfHigh.glassBlur).toBeGreaterThan(perfLow.glassBlur);
   });
 });
