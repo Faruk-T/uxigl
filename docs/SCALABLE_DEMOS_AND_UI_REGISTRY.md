@@ -108,6 +108,30 @@ export function App() {
 
 Alternatif olarak doğrudan `availableShells={['osgl', 'enterprisegl']}` prop'u da geçebilirsiniz.
 
+### Çözümleme Öncelik Sırası / Resolution Priority
+1. **`availableShells` prop'u** (`<ThemeProvider availableShells={[...]} />` veya `<OSGLApp availableShells={[...]} />`) — en yüksek öncelik.
+2. **`config.availableShells` / `config.shells`** (`uxigl.config.json` içindeki açık izin listesi).
+3. **`config.screens` + `config.modules` / `config.profile`** (`npx truncgil-uxigl add screen:...` ile eklenen ekranlardan otomatik eşlenir).
+4. **Hiçbiri verilmezse (`undefined`)**: Vitrin/landing siteleri ve geriye dönük uyumluluk için tam katalog gösterilir.
+
+### Desteklenen Kabuk ID & Alias Eşleşmeleri (`resolveShellIdAlias`)
+| `uxigl.config.json` Değeri (`screens` / `availableShells`) | Çözümlenen `ConcreteWorkspaceShellId` |
+| :--- | :--- |
+| `osgl`, `os`, `macos`, `macosgl` | `osgl` |
+| `enterprisegl`, `enterprise`, `classic` | `enterprisegl` |
+| `flowgl`, `flow`, `flow-workspace` | `flowgl` |
+| `tesseragl`, `tessera` | `tesseragl` |
+| `cargogl`, `cargo` | `cargogl` |
+| `synthgl`, `synth` | `synthgl` |
+| `projectprogl`, `projectpro`, `project-pro` | `projectprogl` |
+| `adlumegl`, `adlume` | `adlumegl` |
+| `driveprogl`, `drivepro`, `drive-pro` | `driveprogl` |
+| `haldengl`, `halden` | `haldengl` |
+| `plusgapgl`, `plusgap` | `plusgapgl` |
+| `contentprogl`, `contentpro`, `content-pro` | `contentprogl` |
+| `taskflowgl`, `taskflow`, `task-flow` | `taskflowgl` |
+| `havendeskgl`, `havendesk`, `haven-desk` | `havendeskgl` |
+
 ---
 
 ## 5. Props-First Kullanım Örneği / Props-First Consumer Usage

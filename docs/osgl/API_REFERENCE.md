@@ -32,3 +32,17 @@
 - `badge` / `description`: İkon rozeti ve mobil/Spotlight açıklaması.
 - `fullBleed`: `true` olduğunda pencere iç boşluğu kaldırılır (`SheetGL`, `FileManGL`).
 - `defaultSize` / `defaultMaximized`: İlk açılış boyutu veya tam ekran başlangıcı.
+
+---
+
+## 3. `OSGLAppProps` Ek Prop'ları / Turnkey Wrapper Props
+
+`<OSGLApp />` tüm `OSWorkspaceShellProps` özelliklerine ek olarak şu üst düzey tema/kabuk kapsamı prop'larını kabul eder:
+
+| Prop | Type | Default | Description (TR / EN) |
+| :--- | :--- | :--- | :--- |
+| `defaultMode` / `defaultPalette` / `defaultRadius` | `ThemeMode` / `SeedPaletteId` / `number` | `'dark'` / `'cupertino-blue'` / `12` | **TR:** Otomatik oluşturulan `ThemeProvider` başlangıç değerleri.<br>**EN:** Initial defaults when `OSGLApp` auto-mounts `ThemeProvider`. |
+| `defaultShell` | `WorkspaceShellPreset` | `'osgl'` | **TR:** Başlangıç çalışma alanı kabuğu.<br>**EN:** Initial active workspace shell. |
+| `availableShells` | `ReadonlyArray<ConcreteWorkspaceShellId>` | `undefined` | **TR:** Tema Ayarları → Görünüm galerisinde görünecek kabukları yalnızca bu listeyle sınırlar (ör. `['osgl', 'enterprisegl']`).<br>**EN:** Strictly restricts the shells displayed inside Theme Settings → Appearance. |
+| `config` | `UxiGLProjectConfig` | `undefined` | **TR:** `uxigl.config.json` nesnesi (`import uxiglConfig from './uxigl.config.json'`). Projeye eklenen `availableShells` / `screens` listesine göre galeriyi otomatik filtreler.<br>**EN:** Project `uxigl.config.json` manifest used to auto-filter selectable shells. |
+| `allowClassicSwitch` | `boolean` | `true` | **TR:** OSGL Masaüstü ↔ Klasik Sidebar geçişini açar/kapatır.<br>**EN:** Enables or disables switching between OSGL Desktop and Classic Sidebar. |

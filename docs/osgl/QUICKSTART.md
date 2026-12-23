@@ -41,6 +41,32 @@ export function App() {
 }
 ```
 
+### Tema Ayarları → Görünüm'de Yalnızca Seçilen Kabukları Gösterme / Scoping Selectable Shells
+
+Uygulamanızda yalnızca izin verdiğiniz kabukların (ör. sadece `OSGL` ve `EnterpriseGL` veya `FlowGL`) Tema Ayarları → Görünüm galerisinde görünmesi için `uxigl.config.json` dosyasını `config` prop'u ile (veya doğrudan `availableShells` ile) geçin:
+
+```tsx
+import { OSGLApp } from 'truncgil-uxigl/osgl';
+import uxiglConfig from './uxigl.config.json';
+import 'truncgil-uxigl/styles';
+
+// 1. Önerilen: uxigl.config.json manifestinden otomatik kısıtlama
+export function App() {
+  return <OSGLApp config={uxiglConfig} apps={APPS} storageScopeKey="my-app-os" />;
+}
+
+// 2. Alternatif: Kod içinden açık liste (sadece bu 2 tema görünür, 3.sü çıkmaz)
+export function AppExplicit() {
+  return (
+    <OSGLApp
+      availableShells={['osgl', 'flowgl']}
+      apps={APPS}
+      storageScopeKey="my-app-os"
+    />
+  );
+}
+```
+
 ---
 
 ## 3. İleri Seviye Parametrik Kurulum (`<OSWorkspaceShell />`)
