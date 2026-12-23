@@ -11,7 +11,13 @@ import {
   type CommandActionItem,
 } from '../../components/composites';
 import type { SidebarNavGroup, SidebarVariant } from '../../core/contracts/NavigationContract';
-import type { SeedPaletteId, ThemeMode, WorkspaceShellPreset } from '../../core/contracts/ThemeContract';
+import type {
+  ConcreteWorkspaceShellId,
+  SeedPaletteId,
+  ThemeMode,
+  UxiGLProjectConfig,
+  WorkspaceShellPreset,
+} from '../../core/contracts/ThemeContract';
 import { ThemeProvider, useOptionalTheme, useTheme } from '../../providers/ThemeProvider';
 import { ToastProvider, useOptionalToast } from '../../providers/ToastProvider';
 import { ThemeStudioDrawer } from '../theme-studio/ThemeStudioDrawer';
@@ -27,6 +33,10 @@ export interface OSGLAppProps extends Omit<OSWorkspaceShellProps, 'onSwitchToCla
   defaultRadius?: number;
   /** Initial workspace shell (default: 'osgl') */
   defaultShell?: WorkspaceShellPreset;
+  /** Optional allowlist of selectable workspace shells shown in Theme Settings */
+  availableShells?: ReadonlyArray<ConcreteWorkspaceShellId>;
+  /** Optional `uxigl.config.json` manifest — automatically limits Theme Settings to project-enabled shells */
+  config?: UxiGLProjectConfig;
   /** Enables seamless switching between OSGL Desktop and Classic Sidebar shells (default: true) */
   allowClassicSwitch?: boolean;
 }
@@ -227,6 +237,8 @@ export const OSGLApp: React.FC<OSGLAppProps> = ({
   defaultPalette = 'cupertino-blue',
   defaultRadius = 12,
   defaultShell = 'osgl',
+  availableShells,
+  config,
   storageScopeKey,
   ...rest
 }) => {
@@ -252,6 +264,8 @@ export const OSGLApp: React.FC<OSGLAppProps> = ({
         defaultPalette={defaultPalette}
         defaultRadius={defaultRadius}
         defaultShell={defaultShell}
+        availableShells={availableShells}
+        config={config}
         initialUserScopeKey={storageScopeKey}
       >
         {content}

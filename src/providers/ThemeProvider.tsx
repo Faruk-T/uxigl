@@ -24,6 +24,7 @@ import type {
   ThemeMode,
   ThemePreferences,
   UIDensity,
+  UxiGLProjectConfig,
   WebGLShaderPreset,
   WorkspaceShellPreset,
 } from '../core/contracts/ThemeContract';
@@ -32,7 +33,10 @@ import {
   FONT_FAMILY_PRESETS,
   SEED_PALETTES,
 } from '../core/tokens/designTokens';
-import { applyWorkspaceShellPresetToPreferences } from '../core/tokens/workspaceShellPresets';
+import {
+  applyWorkspaceShellPresetToPreferences,
+  resolveAvailableShellsFromConfig,
+} from '../core/tokens/workspaceShellPresets';
 import { defaultThemeStorageAdapter } from '../core/services/StorageService';
 import {
   CssVariableThemeEngine,
@@ -68,6 +72,8 @@ export interface ThemeProviderProps {
   extraPalettes?: SeedPaletteDefinition[];
   /** Optional allowlist of selectable workspace shells (e.g. `['osgl', 'enterprisegl', 'flowgl']`) */
   availableShells?: ReadonlyArray<ConcreteWorkspaceShellId>;
+  /** Optional `uxigl.config.json` manifest — automatically restricts selectable shells to project-installed ones */
+  config?: UxiGLProjectConfig;
   /** Optional initial per-user storage scope key */
   initialUserScopeKey?: string;
 }
@@ -115,8 +121,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   defaultShell,
   extraPalettes,
   availableShells,
+  config,
   initialUserScopeKey,
 }) => {
+  const effectiveAvailableShells = useMemo(
+    () => availableShells ?? resolveAvailableShellsFromConfig(config),
+    [availableShells, config]
+  );
   const [systemMode, setSystemMode] = useState<ResolvedThemeMode>(() =>
     getSystemColorScheme()
   );
@@ -531,7 +542,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       activePalette,
       availablePalettes,
       availableFontPresets,
-      availableShells,
+      availableShells: effectiveAvailableShells,
       userScopeKey,
       setUserScopeKey,
       setMode,
@@ -571,7 +582,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       activePalette,
       availablePalettes,
       availableFontPresets,
-      availableShells,
+      effectiveAvailableShells,
       userScopeKey,
       setUserScopeKey,
       setMode,

@@ -63,6 +63,23 @@ export type ConcreteWorkspaceShellId =
 /** Pluggable multi-shell workspace skin ('auto' picks host default; 'classic' aliases 'enterprisegl') */
 export type WorkspaceShellPreset = 'auto' | ConcreteWorkspaceShellId | 'classic';
 
+/**
+ * Project-level `uxigl.config.json` manifest shape.
+ * Passing this config to `<ThemeProvider config={uxiglConfig} />` or
+ * `<OSGLApp config={uxiglConfig} />` restricts the Theme Studio / OS Settings
+ * shell gallery strictly to the shells/screens enabled in your project.
+ */
+export interface UxiGLProjectConfig {
+  profile?: string;
+  modules?: ReadonlyArray<string>;
+  /** Explicit allowlist of workspace shells exposed in Theme Studio / OS Settings */
+  availableShells?: ReadonlyArray<string>;
+  /** Shorthand alias for availableShells */
+  shells?: ReadonlyArray<string>;
+  /** Selective screens added via `npx truncgil-uxigl add screen:<id>` */
+  screens?: ReadonlyArray<string>;
+}
+
 export interface FontFamilyPresetDefinition {
   id: FontFamilyPreset;
   name: string;

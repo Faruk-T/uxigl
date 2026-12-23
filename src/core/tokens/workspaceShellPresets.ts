@@ -5,6 +5,7 @@ import type {
   SidebarLayoutVariant,
   ThemePreferences,
   UIDensity,
+  UxiGLProjectConfig,
   WorkspaceShellPreset,
 } from '../contracts/ThemeContract';
 
@@ -259,6 +260,104 @@ export const WORKSPACE_SHELL_CATALOG: ReadonlyArray<WorkspaceShellPresetSpec> = 
     },
   },
 ];
+
+const SHELL_ID_ALIASES: Record<string, ConcreteWorkspaceShellId> = {
+  os: 'osgl',
+  osgl: 'osgl',
+  macos: 'osgl',
+  macosgl: 'osgl',
+  enterprise: 'enterprisegl',
+  enterprisegl: 'enterprisegl',
+  classic: 'enterprisegl',
+  flow: 'flowgl',
+  flowgl: 'flowgl',
+  'flow-workspace': 'flowgl',
+  tessera: 'tesseragl',
+  tesseragl: 'tesseragl',
+  cargo: 'cargogl',
+  cargogl: 'cargogl',
+  synth: 'synthgl',
+  synthgl: 'synthgl',
+  projectpro: 'projectprogl',
+  'project-pro': 'projectprogl',
+  projectprogl: 'projectprogl',
+  adlume: 'adlumegl',
+  adlumegl: 'adlumegl',
+  drivepro: 'driveprogl',
+  'drive-pro': 'driveprogl',
+  driveprogl: 'driveprogl',
+  halden: 'haldengl',
+  haldengl: 'haldengl',
+  plusgap: 'plusgapgl',
+  plusgapgl: 'plusgapgl',
+  contentpro: 'contentprogl',
+  'content-pro': 'contentprogl',
+  contentprogl: 'contentprogl',
+  taskflow: 'taskflowgl',
+  'task-flow': 'taskflowgl',
+  taskflowgl: 'taskflowgl',
+  havendesk: 'havendeskgl',
+  'haven-desk': 'havendeskgl',
+  havendeskgl: 'havendeskgl',
+};
+
+/**
+ * Resolves a shell or screen identifier (e.g. `'flow-workspace'`, `'os'`,
+ * `'screen:tessera'`, `'enterprisegl'`) to a canonical `ConcreteWorkspaceShellId`.
+ */
+export function resolveShellIdAlias(raw: string): ConcreteWorkspaceShellId | null {
+  if (!raw) return null;
+  const key = String(raw)
+    .trim()
+    .toLowerCase()
+    .replace(/^screen:/, '');
+  return SHELL_ID_ALIASES[key] ?? null;
+}
+
+/**
+ * Derives the allowed `ConcreteWorkspaceShellId[]` list from a project's
+ * `uxigl.config.json` manifest so in-app Theme Settings only display shells
+ * actually installed/configured in that project.
+ */
+export function resolveAvailableShellsFromConfig(
+  config?: UxiGLProjectConfig
+): ReadonlyArray<ConcreteWorkspaceShellId> | undefined {
+  if (!config) return undefined;
+
+  const explicit = config.availableShells ?? config.shells;
+  const rawList: string[] = [];
+
+  if (Array.isArray(explicit) && explicit.length > 0) {
+    rawList.push(...explicit);
+  } else {
+    if (Array.isArray(config.screens) && config.screens.length > 0) {
+      rawList.push(...config.screens);
+    }
+    if (Array.isArray(config.modules) && config.modules.includes('osgl')) {
+      rawList.push('osgl');
+    }
+    if (
+      config.profile === 'enterprise' ||
+      config.profile === 'saas' ||
+      config.profile === 'osgl'
+    ) {
+      rawList.push('enterprisegl');
+    }
+  }
+
+  if (rawList.length === 0) return undefined;
+
+  const seen = new Set<ConcreteWorkspaceShellId>();
+  const resolved: ConcreteWorkspaceShellId[] = [];
+  for (const token of rawList) {
+    const id = resolveShellIdAlias(token);
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      resolved.push(id);
+    }
+  }
+  return resolved.length > 0 ? resolved : undefined;
+}
 
 /**
  * Filters `WORKSPACE_SHELL_CATALOG` by an optional host-configured allowlist.
