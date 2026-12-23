@@ -39,6 +39,7 @@ export function buildDocsChapters(
         { id: 'doc-sec-design-installer', labelTr: 'Tasarıma Göre Kurulum', labelEn: 'Design Install Picker' },
         { id: 'doc-sec-live-starter', labelTr: 'İlk Bileşen Örneği', labelEn: 'Starter Example' },
         { id: 'doc-sec-osgl-features', labelTr: 'Son Geliştirmeler & OSGL', labelEn: 'Recent Updates & OSGL' },
+        { id: 'doc-sec-shell-scoping', labelTr: 'uxigl.config.json & Kabuk Kısıtlama', labelEn: 'uxigl.config.json & Shell Scoping' },
         { id: 'doc-sec-solid', labelTr: 'Katmanlar & Modüller', labelEn: 'Layers & Modules' },
       ],
     },
@@ -154,6 +155,7 @@ export function buildDocsChapters(
         { id: 'doc-sec-design-types', labelTr: 'Tasarım Türleri & Yüzeyler', labelEn: 'Design Types & Surfaces' },
         { id: 'doc-sec-theme-selection', labelTr: 'Tema Seçimi & Renk Paletleri', labelEn: 'Theme Selection & Palettes' },
         { id: 'doc-sec-theme-settings', labelTr: 'Gelişmiş Tema Ayarları', labelEn: 'Advanced Theme Settings' },
+        { id: 'doc-sec-shell-scoping', labelTr: 'Kabuk Kısıtlama (uxigl.config.json)', labelEn: 'Shell Scoping (uxigl.config.json)' },
         { id: 'doc-sec-theme-tokens', labelTr: 'CSS Değişkenleri', labelEn: 'CSS Variables' },
         { id: 'doc-sec-fonts-icons', labelTr: 'Yazı Tipleri & İkonlar', labelEn: 'Fonts & Icons' },
       ],
@@ -172,6 +174,7 @@ export function buildDocsChapters(
       icon: <Bell size={15} />,
       subItems: [
         { id: 'doc-sec-toast-live', labelTr: 'Bildirim Önizleme', labelEn: 'Toast Preview' },
+        { id: 'doc-sec-selective-cli', labelTr: 'Seçici Ekran & Blok CLI', labelEn: 'Selective Screen & Block CLI' },
         { id: 'doc-sec-services-table', labelTr: 'Kancalar & Yardımcılar', labelEn: 'Hooks & Helpers' },
         { id: 'doc-sec-all-catalog', labelTr: 'Tüm Bileşenler', labelEn: 'All Components' },
       ],

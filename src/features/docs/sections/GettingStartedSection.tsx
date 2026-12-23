@@ -4,6 +4,7 @@ import { InstallAndProviderCards } from './getting-started/InstallAndProviderCar
 import { LatestUpdatesCard } from './getting-started/LatestUpdatesCard';
 import { LayersAndModulesCard } from './getting-started/LayersAndModulesCard';
 import { LiveStarterCard } from './getting-started/LiveStarterCard';
+import { ShellScopingConfigCard } from './theming/ShellScopingConfigCard';
 
 export interface GettingStartedSectionProps {
   isTR: boolean;
@@ -17,6 +18,7 @@ export const GettingStartedSection: React.FC<GettingStartedSectionProps> = ({
     <DesignInstallCarousel isTR={isTR} />
     <LiveStarterCard isTR={isTR} />
     <LatestUpdatesCard isTR={isTR} />
+    <ShellScopingConfigCard isTR={isTR} />
     <LayersAndModulesCard isTR={isTR} />
   </div>
 );
