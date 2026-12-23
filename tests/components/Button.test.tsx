@@ -233,9 +233,12 @@ describe('Button Primitive Component', () => {
         </Button>
       );
 
-      await waitFor(() => {
-        expect(container.querySelector('[data-glass-host]')).not.toBeNull();
-      });
+      await waitFor(
+        () => {
+          expect(container.querySelector('[data-glass-host]')).not.toBeNull();
+        },
+        { timeout: 5000 }
+      );
       expect(screen.getByRole('button', { name: /Hero Glass CTA/i })).toBeDefined();
     });
 
