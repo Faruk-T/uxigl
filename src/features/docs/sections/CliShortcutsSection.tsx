@@ -1,11 +1,37 @@
 import React, { useState } from 'react';
-import { Bell, Code2, Search } from 'lucide-react';
+import { Bell, Code2, Search, Terminal } from 'lucide-react';
 import { Button } from '../../../components/primitives';
 import { Card } from '../../../components/composites';
 import { useToast } from '../../../providers/ToastProvider';
 import { DocsCodeBox } from '../components/DocsCodeBox';
 import { TOAST_CMD_SNIPPET } from '../data/gettingStartedSnippets';
 import type { ToastPlacement, ToastTone } from '../../../core/contracts/NotificationContract';
+
+const SELECTIVE_CLI_SNIPPET = `# 1. Kullanılabilir ekranları ve atomik blokları listele
+npx truncgil-uxigl list screens
+npx truncgil-uxigl list blocks skillora
+
+# 2. Yalnızca seçtiğiniz ekranı projenize kopyalayın (0 KB gereksiz demo)
+npx truncgil-uxigl add screen:skillora
+
+# 3. Sadece belirli alt blokları özel hedef klasöre kopyalayın
+npx truncgil-uxigl add block:skillora-calendar-panel block:nuvesta-filter-rail --dir=src/ui
+
+# 4. Önizleme (--dry-run) ve mevcut dosyaları güncelleme (--overwrite)
+npx truncgil-uxigl add screen:nuvesta --dry-run`;
+
+const SELECTIVE_CLI_SNIPPET_EN = `# 1. List all selectable screens (19) and atomic blocks (107)
+npx truncgil-uxigl list screens
+npx truncgil-uxigl list blocks skillora
+
+# 2. Copy ONLY the screen you need (0 KB unused demos, auto-rewritten imports)
+npx truncgil-uxigl add screen:skillora
+
+# 3. Copy individual atomic UI blocks into a custom directory
+npx truncgil-uxigl add block:skillora-calendar-panel block:nuvesta-filter-rail --dir=src/ui
+
+# 4. Preview changes (--dry-run) or replace existing files (--overwrite)
+npx truncgil-uxigl add screen:nuvesta --dry-run`;
 
 export interface CliShortcutsSectionProps {
   isTR: boolean;
@@ -126,6 +152,29 @@ export const CliShortcutsSection: React.FC<CliShortcutsSectionProps> = ({
           />
         </Card>
       </div>
+
+      <Card
+        id="doc-sec-selective-cli"
+        variant="glass"
+        padding="md"
+        headerIcon={<Terminal size={19} />}
+        title={
+          isTR
+            ? 'Seçici Ekran & Atomik Blok CLI (19 Ekran · 107 Blok)'
+            : 'Selective Screen & Atomic Block CLI (19 Screens · 107 Blocks)'
+        }
+        subtitle={
+          isTR
+            ? 'Tüm demoları import etmeden yalnızca istediğiniz ekran veya alt bloğu kaynak kodu olarak projenize ekleyin; import yolları otomatik olarak truncgil-uxigl/core biçimine dönüştürülür.'
+            : 'Copy only the screens or atomic sub-blocks you want into your project without bundling unused demos; internal imports are automatically rewritten to truncgil-uxigl/core.'
+        }
+      >
+        <DocsCodeBox
+          title={isTR ? 'Seçici UI Registry Komutları' : 'Selective UI Registry Commands'}
+          code={isTR ? SELECTIVE_CLI_SNIPPET : SELECTIVE_CLI_SNIPPET_EN}
+          isTR={isTR}
+        />
+      </Card>
 
       <Card
         variant="glass"

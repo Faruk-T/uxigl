@@ -8,6 +8,18 @@ export interface LatestUpdatesCardProps {
 export const LatestUpdatesCard: React.FC<LatestUpdatesCardProps> = ({ isTR }) => {
   const items = [
     {
+      title: isTR ? 'Route-Bazlı Lazy Code-Splitting (−93%)' : 'Route-Based Lazy Code-Splitting (−93%)',
+      desc: isTR
+        ? 'Merkezi demoRegistry + React.lazy ile ilk açılış JS paketi 1.33 MB → 91 KB’a indi; 100+ demoda bile sabit başlangıç hızı.'
+        : 'Centralized demoRegistry + React.lazy cuts initial JS from 1.33 MB to 91 KB, keeping startup speed constant at 100+ demos.',
+    },
+    {
+      title: isTR ? 'Seçici UI Registry CLI (19 Ekran · 107 Blok)' : 'Selective UI Registry CLI (19 Screens · 107 Blocks)',
+      desc: isTR
+        ? 'npx truncgil-uxigl add screen:skillora veya block:nuvesta-filter-rail ile yalnızca seçtiğiniz arayüzleri projeye kopyalayın.'
+        : 'Copy only the screens or atomic blocks you need via npx truncgil-uxigl add screen:skillora or block:nuvesta-filter-rail.',
+    },
+    {
       title: isTR ? 'OSGL Masaüstü & Widget’lar' : 'OSGL Desktop & Widgets',
       desc: isTR
         ? 'Sürüklenebilir pencereler, TimeFlow, Todo ve verimlilik widget’ları ile macOS benzeri kabuk.'
@@ -41,13 +53,13 @@ export const LatestUpdatesCard: React.FC<LatestUpdatesCardProps> = ({ isTR }) =>
       eyebrow={isTR ? 'YENİ ÖZELLİKLER • SÜRÜM NOTLARI' : 'NEW FEATURES • RELEASE NOTES'}
       title={
         isTR
-          ? 'Son Geliştirmeler: OSGL Masaüstü, Tema Stüdyosu & FileManGL'
-          : 'Recent Updates: OSGL Desktop, Theme Studio & FileManGL'
+          ? 'Son Geliştirmeler: Lazy Registry, Seçici CLI, OSGL & Tema Stüdyosu'
+          : 'Recent Updates: Lazy Registry, Selective CLI, OSGL & Theme Studio'
       }
       subtitle={
         isTR
-          ? 'Takvim, Mesajlaşma, OSGL masaüstü widget’ları, özelleştirilebilir tema stüdyosu ve 6 tam uygulama şablonu.'
-          : 'Calendar, Messenger, OSGL desktop widgets, Theme Studio drawer, and 6 full app templates.'
+          ? 'Route-bazlı code-splitting, 19 ekran / 107 atomik blok seçici CLI kurulumu, OSGL masaüstü widget’ları ve canlı tema stüdyosu.'
+          : 'Route-based code splitting, 19-screen / 107-block selective CLI installer, OSGL desktop widgets, and live Theme Studio.'
       }
     >
       <div
