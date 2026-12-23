@@ -19,6 +19,7 @@ import { SkilloraCalendarPanel } from './skillora/SkilloraCalendarPanel';
 import { SkilloraAssignments } from './skillora/SkilloraAssignments';
 import { SkilloraNotifications } from './skillora/SkilloraNotifications';
 import type {
+  SkilloraAssignment,
   SkilloraCurriculumItem,
   SkilloraNavId,
   SkilloraNotification,
@@ -30,9 +31,23 @@ import type {
 export interface SkilloraGLDemoProps {
   /** Optional navigation callback when integrating into a host shell */
   onNavigate?: (sectionId: string, subItemId?: string) => void;
+  /** Optional custom curriculum items (defaults to built-in showcase data) */
+  curriculum?: SkilloraCurriculumItem[];
+  /** Optional custom sprint checklist tasks */
+  initialSprintTasks?: SkilloraSprintTask[];
+  /** Optional custom assignments table rows */
+  assignments?: SkilloraAssignment[];
+  /** Optional custom notifications list */
+  initialNotifications?: SkilloraNotification[];
 }
 
-export const SkilloraGLDemo: React.FC<SkilloraGLDemoProps> = ({ onNavigate }) => {
+export const SkilloraGLDemo: React.FC<SkilloraGLDemoProps> = ({
+  onNavigate,
+  curriculum = SKILLORA_CURRICULUM,
+  initialSprintTasks = SKILLORA_INITIAL_SPRINT_TASKS,
+  assignments = SKILLORA_ASSIGNMENTS,
+  initialNotifications = SKILLORA_INITIAL_NOTIFICATIONS,
+}) => {
   const { resolvedMode, setMode } = useTheme();
   const { notify } = useToast();
 
@@ -52,20 +67,20 @@ export const SkilloraGLDemo: React.FC<SkilloraGLDemoProps> = ({ onNavigate }) =>
   const [selectedTrackId, setSelectedTrackId] = useState<string>('app-design');
   const [searchQuery, setSearchQuery] = useState('');
   const [sprintTasks, setSprintTasks] = useState<SkilloraSprintTask[]>(
-    SKILLORA_INITIAL_SPRINT_TASKS
+    initialSprintTasks
   );
   const [selectedDayKey, setSelectedDayKey] = useState<string>('2026-04-17');
   const [rsvpStatus, setRsvpStatus] = useState<SkilloraRsvpStatus>('pending');
   const [highScoreOnly, setHighScoreOnly] = useState(false);
   const [notifications, setNotifications] = useState<SkilloraNotification[]>(
-    SKILLORA_INITIAL_NOTIFICATIONS
+    initialNotifications
   );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredAssignments = useMemo(() => {
-    return SKILLORA_ASSIGNMENTS.filter((item) => {
+    return assignments.filter((item) => {
       if (highScoreOnly && item.score < 8.0) return false;
       if (!normalizedQuery) return true;
       return (
@@ -73,7 +88,7 @@ export const SkilloraGLDemo: React.FC<SkilloraGLDemoProps> = ({ onNavigate }) =>
         item.module.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [highScoreOnly, normalizedQuery]);
+  }, [assignments, highScoreOnly, normalizedQuery]);
 
   const handleToggleTask = (id: string) => {
     setSprintTasks((prev) =>
@@ -159,7 +174,7 @@ export const SkilloraGLDemo: React.FC<SkilloraGLDemoProps> = ({ onNavigate }) =>
           <div className="skillora-content-grid">
             <div className="skillora-left-col">
               <SkilloraHeroRow
-                items={SKILLORA_CURRICULUM}
+                items={curriculum}
                 selectedId={selectedTrackId}
                 onSelectTrack={setSelectedTrackId}
                 onResumeClick={handleResume}

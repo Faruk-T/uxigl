@@ -27,9 +27,16 @@ import type {
 export interface NuvestaGLDemoProps {
   /** Optional navigation callback when integrating into a host shell */
   onNavigate?: (sectionId: string, subItemId?: string) => void;
+  /** Optional custom property listings (defaults to built-in showcase data) */
+  properties?: NuvestaProperty[];
+  /** Optional initial filter state override */
+  initialFilters?: NuvestaFilterState;
 }
 
-export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
+export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = ({
+  properties = NUVESTA_PROPERTIES,
+  initialFilters = NUVESTA_INITIAL_FILTERS,
+}) => {
   const { resolvedMode, setMode } = useTheme();
   const { notify } = useToast();
 
@@ -46,7 +53,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
 
   const [activeMode, setActiveMode] = useState<NuvestaNavMode>('buy');
   const [searchQuery, setSearchQuery] = useState('');
-  const [filters, setFilters] = useState<NuvestaFilterState>(NUVESTA_INITIAL_FILTERS);
+  const [filters, setFilters] = useState<NuvestaFilterState>(initialFilters);
   const [sortBy, setSortBy] = useState<NuvestaSortKey>('recommended');
   const [viewMode, setViewMode] = useState<NuvestaViewMode>('grid');
   const [savedIds, setSavedIds] = useState<string[]>([
@@ -72,7 +79,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
     const minSqft = filters.minSqft ? Number(filters.minSqft) : null;
     const maxSqft = filters.maxSqft ? Number(filters.maxSqft) : null;
 
-    const list = NUVESTA_PROPERTIES.filter((item) => {
+    const list = properties.filter((item) => {
       if (activeMode === 'favorites' && !savedIds.includes(item.id)) return false;
       if (activeMode === 'buy' && item.mode === 'rent') return false;
       if (activeMode === 'rent' && item.mode === 'buy') return false;
@@ -101,7 +108,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
     if (sortBy === 'price-desc') return [...list].sort((a, b) => b.priceMonthly - a.priceMonthly);
     if (sortBy === 'rating-desc') return [...list].sort((a, b) => b.rating - a.rating);
     return list;
-  }, [activeMode, filters, savedIds, searchQuery, sortBy]);
+  }, [activeMode, filters, properties, savedIds, searchQuery, sortBy]);
 
   const showAllFallback =
     activeMode === 'buy' &&
@@ -115,7 +122,7 @@ export const NuvestaGLDemo: React.FC<NuvestaGLDemoProps> = () => {
     !filters.minSqft &&
     !filters.maxSqft;
 
-  const displayProperties = showAllFallback ? NUVESTA_PROPERTIES : filteredProperties;
+  const displayProperties = showAllFallback ? properties : filteredProperties;
 
   const featuredProperty =
     displayProperties.find((p) => p.featured) ?? displayProperties[0] ?? null;
