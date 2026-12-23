@@ -5,8 +5,10 @@ import { render, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { FloatingWindows as CoreFloatingWindows } from '../../src/features/osgl/FloatingWindows';
 import { FloatingWindows as DemoFloatingWindows } from '../../src/features/demos/osgl/FloatingWindows';
+import { DesktopWidgetsHost } from '../../src/features/osgl/DesktopWidgetsHost';
+import { createWidgetBaseTheme } from '../../src/features/demos/osgl/widgets/renderWidgetCard';
 import { ENTERPRISE_APPS } from '../../src/features/demos/osgl/types';
-import type { FloatingWindowState, OSWorkspaceApp } from '../../src/features/osgl/types';
+import type { FloatingWindowState, OSDesktopWidgetDefinition, OSWorkspaceApp } from '../../src/features/osgl/types';
 
 const PALETTE_TOKENS = {
   primary: '#2563eb',
@@ -129,4 +131,82 @@ describe('OSGL main floating windows stay opaque', () => {
       expect(container.querySelector('[data-glass-host]')).toBeNull();
     }
   );
+});
+
+describe('OSGL desktop widgets respect glassOpacity and glassBlur', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  const WIDGETS: OSDesktopWidgetDefinition[] = [
+    {
+      id: 'clock',
+      label: { tr: 'Saat', en: 'Clock', ru: 'Часы' },
+      defaultSize: { width: 280, height: 140 },
+      render: () => <div>Clock Widget</div>,
+    },
+  ];
+
+  it('DesktopWidgetsHost applies glassOpacity and glassBlur to glass widgets and keeps solid widgets opaque', () => {
+    const { container, rerender } = render(
+      <DesktopWidgetsHost
+        widgets={WIDGETS}
+        locale="tr"
+        isDark
+        glassOpacity={0.42}
+        glassBlur={12}
+        primaryColor="#2563eb"
+        enabledWidgets={{ clock: true }}
+        widgetPositions={{ clock: { x: 20, y: 20 } }}
+        onMoveWidget={vi.fn()}
+        widgetSizes={{}}
+        onResizeWidget={vi.fn()}
+        viewportSize={{ w: 1280, h: 800 }}
+        onOpenApp={vi.fn()}
+        onOpenSideBySide={vi.fn()}
+      />
+    );
+
+    const card = container.querySelector('[data-desktop-widget="clock"] > div') as HTMLElement | null;
+    expect(card).not.toBeNull();
+    expect(card!.style.backgroundColor).toBe('rgba(13, 19, 34, 0.42)');
+    expect(card!.style.backdropFilter).toBe('blur(12px) saturate(165%)');
+
+    rerender(
+      <DesktopWidgetsHost
+        widgets={WIDGETS}
+        locale="tr"
+        isDark={false}
+        glassOpacity={0.55}
+        glassBlur={8}
+        primaryColor="#2563eb"
+        enabledWidgets={{ clock: true }}
+        widgetPositions={{ clock: { x: 20, y: 20 } }}
+        onMoveWidget={vi.fn()}
+        widgetSizes={{}}
+        onResizeWidget={vi.fn()}
+        widgetUserPrefs={{ clock: { surfaceStyle: 'solid' } }}
+        viewportSize={{ w: 1280, h: 800 }}
+        onOpenApp={vi.fn()}
+        onOpenSideBySide={vi.fn()}
+      />
+    );
+
+    const solidCard = container.querySelector('[data-desktop-widget="clock"] > div') as HTMLElement | null;
+    expect(solidCard!.style.backgroundColor).toBe('rgb(255, 255, 255)');
+    expect(solidCard!.style.backdropFilter).toBe('none');
+  });
+
+  it('createWidgetBaseTheme allows full dark opacity (1.0) without capping at 0.84', () => {
+    const theme = createWidgetBaseTheme({
+      locale: 'tr',
+      isDark: true,
+      glassOpacity: 1,
+      glassBlur: 10,
+      primaryColor: '#2563eb',
+    });
+
+    expect(theme.cardStyle.backgroundColor).toBe('rgba(13, 19, 34, 1)');
+    expect(theme.cardStyle.backdropFilter).toBe('blur(10px) saturate(165%)');
+  });
 });
