@@ -1,0 +1,172 @@
+import React from 'react';
+import { GithubIcon } from '../components/brand/GithubIcon';
+import { GoogleIcon } from '../components/primitives';
+import type { SidebarNavGroup } from '../core/contracts/NavigationContract';
+
+export function buildAppSidebarGroups(): SidebarNavGroup[] {
+  return [
+    {
+      id: 'grp-dashboard',
+      title: 'DASHBOARD & REPORTS',
+      railLabel: 'DASH',
+      icon: <GoogleIcon name="dashboard" size={18} />,
+      items: [
+        {
+          id: 'overview',
+          label: 'Dashboard',
+          href: '/dashboard/overview',
+          icon: <GoogleIcon name="dashboard" size={16} />,
+        },
+        {
+          id: 'analytics',
+          label: 'Analytics',
+          href: '/dashboard/analytics',
+          icon: <GoogleIcon name="trending_up" size={16} />,
+          badge: 'Live',
+          badgeTone: 'info',
+        },
+        {
+          id: 'analytics-telemetry',
+          label: 'Analytics & Telemetry',
+          href: '/dashboard/analytics-telemetry',
+          icon: <GoogleIcon name="monitoring" size={16} />,
+          badge: 'SheetGL',
+          badgeTone: 'primary',
+        },
+        {
+          id: 'reports',
+          label: 'Reports',
+          href: '/dashboard/reports',
+          icon: <GoogleIcon name="bar_chart" size={16} />,
+          badge: 'Metric',
+          badgeTone: 'primary',
+        },
+      ],
+    },
+    {
+      id: 'grp-crm',
+      title: 'COMMERCE & CRM',
+      railLabel: 'CRM',
+      icon: <GoogleIcon name="shopping_bag" size={18} />,
+      items: [
+        { id: 'users', label: 'Users', href: '/dashboard/users', icon: <GoogleIcon name="group" size={16} /> },
+        { id: 'products', label: 'Products', href: '/dashboard/products', icon: <GoogleIcon name="inventory_2" size={16} /> },
+        {
+          id: 'crm-orders',
+          label: 'Orders',
+          href: '/dashboard/crm-orders',
+          icon: <GoogleIcon name="shopping_bag" size={16} />,
+          badge: 'SheetGL',
+          badgeTone: 'primary',
+        },
+      ],
+    },
+    {
+      id: 'grp-forms',
+      title: 'FORM CONTROLS',
+      railLabel: 'FORM',
+      icon: <GoogleIcon name="description" size={18} />,
+      items: [
+        { id: 'forms', label: 'Forms', href: '/dashboard/forms', icon: <GoogleIcon name="description" size={16} />, badge: 'Studio', badgeTone: 'success' },
+        { id: 'input', label: 'Inputs', href: '/components/inputs/input', icon: <GoogleIcon name="edit_note" size={16} /> },
+        { id: 'switch', label: 'Switches', href: '/components/inputs/switch', icon: <GoogleIcon name="toggle_on" size={16} /> },
+        { id: 'checkbox', label: 'Checkboxes', href: '/components/inputs/checkbox', icon: <GoogleIcon name="check_box" size={16} /> },
+        { id: 'slider', label: 'Sliders', href: '/components/inputs/slider', icon: <GoogleIcon name="tune" size={16} /> },
+        { id: 'button', label: 'Buttons', href: '/components/inputs/button', icon: <GoogleIcon name="smart_button" size={16} /> },
+      ],
+    },
+    {
+      id: 'grp-elements',
+      title: 'UI COMPONENTS',
+      railLabel: 'UI',
+      icon: <GoogleIcon name="category" size={18} />,
+      items: [
+        { id: 'elements-overview', label: 'Overview', href: '/dashboard/elements-overview', icon: <GoogleIcon name="category" size={16} />, badge: 'Catalog', badgeTone: 'primary' },
+        { id: 'card', label: 'Cards', href: '/components/surfaces/card', icon: <GoogleIcon name="layers" size={16} /> },
+        { id: 'chips-badges', label: 'Badges', href: '/components/feedback/chips-badges', icon: <GoogleIcon name="verified" size={16} /> },
+        { id: 'modal-command', label: 'Modals', href: '/components/surfaces/modal-command', icon: <GoogleIcon name="chat" size={16} /> },
+        { id: 'segmented-control', label: 'Segmented', href: '/components/surfaces/segmented-control', icon: <GoogleIcon name="view_week" size={16} /> },
+        { id: 'tabs-accordion', label: 'Tabs', href: '/components/surfaces/tabs-accordion', icon: <GoogleIcon name="tab" size={16} /> },
+        { id: 'progress-avatar', label: 'Avatars', href: '/components/feedback/progress-avatar', icon: <GoogleIcon name="account_circle" size={16} /> },
+        { id: 'datatable-statcard', label: 'SheetGL', href: '/components/feedback/datatable-statcard', icon: <GoogleIcon name="table_chart" size={16} />, badge: 'Grid', badgeTone: 'primary' },
+        { id: 'filemangl-explorer', label: 'FileManGL', href: '/components/feedback/filemangl-explorer', icon: <GoogleIcon name="folder_open" size={16} />, badge: 'VFS', badgeTone: 'info' },
+        { id: 'calendar-clock', label: 'Calendar & Clock', href: '/components/surfaces/calendar-clock', icon: <GoogleIcon name="calendar_month" size={16} />, badge: 'D&D', badgeTone: 'success' },
+      ],
+    },
+    {
+      id: 'grp-sidebars',
+      title: 'SIDEBAR TYPES',
+      railLabel: 'SIDE',
+      icon: <GoogleIcon name="dock_to_left" size={18} />,
+      items: [
+        { id: 'sidebar-stacked', label: 'Stacked', href: '/dashboard/sidebars/stacked', icon: <GoogleIcon name="view_sidebar" size={16} /> },
+        { id: 'sidebar-standard', label: 'Standard', href: '/dashboard/sidebars/standard', icon: <GoogleIcon name="dock_to_left" size={16} /> },
+        { id: 'sidebar-mini', label: 'Mini Rail', href: '/dashboard/sidebars/mini', icon: <GoogleIcon name="menu_open" size={16} /> },
+        { id: 'sidebar-dual', label: 'Dual Column', href: '/dashboard/sidebars/dual', icon: <GoogleIcon name="splitscreen" size={16} />, badge: 'Active', badgeTone: 'primary' },
+        { id: 'sidebar-drawer', label: 'Drawer', href: '/dashboard/sidebars/drawer', icon: <GoogleIcon name="menu" size={16} /> },
+      ],
+    },
+    {
+      id: 'grp-pages',
+      title: 'PAGE TEMPLATES',
+      railLabel: 'PAGE',
+      icon: <GoogleIcon name="web" size={18} />,
+      items: [
+        { id: 'page-login', label: 'Login', href: '/dashboard/page-login', icon: <GoogleIcon name="lock" size={16} />, badge: 'Auth', badgeTone: 'primary' },
+        { id: 'page-register', label: 'Register', href: '/dashboard/page-register', icon: <GoogleIcon name="verified_user" size={16} />, badge: '2FA', badgeTone: 'success' },
+        { id: 'page-pricing', label: 'Pricing', href: '/dashboard/page-pricing', icon: <GoogleIcon name="sell" size={16} /> },
+        { id: 'page-profile', label: 'Profile', href: '/dashboard/page-profile', icon: <GoogleIcon name="person" size={16} /> },
+        { id: 'page-invoice', label: 'Invoice', href: '/dashboard/page-invoice', icon: <GoogleIcon name="receipt_long" size={16} /> },
+        { id: 'page-kanban', label: 'Kanban', href: '/dashboard/page-kanban', icon: <GoogleIcon name="view_kanban" size={16} /> },
+        { id: 'page-status', label: 'Status', href: '/dashboard/page-status', icon: <GoogleIcon name="monitoring" size={16} />, badge: '404', badgeTone: 'warning' },
+        { id: 'page-settings', label: 'Settings', href: '/dashboard/page-settings', icon: <GoogleIcon name="tune" size={16} />, badge: 'Prefs', badgeTone: 'info' },
+      ],
+    },
+    {
+      id: 'grp-apps',
+      title: 'APPLICATIONS',
+      railLabel: 'APPS',
+      icon: <GoogleIcon name="apps" size={18} />,
+      items: [
+        { id: 'messages', label: 'Messages', href: '/dashboard/messages', icon: <GoogleIcon name="chat" size={16} />, badge: '3', badgeTone: 'danger' },
+        { id: 'calendar', label: 'Calendar', href: '/dashboard/calendar', icon: <GoogleIcon name="calendar_month" size={16} /> },
+        { id: 'file-manager', label: 'Files', href: '/dashboard/file-manager', icon: <GoogleIcon name="folder" size={16} />, badge: 'VFS', badgeTone: 'info' },
+      ],
+    },
+    {
+      id: 'grp-admin',
+      title: 'MANAGEMENT',
+      railLabel: 'ADMI',
+      icon: <GoogleIcon name="settings" size={18} />,
+      items: [
+        { id: 'settings', label: 'Settings', href: '/dashboard/settings', icon: <GoogleIcon name="settings" size={16} /> },
+        { id: 'security', label: 'Security', href: '/dashboard/security', icon: <GoogleIcon name="shield" size={16} /> },
+        {
+          id: 'docs-guide',
+          label: 'Documentation',
+          href: '/docs/getting-started',
+          icon: <GoogleIcon name="help" size={16} />,
+          subItems: [
+            { id: 'getting-started', label: 'Installation', href: '/docs/getting-started' },
+            { id: 'form-controls', label: 'Form Controls', href: '/docs/form-controls' },
+            { id: 'surfaces-navigation', label: 'Surfaces & Modals', href: '/docs/surfaces-navigation' },
+            { id: 'data-feedback-webgl', label: 'Data & WebGL', href: '/docs/data-feedback-webgl' },
+            { id: 'layout-shell', label: 'Architecture', href: '/docs/layout-shell' },
+            { id: 'page-templates', label: 'Page Templates', href: '/docs/page-templates' },
+            { id: 'theming-tokens', label: 'Themes & Fonts', href: '/docs/theming-tokens' },
+            { id: 'cli-shortcuts', label: 'Shortcuts & ⌘K', href: '/docs/cli-shortcuts' },
+          ],
+        },
+        { id: 'landing', label: 'Home Page', href: '/', icon: <GoogleIcon name="home" size={16} />, badge: 'uxiGL', badgeTone: 'info' },
+        {
+          id: 'github-repo',
+          label: 'GitHub Repo',
+          href: 'https://github.com/umitunc/uxigl',
+          icon: <GithubIcon size={16} />,
+          badge: `v${__UXIGL_VERSION__}`,
+          badgeTone: 'primary',
+        },
+      ],
+    },
+  ];
+}
