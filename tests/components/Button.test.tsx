@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Button, ButtonVariant } from '../../src/components/primitives/Button/Button';
+import * as LiquidGlassContext from '../../src/providers/LiquidGlassContext';
 
 describe('Button Primitive Component', () => {
   it('should render button with text content and default classes', () => {
@@ -200,6 +201,55 @@ describe('Button Primitive Component', () => {
       // Click outside
       fireEvent.mouseDown(screen.getByTestId('outside'));
       expect(screen.queryByRole('menu')).toBeNull();
+    });
+  });
+
+  describe('Opt-in WebGL2 Liquid Glass Mode', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it('renders lightweight CSS button by default even when LiquidGlass is active', () => {
+      vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+
+      const { container } = render(
+        <>
+          <Button variant="filled">Default Filled</Button>
+          <Button variant="glass">Default Glass</Button>
+        </>
+      );
+
+      expect(container.querySelector('[data-glass-host]')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Default Filled' }).classList.contains('uxu-btn--filled')).toBe(true);
+      expect(screen.getByRole('button', { name: 'Default Glass' }).classList.contains('uxu-btn--glass')).toBe(true);
+    });
+
+    it('mounts GlassButtonBridge when liquidGlass={true} and LiquidGlass is active', async () => {
+      vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+
+      const { container } = render(
+        <Button variant="glass" liquidGlass>
+          Hero Glass CTA
+        </Button>
+      );
+
+      await waitFor(() => {
+        expect(container.querySelector('[data-glass-host]')).not.toBeNull();
+      });
+      expect(screen.getByRole('button', { name: /Hero Glass CTA/i })).toBeDefined();
+    });
+
+    it('respects disableLiquidGlass even when liquidGlass={true}', () => {
+      vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
+
+      const { container } = render(
+        <Button variant="glass" liquidGlass disableLiquidGlass>
+          Forced CSS
+        </Button>
+      );
+
+      expect(container.querySelector('[data-glass-host]')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Forced CSS' }).classList.contains('uxu-btn--glass')).toBe(true);
     });
   });
 });
