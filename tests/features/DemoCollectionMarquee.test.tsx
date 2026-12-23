@@ -211,4 +211,24 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-dwellio').querySelector('img')?.getAttribute('src')).toBe('/demos/dwellio-dark.jpg');
     expect(screen.getByTestId('landing-demo-cloudsync').querySelector('img')?.getAttribute('src')).toBe('/demos/cloudsync-dark.jpg');
   });
+
+  it('applies async image decoding, lazy loading on non-priority/clone images, and exposes per-card CLI copy buttons', () => {
+    renderMarquee();
+
+    const marquee = screen.getByTestId('demo-collection-marquee');
+    const sets = marquee.querySelectorAll('.uxi-demo-marquee-set');
+
+    // Clone sets must strictly lazy-load all images
+    const cloneImgs = sets[0].querySelectorAll('img');
+    expect(cloneImgs.length).toBeGreaterThan(0);
+    for (const img of Array.from(cloneImgs)) {
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect(img.getAttribute('decoding')).toBe('async');
+    }
+
+    // Primary copy exposes one-click CLI install button for selective adoption
+    const cliBtn = screen.getByTestId('copy-cli-skillora');
+    expect(cliBtn.getAttribute('title')).toBe('npx truncgil-uxigl add screen:skillora');
+    fireEvent.click(cliBtn);
+  });
 });
