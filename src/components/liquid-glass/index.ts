@@ -70,6 +70,7 @@ export {
   GlassSelect,
   type GlassSelectProps,
   type GlassSelectOption,
+  type GlassSelectSize,
 } from './glass-select';
 export {
   GlassInput,
