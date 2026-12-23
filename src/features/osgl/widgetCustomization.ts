@@ -1,4 +1,4 @@
-﻿import type React from 'react';
+import type React from 'react';
 import type { WidgetSize } from './types';
 
 export type WidgetSurfaceStyle = 'glass' | 'solid' | 'tinted';
