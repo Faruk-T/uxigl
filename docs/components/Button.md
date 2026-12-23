@@ -64,10 +64,12 @@ export function ButtonExample() {
 | `collapsible` / `expanded` / `onExpandChange` | `boolean` / `boolean` / `(expanded: boolean) => void` | `false` | Açılır-kapanır chevron modu (`aria-expanded`) / Collapsible chevron mode (`aria-expanded`) |
 | `splitAction` / `splitItems` / `onSplitSelect` | `boolean` / `SplitButtonMenuItem[]` / `(id: string) => void` | `false` | Birincil eylem + ek menü tetikleyicisi / Primary action with attached dropdown menu |
 | `statusDot` / `badgeCount` | `boolean` / `number \| string` | `false` | Durum noktası veya sayaç rozeti / Live status dot or counter badge |
-| `disableLiquidGlass` | `boolean` | `false` | Kalite Modu açıkken WebGL2 Liquid Glass köprüsünü devre dışı bırakır / Opts out of WebGL2 Liquid Glass bridge |
+| `liquidGlass` | `boolean` | `false` | Kalite Modu açıkken bu buton için WebGL2 Liquid Glass yüzeyini etkinleştirir (hero/CTA butonları için önerilir) / Opts in to WebGL2 Liquid Glass surface when Kalite Modu is active (recommended for hero/CTA buttons) |
+| `disableLiquidGlass` | `boolean` | `false` | `liquidGlass={true}` olsa bile WebGL2 Liquid Glass köprüsünü devre dışı bırakır / Opts out of WebGL2 Liquid Glass bridge even when `liquidGlass` is enabled |
 
 ## Erişilebilirlik & Notlar / Accessibility & Notes
 
 - **TR / EN:** `iconOnly` kullanıldığında mutlaka açıklayıcı bir `aria-label` verin / Always provide an explicit `aria-label` when using `iconOnly`.
 - **TR / EN:** `toggleable` otomatik olarak `aria-pressed`, `collapsible` ise `aria-expanded` durumunu yönetir / `toggleable` manages `aria-pressed` and `collapsible` manages `aria-expanded` automatically.
 - **TR / EN:** `loading={true}` durumunda `aria-busy="true"` ayarlanır ve çift tıklamalar engellenir / Sets `aria-busy="true"` while loading to prevent duplicate submissions.
+- **TR / EN:** Performans için standart `<Button>` varsayılan olarak hafif CSS (`.uxu-btn`) ile çizilir; WebGL2 sıvı cam efektini yalnızca öne çıkan butonlarda `liquidGlass` prop'u ile açın / Standard `<Button>` renders as lightweight CSS by default for high FPS; opt in with `liquidGlass` only on prominent hero/CTA buttons.

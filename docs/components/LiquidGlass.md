@@ -110,5 +110,6 @@ import { GlassExpandButton } from 'truncgil-uxigl';
 
 ## Erişilebilirlik & Notlar / Accessibility & Notes
 
+- **TR / EN:** Performans için standart `<Button>` bileşeni varsayılan olarak hafif CSS ile çizilir ve `liquidGlass` prop'u ile opt-in olarak WebGL2 cam yüzeyine geçer; `GlassButton` doğrudan kullanımında `optics={{ cursorLight: false }}` ile fare hareketinde yeniden çizim maliyeti kapatılabilir / For high frame rates, standard `<Button>` uses lightweight CSS by default and opts into WebGL2 via `liquidGlass`; direct `<GlassButton>` also supports `optics` (e.g. `cursorLight: false`).
 - **TR / EN:** WebGL2 desteklenmeyen ortamlarda (`jsdom`, eski GPU veya `active={false}`) standart `Button`, `Switch`, `Checkbox`, `Slider`, `Badge` ve `SegmentedControl` otomatik olarak hafif CSS sürümüne düşer / Core primitives gracefully fall back to lightweight CSS surfaces when WebGL2 is unavailable or `active={false}`.
 - **TR / EN:** `GlassButton` ve `GlassTabs` etkileşim ve klavye davranışlarını `@ui-sdk/core` ve `@ui-sdk/react` üzerinden alır / `GlassButton` and `GlassTabs` delegate accessible interaction behavior to `@ui-sdk/react`.
