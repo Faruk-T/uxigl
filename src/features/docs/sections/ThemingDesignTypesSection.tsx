@@ -2,6 +2,7 @@ import React from 'react';
 import { useDocsI18n } from '../i18n';
 import { AdvancedThemeSettingsCard } from './theming/AdvancedThemeSettingsCard';
 import { DesignTypesCard } from './theming/DesignTypesCard';
+import { ShellScopingConfigCard } from './theming/ShellScopingConfigCard';
 import { ThemeSelectionCard } from './theming/ThemeSelectionCard';
 
 export interface ThemingDesignTypesSectionProps {
@@ -18,6 +19,7 @@ const ThemingDesignTypesSectionView: React.FC<{ isTR: boolean }> = ({
       <ThemeSelectionCard isTR={isTR} />
       <AdvancedThemeSettingsCard isTR={isTR} />
     </div>
+    <ShellScopingConfigCard isTR={isTR} />
   </div>
 );
 

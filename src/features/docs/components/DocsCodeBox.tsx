@@ -3,7 +3,7 @@ import { Check, Copy } from 'lucide-react';
 import { Button } from '../../../components/primitives';
 import { CodeGeneratorService } from '../../../core/services/CodeGeneratorService';
 import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard';
-import { useToast } from '../../../providers/ToastProvider';
+import { useOptionalToast } from '../../../providers/ToastProvider';
 
 export interface DocsCodeBoxProps {
   title: string;
@@ -16,7 +16,7 @@ export const DocsCodeBox: React.FC<DocsCodeBoxProps> = ({
   code,
   isTR,
 }) => {
-  const { notify } = useToast();
+  const toast = useOptionalToast();
   const { copiedText, copy } = useCopyToClipboard();
   const isCopied = copiedText === code;
 
@@ -30,7 +30,7 @@ export const DocsCodeBox: React.FC<DocsCodeBoxProps> = ({
           leadingIcon={isCopied ? <Check size={13} /> : <Copy size={13} />}
           onClick={() => {
             copy(code);
-            notify({
+            toast?.notify({
               title: isTR ? 'Kod Panoya Kopyalandı' : 'Code Copied',
               description: title,
               tone: 'success',
