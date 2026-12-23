@@ -59,11 +59,13 @@ export function resolveCustomizedWidgetCardStyle({
   isDark,
   effectiveAccent,
   prefs,
+  glassOpacity,
 }: {
   baseCardStyle: React.CSSProperties;
   isDark: boolean;
   effectiveAccent: string;
   prefs?: WidgetUserPrefs;
+  glassOpacity?: number;
 }): React.CSSProperties {
   const surface = prefs?.surfaceStyle ?? 'glass';
   if (surface === 'solid') {
@@ -77,11 +79,13 @@ export function resolveCustomizedWidgetCardStyle({
     };
   }
   if (surface === 'tinted') {
+    const darkAlpha = glassOpacity ?? 0.88;
+    const lightAlpha = glassOpacity ?? 0.92;
     return {
       ...baseCardStyle,
       backgroundColor: isDark
-        ? `color-mix(in srgb, ${effectiveAccent} 22%, rgba(13, 19, 34, 0.88))`
-        : `color-mix(in srgb, ${effectiveAccent} 12%, rgba(255, 255, 255, 0.92))`,
+        ? `color-mix(in srgb, ${effectiveAccent} 22%, rgba(13, 19, 34, ${darkAlpha}))`
+        : `color-mix(in srgb, ${effectiveAccent} 12%, rgba(255, 255, 255, ${lightAlpha}))`,
       border: `1px solid color-mix(in srgb, ${effectiveAccent} 38%, transparent)`,
     };
   }

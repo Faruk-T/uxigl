@@ -55,7 +55,7 @@ export function createWidgetBaseTheme({
     borderRadius: 16,
     padding: 13,
     backgroundColor: isDark
-      ? `rgba(13, 19, 34, ${Math.min(0.84, glassOpacity)})`
+      ? `rgba(13, 19, 34, ${glassOpacity})`
       : `rgba(255, 255, 255, ${glassOpacity})`,
     backgroundImage: isDark
       ? 'linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(2, 6, 23, 0.16) 100%)'

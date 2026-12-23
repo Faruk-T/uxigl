@@ -76,12 +76,16 @@ export function DesktopWidgetsHost({
   const baseCardStyle: React.CSSProperties = {
     width: '100%', height: '100%', boxSizing: 'border-box', overflow: 'hidden',
     borderRadius: 16, padding: 13,
-    backgroundColor: isDark ? '#0d1322' : '#ffffff',
+    backgroundColor: isDark
+      ? `rgba(13, 19, 34, ${glassOpacity})`
+      : `rgba(255, 255, 255, ${glassOpacity})`,
     backgroundImage: isDark
-      ? 'linear-gradient(165deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 45%, rgba(2,6,23,0.12) 100%)'
+      ? 'linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 45%, rgba(2,6,23,0.14) 100%)'
       : undefined,
+    backdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(165%)` : undefined,
+    WebkitBackdropFilter: glassBlur > 0 ? `blur(${glassBlur}px) saturate(165%)` : undefined,
     color: isDark ? '#f8fafc' : '#0f172a',
-    border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(15, 23, 42, 0.10)',
+    border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(255, 255, 255, 0.62)',
     boxShadow: isDark
       ? '0 18px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12)'
       : '0 14px 34px rgba(15, 23, 42, 0.15)',
@@ -130,7 +134,13 @@ export function DesktopWidgetsHost({
         const scale = Math.max(0.85, Math.min(2.1, Math.min(size.width / def.defaultSize.width, size.height / def.defaultSize.height)));
         const prefs = widgetUserPrefs[def.id];
         const effectiveAccent = prefs?.accentHex || primaryColor;
-        const cardStyle = resolveCustomizedWidgetCardStyle({ baseCardStyle, isDark, effectiveAccent, prefs });
+        const cardStyle = resolveCustomizedWidgetCardStyle({
+          baseCardStyle,
+          isDark,
+          effectiveAccent,
+          prefs,
+          glassOpacity,
+        });
 
         const ctx: WidgetRenderContext = {
           cardStyle,
