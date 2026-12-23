@@ -106,8 +106,8 @@ export function resolveWindowHeaderStyle({
     textPrimary: string;
   };
 }): ResolvedWindowHeaderStyle {
-  // Pencere kabuğu tüm alanı (başlık + içerik) kapsayan tek bir frosted-glass katmanına sahip olduğu için
-  // nötr başlık arka planı şeffaf kalır ve pencere geçirgenliğini birebir korur.
+  // Ana pencere kabuğu opak (bgElevated) olduğu için nötr başlık arka planı şeffaf kalır
+  // ve arka plandaki widget/içerik geçirgenliği olmadan pencere yüzeyiyle bütünleşir.
   const neutralBg = 'transparent';
 
   if (mode === 'default') {

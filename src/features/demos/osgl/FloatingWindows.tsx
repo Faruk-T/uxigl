@@ -1,5 +1,4 @@
-import React, { useMemo } from 'react';
-import { GlassLayer, type GlassOptics } from '../../../components/liquid-glass';
+import React from 'react';
 import { GoogleIcon } from '../../../components/primitives';
 import { useFloatingWindowPointer } from '../../osgl/useFloatingWindowPointer';
 import {
@@ -45,8 +44,6 @@ export function FloatingWindows({
   iconGlyphScale = 100,
   isDark = false,
   qualityMode,
-  glassOpacity,
-  glassBlur,
   customRadiusPx,
   paletteTokens,
   dockVisible = true,
@@ -121,38 +118,6 @@ export function FloatingWindows({
   });
   const vwNow = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vhNow = typeof window !== 'undefined' ? window.innerHeight : 800;
-  const bgElevated = paletteTokens.bgElevated;
-  // Large window glass: a frosted, theme-tinted face so the content stays readable over anything
-  // (a clear face shows other windows through it), with the slider thumb's water-drop rim: a thin
-  // bevel that bends and splits colour at the very edge, lit by a white rim shine.
-  const windowTint = Math.min(0.92, Math.max(0.55, glassOpacity));
-  const windowBlur = Math.max(14, glassBlur);
-  const windowGlassOptics = useMemo<GlassOptics>(
-    () => ({
-      bendMode: 'bezel',
-      tintColor: bgElevated,
-      bendDepth: 0.08,
-      refraction: 0,
-      dispersion: 0,
-      zoom: 1,
-      rimShine: 0,
-      frostMix: 1,
-      frostEdge: 0.6,
-      saturation: 1.4,
-      borderColor: '#ffffff',
-      borderAlpha: 0.4,
-      borderWidth: 1,
-      outlineColor: '#000000',
-      outlineAlpha: 0.1,
-      outlineWidth: 0.5,
-      light: 0,
-      mirror: 0,
-      cursorLight: false,
-      shadow: 0,
-      dark: { tintColor: bgElevated, tint: windowTint, borderColor: '#ffffff', borderAlpha: 0.28, outlineColor: '#000000', outlineAlpha: 0.22 },
-    }),
-    [windowTint, bgElevated]
-  );
   const snapRect = ptr.snapPreview ? computeSnapBounds(ptr.snapPreview, vwNow, vhNow, dockVisible) : null;
 
   return (
@@ -258,7 +223,6 @@ export function FloatingWindows({
             data-osgl-window-app={app.id}
             data-osgl-window-maximized={isMaximized ? 'true' : 'false'}
             data-osgl-window-fullscreen={isFullscreen ? 'true' : 'false'}
-            data-glass-host={qualityMode !== 'performance' ? '' : undefined}
             className={winAnimClass}
             ref={(el) => {
               ptr.windowRefs.current[win.id] = el;
@@ -300,27 +264,11 @@ export function FloatingWindows({
                 transition: 'border-color 0.18s ease, box-shadow 0.22s ease',
                 display: 'flex',
                 flexDirection: 'column',
+                backgroundColor: paletteTokens.bgElevated,
                 color: paletteTokens.textPrimary,
               } as React.CSSProperties
             }
           >
-            {/* While dragged/resized the glass is swapped for a flat tint: re-reading the page behind it every frame made it stutter. */}
-            {/* GlassCard methodology: WebGL2 GlassLayer (first child of the data-glass-host) in quality mode; CSS frost fallback otherwise */}
-            {qualityMode !== 'performance' && ptr.movingWinId !== win.id ? (
-              <GlassLayer material="clear" tint={windowTint} blur={windowBlur} live={false} swell={false} optics={windowGlassOptics} />
-            ) : (
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  borderRadius: radius,
-                  backgroundColor: `color-mix(in srgb, ${paletteTokens.bgElevated} ${Math.round(glassOpacity * 100)}%, transparent)`,
-                  pointerEvents: 'none',
-                  zIndex: 0,
-                }}
-              />
-            )}
             {(() => {
               const iconSurf = resolveIconSurface(
                 app as unknown as OSWorkspaceApp,

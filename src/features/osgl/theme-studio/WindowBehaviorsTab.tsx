@@ -1007,7 +1007,7 @@ export function WindowBehaviorsTab({
 
           <div>
             <StudioFieldLabel>
-              Liquid Glass Saydamlık Yoğunluğu (%{theme.preferences.glassIntensity})
+              Widget &amp; Çubuk Saydamlık Yoğunluğu (%{theme.preferences.glassIntensity})
             </StudioFieldLabel>
             <Slider
               min={20}
