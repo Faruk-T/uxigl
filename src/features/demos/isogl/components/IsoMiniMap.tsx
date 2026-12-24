@@ -7,6 +7,8 @@ export interface IsoMiniMapProps {
   facilities: readonly IsoFacility[];
   links: readonly IsoProcessLink[];
   selectedFacilityId: string | null;
+  camera?: { x: number; y: number; zoom: number };
+  viewport?: { width: number; height: number };
   onFocusFacility: (facility: IsoFacility) => void;
 }
 
@@ -20,6 +22,8 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
   facilities,
   links,
   selectedFacilityId,
+  camera,
+  viewport,
   onFocusFacility,
 }) => {
   const size = 124;
@@ -32,6 +36,24 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
   });
 
   const byId = new Map(facilities.map((f) => [f.id, f]));
+
+  const viewRect = (() => {
+    if (!camera || !viewport || viewport.width < 1 || viewport.height < 1) {
+      return null;
+    }
+    const worldSpan = Math.max(1, gridRadius) * 2 * 64;
+    const zoom = Math.max(0.2, camera.zoom);
+    const rw = Math.min(size - 16, Math.max(16, (viewport.width / (worldSpan * zoom)) * (size - 20)));
+    const rh = Math.min(size - 16, Math.max(12, (viewport.height / (worldSpan * 0.65 * zoom)) * (size - 24)));
+    const cx = center + (camera.x / (worldSpan * 0.5)) * (size * 0.34);
+    const cy = center + (camera.y / (worldSpan * 0.35)) * (size * 0.34);
+    return {
+      x: Math.max(4, Math.min(size - rw - 4, cx - rw * 0.5)),
+      y: Math.max(4, Math.min(size - rh - 4, cy - rh * 0.5)),
+      width: rw,
+      height: rh,
+    };
+  })();
 
   return (
     <aside
@@ -89,6 +111,19 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
             </g>
           );
         })}
+        {viewRect && (
+          <rect
+            x={viewRect.x}
+            y={viewRect.y}
+            width={viewRect.width}
+            height={viewRect.height}
+            rx={3}
+            fill="rgba(14, 165, 233, 0.14)"
+            stroke="var(--iso-accent)"
+            strokeWidth={1.5}
+            style={{ pointerEvents: 'none' }}
+          />
+        )}
       </svg>
     </aside>
   );
