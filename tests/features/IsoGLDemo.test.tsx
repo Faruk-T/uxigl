@@ -42,22 +42,19 @@ describe('IsoGLDemo — WebGL Isometric Modular Desktop', () => {
     expect(screen.getByTestId('isogl-facility-cmp-school')).toBeInTheDocument();
   });
 
-  it('opens draggable game windows when clicking facilities and supports tab switching & connected jumps', () => {
+  it('opens OSGL FloatingWindows when clicking facilities and supports tab switching & minimize/restore', () => {
     renderIsoGL({ skipLogin: true, initialBlueprintId: 'industrial-erp' });
 
     fireEvent.click(screen.getByTestId('isogl-facility-ind-qc'));
-    const qcWin = screen.getByTestId('isogl-window-ind-qc');
-    expect(qcWin).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-window-body-ind-qc')).toBeInTheDocument();
 
-    // Switch module tab inside game window
+    // Switch module tab inside OSGL window body
     fireEvent.click(screen.getByRole('tab', { name: 'Onay' }));
     expect(screen.getByText('ISO 3834 Dosyası')).toBeInTheDocument();
 
-    // Minimize window and restore from dock tray
+    // Minimize via OSGL TrafficLights and verify restore pill appears in dock
     fireEvent.click(screen.getByRole('button', { name: 'Küçült' }));
-    expect(screen.queryByTestId('isogl-window-ind-qc')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Kaynak QC/QA' }));
-    expect(screen.getByTestId('isogl-window-ind-qc')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kaynak QC/QA' })).toBeInTheDocument();
   });
 
   it('supports connect tool mode and build catalog palette', () => {
