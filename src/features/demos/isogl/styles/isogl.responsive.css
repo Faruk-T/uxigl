@@ -23,7 +23,11 @@
   }
 
   .iso-hud-brand {
-    padding: 4px 7px;
+    padding: 4px 10px;
+  }
+
+  .iso-hud-chip {
+    display: none;
   }
 
   .iso-hud-switcher {
@@ -40,7 +44,12 @@
   }
 
   .iso-minimap {
-    display: none;
+    display: block;
+    top: 56px;
+    bottom: auto;
+    right: 8px;
+    transform: scale(0.72);
+    transform-origin: top right;
   }
 
   .iso-dock-wrap {
