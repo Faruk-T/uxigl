@@ -73,8 +73,8 @@
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 20px 24px 28px;
-  margin: -20px -24px -28px;
+  padding: 36px 24px 28px;
+  margin: -36px -24px -28px;
   --tab-bar-accent: var(--iso-accent);
 }
 
