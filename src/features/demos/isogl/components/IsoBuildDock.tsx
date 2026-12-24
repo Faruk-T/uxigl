@@ -141,11 +141,24 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', maxWidth: '100%' }}>
             <button
               type="button"
-              className="iso-icon-btn iso-glass-control"
+              className="iso-icon-btn"
               onClick={() => scrollTabBar(-1)}
               aria-label="Sola Kaydır"
               title="Sola Kaydır"
-              style={{ flexShrink: 0, position: 'relative', zIndex: 2 }}
+              style={{
+                flexShrink: 0,
+                position: 'relative',
+                zIndex: 3,
+                width: 34,
+                height: 34,
+                borderRadius: 999,
+                outline: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.85)',
+                background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
+                backdropFilter: 'blur(14px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
+              }}
             >
               <ChevronLeft size={16} aria-hidden="true" />
             </button>
@@ -173,11 +186,24 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
             </div>
             <button
               type="button"
-              className="iso-icon-btn iso-glass-control"
+              className="iso-icon-btn"
               onClick={() => scrollTabBar(1)}
               aria-label="Sağa Kaydır"
               title="Sağa Kaydır"
-              style={{ flexShrink: 0, position: 'relative', zIndex: 2 }}
+              style={{
+                flexShrink: 0,
+                position: 'relative',
+                zIndex: 3,
+                width: 34,
+                height: 34,
+                borderRadius: 999,
+                outline: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.85)',
+                background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
+                backdropFilter: 'blur(14px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
+              }}
             >
               <ChevronRight size={16} aria-hidden="true" />
             </button>
