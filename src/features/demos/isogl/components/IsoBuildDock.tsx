@@ -7,10 +7,10 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import type { FloatingWindowState } from '../../../osgl/types';
 import type {
   IsoBuildTemplate,
   IsoFacility,
-  IsoGameWindowState,
   IsoToolMode,
 } from '../domain/types';
 import { getSpriteUrl } from '../engine/IsoTextureLoader';
@@ -22,7 +22,7 @@ export interface IsoBuildDockProps {
   selectedTemplateId: string | null;
   onSelectTemplate: (templateId: string) => void;
   connectSourceLabel: string | null;
-  minimizedWindows: readonly IsoGameWindowState[];
+  minimizedWindows: readonly FloatingWindowState[];
   facilities: readonly IsoFacility[];
   onRestoreWindow: (windowId: string) => void;
   onZoomIn: () => void;
@@ -100,7 +100,7 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
       {minimizedWindows.length > 0 && (
         <div className="iso-min-tray" aria-label="Küçültülen Pencereler">
           {minimizedWindows.map((win) => {
-            const f = facilityById.get(win.facilityId);
+            const f = facilityById.get(win.appId);
             if (!f) return null;
             return (
               <button

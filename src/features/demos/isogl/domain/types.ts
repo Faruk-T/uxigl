@@ -116,19 +116,6 @@ export interface IsoWorldSnapshot {
   links: IsoProcessLink[];
 }
 
-export interface IsoGameWindowState {
-  id: string;
-  facilityId: string;
-  activeModuleId: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  zIndex: number;
-  minimized: boolean;
-  maximized: boolean;
-}
-
 export interface IsoGLDemoProps {
   onNavigate?: (sectionId: string, subItemId?: string) => void;
   onOpenThemeStudio?: () => void;

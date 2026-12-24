@@ -1,90 +1,19 @@
 /* ============================================================================
- * IsoGL — STRATEGY GAME FLOATING WINDOWS
+ * IsoGL — OSGL WINDOW LAYER & CONCISE MODULE BODY STYLES
  * ============================================================================ */
 
-.iso-window-host {
+.iso-osgl-window-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 25;
+  z-index: 30;
 }
 
-.iso-game-window {
-  position: absolute;
+.iso-osgl-window-layer > * {
   pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  max-width: calc(100% - 16px);
-  max-height: calc(100% - 120px);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--iso-surface-strong);
-  border: 1px solid var(--iso-border-strong);
-  box-shadow: var(--iso-win-shadow);
-  backdrop-filter: blur(18px);
 }
 
-.iso-game-window.is-maximized {
-  left: 14px;
-  top: 62px;
-  right: 14px;
-  bottom: 78px;
-  width: auto !important;
-  max-height: none;
-}
-
-.iso-win-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--iso-win-accent, var(--iso-accent)) 22%, transparent),
-    transparent
-  );
-  border-bottom: 1px solid var(--iso-border);
-  cursor: grab;
-}
-
-.iso-win-title-group {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-
-.iso-win-sprite {
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.iso-win-title {
-  font-size: 13px;
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iso-win-code {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: var(--iso-bar-bg);
-  color: var(--iso-text-muted);
-}
-
-.iso-win-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  flex-shrink: 0;
-}
-
-.iso-win-btn {
+.iso-win-remove-btn {
   width: 24px;
   height: 24px;
   border-radius: 6px;
@@ -97,20 +26,21 @@
   cursor: pointer;
 }
 
-.iso-win-btn:hover {
-  background: var(--iso-bar-bg);
-  color: var(--iso-text);
-}
-
-.iso-win-btn.is-danger:hover {
+.iso-win-remove-btn:hover {
   background: rgba(239, 68, 68, 0.16);
   color: #ef4444;
+}
+
+.iso-win-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .iso-win-tabs {
   display: flex;
   gap: 4px;
-  padding: 6px 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--iso-border);
 }
 
@@ -128,14 +58,6 @@
 .iso-win-tab.is-active {
   background: color-mix(in srgb, var(--iso-accent) 18%, transparent);
   color: var(--iso-text);
-}
-
-.iso-win-body {
-  padding: 12px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .iso-kpi-strip {
@@ -219,7 +141,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 6px;
   border-top: 1px solid var(--iso-border);
 }
 

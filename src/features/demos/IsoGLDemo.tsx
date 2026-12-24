@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider';
 import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
+import { FloatingWindows } from '../osgl/FloatingWindows';
+import { MobileActiveSheet } from '../osgl/MobileActiveSheet';
+import { useWindowManager } from '../osgl/useWindowManager';
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
@@ -16,24 +19,27 @@ import type {
   IsoGridCoord,
   IsoToolMode,
 } from './isogl/domain/types';
+import { adaptFacilitiesToOSApps } from './isogl/adapters/facilityToOSApp';
 import { useIsoWorldState } from './isogl/hooks/useIsoWorldState';
-import { useIsoWindowManager } from './isogl/hooks/useIsoWindowManager';
 import { useIsoEngine } from './isogl/hooks/useIsoEngine';
 import { IsoLoginGate } from './isogl/components/IsoLoginGate';
 import { IsoTopHud } from './isogl/components/IsoTopHud';
 import { IsoBuildDock } from './isogl/components/IsoBuildDock';
 import { IsoMiniMap } from './isogl/components/IsoMiniMap';
-import { IsoGameWindowHost } from './isogl/components/IsoGameWindowHost';
+import { IsoFacilityWindowBody } from './isogl/components/IsoFacilityWindowBody';
 import { IsoViewportCanvas } from './isogl/components/IsoViewportCanvas';
 
 export type { IsoGLDemoProps };
 
+const NOOP_NOTIFY = () => {};
+
 /**
  * ============================================================================
- * IsoGL — DOMAIN-DRIVEN WEBGL ISOMETRIC MODULAR DESKTOP DEMO
+ * IsoGL — DOMAIN-DRIVEN WEBGL ISOMETRIC DESKTOP (Powered by OSGL Windows)
  * ============================================================================
- * Props-first shell: accepts any custom `blueprint` + `renderModuleContent`
- * or defaults to switchable Industrial ERP & Education Campus blueprints.
+ * Reuses OSGL's FloatingWindows, useWindowManager, and MobileActiveSheet via
+ * `adaptFacilitiesToOSApps` so every building opens a full-featured resizable,
+ * snappable, minimizable OSGL window over the live WebGL isometric world.
  */
 export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   blueprint: customBlueprint,
@@ -41,7 +47,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   skipLogin = false,
   renderModuleContent,
 }) => {
-  const { preferences, resolvedMode, toggleMode, setMode } = useTheme();
+  const { preferences, resolvedMode, activePalette, toggleMode, setMode } =
+    useTheme();
+
   const urlParams =
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search)
@@ -57,6 +65,17 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       initialBlueprintId ??
       'industrial-erp',
   );
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= 680,
+  );
+  const [mobileOpenAppId, setMobileOpenAppId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsMobile(window.innerWidth <= 680);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const forcedTheme = urlParams?.get('theme') ?? null;
 
@@ -76,6 +95,12 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       ? false
       : resolvedMode === 'dark';
 
+  const paletteTokens = isDark ? activePalette.dark : activePalette.light;
+  const qualityMode =
+    preferences.webglEnabled && !preferences.reducedMotion
+      ? 'quality'
+      : 'performance';
+
   const availableBlueprints = useMemo(
     () => (customBlueprint ? [customBlueprint] : listBuiltinBlueprints()),
     [customBlueprint],
@@ -87,14 +112,43 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
 
   const world = useIsoWorldState(activeBlueprint);
-  const winMgr = useIsoWindowManager();
+
+  const { removeFacility } = world;
+
+  const handleRemoveFacility = useCallback(
+    (facilityId: string) => {
+      removeFacility(facilityId);
+      setMobileOpenAppId((cur) => (cur === facilityId ? null : cur));
+    },
+    [removeFacility],
+  );
+
+  const osApps = useMemo(
+    () => adaptFacilitiesToOSApps(world.facilities, handleRemoveFacility),
+    [world.facilities, handleRemoveFacility],
+  );
+
+  const osWin = useWindowManager({
+    apps: osApps,
+    savedState: null,
+    scopeKey: activeBlueprint.id,
+    showMobileLayout: isMobile,
+    setMobileOpenAppId,
+    windowAnimation: !preferences.reducedMotion,
+    windowMinimizeAnimation: 'scale',
+    qualityMode,
+    dockVisible: true,
+    windowOpenMode: 'optimum',
+    notify: NOOP_NOTIFY,
+  });
 
   const handleSelectBlueprint = useCallback(
     (id: string) => {
       setSelectedBlueprintId(id);
-      winMgr.closeAllWindows();
+      osWin.setWindows([]);
+      setMobileOpenAppId(null);
     },
-    [winMgr],
+    [osWin],
   );
 
   const handleFacilityInteraction = useCallback(
@@ -115,9 +169,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
         return;
       }
 
-      winMgr.openFacilityWindow(facility);
+      osWin.openApp(facility.id);
     },
-    [world, winMgr],
+    [world, osWin],
   );
 
   const handleBuildAtTile = useCallback(
@@ -162,6 +216,27 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     [world],
   );
 
+  const renderFacilityBody = useCallback(
+    (appId: string) => {
+      const facility = world.facilities.find((f) => f.id === appId);
+      if (!facility) return null;
+      return (
+        <IsoFacilityWindowBody
+          facility={facility}
+          allFacilities={world.facilities}
+          links={world.links}
+          onOpenConnected={(target) => {
+            world.setSelectedFacilityId(target.id);
+            engine.focusGrid(target.grid.gx, target.grid.gy, 1.08);
+            osWin.openApp(target.id);
+          }}
+          renderModuleContent={renderModuleContent}
+        />
+      );
+    },
+    [world, engine, osWin, renderModuleContent],
+  );
+
   const connectSourceLabel = useMemo(() => {
     if (!world.connectSourceId) return null;
     return (
@@ -170,14 +245,20 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   }, [world.connectSourceId, world.facilities]);
 
   const minimizedWindows = useMemo(
-    () => winMgr.windows.filter((w) => w.minimized),
-    [winMgr.windows],
+    () => osWin.windows.filter((w) => w.minimized),
+    [osWin.windows],
+  );
+
+  const activeMobileApp = useMemo(
+    () =>
+      mobileOpenAppId
+        ? osApps.find((a) => a.id === mobileOpenAppId) ?? null
+        : null,
+    [mobileOpenAppId, osApps],
   );
 
   return (
-    <LiquidGlassProvider
-      active={Boolean(preferences.webglEnabled && !preferences.reducedMotion)}
-    >
+    <LiquidGlassProvider active={qualityMode === 'quality'}>
       <div
         className="iso-demo-root"
         data-iso-theme={isDark ? 'dark' : 'light'}
@@ -216,32 +297,64 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               onFocusCenter={() => engine.focusCenter(1.02)}
               onResetWorld={() => {
                 world.resetWorld();
-                winMgr.closeAllWindows();
+                osWin.setWindows([]);
+                setMobileOpenAppId(null);
               }}
               onLock={() => {
-                winMgr.closeAllWindows();
+                osWin.setWindows([]);
+                setMobileOpenAppId(null);
                 setEntered(false);
               }}
             />
 
-            <IsoGameWindowHost
-              windows={winMgr.windows}
-              facilities={world.facilities}
-              links={world.links}
-              onFocus={winMgr.focusWindow}
-              onClose={winMgr.closeWindow}
-              onMinimize={winMgr.toggleMinimize}
-              onMaximize={winMgr.toggleMaximize}
-              onMove={winMgr.moveWindow}
-              onSelectModule={winMgr.setActiveModule}
-              onOpenFacility={(f) => {
-                world.setSelectedFacilityId(f.id);
-                engine.focusGrid(f.grid.gx, f.grid.gy, 1.08);
-                winMgr.openFacilityWindow(f);
-              }}
-              onRemoveFacility={world.removeFacility}
-              renderModuleContent={renderModuleContent}
-            />
+            {!isMobile && (
+              <div className="iso-osgl-window-layer">
+                <FloatingWindows
+                  apps={osApps}
+                  windows={osWin.windows}
+                  setWindows={osWin.setWindows}
+                  closingWindowIds={osWin.closingWindowIds}
+                  minimizingWindowIds={osWin.minimizingWindowIds}
+                  highlightedWindowId={osWin.highlightedWindowId}
+                  windowAnimation={!preferences.reducedMotion}
+                  windowMinimizeAnimation="scale"
+                  windowSnapEnabled
+                  windowControlsSide="right"
+                  windowHeaderColorMode="soft-gradient"
+                  isDark={isDark}
+                  qualityMode={qualityMode}
+                  glassOpacity={0.86}
+                  glassBlur={16}
+                  customRadiusPx={14}
+                  paletteTokens={{
+                    primary: paletteTokens.primary,
+                    bgElevated: paletteTokens.bgElevated,
+                    borderStrong: paletteTokens.borderStrong,
+                    borderSubtle: paletteTokens.borderSubtle,
+                    surfaceTonal: paletteTokens.surfaceTonal,
+                    textPrimary: paletteTokens.textPrimary,
+                  }}
+                  dockVisible
+                  onFocus={osWin.focusWindow}
+                  onClose={osWin.closeWindow}
+                  onMinimize={osWin.toggleMinimize}
+                  onMaximize={osWin.toggleMaximize}
+                  onFullscreen={osWin.toggleFullscreen}
+                  onSnapWindow={osWin.snapWindow}
+                  renderWindowContent={renderFacilityBody}
+                  renderThemeStudio={() => null}
+                />
+              </div>
+            )}
+
+            {isMobile && activeMobileApp && (
+              <MobileActiveSheet
+                app={activeMobileApp}
+                onClose={() => setMobileOpenAppId(null)}
+                renderWindowContent={renderFacilityBody}
+                renderThemeStudio={() => null}
+              />
+            )}
 
             <IsoMiniMap
               gridRadius={activeBlueprint.gridRadius}
@@ -263,7 +376,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               connectSourceLabel={connectSourceLabel}
               minimizedWindows={minimizedWindows}
               facilities={world.facilities}
-              onRestoreWindow={winMgr.focusWindow}
+              onRestoreWindow={(winId) => osWin.focusWindow(winId)}
               onZoomIn={() => engine.zoomStep(1.18)}
               onZoomOut={() => engine.zoomStep(0.84)}
             />
