@@ -70,7 +70,7 @@ export const IsoOSModuleContent = memo(function IsoOSModuleContent({
     );
   }
 
-  if (osglAppId === 'elements-overview') {
+  if (osglAppId === 'elements-overview' || osglAppId === 'components') {
     return (
       <InteractivePlayground
         selectedComponentId={selectedComponentId}
@@ -103,6 +103,15 @@ export const IsoOSModuleContent = memo(function IsoOSModuleContent({
 
   if (osglAppId === 'settings') {
     return <EnterpriseSettingsPage />;
+  }
+
+  if (osglAppId === 'commerce') {
+    return (
+      <AdminSubViews
+        viewId="products"
+        onSelectElementComponent={setSelectedComponentId}
+      />
+    );
   }
 
   if (ADMIN_IDS.has(osglAppId as ExtendedAdminViewId)) {

@@ -26,7 +26,7 @@ export function adaptFacilitiesToOSApps(
       googleIcon: 'domain',
       badge: facility.code,
       category: 'IsoGL',
-      gradient: `linear-gradient(135deg, ${facility.accent}, color-mix(in srgb, ${facility.accent} 70%, #0f172a))`,
+      gradient: 'transparent',
       defaultSize: facility.osglAppId
         ? { width: 860, height: 580 }
         : { width: 440, height: 420 },
@@ -35,9 +35,18 @@ export function adaptFacilitiesToOSApps(
           src={getSpriteUrl(facility.spriteKey)}
           alt=""
           aria-hidden="true"
-          width={22}
-          height={22}
-          style={{ objectFit: 'contain' }}
+          width={40}
+          height={40}
+          style={{
+            width: 40,
+            height: 40,
+            maxWidth: 'none',
+            objectFit: 'contain',
+            marginLeft: -10,
+            marginTop: -10,
+            filter: 'drop-shadow(0 6px 10px rgba(15, 23, 42, 0.24))',
+            pointerEvents: 'none',
+          }}
         />
       ),
       headerActions: removable ? (
