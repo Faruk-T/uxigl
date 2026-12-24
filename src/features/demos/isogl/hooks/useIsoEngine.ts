@@ -30,6 +30,12 @@ export interface UseIsoEngineOptions {
   onFacilityClick: (facility: IsoFacility) => void;
   onMoveFacility: (facilityId: string, target: IsoGridCoord) => boolean;
   onBuildAtTile: (coord: IsoGridCoord) => void;
+  onContextMenu?: (payload: {
+    clientX: number;
+    clientY: number;
+    facility: IsoFacility | null;
+    tile: IsoGridCoord;
+  }) => void;
 }
 
 export function useIsoEngine(options: UseIsoEngineOptions) {
@@ -100,6 +106,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
   useEffect(() => {
     dirtyRef.current = true;
   }, [
+    options.gridRadius,
     options.facilities,
     options.links,
     options.isDark,
@@ -186,6 +193,9 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
         optsRef.current.onBuildAtTile(grid);
         dirtyRef.current = true;
       },
+      onContextMenu: (payload) => {
+        optsRef.current.onContextMenu?.(payload);
+      },
     });
 
     let rafId = 0;
@@ -207,14 +217,17 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
       let ghostTile: IsoRenderScene['ghostTile'] = null;
       if (draggingRef.current) {
         const { facility, grid } = draggingRef.current;
+        const span = facility.span ?? 1;
         ghostTile = {
           grid,
+          span,
           spriteKey: facility.spriteKey,
           valid: canPlaceFacilityAt(
             cur.facilities,
             grid,
             cur.gridRadius,
             facility.id,
+            span,
           ),
         };
       } else if (
@@ -222,13 +235,17 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
         cur.activeTemplate &&
         hoveredTileRef.current
       ) {
+        const span = cur.activeTemplate.defaultSpan ?? 1;
         ghostTile = {
           grid: hoveredTileRef.current,
+          span,
           spriteKey: cur.activeTemplate.spriteKey,
           valid: canPlaceFacilityAt(
             cur.facilities,
             hoveredTileRef.current,
             cur.gridRadius,
+            undefined,
+            span,
           ),
         };
       }

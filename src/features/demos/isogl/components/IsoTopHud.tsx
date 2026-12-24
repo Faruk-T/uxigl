@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Crosshair,
+  LayoutGrid,
   Layers,
   LogOut,
   Moon,
@@ -16,6 +17,8 @@ export interface IsoTopHudProps {
   linkCount: number;
   isDark: boolean;
   isWebGL: boolean;
+  widgetsVisible: boolean;
+  onToggleWidgets: () => void;
   onSelectBlueprint: (id: string) => void;
   onToggleTheme: () => void;
   onFocusCenter: () => void;
@@ -35,6 +38,8 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   linkCount,
   isDark,
   isWebGL,
+  widgetsVisible,
+  onToggleWidgets,
   onSelectBlueprint,
   onToggleTheme,
   onFocusCenter,
@@ -70,6 +75,16 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
       )}
 
       <div className="iso-hud-group iso-hud-actions">
+        <button
+          type="button"
+          className={`iso-icon-btn ${widgetsVisible ? 'is-active' : ''}`}
+          onClick={onToggleWidgets}
+          aria-label="Widget’lar"
+          title="OSGL Widget’ları"
+          data-testid="isogl-widgets-toggle"
+        >
+          <LayoutGrid size={15} aria-hidden="true" />
+        </button>
         <button
           type="button"
           className="iso-icon-btn"

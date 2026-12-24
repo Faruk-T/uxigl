@@ -88,9 +88,125 @@
   cursor: pointer;
 }
 
-.iso-icon-btn:hover {
-  background: color-mix(in srgb, var(--iso-accent) 14%, transparent);
-  border-color: var(--iso-border);
+.iso-icon-btn:hover,
+.iso-icon-btn.is-active {
+  background: color-mix(in srgb, var(--iso-accent) 18%, transparent);
+  border-color: var(--iso-accent);
+  color: var(--iso-accent);
+}
+
+/* Right-Click Context Menu */
+.iso-context-menu {
+  position: fixed;
+  z-index: 65;
+  min-width: 204px;
+  padding: 6px;
+  border-radius: 13px;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border-strong);
+  box-shadow: var(--iso-win-shadow);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iso-ctx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iso-text-muted);
+  border-bottom: 1px solid var(--iso-border);
+  margin-bottom: 3px;
+}
+
+.iso-ctx-code {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--iso-bar-bg);
+  color: var(--iso-text);
+}
+
+.iso-ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--iso-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.iso-ctx-item:hover {
+  background: color-mix(in srgb, var(--iso-accent) 16%, transparent);
+}
+
+.iso-ctx-item.is-danger {
+  color: #ef4444;
+}
+
+.iso-ctx-item.is-danger:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.iso-ctx-span-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+}
+
+.iso-ctx-span-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--iso-text-muted);
+}
+
+.iso-ctx-span-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.iso-ctx-span-btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--iso-border);
+  background: transparent;
+  color: var(--iso-text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iso-ctx-span-btn.is-active {
+  background: var(--iso-accent);
+  border-color: var(--iso-accent);
+  color: var(--iso-accent-fg);
+}
+
+.iso-ctx-sep {
+  height: 1px;
+  background: var(--iso-border);
+  margin: 3px 4px;
+}
+
+/* Live OSGL Widgets Layer over Isometric Desktop */
+.iso-widgets-layer {
+  position: absolute;
+  inset: 58px 0 68px 0;
+  z-index: 14;
+  pointer-events: none;
 }
 
 /* Build Dock */

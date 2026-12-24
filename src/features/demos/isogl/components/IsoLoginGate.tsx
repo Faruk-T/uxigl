@@ -26,7 +26,9 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
       <div className="iso-login-card" role="dialog" aria-label="IsoGL Giriş">
         <div className="iso-login-emblem">
           <img
-            src={getSpriteUrl('nexus-core')}
+            src={getSpriteUrl(
+              activeBlueprint.facilities[0]?.spriteKey ?? 'iso-dashboard',
+            )}
             alt="IsoGL Çekirdek"
             width={88}
             height={88}

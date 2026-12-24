@@ -27,7 +27,9 @@ export function adaptFacilitiesToOSApps(
       badge: facility.code,
       category: 'IsoGL',
       gradient: `linear-gradient(135deg, ${facility.accent}, color-mix(in srgb, ${facility.accent} 70%, #0f172a))`,
-      defaultSize: { width: 440, height: 420 },
+      defaultSize: facility.osglAppId
+        ? { width: 860, height: 580 }
+        : { width: 440, height: 420 },
       iconNode: (
         <img
           src={getSpriteUrl(facility.spriteKey)}

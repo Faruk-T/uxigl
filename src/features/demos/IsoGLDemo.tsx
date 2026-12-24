@@ -4,6 +4,15 @@ import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
 import { FloatingWindows } from '../osgl/FloatingWindows';
 import { MobileActiveSheet } from '../osgl/MobileActiveSheet';
 import { useWindowManager } from '../osgl/useWindowManager';
+import { DesktopWidgets } from './osgl/DesktopWidgets';
+import {
+  DEFAULT_WIDGET_SIZES,
+  getDefaultWidgetPositions,
+  type DesktopWidgetId,
+  type QualityMode,
+  type WidgetPosition,
+  type WidgetSize,
+} from './osgl/types';
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
@@ -27,19 +36,31 @@ import { IsoTopHud } from './isogl/components/IsoTopHud';
 import { IsoBuildDock } from './isogl/components/IsoBuildDock';
 import { IsoMiniMap } from './isogl/components/IsoMiniMap';
 import { IsoFacilityWindowBody } from './isogl/components/IsoFacilityWindowBody';
+import { IsoOSModuleContent } from './isogl/components/IsoOSModuleContent';
+import {
+  IsoContextMenu,
+  type IsoContextMenuState,
+} from './isogl/components/IsoContextMenu';
 import { IsoViewportCanvas } from './isogl/components/IsoViewportCanvas';
 
 export type { IsoGLDemoProps };
 
 const NOOP_NOTIFY = () => {};
 
+const DEFAULT_ISO_WIDGETS: Record<DesktopWidgetId, boolean> = {
+  clock: true,
+  kpi: true,
+  timer: false,
+  todo: false,
+  notes: false,
+  system: true,
+  timeline: false,
+};
+
 /**
  * ============================================================================
- * IsoGL — DOMAIN-DRIVEN WEBGL ISOMETRIC DESKTOP (Powered by OSGL Windows)
+ * IsoGL — ISOMETRIC OSGL (WebGL Isometric Desktop + Real OSGL Windows & Widgets)
  * ============================================================================
- * Reuses OSGL's FloatingWindows, useWindowManager, and MobileActiveSheet via
- * `adaptFacilitiesToOSApps` so every building opens a full-featured resizable,
- * snappable, minimizable OSGL window over the live WebGL isometric world.
  */
 export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   blueprint: customBlueprint,
@@ -63,12 +84,29 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       customBlueprint?.id ??
       urlParams?.get('blueprint') ??
       initialBlueprintId ??
-      'industrial-erp',
+      'uxigl-os',
   );
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth <= 680,
   );
   const [mobileOpenAppId, setMobileOpenAppId] = useState<string | null>(null);
+  const [contextMenu, setContextMenu] = useState<IsoContextMenuState | null>(
+    null,
+  );
+  const [widgetsVisible, setWidgetsVisible] = useState(false);
+  const [widgetPositions, setWidgetPositions] = useState<
+    Record<DesktopWidgetId, WidgetPosition>
+  >(() =>
+    getDefaultWidgetPositions(
+      typeof window !== 'undefined' ? window.innerWidth : 1366,
+    ),
+  );
+  const [widgetSizes, setWidgetSizes] = useState<
+    Record<DesktopWidgetId, WidgetSize>
+  >(() => ({ ...DEFAULT_WIDGET_SIZES }));
+  const [qualityOverride, setQualityOverride] = useState<QualityMode | null>(
+    null,
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -96,10 +134,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       : resolvedMode === 'dark';
 
   const paletteTokens = isDark ? activePalette.dark : activePalette.light;
-  const qualityMode =
-    preferences.webglEnabled && !preferences.reducedMotion
+  const qualityMode: QualityMode =
+    qualityOverride ??
+    (preferences.webglEnabled && !preferences.reducedMotion
       ? 'quality'
-      : 'performance';
+      : 'performance');
 
   const availableBlueprints = useMemo(
     () => (customBlueprint ? [customBlueprint] : listBuiltinBlueprints()),
@@ -112,7 +151,6 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
 
   const world = useIsoWorldState(activeBlueprint);
-
   const { removeFacility } = world;
 
   const handleRemoveFacility = useCallback(
@@ -147,12 +185,14 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       setSelectedBlueprintId(id);
       osWin.setWindows([]);
       setMobileOpenAppId(null);
+      setContextMenu(null);
     },
     [osWin],
   );
 
   const handleFacilityInteraction = useCallback(
     (facility: IsoFacility) => {
+      setContextMenu(null);
       world.setSelectedFacilityId(facility.id);
 
       if (world.toolMode === 'connect') {
@@ -187,7 +227,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
 
   const engine = useIsoEngine({
-    gridRadius: activeBlueprint.gridRadius,
+    gridRadius: world.gridRadius,
     facilities: world.facilities,
     links: world.links,
     isDark,
@@ -199,11 +239,14 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     onFacilityClick: handleFacilityInteraction,
     onMoveFacility: world.moveFacility,
     onBuildAtTile: handleBuildAtTile,
+    onContextMenu: ({ clientX, clientY, facility }) => {
+      setContextMenu({ x: clientX, y: clientY, facility });
+    },
   });
 
   const handleEnter = useCallback(() => {
     setEntered(true);
-    engine.focusCenter(1.04);
+    engine.focusCenter(0.95);
   }, [engine]);
 
   const handleChangeTool = useCallback(
@@ -220,6 +263,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     (appId: string) => {
       const facility = world.facilities.find((f) => f.id === appId);
       if (!facility) return null;
+
+      if (facility.osglAppId && !renderModuleContent) {
+        return <IsoOSModuleContent osglAppId={facility.osglAppId} />;
+      }
+
       return (
         <IsoFacilityWindowBody
           facility={facility}
@@ -274,6 +322,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           connectSourceId={world.connectSourceId}
           showLabels={entered}
           onFacilityLabelClick={handleFacilityInteraction}
+          onFacilityContextMenu={(facility, clientX, clientY) =>
+            setContextMenu({ x: clientX, y: clientY, facility })
+          }
         />
 
         {!entered ? (
@@ -292,9 +343,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               linkCount={world.links.length}
               isDark={isDark}
               isWebGL={engine.isWebGL}
+              widgetsVisible={widgetsVisible}
+              onToggleWidgets={() => setWidgetsVisible((v) => !v)}
               onSelectBlueprint={handleSelectBlueprint}
               onToggleTheme={toggleMode}
-              onFocusCenter={() => engine.focusCenter(1.02)}
+              onFocusCenter={() => engine.focusCenter(0.95)}
               onResetWorld={() => {
                 world.resetWorld();
                 osWin.setWindows([]);
@@ -306,6 +359,40 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 setEntered(false);
               }}
             />
+
+            {widgetsVisible && !isMobile && (
+              <div className="iso-widgets-layer" data-testid="isogl-widgets-layer">
+                <DesktopWidgets
+                  locale="tr"
+                  isDark={isDark}
+                  glassOpacity={0.82}
+                  glassBlur={16}
+                  primaryColor={paletteTokens.primary}
+                  qualityMode={qualityMode}
+                  setQualityMode={setQualityOverride}
+                  openWindowCount={osWin.windows.filter((w) => !w.minimized).length}
+                  enabledWidgets={DEFAULT_ISO_WIDGETS}
+                  widgetPositions={widgetPositions}
+                  onMoveWidget={(id, pos) =>
+                    setWidgetPositions((prev) => ({ ...prev, [id]: pos }))
+                  }
+                  widgetSizes={widgetSizes}
+                  onResizeWidget={(id, size) =>
+                    setWidgetSizes((prev) => ({ ...prev, [id]: size }))
+                  }
+                  viewportSize={{
+                    w: engine.viewportSnapshot.width,
+                    h: Math.max(300, engine.viewportSnapshot.height - 126),
+                  }}
+                  onOpenApp={(appId) => {
+                    const match = world.facilities.find(
+                      (f) => f.id === appId || f.osglAppId === appId,
+                    );
+                    if (match) osWin.openApp(match.id);
+                  }}
+                />
+              </div>
+            )}
 
             {!isMobile && (
               <div className="iso-osgl-window-layer">
@@ -323,7 +410,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                   windowHeaderColorMode="soft-gradient"
                   isDark={isDark}
                   qualityMode={qualityMode}
-                  glassOpacity={0.86}
+                  glassOpacity={0.88}
                   glassBlur={16}
                   customRadiusPx={14}
                   paletteTokens={{
@@ -357,7 +444,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
             )}
 
             <IsoMiniMap
-              gridRadius={activeBlueprint.gridRadius}
+              gridRadius={world.gridRadius}
               facilities={world.facilities}
               links={world.links}
               selectedFacilityId={world.selectedFacilityId}
@@ -380,6 +467,33 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               onZoomIn={() => engine.zoomStep(1.18)}
               onZoomOut={() => engine.zoomStep(0.84)}
             />
+
+            {contextMenu && (
+              <IsoContextMenu
+                menu={contextMenu}
+                gridRadius={world.gridRadius}
+                widgetsVisible={widgetsVisible}
+                onClose={() => setContextMenu(null)}
+                onOpenFacility={(f) => osWin.openApp(f.id)}
+                onResizeSpan={(id, span) => world.resizeFacilitySpan(id, span)}
+                onStartConnect={(f) => {
+                  world.setToolMode('connect');
+                  world.setConnectSourceId(f.id);
+                }}
+                onFocusFacility={(f) =>
+                  engine.focusGrid(f.grid.gx, f.grid.gy, 1.12)
+                }
+                onRemoveFacility={handleRemoveFacility}
+                onResizeGrid={world.resizeGrid}
+                onToggleWidgets={() => setWidgetsVisible((v) => !v)}
+                onEnterBuildMode={() => world.setToolMode('build')}
+                onFocusCenter={() => engine.focusCenter(0.95)}
+                onResetWorld={() => {
+                  world.resetWorld();
+                  osWin.setWindows([]);
+                }}
+              />
+            )}
           </>
         )}
       </div>

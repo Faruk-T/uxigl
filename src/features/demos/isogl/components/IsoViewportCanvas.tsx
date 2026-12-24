@@ -1,7 +1,7 @@
 import React from 'react';
 import type { IsoFacility, IsoToolMode } from '../domain/types';
 import {
-  gridToWorld,
+  footprintCenterWorld,
   worldToScreen,
   type IsoCameraState,
 } from '../engine/isoMath';
@@ -16,6 +16,11 @@ export interface IsoViewportCanvasProps {
   connectSourceId: string | null;
   showLabels: boolean;
   onFacilityLabelClick: (facility: IsoFacility) => void;
+  onFacilityContextMenu?: (
+    facility: IsoFacility,
+    clientX: number,
+    clientY: number,
+  ) => void;
 }
 
 /**
@@ -33,6 +38,7 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
   connectSourceId,
   showLabels,
   onFacilityLabelClick,
+  onFacilityContextMenu,
 }) => {
   return (
     <div className={`iso-viewport-stage mode-${toolMode}`}>
@@ -46,10 +52,11 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
       {showLabels && (
         <div className="iso-label-layer" aria-label="Harita Birimleri">
           {facilities.map((f) => {
-            const world = gridToWorld(f.grid.gx, f.grid.gy);
+            const span = f.span ?? 1;
+            const world = footprintCenterWorld(f.grid, span);
             const screen = worldToScreen(
               world.wx,
-              world.wy + 28,
+              world.wy + 28 * span,
               camera,
               viewport.width,
               viewport.height,
@@ -67,6 +74,10 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
                   '--iso-tag-accent': f.accent,
                 } as React.CSSProperties}
                 onClick={() => onFacilityLabelClick(f)}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  onFacilityContextMenu?.(f, e.clientX, e.clientY);
+                }}
                 data-testid={`isogl-facility-${f.id}`}
               >
                 <span className={`iso-led is-${f.status}`} aria-hidden="true" />

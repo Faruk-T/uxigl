@@ -4,20 +4,26 @@ import type {
   IsoBuildTemplate,
   IsoFacility,
   IsoGridCoord,
+  IsoGridSpan,
   IsoProcessLink,
   IsoToolMode,
 } from '../domain/types';
 import {
+  ISO_MAX_GRID_RADIUS,
+  ISO_MIN_GRID_RADIUS,
   canPlaceFacilityAt,
   canRemoveFacility,
+  canResizeFacility,
   createFacilityFromTemplate,
   createProcessLink,
   findLinkBetween,
+  getFacilitySpan,
 } from '../domain/isoWorldRules';
 
-const STORAGE_PREFIX = 'uxigl:isogl:world:v1:';
+const STORAGE_PREFIX = 'uxigl:isogl:world:v2:';
 
 interface PersistedWorld {
+  gridRadius?: number;
   facilities: IsoFacility[];
   links: IsoProcessLink[];
 }
@@ -38,6 +44,10 @@ function loadPersisted(blueprintId: string): PersistedWorld | null {
 }
 
 export function useIsoWorldState(blueprint: IsoBlueprint) {
+  const [gridRadius, setGridRadius] = useState<number>(() => {
+    const saved = loadPersisted(blueprint.id);
+    return saved?.gridRadius ?? blueprint.gridRadius;
+  });
   const [facilities, setFacilities] = useState<IsoFacility[]>(() => {
     const saved = loadPersisted(blueprint.id);
     return saved ? saved.facilities : [...blueprint.facilities];
@@ -55,9 +65,9 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     null,
   );
 
-  // Sync when blueprint switches
   useEffect(() => {
     const saved = loadPersisted(blueprint.id);
+    setGridRadius(saved?.gridRadius ?? blueprint.gridRadius);
     setFacilities(saved ? saved.facilities : [...blueprint.facilities]);
     setLinks(saved ? saved.links : [...blueprint.links]);
     setToolMode('select');
@@ -66,11 +76,10 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     setSelectedTemplateId(blueprint.buildCatalog[0]?.templateId ?? null);
   }, [blueprint]);
 
-  // Persist world mutations
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      const payload: PersistedWorld = { facilities, links };
+      const payload: PersistedWorld = { gridRadius, facilities, links };
       window.localStorage.setItem(
         `${STORAGE_PREFIX}${blueprint.id}`,
         JSON.stringify(payload),
@@ -78,13 +87,22 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     } catch {
       // Ignore quota errors
     }
-  }, [blueprint.id, facilities, links]);
+  }, [blueprint.id, gridRadius, facilities, links]);
+
+  const resizeGrid = useCallback((delta: 1 | -1) => {
+    setGridRadius((prev) =>
+      Math.max(ISO_MIN_GRID_RADIUS, Math.min(ISO_MAX_GRID_RADIUS, prev + delta)),
+    );
+  }, []);
 
   const moveFacility = useCallback(
     (facilityId: string, target: IsoGridCoord): boolean => {
       let moved = false;
       setFacilities((prev) => {
-        if (!canPlaceFacilityAt(prev, target, blueprint.gridRadius, facilityId)) {
+        const cur = prev.find((f) => f.id === facilityId);
+        if (!cur) return prev;
+        const span = getFacilitySpan(cur);
+        if (!canPlaceFacilityAt(prev, target, gridRadius, facilityId, span)) {
           return prev;
         }
         moved = true;
@@ -94,14 +112,32 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
       });
       return moved;
     },
-    [blueprint.gridRadius],
+    [gridRadius],
+  );
+
+  const resizeFacilitySpan = useCallback(
+    (facilityId: string, nextSpan: IsoGridSpan): boolean => {
+      let resized = false;
+      setFacilities((prev) => {
+        if (!canResizeFacility(prev, facilityId, nextSpan, gridRadius)) {
+          return prev;
+        }
+        resized = true;
+        return prev.map((f) =>
+          f.id === facilityId ? { ...f, span: nextSpan } : f,
+        );
+      });
+      return resized;
+    },
+    [gridRadius],
   );
 
   const placeFacility = useCallback(
     (template: IsoBuildTemplate, coord: IsoGridCoord): IsoFacility | null => {
       let created: IsoFacility | null = null;
+      const span = template.defaultSpan ?? 1;
       setFacilities((prev) => {
-        if (!canPlaceFacilityAt(prev, coord, blueprint.gridRadius)) {
+        if (!canPlaceFacilityAt(prev, coord, gridRadius, undefined, span)) {
           return prev;
         }
         created = createFacilityFromTemplate(template, coord, prev.length);
@@ -109,7 +145,7 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
       });
       return created;
     },
-    [blueprint.gridRadius],
+    [gridRadius],
   );
 
   const removeFacility = useCallback((facilityId: string): boolean => {
@@ -154,6 +190,7 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
   );
 
   const resetWorld = useCallback(() => {
+    setGridRadius(blueprint.gridRadius);
     setFacilities([...blueprint.facilities]);
     setLinks([...blueprint.links]);
     setConnectSourceId(null);
@@ -174,6 +211,8 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     null;
 
   return {
+    gridRadius,
+    resizeGrid,
     facilities,
     links,
     toolMode,
@@ -186,6 +225,7 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     selectedFacilityId,
     setSelectedFacilityId,
     moveFacility,
+    resizeFacilitySpan,
     placeFacility,
     removeFacility,
     toggleLinkBetween,
