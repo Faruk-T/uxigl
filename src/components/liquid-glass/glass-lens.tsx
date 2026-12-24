@@ -114,6 +114,16 @@ export function paintOptions(
       drawSvg(front, el, selectedColor, x, y, r.width, r.height, redraw)
       return
     }
+    if (el instanceof HTMLImageElement) {
+      if (r.width < 1 || r.height < 1) return
+      if (el.complete && el.naturalWidth > 0) {
+        back.drawImage(el, x, y, r.width, r.height)
+        front.drawImage(el, x, y, r.width, r.height)
+      } else {
+        el.addEventListener('load', redraw, { once: true })
+      }
+      return
+    }
     if (st.display !== 'contents' && r.width > 1 && r.height > 1) {
       const radius = Math.min(parseFloat(st.borderTopLeftRadius) || 0, r.width / 2, r.height / 2)
       if (visible(st.backgroundColor)) {

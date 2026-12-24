@@ -478,7 +478,7 @@ function Bar<T extends string>({ items, value, surface, lens, tint, blur, optics
       ref={host}
       aria-label={label}
       data-glass-host=""
-      className="relative isolate flex h-[62px] w-full touch-pan-y rounded-full bg-white/70 text-neutral-900 ring-1 ring-black/10 backdrop-blur-md ring-inset select-none [-webkit-tap-highlight-color:transparent] dark:bg-neutral-900/70 dark:text-white dark:ring-white/15 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+      className="relative isolate flex h-[74px] w-full touch-pan-y rounded-full bg-white/70 text-neutral-900 ring-1 ring-black/10 backdrop-blur-md ring-inset select-none [-webkit-tap-highlight-color:transparent] dark:bg-neutral-900/70 dark:text-white dark:ring-white/15 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
       style={{ padding: `4px ${ROW_IN}px` }}
     >
       {/* The glass layer must be the host's first child. */}
@@ -496,11 +496,11 @@ function Bar<T extends string>({ items, value, surface, lens, tint, blur, optics
           key={item.value}
           value={item.value}
           disabled={item.disabled}
-          className={`relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-px rounded-full px-0.5 pt-px text-[10px] leading-3 font-semibold tracking-[.01em] outline-none focus-visible:ring-2 [[data-glass-pointed]_&]:ring-0 focus-visible:ring-[#3291FF] focus-visible:ring-inset data-disabled:cursor-default data-disabled:opacity-40 ${
+          className={`relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-0.5 pt-px text-[10px] leading-3 font-semibold tracking-[.01em] outline-none data-disabled:cursor-default data-disabled:opacity-40 ${
             item.value === value ? 'text-[color:var(--tab-bar-accent,#0055b3)] dark:text-[color:var(--tab-bar-accent,#7ac0ff)] [[data-glass-moving]_&]:text-inherit' : ''
           }`}
         >
-          <span aria-hidden className="grid size-7 shrink-0 place-items-center [&>*]:size-full">
+          <span aria-hidden className="grid size-10 shrink-0 place-items-center [&>*]:size-full">
             {item.icon}
           </span>
           <span className="max-w-full truncate">{item.label}</span>
@@ -524,7 +524,7 @@ export function GlassTabBar<T extends string>({ items, value, defaultValue, onVa
       {({ value: chosen }) => (
         <>
           {children}
-          <div className={`max-w-full ${className}`} style={{ width: items.length * 86 + 2 * ROW_IN, ...style }}>
+          <div className={`max-w-full ${className}`} style={{ width: items.length * 92 + 2 * ROW_IN, ...style }}>
             <Bar items={items} value={chosen} {...bar} />
           </div>
         </>
