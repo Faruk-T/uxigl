@@ -17,6 +17,7 @@ import {
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
+import './isogl/styles/isogl.dock.css';
 import './isogl/styles/isogl.glass.css';
 import './isogl/styles/isogl.login.css';
 import './isogl/styles/isogl.settings.css';
