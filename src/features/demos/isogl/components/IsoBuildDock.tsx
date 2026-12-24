@@ -130,7 +130,18 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
 
       {toolMode === 'build' && buildCatalog.length > 0 && (
         isQuality ? (
-          <div className="iso-glass-tabbar-shell" data-testid="isogl-build-palette">
+          <div
+            className="iso-glass-tabbar-shell"
+            data-testid="isogl-build-palette"
+            onWheel={(e) => {
+              const el = e.currentTarget;
+              if (el.scrollWidth <= el.clientWidth) return;
+              if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                e.preventDefault();
+                el.scrollLeft += e.deltaY;
+              }
+            }}
+          >
             <GlassTabBar
               aria-label="İnşa Kataloğu"
               surface="hybrid"
