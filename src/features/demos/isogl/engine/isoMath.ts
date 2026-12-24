@@ -7,9 +7,9 @@ import type { IsoFacility, IsoGridCoord, IsoGridSpan } from '../domain/types';
  */
 
 export const ISO_TILE_W = 136;
-export const ISO_TILE_H = 68;
-export const ISO_SPRITE_SIZE = 136;
-export const ISO_SPRITE_Y_OFFSET = 20;
+export const ISO_TILE_H = 78;
+export const ISO_SPRITE_SIZE = 142;
+export const ISO_SPRITE_Y_OFFSET = 18;
 
 export interface IsoWorldPoint {
   wx: number;
