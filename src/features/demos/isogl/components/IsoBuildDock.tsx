@@ -138,14 +138,14 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
 
       {toolMode === 'build' && buildCatalog.length > 0 && (
         isQuality ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, maxWidth: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', maxWidth: '100%' }}>
             <button
               type="button"
               className="iso-icon-btn iso-glass-control"
               onClick={() => scrollTabBar(-1)}
               aria-label="Sola Kaydır"
               title="Sola Kaydır"
-              style={{ flexShrink: 0 }}
+              style={{ flexShrink: 0, position: 'relative', zIndex: 2 }}
             >
               <ChevronLeft size={16} aria-hidden="true" />
             </button>
@@ -177,7 +177,7 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
               onClick={() => scrollTabBar(1)}
               aria-label="Sağa Kaydır"
               title="Sağa Kaydır"
-              style={{ flexShrink: 0 }}
+              style={{ flexShrink: 0, position: 'relative', zIndex: 2 }}
             >
               <ChevronRight size={16} aria-hidden="true" />
             </button>

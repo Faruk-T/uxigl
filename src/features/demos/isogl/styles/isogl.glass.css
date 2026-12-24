@@ -74,13 +74,15 @@
 .iso-glass-tabbar-shell {
   display: flex;
   justify-content: flex-start;
-  max-width: calc(100% + 48px);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 48px 24px 28px;
-  margin: -48px -24px -28px;
+  padding: 48px 0 28px;
+  margin: -48px 0 -28px;
   scroll-behavior: smooth;
   --tab-bar-accent: var(--iso-accent);
 }
