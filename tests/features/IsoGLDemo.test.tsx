@@ -24,12 +24,25 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     cleanup();
   });
 
-  it('renders login gate with uxiGL Isometric OS default and enters the desktop', () => {
+  it('renders isometric login page with 3D uxiGL logo, validates credentials, and enters the desktop', () => {
     renderIsoGL();
 
     expect(screen.getByTestId('isogl-login-gate')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-3d-logo')).toHaveAttribute(
+      'src',
+      '/demos/isogl/sprites/iso-uxigl-logo.png',
+    );
     expect(screen.getByText('uxiGL İzometrik İşletim Sistemi')).toBeInTheDocument();
 
+    // Empty email validation keeps user on the login page
+    const emailInput = screen.getByTestId('isogl-login-email');
+    fireEvent.change(emailInput, { target: { value: '' } });
+    fireEvent.click(screen.getByTestId('isogl-enter-btn'));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-login-gate')).toBeInTheDocument();
+
+    // Filling credentials submits cleanly and enters the isometric desktop
+    fireEvent.change(emailInput, { target: { value: 'admin@uxigl.io' } });
     fireEvent.click(screen.getByTestId('isogl-enter-btn'));
     expect(screen.queryByTestId('isogl-login-gate')).not.toBeInTheDocument();
     expect(screen.getByTestId('isogl-top-hud')).toBeInTheDocument();
