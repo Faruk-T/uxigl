@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Cable,
   ChevronLeft,
@@ -76,6 +76,28 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
 }) => {
   const isQuality = qualityMode === 'quality';
   const tabShellRef = useRef<HTMLDivElement>(null);
+  const [scrollNav, setScrollNav] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const el = tabShellRef.current;
+    if (!el) return;
+    const update = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      setScrollNav({
+        left: maxScroll > 2 && el.scrollLeft > 2,
+        right: maxScroll > 2 && el.scrollLeft < maxScroll - 2,
+      });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    el.addEventListener('scroll', update, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('scroll', update);
+    };
+  }, [toolMode, buildCatalog.length, isQuality]);
+
   const scrollTabBar = (dir: -1 | 1) => {
     const el = tabShellRef.current;
     if (!el) return;
@@ -139,33 +161,40 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
       {toolMode === 'build' && buildCatalog.length > 0 && (
         isQuality ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', maxWidth: '100%' }}>
-            <button
-              type="button"
-              className="iso-icon-btn"
-              onClick={() => scrollTabBar(-1)}
-              aria-label="Sola Kaydır"
-              title="Sola Kaydır"
-              style={{
-                flexShrink: 0,
-                position: 'relative',
-                zIndex: 3,
-                width: 34,
-                height: 34,
-                borderRadius: 999,
-                outline: 'none',
-                border: '1px solid rgba(255, 255, 255, 0.85)',
-                background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
-                backdropFilter: 'blur(14px) saturate(180%)',
-                WebkitBackdropFilter: 'blur(14px) saturate(180%)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
-              }}
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
+            {scrollNav.left && (
+              <button
+                type="button"
+                className="iso-icon-btn"
+                onClick={() => scrollTabBar(-1)}
+                aria-label="Sola Kaydır"
+                title="Sola Kaydır"
+                style={{
+                  flexShrink: 0,
+                  position: 'relative',
+                  zIndex: 3,
+                  width: 34,
+                  height: 34,
+                  borderRadius: 999,
+                  outline: 'none',
+                  border: '1px solid rgba(255, 255, 255, 0.85)',
+                  background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
+                  backdropFilter: 'blur(14px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
+                }}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+            )}
             <div
               ref={tabShellRef}
               className="iso-glass-tabbar-shell"
               data-testid="isogl-build-palette"
+              style={
+                !scrollNav.left && !scrollNav.right
+                  ? { overflow: 'visible', padding: 0, margin: 0 }
+                  : undefined
+              }
               onWheel={(e) => {
                 const el = e.currentTarget;
                 if (el.scrollWidth <= el.clientWidth) return;
@@ -184,29 +213,31 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
                 items={tabBarItems}
               />
             </div>
-            <button
-              type="button"
-              className="iso-icon-btn"
-              onClick={() => scrollTabBar(1)}
-              aria-label="Sağa Kaydır"
-              title="Sağa Kaydır"
-              style={{
-                flexShrink: 0,
-                position: 'relative',
-                zIndex: 3,
-                width: 34,
-                height: 34,
-                borderRadius: 999,
-                outline: 'none',
-                border: '1px solid rgba(255, 255, 255, 0.85)',
-                background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
-                backdropFilter: 'blur(14px) saturate(180%)',
-                WebkitBackdropFilter: 'blur(14px) saturate(180%)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
-              }}
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
+            {scrollNav.right && (
+              <button
+                type="button"
+                className="iso-icon-btn"
+                onClick={() => scrollTabBar(1)}
+                aria-label="Sağa Kaydır"
+                title="Sağa Kaydır"
+                style={{
+                  flexShrink: 0,
+                  position: 'relative',
+                  zIndex: 3,
+                  width: 34,
+                  height: 34,
+                  borderRadius: 999,
+                  outline: 'none',
+                  border: '1px solid rgba(255, 255, 255, 0.85)',
+                  background: 'color-mix(in srgb, var(--iso-surface-strong) 78%, rgba(255, 255, 255, 0.88))',
+                  backdropFilter: 'blur(14px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(15, 23, 42, 0.16)',
+                }}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            )}
           </div>
         ) : (
           <div
