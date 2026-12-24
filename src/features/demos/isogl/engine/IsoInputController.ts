@@ -53,6 +53,7 @@ export class IsoInputController {
     el.addEventListener('pointermove', this.onPointerMove);
     el.addEventListener('pointerup', this.onPointerUp);
     el.addEventListener('pointercancel', this.onPointerUp);
+    el.addEventListener('pointerleave', this.onPointerLeave);
     el.addEventListener('wheel', this.onWheel, { passive: false });
     el.addEventListener('contextmenu', this.onContextMenu);
   }
@@ -205,6 +206,15 @@ export class IsoInputController {
     }
   };
 
+  private onPointerLeave = (e: PointerEvent): void => {
+    if (this.activePointerId !== null) return;
+    const related = e.relatedTarget;
+    if (related instanceof Element && related.closest('.iso-facility-tag')) {
+      return;
+    }
+    this.cb.onHoverChange(null, null);
+  };
+
   private onWheel = (e: WheelEvent): void => {
     e.preventDefault();
     const { sx, sy } = this.localCoords(e);
@@ -242,6 +252,7 @@ export class IsoInputController {
     this.el.removeEventListener('pointermove', this.onPointerMove);
     this.el.removeEventListener('pointerup', this.onPointerUp);
     this.el.removeEventListener('pointercancel', this.onPointerUp);
+    this.el.removeEventListener('pointerleave', this.onPointerLeave);
     this.el.removeEventListener('wheel', this.onWheel);
     this.el.removeEventListener('contextmenu', this.onContextMenu);
   }

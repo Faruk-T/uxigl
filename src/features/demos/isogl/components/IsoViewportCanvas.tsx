@@ -1,5 +1,9 @@
-import React from 'react';
-import type { IsoFacility, IsoToolMode } from '../domain/types';
+import React, { useState } from 'react';
+import type {
+  IsoFacility,
+  IsoLabelVisibility,
+  IsoToolMode,
+} from '../domain/types';
 import {
   footprintCenterWorld,
   worldToScreen,
@@ -12,9 +16,11 @@ export interface IsoViewportCanvasProps {
   camera: IsoCameraState;
   viewport: { width: number; height: number };
   toolMode: IsoToolMode;
+  hoveredFacilityId: string | null;
   selectedFacilityId: string | null;
   connectSourceId: string | null;
   showLabels: boolean;
+  labelVisibility: IsoLabelVisibility;
   onFacilityLabelClick: (facility: IsoFacility) => void;
   onFacilityContextMenu?: (
     facility: IsoFacility,
@@ -34,12 +40,17 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
   camera,
   viewport,
   toolMode,
+  hoveredFacilityId,
   selectedFacilityId,
   connectSourceId,
   showLabels,
+  labelVisibility,
   onFacilityLabelClick,
   onFacilityContextMenu,
 }) => {
+  const [hoveredTagId, setHoveredTagId] = useState<string | null>(null);
+  const renderLabelLayer = showLabels && labelVisibility !== 'hidden';
+
   return (
     <div className={`iso-viewport-stage mode-${toolMode}`}>
       <canvas
@@ -49,8 +60,13 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
         aria-label="IsoGL İzometrik WebGL Haritası"
       />
 
-      {showLabels && (
-        <div className="iso-label-layer" aria-label="Harita Birimleri">
+      {renderLabelLayer && (
+        <div
+          className={`iso-label-layer is-mode-${labelVisibility}`}
+          data-label-visibility={labelVisibility}
+          data-testid="isogl-label-layer"
+          aria-label="Harita Birimleri"
+        >
           {facilities.map((f) => {
             const span = f.span ?? 1;
             const world = footprintCenterWorld(f.grid, span);
@@ -63,16 +79,25 @@ export const IsoViewportCanvas: React.FC<IsoViewportCanvasProps> = ({
             );
             const isSelected =
               f.id === selectedFacilityId || f.id === connectSourceId;
+            const isVisible =
+              labelVisibility === 'always' ||
+              f.id === hoveredFacilityId ||
+              f.id === hoveredTagId ||
+              f.id === connectSourceId;
 
             return (
               <button
                 key={f.id}
                 type="button"
-                className={`iso-facility-tag ${isSelected ? 'is-selected' : ''} ${f.isNexus ? 'is-nexus' : ''}`}
+                className={`iso-facility-tag ${isVisible ? 'is-visible' : ''} ${isSelected ? 'is-selected' : ''} ${f.isNexus ? 'is-nexus' : ''}`}
                 style={{
                   transform: `translate3d(${Math.round(screen.sx)}px, ${Math.round(screen.sy)}px, 0) translate(-50%, 0)`,
                   '--iso-tag-accent': f.accent,
                 } as React.CSSProperties}
+                onPointerEnter={() => setHoveredTagId(f.id)}
+                onPointerLeave={() =>
+                  setHoveredTagId((cur) => (cur === f.id ? null : cur))
+                }
                 onClick={() => onFacilityLabelClick(f)}
                 onContextMenu={(e) => {
                   e.preventDefault();

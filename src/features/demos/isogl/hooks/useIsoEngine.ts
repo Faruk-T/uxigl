@@ -58,6 +58,9 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     height: 720,
   });
   const [isWebGL, setIsWebGL] = useState(true);
+  const [hoveredFacilityId, setHoveredFacilityId] = useState<string | null>(
+    null,
+  );
 
   const optsRef = useRef(options);
   optsRef.current = options;
@@ -165,14 +168,17 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
         setCameraSnapshot(cameraRef.current.getState());
       },
       onHoverChange: (facilityId, tile) => {
-        if (
-          hoveredFacilityRef.current !== facilityId ||
+        const facilityChanged = hoveredFacilityRef.current !== facilityId;
+        const tileChanged =
           hoveredTileRef.current?.gx !== tile?.gx ||
-          hoveredTileRef.current?.gy !== tile?.gy
-        ) {
+          hoveredTileRef.current?.gy !== tile?.gy;
+        if (facilityChanged || tileChanged) {
           hoveredFacilityRef.current = facilityId;
           hoveredTileRef.current = tile;
           dirtyRef.current = true;
+          if (facilityChanged) {
+            setHoveredFacilityId(facilityId);
+          }
         }
       },
       onFacilityClick: (f) => optsRef.current.onFacilityClick(f),
@@ -288,6 +294,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     canvasRef,
     cameraSnapshot,
     viewportSnapshot,
+    hoveredFacilityId,
     isWebGL,
     focusCenter,
     focusGrid,

@@ -16,6 +16,8 @@ export type IsoFlowState = 'flowing' | 'paused' | 'alert';
 
 export type IsoToolMode = 'select' | 'move' | 'connect' | 'build';
 
+export type IsoLabelVisibility = 'hover' | 'always' | 'hidden';
+
 export type IsoGridSpan = 1 | 2 | 3;
 
 export type IsoSpriteKey =
@@ -131,6 +133,8 @@ export interface IsoGLDemoProps {
   blueprint?: IsoBlueprint;
   initialBlueprintId?: string;
   skipLogin?: boolean;
+  /** Controls facility pill label visibility: 'hover' (default), 'always', or 'hidden'. */
+  defaultLabelVisibility?: IsoLabelVisibility;
   renderModuleContent?: (
     facility: IsoFacility,
     activeModule: IsoFacilityModule,

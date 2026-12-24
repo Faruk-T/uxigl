@@ -67,7 +67,20 @@
   backdrop-filter: blur(8px);
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: opacity 150ms ease, visibility 150ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.iso-label-layer.is-mode-hover .iso-facility-tag {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.iso-label-layer.is-mode-hover .iso-facility-tag.is-visible,
+.iso-label-layer.is-mode-hover .iso-facility-tag:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .iso-facility-tag:hover,
