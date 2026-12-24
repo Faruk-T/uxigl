@@ -1,20 +1,25 @@
 import React from 'react';
 import {
   Crosshair,
+  Gauge,
   LayoutGrid,
   Layers,
   LogOut,
   Moon,
   RotateCcw,
   Settings,
+  Sparkles,
   Sun,
 } from 'lucide-react';
-import type { IsoBlueprint, IsoBrandLogoConfig } from '../domain/types';
-import { resolveBrandLogoUrl } from '../engine/IsoTextureLoader';
 import {
-  IsoGlassCapsuleLayer,
-  IsoGlassControlLayer,
-} from './IsoGlassPrimitives';
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassTabs,
+} from '../../../../components/liquid-glass';
+import type { QualityMode } from '../../osgl/types';
+import type { IsoBlueprint, IsoBrandLogoConfig } from '../domain/types';
+import { getSpriteUrl } from '../engine/IsoTextureLoader';
+import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoTopHudProps {
   blueprints: readonly IsoBlueprint[];
@@ -26,6 +31,8 @@ export interface IsoTopHudProps {
   isWebGL: boolean;
   widgetsVisible: boolean;
   settingsOpen: boolean;
+  qualityMode?: QualityMode;
+  onChangeQualityMode?: (mode: QualityMode) => void;
   onToggleWidgets: () => void;
   onToggleSettings: () => void;
   onSelectBlueprint: (id: string) => void;
@@ -37,7 +44,7 @@ export interface IsoTopHudProps {
 
 /**
  * ============================================================================
- * IsoGL — MINIMAL TACTICAL TOP HUD
+ * IsoGL — MINIMAL TACTICAL TOP HUD (Quality: Liquid Glass, Performance: CSS)
  * ============================================================================
  */
 export const IsoTopHud: React.FC<IsoTopHudProps> = ({
@@ -50,6 +57,8 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   isWebGL,
   widgetsVisible,
   settingsOpen,
+  qualityMode = 'quality',
+  onChangeQualityMode,
   onToggleWidgets,
   onToggleSettings,
   onSelectBlueprint,
@@ -58,123 +67,225 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   onResetWorld,
   onLock,
 }) => {
+  const isQuality = qualityMode === 'quality';
+  const brandName = brandLogo?.name ?? 'IsoGL';
+  const brandLogoSrc =
+    brandLogo?.src ?? getSpriteUrl(brandLogo?.spriteKey ?? 'iso-uxigl-logo');
+
   return (
     <header className="iso-top-hud" data-testid="isogl-top-hud">
-      <div className="iso-hud-group iso-hud-brand iso-glass-capsule" data-glass-host="">
-        <IsoGlassCapsuleLayer />
+      <div
+        className={`iso-hud-group iso-hud-brand ${isQuality ? 'iso-glass-capsule' : ''}`}
+        data-glass-host={isQuality ? '' : undefined}
+      >
+        {isQuality && <IsoGlassCapsuleLayer />}
         <img
-          src={resolveBrandLogoUrl(brandLogo)}
-          alt={brandLogo?.name ?? 'uxiGL'}
+          src={brandLogoSrc}
+          alt={brandName}
           width={22}
           height={22}
           className="iso-brand-logo"
           data-testid="isogl-hud-logo"
         />
         <span className="iso-status-led" aria-hidden="true" />
-        <strong className="iso-brand-name">{brandLogo?.name ?? 'IsoGL'}</strong>
+        <strong className="iso-brand-name">{brandName}</strong>
         <span className="iso-hud-chip">{isWebGL ? 'WebGL' : '2D'}</span>
         <span className="iso-hud-stat">{facilityCount} Birim</span>
         <span className="iso-hud-stat">{linkCount} Hat</span>
       </div>
 
       {blueprints.length > 1 && (
-        <div
-          className="iso-hud-group iso-hud-switcher iso-glass-capsule"
-          data-glass-host=""
-          role="tablist"
-          aria-label="Domain Şablonu"
-        >
-          <IsoGlassCapsuleLayer />
-          {blueprints.map((bp) => {
-            const active = bp.id === activeBlueprint.id;
-            return (
-              <button
-                key={bp.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                data-glass-host={active ? '' : undefined}
-                className={`iso-hud-tab iso-glass-control ${active ? 'is-active' : ''}`}
-                onClick={() => onSelectBlueprint(bp.id)}
-              >
-                {active && <IsoGlassControlLayer material="tinted" />}
-                <Layers size={13} aria-hidden="true" />
-                <span>{bp.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+        isQuality ? (
+          <div className="iso-hud-glass-slot">
+            <GlassTabs
+              aria-label="Domain Şablonu"
+              size="sm"
+              surface="hybrid"
+              value={activeBlueprint.id}
+              onValueChange={onSelectBlueprint}
+              options={blueprints.map((bp) => ({
+                value: bp.id,
+                label: bp.shortLabel,
+                icon: <Layers size={13} aria-hidden="true" />,
+              }))}
+            />
+          </div>
+        ) : (
+          <div
+            className="iso-hud-group iso-hud-switcher"
+            role="tablist"
+            aria-label="Domain Şablonu"
+          >
+            {blueprints.map((bp) => {
+              const active = bp.id === activeBlueprint.id;
+              return (
+                <button
+                  key={bp.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`iso-hud-tab ${active ? 'is-active' : ''}`}
+                  onClick={() => onSelectBlueprint(bp.id)}
+                >
+                  <Layers size={13} aria-hidden="true" />
+                  <span>{bp.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        )
       )}
 
-      <div className="iso-hud-group iso-hud-actions iso-glass-capsule" data-glass-host="">
-        <IsoGlassCapsuleLayer />
-        <button
-          type="button"
-          data-glass-host={settingsOpen ? '' : undefined}
-          className={`iso-icon-btn iso-glass-control ${settingsOpen ? 'is-active' : ''}`}
-          onClick={onToggleSettings}
-          aria-label="Görünüm Ayarları"
-          aria-haspopup="dialog"
-          aria-expanded={settingsOpen}
-          title="Görünüm Ayarları"
-          data-testid="isogl-settings-toggle"
-        >
-          {settingsOpen && <IsoGlassControlLayer material="tinted" />}
-          <Settings size={15} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          data-glass-host={widgetsVisible ? '' : undefined}
-          className={`iso-icon-btn iso-glass-control ${widgetsVisible ? 'is-active' : ''}`}
-          onClick={onToggleWidgets}
-          aria-label="Widget’lar"
-          title="OSGL Widget’ları"
-          data-testid="isogl-widgets-toggle"
-        >
-          {widgetsVisible && <IsoGlassControlLayer material="tinted" />}
-          <LayoutGrid size={15} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="iso-icon-btn iso-glass-control"
-          onClick={onFocusCenter}
-          aria-label="Merkeze Odaklan"
-          title="Merkeze Odaklan"
-        >
-          <Crosshair size={15} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="iso-icon-btn iso-glass-control"
-          onClick={onResetWorld}
-          aria-label="Haritayı Sıfırla"
-          title="Haritayı Sıfırla"
-        >
-          <RotateCcw size={15} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="iso-icon-btn iso-glass-control"
-          onClick={onToggleTheme}
-          aria-label={isDark ? 'Açık Tema' : 'Koyu Tema'}
-          title={isDark ? 'Açık Tema' : 'Koyu Tema'}
-        >
-          {isDark ? (
-            <Sun size={15} aria-hidden="true" />
-          ) : (
-            <Moon size={15} aria-hidden="true" />
+      {isQuality ? (
+        <div className="iso-hud-glass-slot">
+          <GlassButtonGroup size="sm" aria-label="IsoGL Kontrolleri">
+            {onChangeQualityMode && (
+              <GlassButtonGroupItem
+                type="button"
+                onClick={() => onChangeQualityMode('performance')}
+                aria-label="Performans Moduna Geç"
+                title="Kalite Modu (Liquid Glass) — Performans moduna geç"
+                data-testid="isogl-quality-toggle"
+              >
+                <Sparkles size={14} aria-hidden="true" />
+              </GlassButtonGroupItem>
+            )}
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onToggleSettings}
+              aria-label="Görünüm Ayarları"
+              aria-haspopup="dialog"
+              aria-expanded={settingsOpen}
+              title="Görünüm Ayarları"
+              data-testid="isogl-settings-toggle"
+            >
+              <Settings size={14} aria-hidden="true" />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onToggleWidgets}
+              aria-label="Widget’lar"
+              title="OSGL Widget’ları"
+              data-testid="isogl-widgets-toggle"
+            >
+              <LayoutGrid size={14} aria-hidden="true" />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onFocusCenter}
+              aria-label="Merkeze Odaklan"
+              title="Merkeze Odaklan"
+            >
+              <Crosshair size={14} aria-hidden="true" />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onResetWorld}
+              aria-label="Haritayı Sıfırla"
+              title="Haritayı Sıfırla"
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Açık Tema' : 'Koyu Tema'}
+              title={isDark ? 'Açık Tema' : 'Koyu Tema'}
+            >
+              {isDark ? (
+                <Sun size={14} aria-hidden="true" />
+              ) : (
+                <Moon size={14} aria-hidden="true" />
+              )}
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onLock}
+              aria-label="Giriş Ekranı"
+              title="Giriş Ekranı"
+            >
+              <LogOut size={14} aria-hidden="true" />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
+        </div>
+      ) : (
+        <div className="iso-hud-group iso-hud-actions">
+          {onChangeQualityMode && (
+            <button
+              type="button"
+              className="iso-icon-btn"
+              onClick={() => onChangeQualityMode('quality')}
+              aria-label="Kalite Moduna Geç"
+              title="Performans Modu — Liquid Glass Kalite moduna geç"
+              data-testid="isogl-quality-toggle"
+            >
+              <Gauge size={15} aria-hidden="true" />
+            </button>
           )}
-        </button>
-        <button
-          type="button"
-          className="iso-icon-btn iso-glass-control"
-          onClick={onLock}
-          aria-label="Giriş Ekranı"
-          title="Giriş Ekranı"
-        >
-          <LogOut size={15} aria-hidden="true" />
-        </button>
-      </div>
+          <button
+            type="button"
+            className={`iso-icon-btn ${settingsOpen ? 'is-active' : ''}`}
+            onClick={onToggleSettings}
+            aria-label="Görünüm Ayarları"
+            aria-haspopup="dialog"
+            aria-expanded={settingsOpen}
+            title="Görünüm Ayarları"
+            data-testid="isogl-settings-toggle"
+          >
+            <Settings size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`iso-icon-btn ${widgetsVisible ? 'is-active' : ''}`}
+            onClick={onToggleWidgets}
+            aria-label="Widget’lar"
+            title="OSGL Widget’ları"
+            data-testid="isogl-widgets-toggle"
+          >
+            <LayoutGrid size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onFocusCenter}
+            aria-label="Merkeze Odaklan"
+            title="Merkeze Odaklan"
+          >
+            <Crosshair size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onResetWorld}
+            aria-label="Haritayı Sıfırla"
+            title="Haritayı Sıfırla"
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Açık Tema' : 'Koyu Tema'}
+            title={isDark ? 'Açık Tema' : 'Koyu Tema'}
+          >
+            {isDark ? (
+              <Sun size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onLock}
+            aria-label="Giriş Ekranı"
+            title="Giriş Ekranı"
+          >
+            <LogOut size={15} aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </header>
   );
 };

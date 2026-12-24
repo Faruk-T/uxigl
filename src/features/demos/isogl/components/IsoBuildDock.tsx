@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Cable,
   Hammer,
@@ -7,7 +7,15 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import {
+  GlassButton,
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassTabBar,
+  GlassTabs,
+} from '../../../../components/liquid-glass';
 import type { FloatingWindowState } from '../../../osgl/types';
+import type { QualityMode } from '../../osgl/types';
 import type {
   IsoBuildTemplate,
   IsoFacility,
@@ -15,7 +23,7 @@ import type {
 } from '../domain/types';
 import { getSpriteUrl } from '../engine/IsoTextureLoader';
 import {
-  IsoGlassCapsuleLayer,
+  ISO_GLASS_CONTROL_OPTICS,
   IsoGlassControlLayer,
 } from './IsoGlassPrimitives';
 
@@ -28,6 +36,7 @@ export interface IsoBuildDockProps {
   connectSourceLabel: string | null;
   minimizedWindows: readonly FloatingWindowState[];
   facilities: readonly IsoFacility[];
+  qualityMode?: QualityMode;
   onRestoreWindow: (windowId: string) => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
@@ -46,7 +55,7 @@ const TOOLS: Array<{
 
 /**
  * ============================================================================
- * IsoGL — GAME BUILD & TOOL DOCK (Minimal Labels + Zoom + Minimized Pills)
+ * IsoGL — BUILD & TOOL DOCK (Quality: Liquid Glass TabBar/Tabs, Performance: CSS)
  * ============================================================================
  */
 export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
@@ -58,20 +67,59 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
   connectSourceLabel,
   minimizedWindows,
   facilities,
+  qualityMode = 'quality',
   onRestoreWindow,
   onZoomIn,
   onZoomOut,
 }) => {
-  const facilityById = new Map(facilities.map((f) => [f.id, f]));
+  const isQuality = qualityMode === 'quality';
+  const facilityById = useMemo(
+    () => new Map(facilities.map((f) => [f.id, f])),
+    [facilities],
+  );
+
+  const tabBarItems = useMemo(
+    () =>
+      buildCatalog.map((tpl) => ({
+        value: tpl.templateId,
+        label: tpl.label,
+        icon: (
+          <img
+            src={getSpriteUrl(tpl.spriteKey)}
+            alt=""
+            aria-hidden="true"
+            width={28}
+            height={28}
+            className="object-contain"
+          />
+        ),
+      })),
+    [buildCatalog],
+  );
+
+  const toolOptions = useMemo(
+    () =>
+      TOOLS.map(({ mode, label, icon: Icon }) => ({
+        value: mode,
+        label,
+        icon: <Icon size={15} />,
+        'data-testid': `isogl-tool-${mode}`,
+      })),
+    [],
+  );
 
   return (
-    <div className="iso-dock-wrap" data-testid="isogl-build-dock">
+    <div
+      className="iso-dock-wrap"
+      data-testid="isogl-build-dock"
+      data-quality-mode={qualityMode}
+    >
       {toolMode === 'connect' && (
         <div
           className="iso-dock-hint iso-glass-control"
-          data-glass-host=""
+          data-glass-host={isQuality ? '' : undefined}
         >
-          <IsoGlassControlLayer material="tinted" />
+          {isQuality && <IsoGlassControlLayer material="tinted" />}
           <span>
             {connectSourceLabel
               ? `${connectSourceLabel} → Hedef binaya tıkla`
@@ -81,13 +129,21 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
       )}
 
       {toolMode === 'build' && buildCatalog.length > 0 && (
-        <div
-          className="iso-build-palette iso-glass-capsule"
-          data-glass-host=""
-        >
-          <IsoGlassCapsuleLayer />
+        isQuality ? (
+          <div className="iso-glass-tabbar-shell" data-testid="isogl-build-palette">
+            <GlassTabBar
+              aria-label="İnşa Kataloğu"
+              surface="hybrid"
+              lens="frosted"
+              value={selectedTemplateId ?? buildCatalog[0].templateId}
+              onValueChange={onSelectTemplate}
+              items={tabBarItems}
+            />
+          </div>
+        ) : (
           <div
-            className="iso-build-palette-track"
+            className="iso-build-palette"
+            data-testid="isogl-build-palette"
             role="listbox"
             aria-label="İnşa Kataloğu"
           >
@@ -99,11 +155,9 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
                   type="button"
                   role="option"
                   aria-selected={active}
-                  data-glass-host={active ? '' : undefined}
-                  className={`iso-build-item iso-glass-control ${active ? 'is-active' : ''}`}
+                  className={`iso-build-item ${active ? 'is-active' : ''}`}
                   onClick={() => onSelectTemplate(tpl.templateId)}
                 >
-                  {active && <IsoGlassControlLayer material="tinted" />}
                   <img
                     src={getSpriteUrl(tpl.spriteKey)}
                     alt=""
@@ -116,7 +170,7 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
               );
             })}
           </div>
-        </div>
+        )
       )}
 
       {minimizedWindows.length > 0 && (
@@ -124,15 +178,30 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
           {minimizedWindows.map((win) => {
             const f = facilityById.get(win.appId);
             if (!f) return null;
-            return (
+            return isQuality ? (
+              <GlassButton
+                key={win.id}
+                type="button"
+                size="sm"
+                material="clear"
+                pull={false}
+                optics={ISO_GLASS_CONTROL_OPTICS}
+                onClick={() => onRestoreWindow(win.id)}
+              >
+                <span
+                  className="iso-min-dot"
+                  style={{ backgroundColor: f.accent }}
+                  aria-hidden="true"
+                />
+                <span>{f.label}</span>
+              </GlassButton>
+            ) : (
               <button
                 key={win.id}
                 type="button"
-                data-glass-host=""
-                className="iso-min-pill iso-glass-control"
+                className="iso-min-pill"
                 onClick={() => onRestoreWindow(win.id)}
               >
-                <IsoGlassControlLayer material="clear" />
                 <span
                   className="iso-min-dot"
                   style={{ backgroundColor: f.accent }}
@@ -145,55 +214,72 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
         </div>
       )}
 
-      <nav
-        className="iso-dock-bar iso-glass-capsule"
-        data-glass-host=""
-        aria-label="Harita Araçları"
-      >
-        <IsoGlassCapsuleLayer />
-        {TOOLS.map(({ mode, label, icon: Icon }) => {
-          const active = toolMode === mode;
-          return (
+      {isQuality ? (
+        <div className="iso-dock-glass-row" aria-label="Harita Araçları">
+          <GlassTabs
+            aria-label="Harita Araçları"
+            size="lg"
+            surface="hybrid"
+            value={toolMode}
+            onValueChange={onChangeToolMode}
+            options={toolOptions}
+          />
+          <GlassButtonGroup size="md" aria-label="Yakınlaştırma Kontrolleri">
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onZoomOut}
+              aria-label="Uzaklaştır"
+              title="Uzaklaştır"
+            >
+              <ZoomOut size={16} aria-hidden="true" />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              type="button"
+              onClick={onZoomIn}
+              aria-label="Yakınlaştır"
+              title="Yakınlaştır"
+            >
+              <ZoomIn size={16} aria-hidden="true" />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
+        </div>
+      ) : (
+        <nav className="iso-dock-bar" aria-label="Harita Araçları">
+          {TOOLS.map(({ mode, label, icon: Icon }) => (
             <button
               key={mode}
               type="button"
-              data-glass-host={active ? '' : undefined}
-              className={`iso-tool-btn iso-glass-control ${active ? 'is-active' : ''}`}
+              className={`iso-tool-btn ${toolMode === mode ? 'is-active' : ''}`}
               onClick={() => onChangeToolMode(mode)}
               data-testid={`isogl-tool-${mode}`}
             >
-              {active && <IsoGlassControlLayer material="tinted" />}
               <Icon size={15} />
               <span>{label}</span>
             </button>
-          );
-        })}
+          ))}
 
-        <span className="iso-dock-sep" aria-hidden="true" />
+          <span className="iso-dock-sep" aria-hidden="true" />
 
-        <button
-          type="button"
-          data-glass-host=""
-          className="iso-icon-btn iso-glass-control"
-          onClick={onZoomOut}
-          aria-label="Uzaklaştır"
-          title="Uzaklaştır"
-        >
-          <IsoGlassControlLayer material="clear" />
-          <ZoomOut size={15} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          data-glass-host=""
-          className="iso-icon-btn iso-glass-control"
-          onClick={onZoomIn}
-          aria-label="Yakınlaştır"
-          title="Yakınlaştır"
-        >
-          <IsoGlassControlLayer material="clear" />
-          <ZoomIn size={15} aria-hidden="true" />
-        </button>
-      </nav>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onZoomOut}
+            aria-label="Uzaklaştır"
+            title="Uzaklaştır"
+          >
+            <ZoomOut size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="iso-icon-btn"
+            onClick={onZoomIn}
+            aria-label="Yakınlaştır"
+            title="Yakınlaştır"
+          >
+            <ZoomIn size={15} aria-hidden="true" />
+          </button>
+        </nav>
+      )}
     </div>
   );
 };

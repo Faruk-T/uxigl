@@ -149,10 +149,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
 
   const paletteTokens = isDark ? activePalette.dark : activePalette.light;
   const qualityMode: QualityMode =
-    qualityOverride ??
-    (preferences.webglEnabled && !preferences.reducedMotion
-      ? 'quality'
-      : 'performance');
+    qualityOverride ?? (preferences.reducedMotion ? 'performance' : 'quality');
 
   const availableBlueprints = useMemo(
     () => (customBlueprint ? [customBlueprint] : listBuiltinBlueprints()),
@@ -339,7 +336,10 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       <GlassSurfaceProvider surface="hybrid">
       <div
         className="iso-demo-root"
+        data-liquid-glass-root=""
+        data-theme={isDark ? 'dark' : 'light'}
         data-iso-theme={isDark ? 'dark' : 'light'}
+        data-iso-quality={qualityMode}
         data-testid="isogl-demo"
       >
         <IsoViewportCanvas
@@ -363,6 +363,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           <IsoLoginGate
             brandLogo={brandLogo}
             isDark={isDark}
+            isWebGL={engine.isWebGL}
+            qualityMode={qualityMode}
+            onChangeQualityMode={setQualityOverride}
             onToggleTheme={toggleMode}
             onEnter={handleEnter}
           />
@@ -378,6 +381,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               isWebGL={engine.isWebGL}
               widgetsVisible={widgetsVisible}
               settingsOpen={settingsOpen}
+              qualityMode={qualityMode}
+              onChangeQualityMode={setQualityOverride}
               onToggleWidgets={() => setWidgetsVisible((v) => !v)}
               onToggleSettings={() => setSettingsOpen((v) => !v)}
               onSelectBlueprint={handleSelectBlueprint}
@@ -515,6 +520,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               connectSourceLabel={connectSourceLabel}
               minimizedWindows={minimizedWindows}
               facilities={world.facilities}
+              qualityMode={qualityMode}
               onRestoreWindow={(winId) => osWin.focusWindow(winId)}
               onZoomIn={() => engine.zoomStep(1.18)}
               onZoomOut={() => engine.zoomStep(0.84)}

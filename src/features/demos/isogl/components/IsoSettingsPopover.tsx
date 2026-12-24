@@ -7,6 +7,12 @@ import {
   Plus,
   X,
 } from 'lucide-react';
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassSwitch,
+  GlassTabs,
+} from '../../../../components/liquid-glass';
 import type { QualityMode } from '../../osgl/types';
 import {
   ISO_MAX_GRID_RADIUS,
@@ -59,7 +65,7 @@ const LABEL_MODE_OPTIONS: readonly LabelModeOption[] = [
 
 /**
  * ============================================================================
- * IsoGL — MAP & DISPLAY SETTINGS POPOVER
+ * IsoGL — MAP & DISPLAY SETTINGS POPOVER (Quality: Liquid Glass, Performance: CSS)
  * ============================================================================
  */
 export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
@@ -97,20 +103,22 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
     };
   }, [onClose]);
 
+  const isQuality = qualityMode === 'quality';
+  const themeName = isDark ? 'dark' : 'light';
   const activeHint =
     LABEL_MODE_OPTIONS.find((opt) => opt.value === labelVisibility)?.hint ?? '';
   const gridSpan = gridRadius * 2 + 1;
 
   return (
     <section
-      className="iso-settings-popover iso-glass-capsule"
-      data-glass-host=""
+      className={`iso-settings-popover ${isQuality ? 'iso-glass-capsule' : ''}`}
+      data-glass-host={isQuality ? '' : undefined}
       role="dialog"
       aria-label="IsoGL Görünüm Ayarları"
       data-testid="isogl-settings-popover"
       onPointerDown={(e) => e.stopPropagation()}
     >
-      <IsoGlassCapsuleLayer />
+      {isQuality && <IsoGlassCapsuleLayer />}
       <div className="iso-settings-header">
         <strong className="iso-settings-title">Görünüm Ayarları</strong>
         <button
@@ -127,29 +135,46 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
         <span className="iso-settings-label" id="iso-label-visibility-heading">
           Modül Etiketleri
         </span>
-        <div
-          className="iso-settings-segment"
-          role="radiogroup"
-          aria-labelledby="iso-label-visibility-heading"
-        >
-          {LABEL_MODE_OPTIONS.map(({ value, label, icon: Icon }) => {
-            const active = labelVisibility === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                className={`iso-settings-seg-btn ${active ? 'is-active' : ''}`}
-                data-testid={`isogl-label-mode-${value}`}
-                onClick={() => onChangeLabelVisibility(value)}
-              >
-                <Icon size={13} />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {isQuality ? (
+          <GlassTabs
+            aria-label="Modül Etiketleri"
+            size="sm"
+            surface="hybrid"
+            value={labelVisibility}
+            onValueChange={onChangeLabelVisibility}
+            className="w-full justify-between"
+            options={LABEL_MODE_OPTIONS.map(({ value, label, icon: Icon }) => ({
+              value,
+              label,
+              icon: <Icon size={12} />,
+              'data-testid': `isogl-label-mode-${value}`,
+            }))}
+          />
+        ) : (
+          <div
+            className="iso-settings-segment"
+            role="radiogroup"
+            aria-labelledby="iso-label-visibility-heading"
+          >
+            {LABEL_MODE_OPTIONS.map(({ value, label, icon: Icon }) => {
+              const active = labelVisibility === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  className={`iso-settings-seg-btn ${active ? 'is-active' : ''}`}
+                  data-testid={`isogl-label-mode-${value}`}
+                  onClick={() => onChangeLabelVisibility(value)}
+                >
+                  <Icon size={13} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         <p className="iso-settings-hint">{activeHint}</p>
       </div>
 
@@ -157,89 +182,167 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
 
       <div className="iso-settings-row">
         <span className="iso-settings-row-label">OSGL Widget’ları</span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={widgetsVisible}
-          className={`iso-settings-switch ${widgetsVisible ? 'is-on' : ''}`}
-          onClick={onToggleWidgets}
-        >
-          <span className="iso-settings-switch-thumb" aria-hidden="true" />
-        </button>
+        {isQuality ? (
+          <GlassSwitch
+            size="sm"
+            checked={widgetsVisible}
+            onChange={() => onToggleWidgets()}
+            aria-label="OSGL Widget’ları"
+            theme={themeName}
+          />
+        ) : (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={widgetsVisible}
+            className={`iso-settings-switch ${widgetsVisible ? 'is-on' : ''}`}
+            onClick={onToggleWidgets}
+          >
+            <span className="iso-settings-switch-thumb" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <div className="iso-settings-row">
         <span className="iso-settings-row-label">Tema</span>
-        <div className="iso-settings-mini-group" role="group" aria-label="Tema">
-          <button
-            type="button"
-            className={`iso-settings-mini-btn ${!isDark ? 'is-active' : ''}`}
-            onClick={() => {
-              if (isDark) onToggleTheme();
+        {isQuality ? (
+          <GlassTabs
+            aria-label="Tema"
+            size="sm"
+            surface="hybrid"
+            value={isDark ? 'dark' : 'light'}
+            onValueChange={(next) => {
+              if ((next === 'dark') !== isDark) onToggleTheme();
             }}
-          >
-            Açık
-          </button>
-          <button
-            type="button"
-            className={`iso-settings-mini-btn ${isDark ? 'is-active' : ''}`}
-            onClick={() => {
-              if (!isDark) onToggleTheme();
-            }}
-          >
-            Koyu
-          </button>
-        </div>
+            options={[
+              { value: 'light', label: 'Açık' },
+              { value: 'dark', label: 'Koyu' },
+            ]}
+          />
+        ) : (
+          <div className="iso-settings-mini-group" role="group" aria-label="Tema">
+            <button
+              type="button"
+              className={`iso-settings-mini-btn ${!isDark ? 'is-active' : ''}`}
+              onClick={() => {
+                if (isDark) onToggleTheme();
+              }}
+            >
+              Açık
+            </button>
+            <button
+              type="button"
+              className={`iso-settings-mini-btn ${isDark ? 'is-active' : ''}`}
+              onClick={() => {
+                if (!isDark) onToggleTheme();
+              }}
+            >
+              Koyu
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="iso-settings-row">
         <span className="iso-settings-row-label">Grafik Modu</span>
-        <div
-          className="iso-settings-mini-group"
-          role="group"
-          aria-label="Grafik Modu"
-        >
-          <button
-            type="button"
-            className={`iso-settings-mini-btn ${qualityMode === 'quality' ? 'is-active' : ''}`}
-            onClick={() => onChangeQualityMode('quality')}
+        {isQuality ? (
+          <GlassTabs
+            aria-label="Grafik Modu"
+            size="sm"
+            surface="hybrid"
+            value={qualityMode}
+            onValueChange={onChangeQualityMode}
+            options={[
+              {
+                value: 'quality',
+                label: 'Kalite',
+                'data-testid': 'isogl-quality-mode-quality',
+              },
+              {
+                value: 'performance',
+                label: 'Performans',
+                'data-testid': 'isogl-quality-mode-performance',
+              },
+            ]}
+          />
+        ) : (
+          <div
+            className="iso-settings-mini-group"
+            role="group"
+            aria-label="Grafik Modu"
           >
-            Kalite
-          </button>
-          <button
-            type="button"
-            className={`iso-settings-mini-btn ${qualityMode === 'performance' ? 'is-active' : ''}`}
-            onClick={() => onChangeQualityMode('performance')}
-          >
-            Performans
-          </button>
-        </div>
+            <button
+              type="button"
+              className={`iso-settings-mini-btn ${qualityMode === 'quality' ? 'is-active' : ''}`}
+              data-testid="isogl-quality-mode-quality"
+              onClick={() => onChangeQualityMode('quality')}
+            >
+              Kalite
+            </button>
+            <button
+              type="button"
+              className={`iso-settings-mini-btn ${qualityMode === 'performance' ? 'is-active' : ''}`}
+              data-testid="isogl-quality-mode-performance"
+              onClick={() => onChangeQualityMode('performance')}
+            >
+              Performans
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="iso-settings-row">
         <span className="iso-settings-row-label">Izgara Alanı</span>
         <div className="iso-settings-stepper">
-          <button
-            type="button"
-            className="iso-settings-step-btn"
-            disabled={gridRadius <= ISO_MIN_GRID_RADIUS}
-            onClick={() => onResizeGrid(-1)}
-            aria-label="Izgarayı Küçült"
-          >
-            <Minus size={12} aria-hidden="true" />
-          </button>
-          <span className="iso-settings-step-val">
-            {gridSpan}×{gridSpan}
-          </span>
-          <button
-            type="button"
-            className="iso-settings-step-btn"
-            disabled={gridRadius >= ISO_MAX_GRID_RADIUS}
-            onClick={() => onResizeGrid(1)}
-            aria-label="Izgarayı Büyüt"
-          >
-            <Plus size={12} aria-hidden="true" />
-          </button>
+          {isQuality ? (
+            <>
+              <GlassButtonGroup size="sm" aria-label="Izgara Alanı">
+                <GlassButtonGroupItem
+                  type="button"
+                  disabled={gridRadius <= ISO_MIN_GRID_RADIUS}
+                  onClick={() => onResizeGrid(-1)}
+                  aria-label="Izgarayı Küçült"
+                >
+                  <Minus size={12} aria-hidden="true" />
+                </GlassButtonGroupItem>
+                <GlassButtonGroupItem
+                  type="button"
+                  disabled={gridRadius >= ISO_MAX_GRID_RADIUS}
+                  onClick={() => onResizeGrid(1)}
+                  aria-label="Izgarayı Büyüt"
+                >
+                  <Plus size={12} aria-hidden="true" />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
+              <span className="iso-settings-step-val">
+                {gridSpan}×{gridSpan}
+              </span>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="iso-settings-step-btn"
+                disabled={gridRadius <= ISO_MIN_GRID_RADIUS}
+                onClick={() => onResizeGrid(-1)}
+                aria-label="Izgarayı Küçült"
+              >
+                <Minus size={12} aria-hidden="true" />
+              </button>
+              <span className="iso-settings-step-val">
+                {gridSpan}×{gridSpan}
+              </span>
+              <button
+                type="button"
+                className="iso-settings-step-btn"
+                disabled={gridRadius >= ISO_MAX_GRID_RADIUS}
+                onClick={() => onResizeGrid(1)}
+                aria-label="Izgarayı Büyüt"
+              >
+                <Plus size={12} aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -159,6 +159,31 @@
   gap: 12px;
 }
 
+.iso-login-top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iso-input-eye-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-input-eye-inline:hover {
+  color: var(--iso-text);
+}
+
+.iso-login-enter-glass {
+  margin-top: 4px;
+}
+
 .iso-login-heading {
   margin: 0;
   font-size: 20px;
@@ -238,10 +263,14 @@
 }
 
 .iso-login-row {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 34px;
+  padding: 2px 0;
   font-size: 12px;
 }
 
