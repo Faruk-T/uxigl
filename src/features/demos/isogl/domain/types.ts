@@ -71,11 +71,24 @@ export interface IsoFacilityModule {
   items: readonly IsoModuleItemRow[];
 }
 
+export interface IsoBrandLogoConfig {
+  /** Application / brand name shown on the hub, login page, and HUD (default: 'uxiGL'). */
+  name?: string;
+  /** Optional subtitle shown on the isometric login page (defaults to active blueprint title). */
+  subtitle?: string;
+  /** Custom 3D isometric transparent PNG URL for the app logo (defaults to '/demos/isogl/sprites/iso-uxigl-logo.png'). */
+  src?: string;
+  /** Built-in isometric sprite key fallback (default: 'iso-uxigl-logo'). */
+  spriteKey?: IsoSpriteKey;
+}
+
 export interface IsoFacility {
   id: string;
   code: string;
   label: string;
   spriteKey: IsoSpriteKey;
+  /** Optional custom image URL overriding `spriteKey` (used for custom brand logos or external sprites). */
+  spriteSrc?: string;
   grid: IsoGridCoord;
   /** Isometric tile footprint: 1 (1x1), 2 (2x2), or 3 (3x3). Defaults to 1. */
   span?: IsoGridSpan;
@@ -133,6 +146,8 @@ export interface IsoGLDemoProps {
   onOpenThemeStudio?: () => void;
   blueprint?: IsoBlueprint;
   initialBlueprintId?: string;
+  /** Central 3D isometric application logo configuration (defaults to uxiGL 3D isometric logo). */
+  brandLogo?: IsoBrandLogoConfig;
   skipLogin?: boolean;
   /** Controls facility pill label visibility: 'hover' (default), 'always', or 'hidden'. */
   defaultLabelVisibility?: IsoLabelVisibility;

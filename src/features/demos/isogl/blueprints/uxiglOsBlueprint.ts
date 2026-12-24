@@ -18,18 +18,18 @@ export const UXIGL_OS_BLUEPRINT: IsoBlueprint = {
   facilities: [
     {
       id: 'overview',
-      code: 'OS-00',
-      label: 'Dashboard',
-      spriteKey: 'iso-dashboard',
+      code: 'CORE-00',
+      label: 'uxiGL',
+      spriteKey: 'iso-uxigl-logo',
       osglAppId: 'overview',
       grid: { gx: 0, gy: 0 },
-      span: 1,
+      span: 2,
       status: 'active',
       kpi: 'Core',
-      accent: '#3B82F6',
+      accent: '#0EA5E9',
       isNexus: true,
       modules: [
-        { id: 'overview', label: 'Dashboard', metrics: [], items: [] },
+        { id: 'overview', label: 'uxiGL Core', metrics: [], items: [] },
       ],
     },
     {
@@ -192,10 +192,16 @@ export const UXIGL_OS_BLUEPRINT: IsoBlueprint = {
   links: [
     { id: 'os-l1', fromId: 'analytics', toId: 'overview', kind: 'data', label: 'KPI', flowState: 'flowing' },
     { id: 'os-l2', fromId: 'datatable-statcard', toId: 'overview', kind: 'data', label: 'Grid', flowState: 'flowing' },
-    { id: 'os-l3', fromId: 'products', toId: 'crm-orders', kind: 'workflow', label: 'Sipariş', flowState: 'flowing' },
-    { id: 'os-l4', fromId: 'forms', toId: 'elements-overview', kind: 'workflow', label: 'UI Kit', flowState: 'flowing' },
-    { id: 'os-l5', fromId: 'overview', toId: 'filemangl-explorer', kind: 'data', label: 'VFS', flowState: 'flowing' },
-    { id: 'os-l6', fromId: 'calendar', toId: 'messages', kind: 'workflow', label: 'Bildirim', flowState: 'flowing' },
+    { id: 'os-l3', fromId: 'filemangl-explorer', toId: 'overview', kind: 'data', label: 'VFS', flowState: 'flowing' },
+    { id: 'os-l4', fromId: 'elements-overview', toId: 'overview', kind: 'workflow', label: 'UI Kit', flowState: 'flowing' },
+    { id: 'os-l5', fromId: 'forms', toId: 'overview', kind: 'workflow', label: 'Form', flowState: 'flowing' },
+    { id: 'os-l6', fromId: 'products', toId: 'overview', kind: 'data', label: 'Katalog', flowState: 'flowing' },
+    { id: 'os-l7', fromId: 'crm-orders', toId: 'overview', kind: 'workflow', label: 'Sipariş', flowState: 'flowing' },
+    { id: 'os-l8', fromId: 'users', toId: 'overview', kind: 'data', label: 'Kimlik', flowState: 'flowing' },
+    { id: 'os-l9', fromId: 'calendar', toId: 'overview', kind: 'workflow', label: 'Takvim', flowState: 'flowing' },
+    { id: 'os-l10', fromId: 'messages', toId: 'overview', kind: 'workflow', label: 'Bildirim', flowState: 'flowing' },
+    { id: 'os-l11', fromId: 'page-kanban', toId: 'overview', kind: 'workflow', label: 'Görev', flowState: 'flowing' },
+    { id: 'os-l12', fromId: 'reports', toId: 'overview', kind: 'data', label: 'Rapor', flowState: 'flowing' },
   ],
   buildCatalog: [
     {

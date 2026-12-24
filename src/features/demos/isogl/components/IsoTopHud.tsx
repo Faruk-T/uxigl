@@ -9,12 +9,17 @@ import {
   Settings,
   Sun,
 } from 'lucide-react';
-import type { IsoBlueprint } from '../domain/types';
-import { getSpriteUrl } from '../engine/IsoTextureLoader';
+import type { IsoBlueprint, IsoBrandLogoConfig } from '../domain/types';
+import { resolveBrandLogoUrl } from '../engine/IsoTextureLoader';
+import {
+  IsoGlassCapsuleLayer,
+  IsoGlassControlLayer,
+} from './IsoGlassPrimitives';
 
 export interface IsoTopHudProps {
   blueprints: readonly IsoBlueprint[];
   activeBlueprint: IsoBlueprint;
+  brandLogo?: IsoBrandLogoConfig;
   facilityCount: number;
   linkCount: number;
   isDark: boolean;
@@ -38,6 +43,7 @@ export interface IsoTopHudProps {
 export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   blueprints,
   activeBlueprint,
+  brandLogo,
   facilityCount,
   linkCount,
   isDark,
@@ -54,43 +60,58 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
 }) => {
   return (
     <header className="iso-top-hud" data-testid="isogl-top-hud">
-      <div className="iso-hud-group iso-hud-brand">
+      <div className="iso-hud-group iso-hud-brand iso-glass-capsule" data-glass-host="">
+        <IsoGlassCapsuleLayer />
         <img
-          src={getSpriteUrl('iso-uxigl-logo')}
-          alt="uxiGL"
+          src={resolveBrandLogoUrl(brandLogo)}
+          alt={brandLogo?.name ?? 'uxiGL'}
           width={22}
           height={22}
           className="iso-brand-logo"
+          data-testid="isogl-hud-logo"
         />
         <span className="iso-status-led" aria-hidden="true" />
-        <strong className="iso-brand-name">IsoGL</strong>
+        <strong className="iso-brand-name">{brandLogo?.name ?? 'IsoGL'}</strong>
         <span className="iso-hud-chip">{isWebGL ? 'WebGL' : '2D'}</span>
         <span className="iso-hud-stat">{facilityCount} Birim</span>
         <span className="iso-hud-stat">{linkCount} Hat</span>
       </div>
 
       {blueprints.length > 1 && (
-        <div className="iso-hud-group iso-hud-switcher" role="tablist" aria-label="Domain Şablonu">
-          {blueprints.map((bp) => (
-            <button
-              key={bp.id}
-              type="button"
-              role="tab"
-              aria-selected={bp.id === activeBlueprint.id}
-              className={`iso-hud-tab ${bp.id === activeBlueprint.id ? 'is-active' : ''}`}
-              onClick={() => onSelectBlueprint(bp.id)}
-            >
-              <Layers size={13} aria-hidden="true" />
-              <span>{bp.shortLabel}</span>
-            </button>
-          ))}
+        <div
+          className="iso-hud-group iso-hud-switcher iso-glass-capsule"
+          data-glass-host=""
+          role="tablist"
+          aria-label="Domain Şablonu"
+        >
+          <IsoGlassCapsuleLayer />
+          {blueprints.map((bp) => {
+            const active = bp.id === activeBlueprint.id;
+            return (
+              <button
+                key={bp.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-glass-host={active ? '' : undefined}
+                className={`iso-hud-tab iso-glass-control ${active ? 'is-active' : ''}`}
+                onClick={() => onSelectBlueprint(bp.id)}
+              >
+                {active && <IsoGlassControlLayer material="tinted" />}
+                <Layers size={13} aria-hidden="true" />
+                <span>{bp.shortLabel}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
-      <div className="iso-hud-group iso-hud-actions">
+      <div className="iso-hud-group iso-hud-actions iso-glass-capsule" data-glass-host="">
+        <IsoGlassCapsuleLayer />
         <button
           type="button"
-          className={`iso-icon-btn ${settingsOpen ? 'is-active' : ''}`}
+          data-glass-host={settingsOpen ? '' : undefined}
+          className={`iso-icon-btn iso-glass-control ${settingsOpen ? 'is-active' : ''}`}
           onClick={onToggleSettings}
           aria-label="Görünüm Ayarları"
           aria-haspopup="dialog"
@@ -98,21 +119,24 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
           title="Görünüm Ayarları"
           data-testid="isogl-settings-toggle"
         >
+          {settingsOpen && <IsoGlassControlLayer material="tinted" />}
           <Settings size={15} aria-hidden="true" />
         </button>
         <button
           type="button"
-          className={`iso-icon-btn ${widgetsVisible ? 'is-active' : ''}`}
+          data-glass-host={widgetsVisible ? '' : undefined}
+          className={`iso-icon-btn iso-glass-control ${widgetsVisible ? 'is-active' : ''}`}
           onClick={onToggleWidgets}
           aria-label="Widget’lar"
           title="OSGL Widget’ları"
           data-testid="isogl-widgets-toggle"
         >
+          {widgetsVisible && <IsoGlassControlLayer material="tinted" />}
           <LayoutGrid size={15} aria-hidden="true" />
         </button>
         <button
           type="button"
-          className="iso-icon-btn"
+          className="iso-icon-btn iso-glass-control"
           onClick={onFocusCenter}
           aria-label="Merkeze Odaklan"
           title="Merkeze Odaklan"
@@ -121,7 +145,7 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
         </button>
         <button
           type="button"
-          className="iso-icon-btn"
+          className="iso-icon-btn iso-glass-control"
           onClick={onResetWorld}
           aria-label="Haritayı Sıfırla"
           title="Haritayı Sıfırla"
@@ -130,7 +154,7 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
         </button>
         <button
           type="button"
-          className="iso-icon-btn"
+          className="iso-icon-btn iso-glass-control"
           onClick={onToggleTheme}
           aria-label={isDark ? 'Açık Tema' : 'Koyu Tema'}
           title={isDark ? 'Açık Tema' : 'Koyu Tema'}
@@ -143,7 +167,7 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
         </button>
         <button
           type="button"
-          className="iso-icon-btn"
+          className="iso-icon-btn iso-glass-control"
           onClick={onLock}
           aria-label="Giriş Ekranı"
           title="Giriş Ekranı"

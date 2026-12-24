@@ -20,7 +20,7 @@ import {
   getFacilitySpan,
 } from '../domain/isoWorldRules';
 
-const STORAGE_PREFIX = 'uxigl:isogl:world:v2:';
+const STORAGE_PREFIX = 'uxigl:isogl:world:v3:';
 
 interface PersistedWorld {
   gridRadius?: number;

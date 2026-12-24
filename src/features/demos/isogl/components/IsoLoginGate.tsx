@@ -11,12 +11,17 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react';
-import type { IsoBlueprint } from '../domain/types';
-import { getSpriteUrl } from '../engine/IsoTextureLoader';
+import type { IsoBlueprint, IsoBrandLogoConfig } from '../domain/types';
+import { resolveBrandLogoUrl } from '../engine/IsoTextureLoader';
+import {
+  IsoGlassCapsuleLayer,
+  IsoGlassControlLayer,
+} from './IsoGlassPrimitives';
 
 export interface IsoLoginGateProps {
   blueprints: readonly IsoBlueprint[];
   activeBlueprint: IsoBlueprint;
+  brandLogo?: IsoBrandLogoConfig;
   isDark?: boolean;
   isWebGL?: boolean;
   onSelectBlueprint: (id: string) => void;
@@ -35,12 +40,16 @@ export interface IsoLoginGateProps {
 export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
   blueprints,
   activeBlueprint,
+  brandLogo,
   isDark = false,
   isWebGL = true,
   onSelectBlueprint,
   onToggleTheme,
   onEnter,
 }) => {
+  const logoSrc = resolveBrandLogoUrl(brandLogo);
+  const brandName = brandLogo?.name ?? 'uxiGL';
+  const brandSubtitle = brandLogo?.subtitle ?? activeBlueprint.title;
   const emailId = useId();
   const passwordId = useId();
   const [email, setEmail] = useState('admin@uxigl.io');
@@ -61,7 +70,13 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
 
   return (
     <div className="iso-login-backdrop" data-testid="isogl-login-gate">
-      <div className="iso-login-card" role="dialog" aria-label="uxiGL İzometrik Giriş">
+      <div
+        className="iso-login-card iso-glass-capsule"
+        data-glass-host=""
+        role="dialog"
+        aria-label="uxiGL İzometrik Giriş"
+      >
+        <IsoGlassCapsuleLayer />
         <div className="iso-login-visual">
           <div className="iso-login-iso-grid" aria-hidden="true" />
 
@@ -74,8 +89,8 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
             <div className="iso-login-pedestal-ring" aria-hidden="true" />
             <img
               className="iso-login-logo-img"
-              src={getSpriteUrl('iso-uxigl-logo')}
-              alt="uxiGL 3D İzometrik Logo"
+              src={logoSrc}
+              alt={`${brandName} 3D İzometrik Logo`}
               width={152}
               height={152}
               data-testid="isogl-3d-logo"
@@ -83,8 +98,8 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
           </div>
 
           <div className="iso-login-brand">
-            <h1 className="iso-login-title">uxiGL</h1>
-            <p className="iso-login-sub">{activeBlueprint.title}</p>
+            <h1 className="iso-login-title">{brandName}</h1>
+            <p className="iso-login-sub">{brandSubtitle}</p>
           </div>
 
           <div className="iso-login-stats">
@@ -238,9 +253,11 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
 
             <button
               type="submit"
-              className="iso-login-enter"
+              data-glass-host=""
+              className="iso-login-enter iso-glass-control"
               data-testid="isogl-enter-btn"
             >
+              <IsoGlassControlLayer material="tinted" pull />
               <span>Giriş Yap</span>
               <ArrowRight size={16} aria-hidden="true" />
             </button>

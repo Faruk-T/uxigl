@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTheme } from '../../providers/ThemeProvider';
 import { LiquidGlassProvider } from '../../providers/LiquidGlassContext';
+import { GlassSurfaceProvider } from '../../components/liquid-glass/glass-surface';
 import { FloatingWindows } from '../osgl/FloatingWindows';
 import { MobileActiveSheet } from '../osgl/MobileActiveSheet';
 import { useWindowManager } from '../osgl/useWindowManager';
@@ -16,6 +17,7 @@ import {
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
+import './isogl/styles/isogl.glass.css';
 import './isogl/styles/isogl.login.css';
 import './isogl/styles/isogl.settings.css';
 import './isogl/styles/isogl.windows.css';
@@ -25,11 +27,13 @@ import {
   resolveBlueprint,
 } from './isogl/domain/blueprintRegistry';
 import type {
+  IsoBrandLogoConfig,
   IsoFacility,
   IsoGLDemoProps,
   IsoGridCoord,
   IsoToolMode,
 } from './isogl/domain/types';
+import { resolveBrandLogoUrl } from './isogl/engine/IsoTextureLoader';
 import { adaptFacilitiesToOSApps } from './isogl/adapters/facilityToOSApp';
 import { useIsoWorldState } from './isogl/hooks/useIsoWorldState';
 import { useIsoEngine } from './isogl/hooks/useIsoEngine';
@@ -69,6 +73,7 @@ const DEFAULT_ISO_WIDGETS: Record<DesktopWidgetId, boolean> = {
 export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   blueprint: customBlueprint,
   initialBlueprintId,
+  brandLogo,
   skipLogin = false,
   defaultLabelVisibility = 'hover',
   renderModuleContent,
@@ -162,6 +167,21 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   const world = useIsoWorldState(activeBlueprint);
   const { removeFacility } = world;
 
+  const renderedFacilities = useMemo(() => {
+    if (!brandLogo) return world.facilities;
+    const customLogoUrl = resolveBrandLogoUrl(brandLogo);
+    return world.facilities.map((f) =>
+      f.isNexus
+        ? {
+            ...f,
+            label: brandLogo.name ?? f.label,
+            spriteKey: brandLogo.spriteKey ?? f.spriteKey,
+            spriteSrc: customLogoUrl,
+          }
+        : f,
+    );
+  }, [world.facilities, brandLogo]);
+
   const handleRemoveFacility = useCallback(
     (facilityId: string) => {
       removeFacility(facilityId);
@@ -171,8 +191,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
 
   const osApps = useMemo(
-    () => adaptFacilitiesToOSApps(world.facilities, handleRemoveFacility),
-    [world.facilities, handleRemoveFacility],
+    () => adaptFacilitiesToOSApps(renderedFacilities, handleRemoveFacility),
+    [renderedFacilities, handleRemoveFacility],
   );
 
   const osWin = useWindowManager({
@@ -237,7 +257,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
 
   const engine = useIsoEngine({
     gridRadius: world.gridRadius,
-    facilities: world.facilities,
+    facilities: renderedFacilities,
     links: world.links,
     isDark,
     reducedMotion: Boolean(preferences.reducedMotion),
@@ -316,6 +336,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
 
   return (
     <LiquidGlassProvider active={qualityMode === 'quality'}>
+      <GlassSurfaceProvider surface="hybrid">
       <div
         className="iso-demo-root"
         data-iso-theme={isDark ? 'dark' : 'light'}
@@ -323,7 +344,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       >
         <IsoViewportCanvas
           canvasRef={engine.canvasRef}
-          facilities={world.facilities}
+          facilities={renderedFacilities}
           camera={engine.cameraSnapshot}
           viewport={engine.viewportSnapshot}
           toolMode={world.toolMode}
@@ -342,6 +363,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           <IsoLoginGate
             blueprints={availableBlueprints}
             activeBlueprint={activeBlueprint}
+            brandLogo={brandLogo}
             isDark={isDark}
             isWebGL={engine.isWebGL}
             onSelectBlueprint={handleSelectBlueprint}
@@ -353,7 +375,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
             <IsoTopHud
               blueprints={availableBlueprints}
               activeBlueprint={activeBlueprint}
-              facilityCount={world.facilities.length}
+              brandLogo={brandLogo}
+              facilityCount={renderedFacilities.length}
               linkCount={world.links.length}
               isDark={isDark}
               isWebGL={engine.isWebGL}
@@ -530,6 +553,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           </>
         )}
       </div>
+      </GlassSurfaceProvider>
     </LiquidGlassProvider>
   );
 };
