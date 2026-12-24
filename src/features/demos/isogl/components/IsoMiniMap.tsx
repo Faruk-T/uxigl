@@ -9,6 +9,7 @@ export interface IsoMiniMapProps {
   selectedFacilityId: string | null;
   camera?: { x: number; y: number; zoom: number };
   viewport?: { width: number; height: number };
+  onPanToGrid?: (gx: number, gy: number) => void;
   onFocusFacility: (facility: IsoFacility) => void;
 }
 
@@ -24,16 +25,30 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
   selectedFacilityId,
   camera,
   viewport,
+  onPanToGrid,
   onFocusFacility,
 }) => {
   const size = 124;
   const center = size * 0.5;
   const scale = (size * 0.42) / Math.max(1, gridRadius);
+  const draggingRef = React.useRef(false);
 
   const toRadar = (gx: number, gy: number) => ({
     x: center + (gx - gy) * scale * 0.65,
     y: center + (gx + gy) * scale * 0.42,
   });
+
+  const panFromPointer = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!onPanToGrid) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rx = ((e.clientX - rect.left) / rect.width) * size - center;
+    const ry = ((e.clientY - rect.top) / rect.height) * size - center;
+    const diff = rx / (scale * 0.65);
+    const sum = ry / (scale * 0.42);
+    const gx = Math.max(-gridRadius, Math.min(gridRadius, (sum + diff) * 0.5));
+    const gy = Math.max(-gridRadius, Math.min(gridRadius, (sum - diff) * 0.5));
+    onPanToGrid(gx, gy);
+  };
 
   const byId = new Map(facilities.map((f) => [f.id, f]));
 
@@ -67,6 +82,23 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         className="iso-minimap-svg"
+        style={{ cursor: onPanToGrid ? 'grab' : undefined, touchAction: 'none' }}
+        onPointerDown={(e) => {
+          if (!onPanToGrid) return;
+          draggingRef.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          panFromPointer(e);
+        }}
+        onPointerMove={(e) => {
+          if (!draggingRef.current) return;
+          panFromPointer(e);
+        }}
+        onPointerUp={() => {
+          draggingRef.current = false;
+        }}
+        onPointerCancel={() => {
+          draggingRef.current = false;
+        }}
       >
         <polygon
           points={`${center},12 ${size - 10},${center} ${center},${size - 12} 10,${center}`}
@@ -118,9 +150,9 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
             width={viewRect.width}
             height={viewRect.height}
             rx={3}
-            fill="rgba(14, 165, 233, 0.14)"
-            stroke="var(--iso-accent)"
-            strokeWidth={1.5}
+            fill="rgba(16, 185, 129, 0.22)"
+            stroke="#10B981"
+            strokeWidth={2}
             style={{ pointerEvents: 'none' }}
           />
         )}

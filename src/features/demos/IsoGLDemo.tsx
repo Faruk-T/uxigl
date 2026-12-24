@@ -532,6 +532,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               selectedFacilityId={world.selectedFacilityId}
               camera={engine.camera}
               viewport={engine.viewport}
+              onPanToGrid={(gx, gy) => engine.focusGrid(gx, gy)}
               onFocusFacility={(f) => {
                 world.setSelectedFacilityId(f.id);
                 engine.focusGrid(f.grid.gx, f.grid.gy, 1.1);
