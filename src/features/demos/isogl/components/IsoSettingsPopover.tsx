@@ -197,10 +197,8 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
       data-testid="isogl-settings-popover"
       style={{
         width: 392,
-        minWidth: 320,
         maxWidth: 'calc(100vw - 24px)',
         maxHeight: 'calc(100vh - 96px)',
-        resize: 'both',
         overflowX: 'hidden',
         overflowY: 'auto',
         boxSizing: 'border-box',
