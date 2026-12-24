@@ -10,6 +10,7 @@ import {
   Sun,
 } from 'lucide-react';
 import type { IsoBlueprint } from '../domain/types';
+import { getSpriteUrl } from '../engine/IsoTextureLoader';
 
 export interface IsoTopHudProps {
   blueprints: readonly IsoBlueprint[];
@@ -54,6 +55,13 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   return (
     <header className="iso-top-hud" data-testid="isogl-top-hud">
       <div className="iso-hud-group iso-hud-brand">
+        <img
+          src={getSpriteUrl('iso-uxigl-logo')}
+          alt="uxiGL"
+          width={22}
+          height={22}
+          className="iso-brand-logo"
+        />
         <span className="iso-status-led" aria-hidden="true" />
         <strong className="iso-brand-name">IsoGL</strong>
         <span className="iso-hud-chip">{isWebGL ? 'WebGL' : '2D'}</span>

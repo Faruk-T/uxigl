@@ -16,6 +16,7 @@ import {
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
+import './isogl/styles/isogl.login.css';
 import './isogl/styles/isogl.settings.css';
 import './isogl/styles/isogl.windows.css';
 import './isogl/styles/isogl.responsive.css';
@@ -341,7 +342,10 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           <IsoLoginGate
             blueprints={availableBlueprints}
             activeBlueprint={activeBlueprint}
+            isDark={isDark}
+            isWebGL={engine.isWebGL}
             onSelectBlueprint={handleSelectBlueprint}
+            onToggleTheme={toggleMode}
             onEnter={handleEnter}
           />
         ) : (

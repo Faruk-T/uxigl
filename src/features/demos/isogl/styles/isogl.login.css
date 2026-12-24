@@ -1,0 +1,427 @@
+/* ============================================================================
+ * IsoGL — ISOMETRIC 3D LOGIN PAGE (Light & Dark Adaptive, Zero Overflow)
+ * ============================================================================ */
+
+.iso-login-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--iso-accent) 10%, color-mix(in srgb, var(--iso-bg) 52%, transparent)),
+    color-mix(in srgb, var(--iso-bg) 74%, transparent) 75%
+  );
+  backdrop-filter: blur(10px);
+}
+
+.iso-login-card {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) minmax(300px, 1.08fr);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border-strong);
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--iso-accent) 20%, var(--iso-border-strong)),
+    0 24px 64px rgba(15, 23, 42, 0.24);
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-card {
+  box-shadow:
+    0 6px 0 rgba(6, 182, 212, 0.24),
+    0 28px 72px rgba(0, 0, 0, 0.65);
+}
+
+/* Left Isometric Diorama Showcase Panel */
+.iso-login-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--iso-accent) 16%, var(--iso-surface-elevated)) 0%,
+      color-mix(in srgb, var(--iso-accent) 6%, var(--iso-surface-strong)) 100%
+    );
+  border-right: 1px solid var(--iso-border);
+}
+
+.iso-login-iso-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(30deg, color-mix(in srgb, var(--iso-accent) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(150deg, color-mix(in srgb, var(--iso-accent) 18%, transparent) 1px, transparent 1px);
+  background-size: 36px 21px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 28%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 28%, transparent 82%);
+}
+
+.iso-login-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iso-accent);
+  background: color-mix(in srgb, var(--iso-accent) 13%, var(--iso-surface-strong));
+  border: 1px solid color-mix(in srgb, var(--iso-accent) 28%, transparent);
+}
+
+.iso-login-pedestal {
+  position: relative;
+  z-index: 1;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iso-login-pedestal-ring {
+  position: absolute;
+  bottom: 10px;
+  width: 112px;
+  height: 112px;
+  border-radius: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--iso-accent) 44%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--iso-accent) 24%, transparent) 0%,
+    transparent 70%
+  );
+  transform: rotateX(60deg) rotateZ(-45deg);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--iso-accent) 22%, transparent);
+}
+
+.iso-login-logo-img {
+  position: relative;
+  z-index: 2;
+  width: 152px;
+  height: 152px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.22));
+  animation: iso-logo-float 4.8s ease-in-out infinite;
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-logo-img {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes iso-logo-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.iso-login-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.iso-login-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--iso-text);
+}
+
+.iso-login-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--iso-text-muted);
+}
+
+.iso-login-stats {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: var(--iso-surface);
+  border: 1px solid var(--iso-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--iso-text-muted);
+}
+
+.iso-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--iso-text-muted);
+}
+
+/* Right Sign-In Form Panel */
+.iso-login-form-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 28px 26px;
+}
+
+.iso-login-form-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iso-login-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--iso-text);
+}
+
+.iso-login-desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--iso-text-muted);
+}
+
+.iso-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.iso-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iso-field-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--iso-text);
+}
+
+.iso-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iso-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--iso-text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.iso-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 38px 10px 36px;
+  border-radius: 11px;
+  border: 1px solid var(--iso-border-strong);
+  background: var(--iso-surface-elevated);
+  color: var(--iso-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.iso-input:focus {
+  border-color: var(--iso-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iso-accent) 22%, transparent);
+}
+
+.iso-input-eye {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-input-eye:hover {
+  color: var(--iso-text);
+}
+
+.iso-login-domains {
+  display: flex;
+  gap: 6px;
+}
+
+.iso-domain-pill {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--iso-border);
+  background: transparent;
+  color: var(--iso-text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iso-domain-pill.is-active {
+  border-color: var(--iso-accent);
+  background: color-mix(in srgb, var(--iso-accent) 15%, transparent);
+  color: var(--iso-accent);
+}
+
+.iso-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.iso-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-remember input {
+  accent-color: var(--iso-accent);
+}
+
+.iso-passkey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--iso-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-login-error {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-error {
+  color: #f87171;
+}
+
+.iso-login-enter {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--iso-accent) 68%, #000);
+  transition: transform 100ms ease, box-shadow 100ms ease, filter 140ms ease;
+}
+
+.iso-login-enter:hover {
+  filter: brightness(1.06);
+}
+
+.iso-login-enter:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--iso-accent) 68%, #000);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-login-logo-img {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .iso-login-card {
+    max-width: 420px;
+    grid-template-columns: 1fr;
+  }
+
+  .iso-login-visual {
+    padding: 20px 20px 18px;
+    gap: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--iso-border);
+  }
+
+  .iso-login-pedestal {
+    width: 124px;
+    height: 124px;
+  }
+
+  .iso-login-pedestal-ring {
+    width: 82px;
+    height: 82px;
+  }
+
+  .iso-login-logo-img {
+    width: 112px;
+    height: 112px;
+  }
+
+  .iso-login-form-pane {
+    padding: 20px;
+    gap: 14px;
+  }
+}
