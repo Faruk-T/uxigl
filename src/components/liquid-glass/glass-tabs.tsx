@@ -22,7 +22,7 @@ import { GlassLayer } from './glass-layer'
 import { GlassLens } from './glass-lens'
 import { DEFAULT_SURFACE, useGlassSurface, type GlassSurface } from './glass-surface'
 
-export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string }
+export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string; 'data-testid'?: string }
 export type GlassTabsAppearance = 'default' | 'glass'
 export type GlassTabsActiveTone = 'neutral' | 'violet'
 
@@ -124,6 +124,7 @@ export function GlassTabs<T extends string>({
             key={o.value}
             value={o.value}
             aria-label={o['aria-label']}
+            data-testid={o['data-testid']}
             className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${sizes[size]} ${
               selected && isTintedActive
                 ? '!text-white [[data-glass-traveling]_&]:!text-neutral-700 dark:[[data-glass-traveling]_&]:!text-neutral-200'
