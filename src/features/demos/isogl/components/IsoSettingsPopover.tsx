@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Eye,
   EyeOff,
@@ -156,6 +156,38 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
     LINK_MODE_OPTIONS.find((opt) => opt.value === linkVisibility)?.hint ?? '';
   const gridSpan = gridRadius * 2 + 1;
 
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+  } | null>(null);
+
+  const handleHeaderPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as Element).closest('button')) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: offset.x,
+      originY: offset.y,
+    };
+  };
+
+  const handleHeaderPointerMove = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    setOffset({
+      x: drag.originX + (e.clientX - drag.startX),
+      y: drag.originY + (e.clientY - drag.startY),
+    });
+  };
+
+  const handleHeaderPointerUp = () => {
+    dragRef.current = null;
+  };
+
   return (
     <section
       className={`iso-settings-popover ${isQuality ? 'iso-glass-capsule' : ''}`}
@@ -163,11 +195,26 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
       role="dialog"
       aria-label="IsoGL Görünüm Ayarları"
       data-testid="isogl-settings-popover"
-      style={{ width: 368, maxWidth: 'calc(100% - 24px)', minWidth: 300, resize: 'both', overflow: 'auto' }}
+      style={{
+        width: 392,
+        maxWidth: 'calc(100vw - 24px)',
+        maxHeight: 'calc(100vh - 96px)',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        boxSizing: 'border-box',
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+      }}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {isQuality && <IsoGlassCapsuleLayer />}
-      <div className="iso-settings-header">
+      <div
+        className="iso-settings-header"
+        style={{ cursor: 'grab', userSelect: 'none', touchAction: 'none' }}
+        onPointerDown={handleHeaderPointerDown}
+        onPointerMove={handleHeaderPointerMove}
+        onPointerUp={handleHeaderPointerUp}
+        onPointerCancel={handleHeaderPointerUp}
+      >
         <strong className="iso-settings-title">Görünüm Ayarları</strong>
         <button
           type="button"
