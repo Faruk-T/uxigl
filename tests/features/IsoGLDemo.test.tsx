@@ -87,7 +87,7 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     expect(screen.getByText('Kaynak binaya tıkla')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('isogl-tool-build'));
-    expect(screen.getByRole('listbox', { name: 'İnşa Kataloğu' })).toBeInTheDocument();
+    expect(screen.getByRole('tablist', { name: 'İnşa Kataloğu' })).toBeInTheDocument();
   });
 
   it('supports DDD custom blueprint injection and custom module renderer', () => {
@@ -152,35 +152,27 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     expect(screen.getByTestId('isogl-facility-overview')).toHaveClass('is-visible');
   });
 
-  it('applies performant Liquid Glass hosts to dock capsules and only the active tool/palette item', () => {
+  it('defaults to Quality Mode with Liquid Glass controls (GlassTabBar, GlassTabs, GlassInput) and switches cleanly to Performance Mode', () => {
     renderIsoGL({ skipLogin: true });
 
+    const root = screen.getByTestId('isogl-demo');
+    expect(root).toHaveAttribute('data-iso-quality', 'quality');
+    expect(root).toHaveAttribute('data-liquid-glass-root', '');
+
     const dock = screen.getByTestId('isogl-build-dock');
-    const selectBtn = screen.getByTestId('isogl-tool-select');
-    const buildBtn = screen.getByTestId('isogl-tool-build');
+    expect(dock).toHaveAttribute('data-quality-mode', 'quality');
+    expect(dock.querySelector('.iso-dock-glass-row')).toBeInTheDocument();
 
-    // Outer tool dock bar is a shared glass capsule
-    const dockBar = dock.querySelector('.iso-dock-bar');
-    expect(dockBar).toHaveAttribute('data-glass-host');
+    // Build mode opens the Liquid Glass v4 GlassTabBar in Quality Mode
+    fireEvent.click(screen.getByTestId('isogl-tool-build'));
+    const tablist = screen.getByRole('tablist', { name: 'İnşa Kataloğu' });
+    expect(tablist).toHaveAttribute('data-glass-host');
 
-    // Only the active tool button mounts a glass control host (keeps WebGL view count low)
-    expect(selectBtn).toHaveAttribute('data-glass-host');
-    expect(buildBtn).not.toHaveAttribute('data-glass-host');
-
-    // Switching to Build mode moves the active glass host and opens the shared glass build palette
-    fireEvent.click(buildBtn);
-    expect(buildBtn).toHaveAttribute('data-glass-host');
-    expect(selectBtn).not.toHaveAttribute('data-glass-host');
-
-    const palette = dock.querySelector('.iso-build-palette');
-    expect(palette).toHaveAttribute('data-glass-host');
-
-    const options = screen.getAllByRole('option');
-    const activeGlassOptions = options.filter((el) =>
-      el.hasAttribute('data-glass-host'),
-    );
-    expect(activeGlassOptions).toHaveLength(1);
-    expect(activeGlassOptions[0]).toHaveAttribute('aria-selected', 'true');
+    // Switch to Performance Mode from top HUD quick toggle
+    fireEvent.click(screen.getByTestId('isogl-quality-toggle'));
+    expect(root).toHaveAttribute('data-iso-quality', 'performance');
+    expect(dock).toHaveAttribute('data-quality-mode', 'performance');
+    expect(screen.getByRole('listbox', { name: 'İnşa Kataloğu' })).toBeInTheDocument();
   });
 
   it('anchors the default uxiGL 3D isometric logo at center with all modules linked and supports custom brandLogo override', () => {
