@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { IsoFacility, IsoGridSpan } from '../domain/types';
 import { canRemoveFacility, getFacilitySpan } from '../domain/isoWorldRules';
+import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoContextMenuState {
   x: number;
@@ -83,12 +84,14 @@ export const IsoContextMenu: React.FC<IsoContextMenuProps> = ({
 
   return (
     <div
-      className="iso-context-menu"
+      className="iso-context-menu iso-glass-capsule"
+      data-glass-host=""
       style={{ left: Math.max(8, safeX), top: Math.max(8, safeY) }}
       role="menu"
       data-testid="isogl-context-menu"
       onPointerDown={(e) => e.stopPropagation()}
     >
+      <IsoGlassCapsuleLayer />
       {menu.facility ? (
         <>
           <div className="iso-ctx-header">

@@ -13,6 +13,7 @@ import {
   ISO_MIN_GRID_RADIUS,
 } from '../domain/isoWorldRules';
 import type { IsoLabelVisibility } from '../domain/types';
+import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoSettingsPopoverProps {
   labelVisibility: IsoLabelVisibility;
@@ -102,12 +103,14 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
 
   return (
     <section
-      className="iso-settings-popover"
+      className="iso-settings-popover iso-glass-capsule"
+      data-glass-host=""
       role="dialog"
       aria-label="IsoGL Görünüm Ayarları"
       data-testid="isogl-settings-popover"
       onPointerDown={(e) => e.stopPropagation()}
     >
+      <IsoGlassCapsuleLayer />
       <div className="iso-settings-header">
         <strong className="iso-settings-title">Görünüm Ayarları</strong>
         <button

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { IsoFacility, IsoProcessLink } from '../domain/types';
+import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoMiniMapProps {
   gridRadius: number;
@@ -33,7 +34,12 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
   const byId = new Map(facilities.map((f) => [f.id, f]));
 
   return (
-    <aside className="iso-minimap" aria-label="Mini Harita">
+    <aside
+      className="iso-minimap iso-glass-capsule"
+      data-glass-host=""
+      aria-label="Mini Harita"
+    >
+      <IsoGlassCapsuleLayer />
       <svg
         width={size}
         height={size}
