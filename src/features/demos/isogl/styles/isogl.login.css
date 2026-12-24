@@ -25,7 +25,7 @@
   display: grid;
   grid-template-columns: minmax(340px, 1.04fr) minmax(320px, 0.96fr);
   border-radius: 24px;
-  overflow: hidden;
+  overflow: visible;
   background: var(--iso-surface-strong);
   border: 1px solid var(--iso-border-strong);
   box-shadow:
@@ -49,19 +49,22 @@
   gap: 10px;
   padding: 24px;
   text-align: center;
-  overflow: hidden;
+  overflow: visible;
+  border-radius: 24px 0 0 24px;
   background:
     linear-gradient(
       155deg,
-      color-mix(in srgb, var(--iso-accent) 16%, var(--iso-surface-elevated)) 0%,
-      color-mix(in srgb, var(--iso-accent) 6%, var(--iso-surface-strong)) 100%
+      color-mix(in srgb, var(--iso-accent) 16%, transparent) 0%,
+      color-mix(in srgb, var(--iso-accent) 4%, transparent) 100%
     );
-  border-right: 1px solid var(--iso-border);
+  border-right: 1px solid color-mix(in srgb, var(--iso-border) 55%, transparent);
 }
 
 .iso-login-iso-grid {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
   pointer-events: none;
   opacity: 0.42;
   background-image:
@@ -74,20 +77,21 @@
 
 .iso-login-pedestal {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 312px;
-  height: 312px;
+  height: 300px;
   max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 .iso-login-pedestal-ring {
   position: absolute;
-  bottom: 18px;
-  width: 210px;
-  height: 210px;
+  bottom: 10px;
+  width: 224px;
+  height: 224px;
   border-radius: 32px;
   border: 1.5px solid color-mix(in srgb, var(--iso-accent) 44%, transparent);
   background: radial-gradient(
@@ -101,12 +105,16 @@
 
 .iso-login-logo-img {
   position: relative;
-  z-index: 2;
-  width: 304px;
-  height: 304px;
-  max-width: 100%;
+  z-index: 4;
+  width: 416px;
+  height: 416px;
+  max-width: none;
+  flex-shrink: 0;
+  margin-top: -54px;
+  margin-bottom: -18px;
   object-fit: contain;
-  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.22));
+  pointer-events: none;
+  filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.28));
   animation: iso-logo-float 4.8s ease-in-out infinite;
 }
 
@@ -348,32 +356,39 @@
 }
 
 @media (max-width: 760px) {
+  .iso-login-backdrop {
+    padding: 52px 20px 24px;
+  }
+
   .iso-login-card {
     max-width: 420px;
     grid-template-columns: 1fr;
   }
 
   .iso-login-visual {
-    padding: 20px 20px 18px;
-    gap: 10px;
+    padding: 18px 20px 18px;
+    gap: 8px;
+    border-radius: 24px 24px 0 0;
     border-right: none;
-    border-bottom: 1px solid var(--iso-border);
+    border-bottom: 1px solid color-mix(in srgb, var(--iso-border) 55%, transparent);
   }
 
   .iso-login-pedestal {
     width: 232px;
-    height: 232px;
+    height: 196px;
   }
 
   .iso-login-pedestal-ring {
-    width: 156px;
-    height: 156px;
-    bottom: 12px;
+    width: 164px;
+    height: 164px;
+    bottom: 6px;
   }
 
   .iso-login-logo-img {
-    width: 224px;
-    height: 224px;
+    width: 296px;
+    height: 296px;
+    margin-top: -58px;
+    margin-bottom: -14px;
   }
 
   .iso-login-form-pane {
