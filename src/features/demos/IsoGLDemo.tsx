@@ -41,6 +41,7 @@ import { useIsoPreferences } from './isogl/hooks/useIsoPreferences';
 import { IsoLoginGate } from './isogl/components/IsoLoginGate';
 import { IsoTopHud } from './isogl/components/IsoTopHud';
 import { IsoSettingsPopover } from './isogl/components/IsoSettingsPopover';
+import { IsoLockScreen } from './isogl/components/IsoLockScreen';
 import { IsoBuildDock } from './isogl/components/IsoBuildDock';
 import { IsoMiniMap } from './isogl/components/IsoMiniMap';
 import { IsoFacilityWindowBody } from './isogl/components/IsoFacilityWindowBody';
@@ -105,6 +106,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
   const [widgetsVisible, setWidgetsVisible] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [locked, setLocked] = useState(false);
   const {
     labelVisibility,
     setLabelVisibility,
@@ -397,6 +399,10 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 osWin.setWindows([]);
                 setMobileOpenAppId(null);
               }}
+              onLockScreen={() => {
+                setSettingsOpen(false);
+                setLocked(true);
+              }}
               onLock={() => {
                 osWin.setWindows([]);
                 setMobileOpenAppId(null);
@@ -404,6 +410,14 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 setEntered(false);
               }}
             />
+
+            {locked && (
+              <IsoLockScreen
+                brandName={brandLogo?.name}
+                logoSrc={brandLogo?.src}
+                onUnlock={() => setLocked(false)}
+              />
+            )}
 
             {settingsOpen && (
               <IsoSettingsPopover

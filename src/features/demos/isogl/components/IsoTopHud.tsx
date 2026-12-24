@@ -4,6 +4,7 @@ import {
   Gauge,
   LayoutGrid,
   Layers,
+  Lock,
   LogOut,
   Moon,
   RotateCcw,
@@ -39,6 +40,7 @@ export interface IsoTopHudProps {
   onToggleTheme: () => void;
   onFocusCenter: () => void;
   onResetWorld: () => void;
+  onLockScreen?: () => void;
   onLock: () => void;
 }
 
@@ -65,6 +67,7 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   onToggleTheme,
   onFocusCenter,
   onResetWorld,
+  onLockScreen,
   onLock,
 }) => {
   const isQuality = qualityMode === 'quality';
@@ -198,6 +201,17 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
                 <Moon size={14} aria-hidden="true" />
               )}
             </GlassButtonGroupItem>
+            {onLockScreen && (
+              <GlassButtonGroupItem
+                type="button"
+                onClick={onLockScreen}
+                aria-label="Oturumu Kilitle"
+                title="Oturumu Kilitle"
+                data-testid="isogl-lock-btn"
+              >
+                <Lock size={14} aria-hidden="true" />
+              </GlassButtonGroupItem>
+            )}
             <GlassButtonGroupItem
               type="button"
               onClick={onLock}
@@ -275,6 +289,18 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
               <Moon size={15} aria-hidden="true" />
             )}
           </button>
+          {onLockScreen && (
+            <button
+              type="button"
+              className="iso-icon-btn"
+              onClick={onLockScreen}
+              aria-label="Oturumu Kilitle"
+              title="Oturumu Kilitle"
+              data-testid="isogl-lock-btn"
+            >
+              <Lock size={15} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             className="iso-icon-btn"
