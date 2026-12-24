@@ -21,6 +21,7 @@ export interface UseIsoEngineOptions {
   gridRadius: number;
   facilities: readonly IsoFacility[];
   links: readonly IsoProcessLink[];
+  linkVisibility?: 'all' | 'selected' | 'hidden';
   isDark: boolean;
   reducedMotion: boolean;
   toolMode: IsoToolMode;
@@ -112,6 +113,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     options.gridRadius,
     options.facilities,
     options.links,
+    options.linkVisibility,
     options.isDark,
     options.toolMode,
     options.activeTemplate,
@@ -264,6 +266,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
         hoveredFacilityId: hoveredFacilityRef.current,
         selectedFacilityId: cur.selectedFacilityId,
         connectSourceId: cur.connectSourceId,
+        linkVisibility: cur.linkVisibility ?? 'all',
         hoveredTile: hoveredTileRef.current,
         ghostTile,
         draggingFacilityId: draggingRef.current?.facility.id ?? null,

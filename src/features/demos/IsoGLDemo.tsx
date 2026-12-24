@@ -105,9 +105,12 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
   const [widgetsVisible, setWidgetsVisible] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const { labelVisibility, setLabelVisibility } = useIsoPreferences(
-    defaultLabelVisibility,
-  );
+  const {
+    labelVisibility,
+    setLabelVisibility,
+    linkVisibility,
+    setLinkVisibility,
+  } = useIsoPreferences(defaultLabelVisibility);
   const [widgetPositions, setWidgetPositions] = useState<
     Record<DesktopWidgetId, WidgetPosition>
   >(() =>
@@ -256,6 +259,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     gridRadius: world.gridRadius,
     facilities: renderedFacilities,
     links: world.links,
+    linkVisibility,
     isDark,
     reducedMotion: Boolean(preferences.reducedMotion),
     toolMode: world.toolMode,
@@ -405,6 +409,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               <IsoSettingsPopover
                 labelVisibility={labelVisibility}
                 onChangeLabelVisibility={setLabelVisibility}
+                linkVisibility={linkVisibility}
+                onChangeLinkVisibility={setLinkVisibility}
                 widgetsVisible={widgetsVisible}
                 onToggleWidgets={() => setWidgetsVisible((v) => !v)}
                 isDark={isDark}

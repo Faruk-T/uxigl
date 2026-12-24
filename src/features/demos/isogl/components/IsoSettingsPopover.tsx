@@ -2,9 +2,11 @@ import React, { useEffect } from 'react';
 import {
   Eye,
   EyeOff,
+  Focus,
   Minus,
   MousePointerClick,
   Plus,
+  Waypoints,
   X,
 } from 'lucide-react';
 import {
@@ -18,12 +20,14 @@ import {
   ISO_MAX_GRID_RADIUS,
   ISO_MIN_GRID_RADIUS,
 } from '../domain/isoWorldRules';
-import type { IsoLabelVisibility } from '../domain/types';
+import type { IsoLabelVisibility, IsoLinkVisibility } from '../domain/types';
 import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoSettingsPopoverProps {
   labelVisibility: IsoLabelVisibility;
   onChangeLabelVisibility: (mode: IsoLabelVisibility) => void;
+  linkVisibility: IsoLinkVisibility;
+  onChangeLinkVisibility: (mode: IsoLinkVisibility) => void;
   widgetsVisible: boolean;
   onToggleWidgets: () => void;
   isDark: boolean;
@@ -63,6 +67,34 @@ const LABEL_MODE_OPTIONS: readonly LabelModeOption[] = [
   },
 ];
 
+interface LinkModeOption {
+  value: IsoLinkVisibility;
+  label: string;
+  hint: string;
+  icon: React.FC<{ size?: number }>;
+}
+
+const LINK_MODE_OPTIONS: readonly LinkModeOption[] = [
+  {
+    value: 'all',
+    label: 'Tümü',
+    hint: 'Haritadaki tüm bağlantı çizgileri her zaman görünür.',
+    icon: Waypoints,
+  },
+  {
+    value: 'selected',
+    label: 'Seçili',
+    hint: 'Yalnızca üzerine gelinen veya seçili modüle bağlı çizgiler görünür.',
+    icon: Focus,
+  },
+  {
+    value: 'hidden',
+    label: 'Gizli',
+    hint: 'Tüm bağlantı çizgileri gizlenir; sade bir harita görünümü sunar.',
+    icon: EyeOff,
+  },
+];
+
 /**
  * ============================================================================
  * IsoGL — MAP & DISPLAY SETTINGS POPOVER (Quality: Liquid Glass, Performance: CSS)
@@ -71,6 +103,8 @@ const LABEL_MODE_OPTIONS: readonly LabelModeOption[] = [
 export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   labelVisibility,
   onChangeLabelVisibility,
+  linkVisibility,
+  onChangeLinkVisibility,
   widgetsVisible,
   onToggleWidgets,
   isDark,
@@ -107,6 +141,8 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   const themeName = isDark ? 'dark' : 'light';
   const activeHint =
     LABEL_MODE_OPTIONS.find((opt) => opt.value === labelVisibility)?.hint ?? '';
+  const activeLinkHint =
+    LINK_MODE_OPTIONS.find((opt) => opt.value === linkVisibility)?.hint ?? '';
   const gridSpan = gridRadius * 2 + 1;
 
   return (
@@ -176,6 +212,53 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
           </div>
         )}
         <p className="iso-settings-hint">{activeHint}</p>
+      </div>
+
+      <div className="iso-settings-section">
+        <span className="iso-settings-label" id="iso-link-visibility-heading">
+          Bağlantı Çizgileri
+        </span>
+        {isQuality ? (
+          <GlassTabs
+            aria-label="Bağlantı Çizgileri"
+            size="sm"
+            surface="hybrid"
+            value={linkVisibility}
+            onValueChange={onChangeLinkVisibility}
+            className="w-full justify-between"
+            options={LINK_MODE_OPTIONS.map(({ value, label, icon: Icon }) => ({
+              value,
+              label,
+              icon: <Icon size={12} />,
+              'data-testid': `isogl-link-mode-${value}`,
+            }))}
+          />
+        ) : (
+          <div
+            className="iso-settings-segment"
+            role="radiogroup"
+            aria-labelledby="iso-link-visibility-heading"
+          >
+            {LINK_MODE_OPTIONS.map(({ value, label, icon: Icon }) => {
+              const active = linkVisibility === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  className={`iso-settings-seg-btn ${active ? 'is-active' : ''}`}
+                  data-testid={`isogl-link-mode-${value}`}
+                  onClick={() => onChangeLinkVisibility(value)}
+                >
+                  <Icon size={13} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <p className="iso-settings-hint">{activeLinkHint}</p>
       </div>
 
       <div className="iso-settings-divider" />

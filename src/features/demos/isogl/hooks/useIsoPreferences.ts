@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { IsoLabelVisibility } from '../domain/types';
+import type { IsoLabelVisibility, IsoLinkVisibility } from '../domain/types';
 
 const PREFS_STORAGE_KEY = 'uxigl:isogl:prefs:v1';
 
@@ -9,8 +9,15 @@ const VALID_LABEL_MODES: readonly IsoLabelVisibility[] = [
   'hidden',
 ];
 
+const VALID_LINK_MODES: readonly IsoLinkVisibility[] = [
+  'all',
+  'selected',
+  'hidden',
+];
+
 interface PersistedIsoPreferences {
   labelVisibility?: IsoLabelVisibility;
+  linkVisibility?: IsoLinkVisibility;
 }
 
 function isValidLabelVisibility(value: unknown): value is IsoLabelVisibility {
@@ -20,19 +27,38 @@ function isValidLabelVisibility(value: unknown): value is IsoLabelVisibility {
   );
 }
 
-function loadLabelVisibility(fallback: IsoLabelVisibility): IsoLabelVisibility {
-  if (typeof window === 'undefined') return fallback;
+function isValidLinkVisibility(value: unknown): value is IsoLinkVisibility {
+  return (
+    typeof value === 'string' &&
+    VALID_LINK_MODES.includes(value as IsoLinkVisibility)
+  );
+}
+
+function loadPreferences(
+  fallbackLabel: IsoLabelVisibility,
+  fallbackLink: IsoLinkVisibility,
+): { labelVisibility: IsoLabelVisibility; linkVisibility: IsoLinkVisibility } {
+  if (typeof window === 'undefined') {
+    return { labelVisibility: fallbackLabel, linkVisibility: fallbackLink };
+  }
   try {
     const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as PersistedIsoPreferences;
-    if (isValidLabelVisibility(parsed.labelVisibility)) {
-      return parsed.labelVisibility;
+    if (!raw) {
+      return { labelVisibility: fallbackLabel, linkVisibility: fallbackLink };
     }
+    const parsed = JSON.parse(raw) as PersistedIsoPreferences;
+    return {
+      labelVisibility: isValidLabelVisibility(parsed.labelVisibility)
+        ? parsed.labelVisibility
+        : fallbackLabel,
+      linkVisibility: isValidLinkVisibility(parsed.linkVisibility)
+        ? parsed.linkVisibility
+        : fallbackLink,
+    };
   } catch {
     // Ignore corrupt localStorage entries
   }
-  return fallback;
+  return { labelVisibility: fallbackLabel, linkVisibility: fallbackLink };
 }
 
 /**
@@ -42,28 +68,46 @@ function loadLabelVisibility(fallback: IsoLabelVisibility): IsoLabelVisibility {
  */
 export function useIsoPreferences(
   defaultLabelVisibility: IsoLabelVisibility = 'hover',
+  defaultLinkVisibility: IsoLinkVisibility = 'all',
 ) {
   const [labelVisibility, setLabelVisibilityState] =
-    useState<IsoLabelVisibility>(() =>
-      loadLabelVisibility(defaultLabelVisibility),
+    useState<IsoLabelVisibility>(
+      () =>
+        loadPreferences(defaultLabelVisibility, defaultLinkVisibility)
+          .labelVisibility,
+    );
+  const [linkVisibility, setLinkVisibilityState] =
+    useState<IsoLinkVisibility>(
+      () =>
+        loadPreferences(defaultLabelVisibility, defaultLinkVisibility)
+          .linkVisibility,
     );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      const payload: PersistedIsoPreferences = { labelVisibility };
+      const payload: PersistedIsoPreferences = {
+        labelVisibility,
+        linkVisibility,
+      };
       window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage quota errors
     }
-  }, [labelVisibility]);
+  }, [labelVisibility, linkVisibility]);
 
   const setLabelVisibility = useCallback((mode: IsoLabelVisibility) => {
     setLabelVisibilityState(mode);
   }, []);
 
+  const setLinkVisibility = useCallback((mode: IsoLinkVisibility) => {
+    setLinkVisibilityState(mode);
+  }, []);
+
   return {
     labelVisibility,
     setLabelVisibility,
+    linkVisibility,
+    setLinkVisibility,
   };
 }

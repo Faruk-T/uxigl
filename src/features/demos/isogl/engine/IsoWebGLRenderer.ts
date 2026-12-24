@@ -37,6 +37,7 @@ export interface IsoRenderScene {
   hoveredFacilityId: string | null;
   selectedFacilityId: string | null;
   connectSourceId: string | null;
+  linkVisibility?: 'all' | 'selected' | 'hidden';
   hoveredTile: IsoGridCoord | null;
   ghostTile: {
     grid: IsoGridCoord;
@@ -261,6 +262,9 @@ export class IsoWebGLRenderer {
     vh: number,
     timeSec: number,
   ): void {
+    const visibility = scene.linkVisibility ?? 'all';
+    if (visibility === 'hidden') return;
+
     const gl = this.gl!;
     const byId = new Map(scene.facilities.map((f) => [f.id, f]));
 
@@ -268,6 +272,17 @@ export class IsoWebGLRenderer {
       const from = byId.get(link.fromId);
       const to = byId.get(link.toId);
       if (!from || !to) continue;
+
+      if (visibility === 'selected') {
+        const matchesFocus =
+          from.id === scene.hoveredFacilityId ||
+          to.id === scene.hoveredFacilityId ||
+          from.id === scene.selectedFacilityId ||
+          to.id === scene.selectedFacilityId ||
+          from.id === scene.connectSourceId ||
+          to.id === scene.connectSourceId;
+        if (!matchesFocus) continue;
+      }
 
       const route = computeManhattanRoute(from.grid, to.grid);
       const baseHex =
