@@ -269,9 +269,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     activeTemplate: world.activeTemplate,
     selectedFacilityId: world.selectedFacilityId,
     connectSourceId: world.connectSourceId,
+    connectWaypoints: world.connectWaypoints,
     onFacilityClick: handleFacilityInteraction,
     onMoveFacility: world.moveFacility,
     onBuildAtTile: handleBuildAtTile,
+    onConnectTileClick: world.addConnectWaypoint,
     onContextMenu: ({ clientX, clientY, facility }) => {
       setContextMenu({ x: clientX, y: clientY, facility });
     },

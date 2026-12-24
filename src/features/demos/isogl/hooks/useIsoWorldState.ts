@@ -61,6 +61,7 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     () => blueprint.buildCatalog[0]?.templateId ?? null,
   );
   const [connectSourceId, setConnectSourceId] = useState<string | null>(null);
+  const [connectWaypoints, setConnectWaypoints] = useState<IsoGridCoord[]>([]);
   const [selectedFacilityId, setSelectedFacilityId] = useState<string | null>(
     null,
   );
@@ -165,10 +166,19 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     return removed;
   }, []);
 
+  const addConnectWaypoint = useCallback(
+    (grid: IsoGridCoord) => {
+      if (!connectSourceId) return;
+      setConnectWaypoints((prev) => [...prev, grid]);
+    },
+    [connectSourceId],
+  );
+
   const toggleLinkBetween = useCallback(
     (fromId: string, toId: string, label?: string): 'added' | 'removed' | 'noop' => {
       if (fromId === toId) return 'noop';
       let outcome: 'added' | 'removed' | 'noop' = 'noop';
+      const wps = connectWaypoints.length > 0 ? [...connectWaypoints] : undefined;
       setLinks((prev) => {
         const existing = findLinkBetween(prev, fromId, toId);
         if (existing) {
@@ -182,16 +192,18 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
           blueprint.defaultLinkKind,
           label ?? 'Akış',
         );
-        return [...prev, link];
+        return [...prev, wps ? { ...link, waypoints: wps } : link];
       });
+      setConnectWaypoints([]);
       return outcome;
     },
-    [blueprint.defaultLinkKind],
+    [blueprint.defaultLinkKind, connectWaypoints],
   );
 
   const clearAllLinks = useCallback(() => {
     setLinks([]);
     setConnectSourceId(null);
+    setConnectWaypoints([]);
   }, []);
 
   const resetWorld = useCallback(() => {
@@ -227,6 +239,8 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     setSelectedTemplateId,
     connectSourceId,
     setConnectSourceId,
+    connectWaypoints,
+    addConnectWaypoint,
     selectedFacilityId,
     setSelectedFacilityId,
     moveFacility,

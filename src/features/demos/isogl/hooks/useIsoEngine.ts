@@ -32,6 +32,7 @@ export interface UseIsoEngineOptions {
   onFacilityClick: (facility: IsoFacility) => void;
   onMoveFacility: (facilityId: string, target: IsoGridCoord) => boolean;
   onBuildAtTile: (coord: IsoGridCoord) => void;
+  onConnectTileClick?: (coord: IsoGridCoord) => void;
   onContextMenu?: (payload: {
     clientX: number;
     clientY: number;
@@ -201,6 +202,10 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
       },
       onBuildTileClick: (grid) => {
         optsRef.current.onBuildAtTile(grid);
+        dirtyRef.current = true;
+      },
+      onConnectTileClick: (grid) => {
+        optsRef.current.onConnectTileClick?.(grid);
         dirtyRef.current = true;
       },
       onContextMenu: (payload) => {

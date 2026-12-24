@@ -13,6 +13,7 @@ export interface IsoInputCallbacks {
   onFacilityDragMove: (facility: IsoFacility, grid: IsoGridCoord) => void;
   onFacilityDragEnd: (facility: IsoFacility, grid: IsoGridCoord) => void;
   onBuildTileClick: (grid: IsoGridCoord) => void;
+  onConnectTileClick?: (grid: IsoGridCoord) => void;
   onContextMenu?: (payload: {
     clientX: number;
     clientY: number;
@@ -192,6 +193,9 @@ export class IsoInputController {
         this.cb.onBuildTileClick(grid);
       } else if (this.pressedFacility) {
         this.cb.onFacilityClick(this.pressedFacility);
+      } else if (mode === 'connect') {
+        const grid = screenToGrid(sx, sy, this.camera.getState(), vp.width, vp.height);
+        this.cb.onConnectTileClick?.(grid);
       }
     }
 
