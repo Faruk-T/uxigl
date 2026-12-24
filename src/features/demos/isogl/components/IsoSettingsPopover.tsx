@@ -6,6 +6,7 @@ import {
   Minus,
   MousePointerClick,
   Plus,
+  Trash2,
   Waypoints,
   X,
 } from 'lucide-react';
@@ -28,6 +29,8 @@ export interface IsoSettingsPopoverProps {
   onChangeLabelVisibility: (mode: IsoLabelVisibility) => void;
   linkVisibility: IsoLinkVisibility;
   onChangeLinkVisibility: (mode: IsoLinkVisibility) => void;
+  linkCount?: number;
+  onClearAllLinks?: () => void;
   widgetsVisible: boolean;
   onToggleWidgets: () => void;
   isDark: boolean;
@@ -105,6 +108,8 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   onChangeLabelVisibility,
   linkVisibility,
   onChangeLinkVisibility,
+  linkCount = 0,
+  onClearAllLinks,
   widgetsVisible,
   onToggleWidgets,
   isDark,
@@ -259,6 +264,25 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
           </div>
         )}
         <p className="iso-settings-hint">{activeLinkHint}</p>
+        {onClearAllLinks && linkCount > 0 && (
+          <button
+            type="button"
+            className="iso-settings-mini-btn"
+            style={{
+              marginTop: 6,
+              width: '100%',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+            }}
+            data-testid="isogl-clear-links-btn"
+            onClick={onClearAllLinks}
+          >
+            <Trash2 size={12} aria-hidden="true" />
+            <span>Tüm Bağlantıları Kaldır ({linkCount})</span>
+          </button>
+        )}
       </div>
 
       <div className="iso-settings-divider" />

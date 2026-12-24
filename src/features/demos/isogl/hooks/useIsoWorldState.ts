@@ -189,6 +189,11 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     [blueprint.defaultLinkKind],
   );
 
+  const clearAllLinks = useCallback(() => {
+    setLinks([]);
+    setConnectSourceId(null);
+  }, []);
+
   const resetWorld = useCallback(() => {
     setGridRadius(blueprint.gridRadius);
     setFacilities([...blueprint.facilities]);
@@ -229,6 +234,7 @@ export function useIsoWorldState(blueprint: IsoBlueprint) {
     placeFacility,
     removeFacility,
     toggleLinkBetween,
+    clearAllLinks,
     resetWorld,
   };
 }

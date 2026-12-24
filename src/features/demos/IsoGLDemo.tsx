@@ -411,6 +411,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 onChangeLabelVisibility={setLabelVisibility}
                 linkVisibility={linkVisibility}
                 onChangeLinkVisibility={setLinkVisibility}
+                linkCount={world.links.length}
+                onClearAllLinks={world.clearAllLinks}
                 widgetsVisible={widgetsVisible}
                 onToggleWidgets={() => setWidgetsVisible((v) => !v)}
                 isDark={isDark}

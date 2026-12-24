@@ -339,6 +339,102 @@ export class IsoWebGLRenderer {
         );
       }
     }
+
+    // Live connection preview line + source/target anchor points in connect mode
+    if (scene.connectSourceId) {
+      const source = byId.get(scene.connectSourceId);
+      if (source) {
+        const hoveredTarget = scene.hoveredFacilityId
+          ? byId.get(scene.hoveredFacilityId)
+          : undefined;
+        const targetGrid =
+          hoveredTarget && hoveredTarget.id !== source.id
+            ? hoveredTarget.grid
+            : scene.hoveredTile;
+
+        const srcPt = gridToWorld(source.grid.gx, source.grid.gy);
+        const anchorVerts: number[] = [];
+        const addDiamond = (cx: number, cy: number, r: number) => {
+          anchorVerts.push(
+            cx, cy - r, cx + r, cy, cx, cy + r,
+            cx, cy - r, cx, cy + r, cx - r, cy,
+          );
+        };
+        addDiamond(srcPt.wx, srcPt.wy, 10);
+
+        if (targetGrid) {
+          const previewRoute = computeManhattanRoute(source.grid, targetGrid);
+          const previewVerts: number[] = [];
+          const pulseVerts: number[] = [];
+          for (let i = 0; i < previewRoute.length - 1; i += 1) {
+            const p0 = gridToWorld(previewRoute[i].gx, previewRoute[i].gy);
+            const p1 = gridToWorld(
+              previewRoute[i + 1].gx,
+              previewRoute[i + 1].gy,
+            );
+            const dx = p1.wx - p0.wx;
+            const dy = p1.wy - p0.wy;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = (-dy / len) * 4;
+            const ny = (dx / len) * 4;
+            previewVerts.push(
+              p0.wx - nx, p0.wy - ny,
+              p0.wx + nx, p0.wy + ny,
+              p1.wx + nx, p1.wy + ny,
+              p0.wx - nx, p0.wy - ny,
+              p1.wx + nx, p1.wy + ny,
+              p1.wx - nx, p1.wy - ny,
+            );
+            const pulseT = (timeSec * 1.15 + i * 0.3) % 1;
+            const px = p0.wx + dx * pulseT;
+            const py = p0.wy + dy * pulseT;
+            const pr = 6.5;
+            pulseVerts.push(
+              px, py - pr, px + pr, py, px, py + pr,
+              px, py - pr, px, py + pr, px - pr, py,
+            );
+          }
+
+          const previewColor =
+            hoveredTarget && hoveredTarget.id !== source.id
+              ? '#10B981'
+              : '#0EA5E9';
+          this.drawSolid(
+            gl.TRIANGLES,
+            previewVerts,
+            hexToRgba(previewColor, scene.isDark ? 0.8 : 0.72),
+            camera,
+            vw,
+            vh,
+          );
+          this.drawSolid(
+            gl.TRIANGLES,
+            pulseVerts,
+            [1, 1, 1, 0.95],
+            camera,
+            vw,
+            vh,
+          );
+
+          const dstPt = gridToWorld(targetGrid.gx, targetGrid.gy);
+          addDiamond(dstPt.wx, dstPt.wy, 10);
+        }
+
+        this.drawSolid(
+          gl.TRIANGLES,
+          anchorVerts,
+          hexToRgba(
+            hoveredTarget && hoveredTarget.id !== source.id
+              ? '#10B981'
+              : '#0EA5E9',
+            0.95,
+          ),
+          camera,
+          vw,
+          vh,
+        );
+      }
+    }
   }
 
   private drawHighlightsGL(
