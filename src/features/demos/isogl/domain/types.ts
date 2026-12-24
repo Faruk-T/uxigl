@@ -21,6 +21,7 @@ export type IsoLabelVisibility = 'hover' | 'always' | 'hidden';
 export type IsoGridSpan = 1 | 2 | 3;
 
 export type IsoSpriteKey =
+  | 'iso-uxigl-logo'
   | 'iso-dashboard'
   | 'iso-analytics'
   | 'iso-sheetgl'
