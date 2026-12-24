@@ -6,6 +6,7 @@ import {
   LogOut,
   Moon,
   RotateCcw,
+  Settings,
   Sun,
 } from 'lucide-react';
 import type { IsoBlueprint } from '../domain/types';
@@ -18,7 +19,9 @@ export interface IsoTopHudProps {
   isDark: boolean;
   isWebGL: boolean;
   widgetsVisible: boolean;
+  settingsOpen: boolean;
   onToggleWidgets: () => void;
+  onToggleSettings: () => void;
   onSelectBlueprint: (id: string) => void;
   onToggleTheme: () => void;
   onFocusCenter: () => void;
@@ -39,7 +42,9 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
   isDark,
   isWebGL,
   widgetsVisible,
+  settingsOpen,
   onToggleWidgets,
+  onToggleSettings,
   onSelectBlueprint,
   onToggleTheme,
   onFocusCenter,
@@ -75,6 +80,18 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
       )}
 
       <div className="iso-hud-group iso-hud-actions">
+        <button
+          type="button"
+          className={`iso-icon-btn ${settingsOpen ? 'is-active' : ''}`}
+          onClick={onToggleSettings}
+          aria-label="Görünüm Ayarları"
+          aria-haspopup="dialog"
+          aria-expanded={settingsOpen}
+          title="Görünüm Ayarları"
+          data-testid="isogl-settings-toggle"
+        >
+          <Settings size={15} aria-hidden="true" />
+        </button>
         <button
           type="button"
           className={`iso-icon-btn ${widgetsVisible ? 'is-active' : ''}`}

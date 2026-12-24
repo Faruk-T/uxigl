@@ -16,6 +16,7 @@ import {
 import './isogl/styles/isogl.tokens.css';
 import './isogl/styles/isogl.layout.css';
 import './isogl/styles/isogl.hud.css';
+import './isogl/styles/isogl.settings.css';
 import './isogl/styles/isogl.windows.css';
 import './isogl/styles/isogl.responsive.css';
 import {
@@ -31,8 +32,10 @@ import type {
 import { adaptFacilitiesToOSApps } from './isogl/adapters/facilityToOSApp';
 import { useIsoWorldState } from './isogl/hooks/useIsoWorldState';
 import { useIsoEngine } from './isogl/hooks/useIsoEngine';
+import { useIsoPreferences } from './isogl/hooks/useIsoPreferences';
 import { IsoLoginGate } from './isogl/components/IsoLoginGate';
 import { IsoTopHud } from './isogl/components/IsoTopHud';
+import { IsoSettingsPopover } from './isogl/components/IsoSettingsPopover';
 import { IsoBuildDock } from './isogl/components/IsoBuildDock';
 import { IsoMiniMap } from './isogl/components/IsoMiniMap';
 import { IsoFacilityWindowBody } from './isogl/components/IsoFacilityWindowBody';
@@ -66,6 +69,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   blueprint: customBlueprint,
   initialBlueprintId,
   skipLogin = false,
+  defaultLabelVisibility = 'hover',
   renderModuleContent,
 }) => {
   const { preferences, resolvedMode, activePalette, toggleMode, setMode } =
@@ -94,6 +98,10 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     null,
   );
   const [widgetsVisible, setWidgetsVisible] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { labelVisibility, setLabelVisibility } = useIsoPreferences(
+    defaultLabelVisibility,
+  );
   const [widgetPositions, setWidgetPositions] = useState<
     Record<DesktopWidgetId, WidgetPosition>
   >(() =>
@@ -318,9 +326,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
           camera={engine.cameraSnapshot}
           viewport={engine.viewportSnapshot}
           toolMode={world.toolMode}
+          hoveredFacilityId={engine.hoveredFacilityId}
           selectedFacilityId={world.selectedFacilityId}
           connectSourceId={world.connectSourceId}
           showLabels={entered}
+          labelVisibility={labelVisibility}
           onFacilityLabelClick={handleFacilityInteraction}
           onFacilityContextMenu={(facility, clientX, clientY) =>
             setContextMenu({ x: clientX, y: clientY, facility })
@@ -344,7 +354,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               isDark={isDark}
               isWebGL={engine.isWebGL}
               widgetsVisible={widgetsVisible}
+              settingsOpen={settingsOpen}
               onToggleWidgets={() => setWidgetsVisible((v) => !v)}
+              onToggleSettings={() => setSettingsOpen((v) => !v)}
               onSelectBlueprint={handleSelectBlueprint}
               onToggleTheme={toggleMode}
               onFocusCenter={() => engine.focusCenter(0.95)}
@@ -356,9 +368,26 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               onLock={() => {
                 osWin.setWindows([]);
                 setMobileOpenAppId(null);
+                setSettingsOpen(false);
                 setEntered(false);
               }}
             />
+
+            {settingsOpen && (
+              <IsoSettingsPopover
+                labelVisibility={labelVisibility}
+                onChangeLabelVisibility={setLabelVisibility}
+                widgetsVisible={widgetsVisible}
+                onToggleWidgets={() => setWidgetsVisible((v) => !v)}
+                isDark={isDark}
+                onToggleTheme={toggleMode}
+                qualityMode={qualityMode}
+                onChangeQualityMode={setQualityOverride}
+                gridRadius={world.gridRadius}
+                onResizeGrid={world.resizeGrid}
+                onClose={() => setSettingsOpen(false)}
+              />
+            )}
 
             {widgetsVisible && !isMobile && (
               <div className="iso-widgets-layer" data-testid="isogl-widgets-layer">
