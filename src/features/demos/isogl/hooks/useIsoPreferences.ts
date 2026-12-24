@@ -11,6 +11,7 @@ const VALID_LABEL_MODES: readonly IsoLabelVisibility[] = [
 
 const VALID_LINK_MODES: readonly IsoLinkVisibility[] = [
   'all',
+  'hover',
   'selected',
   'hidden',
 ];

@@ -18,7 +18,7 @@ export type IsoToolMode = 'select' | 'move' | 'connect' | 'build';
 
 export type IsoLabelVisibility = 'hover' | 'always' | 'hidden';
 
-export type IsoLinkVisibility = 'all' | 'selected' | 'hidden';
+export type IsoLinkVisibility = 'all' | 'hover' | 'selected' | 'hidden';
 
 export type IsoGridSpan = 1 | 2 | 3;
 

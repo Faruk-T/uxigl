@@ -21,7 +21,7 @@ export interface UseIsoEngineOptions {
   gridRadius: number;
   facilities: readonly IsoFacility[];
   links: readonly IsoProcessLink[];
-  linkVisibility?: 'all' | 'selected' | 'hidden';
+  linkVisibility?: 'all' | 'hover' | 'selected' | 'hidden';
   isDark: boolean;
   reducedMotion: boolean;
   toolMode: IsoToolMode;

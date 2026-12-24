@@ -37,7 +37,7 @@ export interface IsoRenderScene {
   hoveredFacilityId: string | null;
   selectedFacilityId: string | null;
   connectSourceId: string | null;
-  linkVisibility?: 'all' | 'selected' | 'hidden';
+  linkVisibility?: 'all' | 'hover' | 'selected' | 'hidden';
   hoveredTile: IsoGridCoord | null;
   ghostTile: {
     grid: IsoGridCoord;
@@ -273,15 +273,20 @@ export class IsoWebGLRenderer {
       const to = byId.get(link.toId);
       if (!from || !to) continue;
 
-      if (visibility === 'selected') {
-        const matchesFocus =
+      if (visibility === 'hover') {
+        const matchesHover =
           from.id === scene.hoveredFacilityId ||
           to.id === scene.hoveredFacilityId ||
+          from.id === scene.connectSourceId ||
+          to.id === scene.connectSourceId;
+        if (!matchesHover) continue;
+      } else if (visibility === 'selected') {
+        const matchesSelected =
           from.id === scene.selectedFacilityId ||
           to.id === scene.selectedFacilityId ||
           from.id === scene.connectSourceId ||
           to.id === scene.connectSourceId;
-        if (!matchesFocus) continue;
+        if (!matchesSelected) continue;
       }
 
       const route = computeManhattanRoute(from.grid, to.grid);

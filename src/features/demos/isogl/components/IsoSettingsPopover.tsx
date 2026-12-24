@@ -85,9 +85,15 @@ const LINK_MODE_OPTIONS: readonly LinkModeOption[] = [
     icon: Waypoints,
   },
   {
+    value: 'hover',
+    label: 'Üzerinde',
+    hint: 'Yalnızca fareyle üzerine gelinen modüle bağlı çizgiler görünür.',
+    icon: MousePointerClick,
+  },
+  {
     value: 'selected',
     label: 'Seçili',
-    hint: 'Yalnızca üzerine gelinen veya seçili modüle bağlı çizgiler görünür.',
+    hint: 'Yalnızca seçili veya bağlanan modüle bağlı çizgiler görünür.',
     icon: Focus,
   },
   {
@@ -157,6 +163,7 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
       role="dialog"
       aria-label="IsoGL Görünüm Ayarları"
       data-testid="isogl-settings-popover"
+      style={{ width: 368, maxWidth: 'calc(100% - 24px)', minWidth: 300, resize: 'both', overflow: 'auto' }}
       onPointerDown={(e) => e.stopPropagation()}
     >
       {isQuality && <IsoGlassCapsuleLayer />}
