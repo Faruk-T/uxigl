@@ -6,6 +6,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
 import { IsoGLDemo } from '../../src/features/demos/IsoGLDemo';
 import { CAMPUS_ERP_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/campusBlueprint';
+import { UXIGL_OS_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/uxiglOsBlueprint';
 
 function renderIsoGL(props?: React.ComponentProps<typeof IsoGLDemo>) {
   return render(
@@ -141,5 +142,81 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
       'always',
     );
     expect(screen.getByTestId('isogl-facility-overview')).toHaveClass('is-visible');
+  });
+
+  it('applies performant Liquid Glass hosts to dock capsules and only the active tool/palette item', () => {
+    renderIsoGL({ skipLogin: true });
+
+    const dock = screen.getByTestId('isogl-build-dock');
+    const selectBtn = screen.getByTestId('isogl-tool-select');
+    const buildBtn = screen.getByTestId('isogl-tool-build');
+
+    // Outer tool dock bar is a shared glass capsule
+    const dockBar = dock.querySelector('.iso-dock-bar');
+    expect(dockBar).toHaveAttribute('data-glass-host');
+
+    // Only the active tool button mounts a glass control host (keeps WebGL view count low)
+    expect(selectBtn).toHaveAttribute('data-glass-host');
+    expect(buildBtn).not.toHaveAttribute('data-glass-host');
+
+    // Switching to Build mode moves the active glass host and opens the shared glass build palette
+    fireEvent.click(buildBtn);
+    expect(buildBtn).toHaveAttribute('data-glass-host');
+    expect(selectBtn).not.toHaveAttribute('data-glass-host');
+
+    const palette = dock.querySelector('.iso-build-palette');
+    expect(palette).toHaveAttribute('data-glass-host');
+
+    const options = screen.getAllByRole('option');
+    const activeGlassOptions = options.filter((el) =>
+      el.hasAttribute('data-glass-host'),
+    );
+    expect(activeGlassOptions).toHaveLength(1);
+    expect(activeGlassOptions[0]).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('anchors the default uxiGL 3D isometric logo at center with all modules linked and supports custom brandLogo override', () => {
+    const hub = UXIGL_OS_BLUEPRINT.facilities.find((f) => f.isNexus);
+    expect(hub).toBeDefined();
+    expect(hub?.spriteKey).toBe('iso-uxigl-logo');
+    expect(hub?.grid).toEqual({ gx: 0, gy: 0 });
+    expect(hub?.span).toBe(2);
+
+    // Every non-hub module in UXIGL_OS_BLUEPRINT connects to the central logo hub
+    const nonHubIds = UXIGL_OS_BLUEPRINT.facilities
+      .filter((f) => f.id !== hub?.id)
+      .map((f) => f.id);
+    for (const id of nonHubIds) {
+      const linkedToHub = UXIGL_OS_BLUEPRINT.links.some(
+        (l) =>
+          (l.fromId === id && l.toId === hub?.id) ||
+          (l.toId === id && l.fromId === hub?.id),
+      );
+      expect(linkedToHub).toBe(true);
+    }
+
+    // Custom brandLogo prop updates login page, HUD, and central hub label
+    renderIsoGL({
+      brandLogo: {
+        name: 'Acme OS',
+        subtitle: 'Acme İzometrik Operasyon Merkezi',
+        src: '/custom/acme-iso.png',
+      },
+    });
+    expect(screen.getByTestId('isogl-3d-logo')).toHaveAttribute(
+      'src',
+      '/custom/acme-iso.png',
+    );
+    expect(screen.getByText('Acme OS')).toBeInTheDocument();
+    expect(screen.getByText('Acme İzometrik Operasyon Merkezi')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('isogl-enter-btn'));
+    expect(screen.getByTestId('isogl-hud-logo')).toHaveAttribute(
+      'src',
+      '/custom/acme-iso.png',
+    );
+    expect(screen.getByTestId('isogl-facility-overview')).toHaveTextContent(
+      'Acme OS',
+    );
   });
 });
