@@ -82,4 +82,51 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     fireEvent.click(screen.getByTestId('isogl-facility-cmp-finance'));
     expect(screen.getByTestId('custom-ddd-body')).toHaveTextContent('MHS-02:billing');
   });
+
+  it('defaults to hover label visibility and switches between hover, always, and hidden in Settings popover', () => {
+    renderIsoGL({ skipLogin: true });
+
+    const labelLayer = screen.getByTestId('isogl-label-layer');
+    const overviewTag = screen.getByTestId('isogl-facility-overview');
+
+    // Default mode is 'hover': tags are hidden until hovered
+    expect(labelLayer).toHaveAttribute('data-label-visibility', 'hover');
+    expect(overviewTag).not.toHaveClass('is-visible');
+
+    // Hovering a tag reveals it; leaving hides it again
+    fireEvent.pointerEnter(overviewTag);
+    expect(overviewTag).toHaveClass('is-visible');
+    fireEvent.pointerLeave(overviewTag);
+    expect(overviewTag).not.toHaveClass('is-visible');
+
+    // Open Settings popover and switch to 'always'
+    fireEvent.click(screen.getByTestId('isogl-settings-toggle'));
+    expect(screen.getByTestId('isogl-settings-popover')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('isogl-label-mode-always'));
+    expect(screen.getByTestId('isogl-label-layer')).toHaveAttribute(
+      'data-label-visibility',
+      'always',
+    );
+    expect(screen.getByTestId('isogl-facility-overview')).toHaveClass('is-visible');
+
+    // Switch to 'hidden': label layer is completely removed from DOM
+    fireEvent.click(screen.getByTestId('isogl-label-mode-hidden'));
+    expect(screen.queryByTestId('isogl-label-layer')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('isogl-facility-overview')).not.toBeInTheDocument();
+
+    // Preference persists across remounts
+    cleanup();
+    renderIsoGL({ skipLogin: true });
+    expect(screen.queryByTestId('isogl-label-layer')).not.toBeInTheDocument();
+  });
+
+  it('respects defaultLabelVisibility prop when no saved preference exists', () => {
+    renderIsoGL({ skipLogin: true, defaultLabelVisibility: 'always' });
+    expect(screen.getByTestId('isogl-label-layer')).toHaveAttribute(
+      'data-label-visibility',
+      'always',
+    );
+    expect(screen.getByTestId('isogl-facility-overview')).toHaveClass('is-visible');
+  });
 });
