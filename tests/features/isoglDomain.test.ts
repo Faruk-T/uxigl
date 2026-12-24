@@ -14,7 +14,6 @@ import {
   worldToGrid,
 } from '../../src/features/demos/isogl/engine/isoMath';
 import { UXIGL_OS_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/uxiglOsBlueprint';
-import { INDUSTRIAL_ERP_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/industrialBlueprint';
 import {
   listBuiltinBlueprints,
   resolveBlueprint,
@@ -50,7 +49,7 @@ describe('IsoGL Domain & Isometric Math', () => {
     expect(getFootprintCells({ gx: 1, gy: 1 }, 2)).toHaveLength(4);
     expect(getFootprintCells({ gx: 0, gy: 0 }, 3)).toHaveLength(9);
 
-    const facilities = INDUSTRIAL_ERP_BLUEPRINT.facilities;
+    const facilities = UXIGL_OS_BLUEPRINT.facilities;
     const nexus = facilities.find((f) => f.isNexus)!;
     const worker = facilities.find((f) => !f.isNexus)!;
 
@@ -81,10 +80,9 @@ describe('IsoGL Domain & Isometric Math', () => {
     expect(existing).toBeDefined();
   });
 
-  it('defaults to uxigl-os blueprint and supports pluggable domain blueprints', () => {
-    expect(listBuiltinBlueprints().length).toBeGreaterThanOrEqual(3);
+  it('defaults to uxigl-os blueprint and keeps only the built-in uxigl-os template', () => {
+    expect(listBuiltinBlueprints()).toHaveLength(1);
     expect(resolveBlueprint().id).toBe('uxigl-os');
-    expect(resolveBlueprint('campus-erp').id).toBe('campus-erp');
     expect(resolveBlueprint('unknown-id').id).toBe('uxigl-os');
 
     const tpl = UXIGL_OS_BLUEPRINT.buildCatalog[0];

@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, beforeEach } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
 import { IsoGLDemo } from '../../src/features/demos/IsoGLDemo';
-import { CAMPUS_ERP_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/campusBlueprint';
 import { UXIGL_OS_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/uxiglOsBlueprint';
 
 function renderIsoGL(props?: React.ComponentProps<typeof IsoGLDemo>) {
@@ -77,11 +76,12 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     expect(screen.getByTestId('isogl-widgets-layer')).toBeInTheDocument();
   });
 
-  it('opens OSGL FloatingWindows for domain blueprints and supports connect/build tools', () => {
-    renderIsoGL({ skipLogin: true, initialBlueprintId: 'industrial-erp' });
+  it('opens OSGL FloatingWindows for uxiGL OS modules and supports connect/build tools', () => {
+    renderIsoGL({ skipLogin: true });
 
-    fireEvent.click(screen.getByTestId('isogl-facility-ind-qc'));
-    expect(screen.getByTestId('isogl-window-body-ind-qc')).toBeInTheDocument();
+    const analyticsTag = screen.getByTestId('isogl-facility-analytics');
+    fireEvent.click(analyticsTag);
+    expect(analyticsTag).toHaveClass('is-selected');
 
     fireEvent.click(screen.getByTestId('isogl-tool-connect'));
     expect(screen.getByText('Kaynak binaya tıkla')).toBeInTheDocument();
@@ -93,7 +93,7 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
   it('supports DDD custom blueprint injection and custom module renderer', () => {
     renderIsoGL({
       skipLogin: true,
-      blueprint: CAMPUS_ERP_BLUEPRINT,
+      blueprint: UXIGL_OS_BLUEPRINT,
       renderModuleContent: (facility, mod) => (
         <div data-testid="custom-ddd-body">
           {facility.code}:{mod.id}
@@ -101,8 +101,11 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
       ),
     });
 
-    fireEvent.click(screen.getByTestId('isogl-facility-cmp-finance'));
-    expect(screen.getByTestId('custom-ddd-body')).toHaveTextContent('MHS-02:billing');
+    const analytics = UXIGL_OS_BLUEPRINT.facilities.find((f) => f.id === 'analytics')!;
+    fireEvent.click(screen.getByTestId('isogl-facility-analytics'));
+    expect(screen.getByTestId('custom-ddd-body')).toHaveTextContent(
+      `${analytics.code}:${analytics.modules[0].id}`,
+    );
   });
 
   it('defaults to hover label visibility and switches between hover, always, and hidden in Settings popover', () => {
