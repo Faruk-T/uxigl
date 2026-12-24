@@ -500,7 +500,7 @@ function Bar<T extends string>({ items, value, surface, lens, tint, blur, optics
             item.value === value ? 'text-[color:var(--tab-bar-accent,#0055b3)] dark:text-[color:var(--tab-bar-accent,#7ac0ff)] [[data-glass-moving]_&]:text-inherit' : ''
           }`}
         >
-          <span aria-hidden className="grid size-16 -mt-6 shrink-0 place-items-center drop-shadow-md [&>*]:size-full">
+          <span aria-hidden className="grid size-20 -mt-10 shrink-0 place-items-center drop-shadow-md [&>*]:size-full">
             {item.icon}
           </span>
           <span className="max-w-full truncate">{item.label}</span>

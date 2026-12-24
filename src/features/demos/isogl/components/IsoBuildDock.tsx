@@ -88,8 +88,8 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
             src={getSpriteUrl(tpl.spriteKey)}
             alt=""
             aria-hidden="true"
-            width={56}
-            height={56}
+            width={80}
+            height={80}
             className="object-contain"
           />
         ),
