@@ -160,7 +160,7 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
 
       {toolMode === 'build' && buildCatalog.length > 0 && (
         isQuality ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', maxWidth: '100%' }}>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%', maxWidth: '100%' }}>
             {scrollNav.left && (
               <button
                 type="button"
@@ -169,9 +169,9 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
                 aria-label="Sola Kaydır"
                 title="Sola Kaydır"
                 style={{
-                  flexShrink: 0,
-                  position: 'relative',
-                  zIndex: 3,
+                  position: 'absolute',
+                  left: 6,
+                  zIndex: 4,
                   width: 34,
                   height: 34,
                   borderRadius: 999,
@@ -221,9 +221,9 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
                 aria-label="Sağa Kaydır"
                 title="Sağa Kaydır"
                 style={{
-                  flexShrink: 0,
-                  position: 'relative',
-                  zIndex: 3,
+                  position: 'absolute',
+                  right: 6,
+                  zIndex: 4,
                   width: 34,
                   height: 34,
                   borderRadius: 999,
