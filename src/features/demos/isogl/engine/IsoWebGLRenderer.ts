@@ -10,6 +10,7 @@ import {
   getFootprintCells,
 } from '../domain/isoWorldRules';
 import {
+  ISO_SPRITE_ANCHOR_Y,
   ISO_SPRITE_Y_OFFSET,
   ISO_TILE_H,
   ISO_TILE_W,
@@ -406,6 +407,7 @@ export class IsoWebGLRenderer {
 
       this.drawSpriteGL(
         f.spriteKey,
+        f.spriteSrc,
         f.grid,
         span,
         isDragging ? 0.45 : 1,
@@ -421,6 +423,7 @@ export class IsoWebGLRenderer {
     if (scene.ghostTile) {
       this.drawSpriteGL(
         scene.ghostTile.spriteKey,
+        undefined,
         scene.ghostTile.grid,
         scene.ghostTile.span,
         0.65,
@@ -436,6 +439,7 @@ export class IsoWebGLRenderer {
 
   private drawSpriteGL(
     spriteKey: IsoSpriteKey,
+    spriteSrc: string | undefined,
     grid: IsoGridCoord,
     span: IsoGridSpan,
     alpha: number,
@@ -447,7 +451,7 @@ export class IsoWebGLRenderer {
     vh: number,
   ): void {
     const gl = this.gl!;
-    const tex = this.textures.getTexture(spriteKey);
+    const tex = this.textures.getTexture(spriteKey, spriteSrc);
     if (!tex) {
       this.drawSolid(
         gl.TRIANGLES,
@@ -463,11 +467,13 @@ export class IsoWebGLRenderer {
     const c = footprintCenterWorld(grid, span);
     const size = spriteSizeForSpan(span);
     const half = size * 0.5;
-    const cy = c.wy - ISO_SPRITE_Y_OFFSET * span + liftY;
+    const isLockedTemplate = spriteKey.startsWith('iso-');
     const x0 = c.wx - half;
     const x1 = c.wx + half;
-    const y0 = cy - half;
-    const y1 = cy + half;
+    const y0 = isLockedTemplate
+      ? c.wy - size * ISO_SPRITE_ANCHOR_Y + liftY
+      : c.wy - ISO_SPRITE_Y_OFFSET * span + liftY - half;
+    const y1 = y0 + size;
 
     const data = new Float32Array([
       x0, y0, 0, 0,
@@ -525,7 +531,7 @@ export class IsoWebGLRenderer {
       const span = f.span ?? 1;
       const c = footprintCenterWorld(f.grid, span);
       const sz = spriteSizeForSpan(span);
-      const img = this.textures.getImage(f.spriteKey);
+      const img = this.textures.getImage(f.spriteKey, f.spriteSrc);
       if (img) {
         ctx.drawImage(
           img,
