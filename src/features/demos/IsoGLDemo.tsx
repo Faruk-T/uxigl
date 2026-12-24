@@ -361,12 +361,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
 
         {!entered ? (
           <IsoLoginGate
-            blueprints={availableBlueprints}
-            activeBlueprint={activeBlueprint}
             brandLogo={brandLogo}
             isDark={isDark}
-            isWebGL={engine.isWebGL}
-            onSelectBlueprint={handleSelectBlueprint}
             onToggleTheme={toggleMode}
             onEnter={handleEnter}
           />

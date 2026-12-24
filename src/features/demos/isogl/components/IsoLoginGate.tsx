@@ -4,14 +4,12 @@ import {
   Eye,
   EyeOff,
   Fingerprint,
-  Layers,
   Lock,
   Mail,
   Moon,
-  ShieldCheck,
   Sun,
 } from 'lucide-react';
-import type { IsoBlueprint, IsoBrandLogoConfig } from '../domain/types';
+import type { IsoBrandLogoConfig } from '../domain/types';
 import { resolveBrandLogoUrl } from '../engine/IsoTextureLoader';
 import {
   IsoGlassCapsuleLayer,
@@ -19,12 +17,8 @@ import {
 } from './IsoGlassPrimitives';
 
 export interface IsoLoginGateProps {
-  blueprints: readonly IsoBlueprint[];
-  activeBlueprint: IsoBlueprint;
   brandLogo?: IsoBrandLogoConfig;
   isDark?: boolean;
-  isWebGL?: boolean;
-  onSelectBlueprint: (id: string) => void;
   onToggleTheme?: () => void;
   onEnter: () => void;
 }
@@ -33,23 +27,18 @@ export interface IsoLoginGateProps {
  * ============================================================================
  * IsoGL — ISOMETRIC 3D LOGIN PAGE
  * ============================================================================
- * Replaces the old splash gate with a tactile isometric login screen featuring
- * the 3D isometric uxiGL logo pedestal, credentials form, passkey quick-login,
- * and compact workspace selection.
+ * Tactile isometric login screen featuring the 3D isometric uxiGL logo
+ * pedestal, credentials form, and passkey quick-login.
  */
 export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
-  blueprints,
-  activeBlueprint,
   brandLogo,
   isDark = false,
-  isWebGL = true,
-  onSelectBlueprint,
   onToggleTheme,
   onEnter,
 }) => {
   const logoSrc = resolveBrandLogoUrl(brandLogo);
   const brandName = brandLogo?.name ?? 'uxiGL';
-  const brandSubtitle = brandLogo?.subtitle ?? activeBlueprint.title;
+  const brandSubtitle = brandLogo?.subtitle;
   const emailId = useId();
   const passwordId = useId();
   const [email, setEmail] = useState('admin@uxigl.io');
@@ -74,51 +63,33 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
         className="iso-login-card iso-glass-capsule"
         data-glass-host=""
         role="dialog"
-        aria-label="uxiGL İzometrik Giriş"
+        aria-label="uxiGL Giriş"
       >
         <IsoGlassCapsuleLayer />
         <div className="iso-login-visual">
           <div className="iso-login-iso-grid" aria-hidden="true" />
-
-          <span className="iso-login-badge">
-            <ShieldCheck size={13} aria-hidden="true" />
-            {isWebGL ? 'WebGL 3D İzometrik' : 'İzometrik 2D'}
-          </span>
 
           <div className="iso-login-pedestal">
             <div className="iso-login-pedestal-ring" aria-hidden="true" />
             <img
               className="iso-login-logo-img"
               src={logoSrc}
-              alt={`${brandName} 3D İzometrik Logo`}
-              width={152}
-              height={152}
+              alt={`${brandName} Logo`}
+              width={304}
+              height={304}
               data-testid="isogl-3d-logo"
             />
           </div>
 
           <div className="iso-login-brand">
             <h1 className="iso-login-title">{brandName}</h1>
-            <p className="iso-login-sub">{brandSubtitle}</p>
-          </div>
-
-          <div className="iso-login-stats">
-            <span>{activeBlueprint.roleLabel}</span>
-            <span className="iso-dot" aria-hidden="true" />
-            <span>{activeBlueprint.facilities.length} Birim</span>
-            <span className="iso-dot" aria-hidden="true" />
-            <span>{activeBlueprint.links.length} Hat</span>
+            {brandSubtitle && <p className="iso-login-sub">{brandSubtitle}</p>}
           </div>
         </div>
 
         <div className="iso-login-form-pane">
           <div className="iso-login-form-top">
-            <div>
-              <h2 className="iso-login-heading">Oturum Aç</h2>
-              <p className="iso-login-desc">
-                İzometrik çalışma alanına bağlanmak için giriş yapın.
-              </p>
-            </div>
+            <h2 className="iso-login-heading">Oturum Aç</h2>
             {onToggleTheme && (
               <button
                 type="button"
@@ -196,34 +167,6 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
                 </button>
               </div>
             </div>
-
-            {blueprints.length > 1 && (
-              <div className="iso-field">
-                <span className="iso-field-label">Çalışma Alanı</span>
-                <div
-                  className="iso-login-domains"
-                  role="radiogroup"
-                  aria-label="Çalışma Alanı"
-                >
-                  {blueprints.map((bp) => {
-                    const selected = bp.id === activeBlueprint.id;
-                    return (
-                      <button
-                        key={bp.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        className={`iso-domain-pill ${selected ? 'is-active' : ''}`}
-                        onClick={() => onSelectBlueprint(bp.id)}
-                      >
-                        <Layers size={12} aria-hidden="true" />
-                        <span>{bp.shortLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
 
             <div className="iso-login-row">
               <label className="iso-remember">
