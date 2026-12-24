@@ -43,11 +43,14 @@
     padding: 5px 8px;
   }
 
-  .iso-minimap {
+  .iso-minimap,
+  .iso-minimap.iso-glass-capsule {
     display: block;
     top: 56px;
     bottom: auto;
     right: 8px;
+    width: auto;
+    height: fit-content;
     transform: scale(0.72);
     transform-origin: top right;
   }
