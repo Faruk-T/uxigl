@@ -1,0 +1,108 @@
+/* ============================================================================
+ * IsoGL — VIEWPORT LAYOUT (100% Width Safe, Zero Horizontal Overflow)
+ * ============================================================================ */
+
+.iso-demo-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--iso-bg);
+  color: var(--iso-text);
+  font-family: var(--font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.iso-viewport-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.iso-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.iso-viewport-stage.mode-move .iso-webgl-canvas {
+  cursor: move;
+}
+
+.iso-viewport-stage.mode-connect .iso-webgl-canvas,
+.iso-viewport-stage.mode-build .iso-webgl-canvas {
+  cursor: crosshair;
+}
+
+.iso-label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.iso-facility-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--iso-border);
+  background: var(--iso-tag-bg);
+  color: var(--iso-tag-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.iso-facility-tag:hover,
+.iso-facility-tag.is-selected {
+  border-color: var(--iso-tag-accent, var(--iso-accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--iso-tag-accent, var(--iso-accent)) 32%, transparent);
+}
+
+.iso-facility-tag.is-nexus {
+  padding: 5px 11px;
+  font-size: 12px;
+  border-width: 1.5px;
+}
+
+.iso-tag-kpi {
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--iso-tag-accent, var(--iso-accent)) 18%, transparent);
+  color: var(--iso-text);
+}
+
+.iso-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #10b981;
+}
+
+.iso-led.is-warning {
+  background: #f59e0b;
+}
+
+.iso-led.is-idle {
+  background: #94a3b8;
+}

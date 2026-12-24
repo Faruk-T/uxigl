@@ -1,0 +1,370 @@
+/* ============================================================================
+ * IsoGL — TACTICAL HUD, LOGIN GATE, BUILD DOCK & MINIMAP
+ * ============================================================================ */
+
+.iso-top-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.iso-hud-group {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: var(--iso-surface);
+  border: 1px solid var(--iso-border);
+  box-shadow: var(--iso-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.iso-status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+.iso-brand-name {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.iso-hud-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--iso-accent) 18%, transparent);
+  color: var(--iso-accent);
+}
+
+.iso-hud-stat {
+  font-size: 11px;
+  color: var(--iso-text-muted);
+  padding: 0 4px;
+}
+
+.iso-hud-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--iso-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-hud-tab.is-active {
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+}
+
+.iso-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--iso-text);
+  cursor: pointer;
+}
+
+.iso-icon-btn:hover {
+  background: color-mix(in srgb, var(--iso-accent) 14%, transparent);
+  border-color: var(--iso-border);
+}
+
+/* Build Dock */
+.iso-dock-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+}
+
+.iso-dock-hint {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: var(--iso-shadow);
+}
+
+.iso-build-palette {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border);
+  box-shadow: var(--iso-shadow);
+  backdrop-filter: blur(14px);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.iso-build-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--iso-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.iso-build-item.is-active {
+  border-color: var(--iso-accent);
+  background: color-mix(in srgb, var(--iso-accent) 16%, transparent);
+}
+
+.iso-min-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.iso-min-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--iso-border);
+  background: var(--iso-surface-strong);
+  color: var(--iso-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-min-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.iso-dock-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border-radius: 14px;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border);
+  box-shadow: var(--iso-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.iso-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--iso-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-tool-btn.is-active {
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+}
+
+.iso-dock-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--iso-border);
+  margin: 0 3px;
+}
+
+/* MiniMap */
+.iso-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 18;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--iso-surface);
+  border: 1px solid var(--iso-border);
+  box-shadow: var(--iso-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.iso-minimap-plate {
+  fill: color-mix(in srgb, var(--iso-accent) 10%, transparent);
+  stroke: var(--iso-border-strong);
+  stroke-width: 1;
+}
+
+.iso-minimap-link {
+  stroke: var(--iso-accent);
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+
+.iso-minimap-node {
+  cursor: pointer;
+}
+
+/* Login Gate */
+.iso-login-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--iso-bg) 56%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.iso-login-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px 22px;
+  border-radius: 20px;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border-strong);
+  box-shadow: var(--iso-win-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.iso-login-emblem {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--iso-accent) 12%, transparent);
+  border: 1px solid var(--iso-border);
+}
+
+.iso-login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iso-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.iso-login-title {
+  margin: 4px 0 2px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.iso-login-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--iso-text-muted);
+}
+
+.iso-login-domains {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.iso-domain-pill {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--iso-border);
+  background: transparent;
+  color: var(--iso-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-domain-pill.is-active {
+  border-color: var(--iso-accent);
+  background: color-mix(in srgb, var(--iso-accent) 16%, transparent);
+  color: var(--iso-accent);
+}
+
+.iso-login-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--iso-text-muted);
+}
+
+.iso-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--iso-text-muted);
+}
+
+.iso-login-enter {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -1,0 +1,279 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type {
+  IsoBuildTemplate,
+  IsoFacility,
+  IsoGridCoord,
+  IsoProcessLink,
+  IsoToolMode,
+} from '../domain/types';
+import { canPlaceFacilityAt } from '../domain/isoWorldRules';
+import { IsoCamera } from '../engine/IsoCamera';
+import {
+  IsoInputController,
+} from '../engine/IsoInputController';
+import {
+  IsoWebGLRenderer,
+  type IsoRenderScene,
+} from '../engine/IsoWebGLRenderer';
+import { gridToWorld, type IsoCameraState } from '../engine/isoMath';
+
+export interface UseIsoEngineOptions {
+  gridRadius: number;
+  facilities: readonly IsoFacility[];
+  links: readonly IsoProcessLink[];
+  isDark: boolean;
+  reducedMotion: boolean;
+  toolMode: IsoToolMode;
+  activeTemplate: IsoBuildTemplate | null;
+  selectedFacilityId: string | null;
+  connectSourceId: string | null;
+  onFacilityClick: (facility: IsoFacility) => void;
+  onMoveFacility: (facilityId: string, target: IsoGridCoord) => boolean;
+  onBuildAtTile: (coord: IsoGridCoord) => void;
+}
+
+export function useIsoEngine(options: UseIsoEngineOptions) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cameraRef = useRef<IsoCamera>(new IsoCamera());
+  const rendererRef = useRef<IsoWebGLRenderer | null>(null);
+  const viewportRef = useRef({ width: 1200, height: 720 });
+  const hoveredFacilityRef = useRef<string | null>(null);
+  const hoveredTileRef = useRef<IsoGridCoord | null>(null);
+  const draggingRef = useRef<{ facility: IsoFacility; grid: IsoGridCoord } | null>(
+    null,
+  );
+  const dirtyRef = useRef(true);
+  const visibleRef = useRef(true);
+  const [cameraSnapshot, setCameraSnapshot] = useState<IsoCameraState>(() =>
+    cameraRef.current.getState(),
+  );
+  const [viewportSnapshot, setViewportSnapshot] = useState({
+    width: 1200,
+    height: 720,
+  });
+  const [isWebGL, setIsWebGL] = useState(true);
+
+  const optsRef = useRef(options);
+  optsRef.current = options;
+
+  const markDirty = useCallback(() => {
+    dirtyRef.current = true;
+  }, []);
+
+  const syncCameraSnapshot = useCallback(() => {
+    setCameraSnapshot(cameraRef.current.getState());
+  }, []);
+
+  const focusCenter = useCallback(
+    (zoom = 1.02) => {
+      cameraRef.current.flyTo(0, -10, zoom, 520);
+      markDirty();
+    },
+    [markDirty],
+  );
+
+  const focusGrid = useCallback(
+    (gx: number, gy: number, zoom = 1.12) => {
+      const { wx, wy } = gridToWorld(gx, gy);
+      cameraRef.current.flyTo(wx, wy, zoom, 420);
+      markDirty();
+    },
+    [markDirty],
+  );
+
+  const zoomStep = useCallback(
+    (factor: number) => {
+      const vp = viewportRef.current;
+      cameraRef.current.zoomAtScreenPoint(
+        factor,
+        vp.width * 0.5,
+        vp.height * 0.5,
+        vp.width,
+        vp.height,
+      );
+      syncCameraSnapshot();
+      markDirty();
+    },
+    [markDirty, syncCameraSnapshot],
+  );
+
+  useEffect(() => {
+    dirtyRef.current = true;
+  }, [
+    options.facilities,
+    options.links,
+    options.isDark,
+    options.toolMode,
+    options.activeTemplate,
+    options.selectedFacilityId,
+    options.connectSourceId,
+  ]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const renderer = new IsoWebGLRenderer(canvas, () => {
+      dirtyRef.current = true;
+    });
+    rendererRef.current = renderer;
+    setIsWebGL(renderer.isWebGL);
+
+    const updateSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(320, Math.round(rect.width || window.innerWidth));
+      const h = Math.max(240, Math.round(rect.height || window.innerHeight));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewportRef.current = { width: w, height: h };
+      setViewportSnapshot({ width: w, height: h });
+      renderer.resize(w, h, dpr);
+      dirtyRef.current = true;
+    };
+    updateSize();
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(updateSize)
+        : null;
+    ro?.observe(canvas);
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              visibleRef.current = entries[0]?.isIntersecting ?? true;
+              if (visibleRef.current) dirtyRef.current = true;
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+    io?.observe(canvas);
+
+    const input = new IsoInputController(canvas, cameraRef.current, {
+      getFacilities: () => optsRef.current.facilities,
+      getToolMode: () => optsRef.current.toolMode,
+      getViewport: () => viewportRef.current,
+      onCameraChange: () => {
+        dirtyRef.current = true;
+        setCameraSnapshot(cameraRef.current.getState());
+      },
+      onHoverChange: (facilityId, tile) => {
+        if (
+          hoveredFacilityRef.current !== facilityId ||
+          hoveredTileRef.current?.gx !== tile?.gx ||
+          hoveredTileRef.current?.gy !== tile?.gy
+        ) {
+          hoveredFacilityRef.current = facilityId;
+          hoveredTileRef.current = tile;
+          dirtyRef.current = true;
+        }
+      },
+      onFacilityClick: (f) => optsRef.current.onFacilityClick(f),
+      onFacilityDragStart: (f) => {
+        draggingRef.current = { facility: f, grid: { ...f.grid } };
+        dirtyRef.current = true;
+      },
+      onFacilityDragMove: (f, grid) => {
+        draggingRef.current = { facility: f, grid };
+        dirtyRef.current = true;
+      },
+      onFacilityDragEnd: (f, grid) => {
+        draggingRef.current = null;
+        optsRef.current.onMoveFacility(f.id, grid);
+        dirtyRef.current = true;
+      },
+      onBuildTileClick: (grid) => {
+        optsRef.current.onBuildAtTile(grid);
+        dirtyRef.current = true;
+      },
+    });
+
+    let rafId = 0;
+    const loop = (now: number) => {
+      rafId = window.requestAnimationFrame(loop);
+      if (!visibleRef.current) return;
+
+      const cur = optsRef.current;
+      const camMoved = cameraRef.current.tick(now);
+      if (camMoved) {
+        setCameraSnapshot(cameraRef.current.getState());
+      }
+
+      const hasLiveFlow =
+        !cur.reducedMotion && cur.links.some((l) => l.flowState !== 'paused');
+      if (!dirtyRef.current && !camMoved && !hasLiveFlow) return;
+      dirtyRef.current = false;
+
+      let ghostTile: IsoRenderScene['ghostTile'] = null;
+      if (draggingRef.current) {
+        const { facility, grid } = draggingRef.current;
+        ghostTile = {
+          grid,
+          spriteKey: facility.spriteKey,
+          valid: canPlaceFacilityAt(
+            cur.facilities,
+            grid,
+            cur.gridRadius,
+            facility.id,
+          ),
+        };
+      } else if (
+        cur.toolMode === 'build' &&
+        cur.activeTemplate &&
+        hoveredTileRef.current
+      ) {
+        ghostTile = {
+          grid: hoveredTileRef.current,
+          spriteKey: cur.activeTemplate.spriteKey,
+          valid: canPlaceFacilityAt(
+            cur.facilities,
+            hoveredTileRef.current,
+            cur.gridRadius,
+          ),
+        };
+      }
+
+      const scene: IsoRenderScene = {
+        gridRadius: cur.gridRadius,
+        facilities: cur.facilities,
+        links: cur.links,
+        isDark: cur.isDark,
+        hoveredFacilityId: hoveredFacilityRef.current,
+        selectedFacilityId: cur.selectedFacilityId,
+        connectSourceId: cur.connectSourceId,
+        hoveredTile: hoveredTileRef.current,
+        ghostTile,
+        draggingFacilityId: draggingRef.current?.facility.id ?? null,
+      };
+
+      const vp = viewportRef.current;
+      renderer.render(
+        scene,
+        cameraRef.current.getState(),
+        vp.width,
+        vp.height,
+        now * 0.001,
+      );
+    };
+    rafId = window.requestAnimationFrame(loop);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      input.dispose();
+      ro?.disconnect();
+      io?.disconnect();
+      renderer.dispose();
+      rendererRef.current = null;
+    };
+  }, []);
+
+  return {
+    canvasRef,
+    cameraSnapshot,
+    viewportSnapshot,
+    isWebGL,
+    focusCenter,
+    focusGrid,
+    zoomStep,
+  };
+}
