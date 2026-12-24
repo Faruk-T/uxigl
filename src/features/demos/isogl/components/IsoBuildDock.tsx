@@ -1,6 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   Cable,
+  ChevronLeft,
+  ChevronRight,
   Hammer,
   MousePointer2,
   Move,
@@ -73,6 +75,12 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
   onZoomOut,
 }) => {
   const isQuality = qualityMode === 'quality';
+  const tabShellRef = useRef<HTMLDivElement>(null);
+  const scrollTabBar = (dir: -1 | 1) => {
+    const el = tabShellRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 240, behavior: 'smooth' });
+  };
   const facilityById = useMemo(
     () => new Map(facilities.map((f) => [f.id, f])),
     [facilities],
@@ -130,26 +138,49 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
 
       {toolMode === 'build' && buildCatalog.length > 0 && (
         isQuality ? (
-          <div
-            className="iso-glass-tabbar-shell"
-            data-testid="isogl-build-palette"
-            onWheel={(e) => {
-              const el = e.currentTarget;
-              if (el.scrollWidth <= el.clientWidth) return;
-              if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                e.preventDefault();
-                el.scrollLeft += e.deltaY;
-              }
-            }}
-          >
-            <GlassTabBar
-              aria-label="İnşa Kataloğu"
-              surface="hybrid"
-              lens="frosted"
-              value={selectedTemplateId ?? buildCatalog[0].templateId}
-              onValueChange={onSelectTemplate}
-              items={tabBarItems}
-            />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, maxWidth: '100%' }}>
+            <button
+              type="button"
+              className="iso-icon-btn iso-glass-control"
+              onClick={() => scrollTabBar(-1)}
+              aria-label="Sola Kaydır"
+              title="Sola Kaydır"
+              style={{ flexShrink: 0 }}
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+            <div
+              ref={tabShellRef}
+              className="iso-glass-tabbar-shell"
+              data-testid="isogl-build-palette"
+              onWheel={(e) => {
+                const el = e.currentTarget;
+                if (el.scrollWidth <= el.clientWidth) return;
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                  e.preventDefault();
+                  el.scrollLeft += e.deltaY;
+                }
+              }}
+            >
+              <GlassTabBar
+                aria-label="İnşa Kataloğu"
+                surface="hybrid"
+                lens="frosted"
+                value={selectedTemplateId ?? buildCatalog[0].templateId}
+                onValueChange={onSelectTemplate}
+                items={tabBarItems}
+              />
+            </div>
+            <button
+              type="button"
+              className="iso-icon-btn iso-glass-control"
+              onClick={() => scrollTabBar(1)}
+              aria-label="Sağa Kaydır"
+              title="Sağa Kaydır"
+              style={{ flexShrink: 0 }}
+            >
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
           </div>
         ) : (
           <div

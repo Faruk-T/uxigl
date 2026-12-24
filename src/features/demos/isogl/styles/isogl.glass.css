@@ -73,7 +73,7 @@
 
 .iso-glass-tabbar-shell {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   max-width: calc(100% + 48px);
   overflow-x: auto;
   overflow-y: hidden;
@@ -81,7 +81,12 @@
   scrollbar-width: none;
   padding: 48px 24px 28px;
   margin: -48px -24px -28px;
+  scroll-behavior: smooth;
   --tab-bar-accent: var(--iso-accent);
+}
+
+.iso-glass-tabbar-shell > * {
+  margin-inline: auto;
 }
 
 .iso-glass-tabbar-shell::-webkit-scrollbar {
