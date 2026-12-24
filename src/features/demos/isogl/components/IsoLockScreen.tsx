@@ -1,5 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { GlassSlideToConfirm } from '../../../../components/liquid-glass';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  GlassSlideToConfirm,
+  pullPage,
+  sweepFrom,
+  sweepPage,
+} from '../../../../components/liquid-glass';
 import { getSpriteUrl } from '../engine/IsoTextureLoader';
 
 export interface IsoLockScreenProps {
@@ -33,11 +38,32 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
   onUnlock,
 }) => {
   const [clock, setClock] = useState(() => formatClock(new Date()));
+  const sliderWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => setClock(formatClock(new Date())), 15000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    const wrap = sliderWrapRef.current;
+    if (!wrap) return;
+    const stop = pullPage(wrap);
+    return () => stop?.();
+  }, []);
+
+  const handleUnlock = () => {
+    const wrap = sliderWrapRef.current;
+    if (wrap) {
+      const started = sweepPage({
+        ...sweepFrom(wrap),
+        change: onUnlock,
+        tune: { gather: 260, snap: 220, travel: 1050 },
+      });
+      if (started) return;
+    }
+    onUnlock();
+  };
 
   const src = logoSrc ?? getSpriteUrl('iso-uxigl-logo');
 
@@ -99,12 +125,15 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
             {clock.date}
           </div>
         </div>
-        <div style={{ width: '100%', maxWidth: 300, marginTop: 8 }}>
+        <div
+          ref={sliderWrapRef}
+          style={{ width: '100%', maxWidth: 300, marginTop: 8 }}
+        >
           <GlassSlideToConfirm
             size="lg"
             pendingLabel="Açılıyor"
             successLabel="Açıldı"
-            onConfirm={onUnlock}
+            onConfirm={handleUnlock}
           >
             Kilidi açmak için kaydırın
           </GlassSlideToConfirm>
