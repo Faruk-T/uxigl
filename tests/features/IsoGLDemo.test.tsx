@@ -29,11 +29,19 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
     renderIsoGL();
 
     expect(screen.getByTestId('isogl-login-gate')).toBeInTheDocument();
-    expect(screen.getByTestId('isogl-3d-logo')).toHaveAttribute(
+    const logo = screen.getByTestId('isogl-3d-logo');
+    expect(logo).toHaveAttribute(
       'src',
       '/demos/isogl/sprites/iso-uxigl-logo.png',
     );
-    expect(screen.getByText('uxiGL İzometrik İşletim Sistemi')).toBeInTheDocument();
+    expect(logo).toHaveAttribute('width', '304');
+    expect(logo).toHaveAttribute('height', '304');
+    expect(screen.getByRole('heading', { name: 'uxiGL' })).toBeInTheDocument();
+    expect(screen.queryByText(/WebGL 3D İzometrik/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Çalışma Alanı')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('uxiGL İzometrik İşletim Sistemi'),
+    ).not.toBeInTheDocument();
 
     // Empty email validation keeps user on the login page
     const emailInput = screen.getByTestId('isogl-login-email');
