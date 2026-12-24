@@ -266,24 +266,26 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
             onValueChange={onChangeToolMode}
             options={toolOptions}
           />
-          <GlassButtonGroup size="md" aria-label="Yakınlaştırma Kontrolleri">
-            <GlassButtonGroupItem
-              type="button"
-              onClick={onZoomOut}
-              aria-label="Uzaklaştır"
-              title="Uzaklaştır"
-            >
-              <ZoomOut size={16} aria-hidden="true" />
-            </GlassButtonGroupItem>
-            <GlassButtonGroupItem
-              type="button"
-              onClick={onZoomIn}
-              aria-label="Yakınlaştır"
-              title="Yakınlaştır"
-            >
-              <ZoomIn size={16} aria-hidden="true" />
-            </GlassButtonGroupItem>
-          </GlassButtonGroup>
+          <div className="iso-zoom-controls">
+            <GlassButtonGroup size="md" aria-label="Yakınlaştırma Kontrolleri">
+              <GlassButtonGroupItem
+                type="button"
+                onClick={onZoomOut}
+                aria-label="Uzaklaştır"
+                title="Uzaklaştır"
+              >
+                <ZoomOut size={16} aria-hidden="true" />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupItem
+                type="button"
+                onClick={onZoomIn}
+                aria-label="Yakınlaştır"
+                title="Yakınlaştır"
+              >
+                <ZoomIn size={16} aria-hidden="true" />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+          </div>
         </div>
       ) : (
         <nav className="iso-dock-bar" aria-label="Harita Araçları">

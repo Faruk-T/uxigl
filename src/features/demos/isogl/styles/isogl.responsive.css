@@ -55,6 +55,13 @@
     transform-origin: top right;
   }
 
+  .iso-zoom-controls {
+    position: fixed;
+    top: 158px;
+    right: 8px;
+    z-index: 24;
+  }
+
   .iso-dock-wrap {
     bottom: 10px;
     max-width: calc(100% - 16px);
