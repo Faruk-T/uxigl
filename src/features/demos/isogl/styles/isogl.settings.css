@@ -65,29 +65,38 @@
 }
 
 .iso-settings-segment {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 4px;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 4px;
+  border-radius: 999px;
   background: var(--iso-bar-bg);
   border: 1px solid var(--iso-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.iso-settings-segment::-webkit-scrollbar {
+  display: none;
 }
 
 .iso-settings-seg-btn {
+  flex: 1 0 auto;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 7px 4px;
-  border-radius: 7px;
+  padding: 8px 10px;
+  border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--iso-text-muted);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.15;
+  white-space: nowrap;
   text-align: center;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;

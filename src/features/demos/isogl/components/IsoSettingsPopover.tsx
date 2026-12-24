@@ -197,8 +197,10 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
       data-testid="isogl-settings-popover"
       style={{
         width: 392,
+        minWidth: 320,
         maxWidth: 'calc(100vw - 24px)',
         maxHeight: 'calc(100vh - 96px)',
+        resize: 'both',
         overflowX: 'hidden',
         overflowY: 'auto',
         boxSizing: 'border-box',
@@ -263,7 +265,7 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
                   data-testid={`isogl-label-mode-${value}`}
                   onClick={() => onChangeLabelVisibility(value)}
                 >
-                  <Icon size={13} />
+                  <Icon size={16} />
                   <span>{label}</span>
                 </button>
               );
@@ -310,7 +312,7 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
                   data-testid={`isogl-link-mode-${value}`}
                   onClick={() => onChangeLinkVisibility(value)}
                 >
-                  <Icon size={13} />
+                  <Icon size={16} />
                   <span>{label}</span>
                 </button>
               );
