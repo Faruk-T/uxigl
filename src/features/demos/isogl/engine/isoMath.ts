@@ -1,17 +1,15 @@
-import type { IsoFacility, IsoGridCoord } from '../domain/types';
+import type { IsoFacility, IsoGridCoord, IsoGridSpan } from '../domain/types';
 
 /**
  * ============================================================================
- * IsoGL — 2:1 ISOMETRIC PROJECTION & DEPTH MATH
+ * IsoGL — 2:1 ISOMETRIC PROJECTION & MULTI-TILE DEPTH MATH
  * ============================================================================
- * Pure coordinate math shared between the WebGL renderer, hit-testing,
- * minimap, and projected label badges.
  */
 
 export const ISO_TILE_W = 136;
 export const ISO_TILE_H = 68;
-export const ISO_SPRITE_SIZE = 152;
-export const ISO_SPRITE_Y_OFFSET = 22;
+export const ISO_SPRITE_SIZE = 136;
+export const ISO_SPRITE_Y_OFFSET = 20;
 
 export interface IsoWorldPoint {
   wx: number;
@@ -34,6 +32,20 @@ export function gridToWorld(gx: number, gy: number): IsoWorldPoint {
     wx: (gx - gy) * (ISO_TILE_W * 0.5),
     wy: (gx + gy) * (ISO_TILE_H * 0.5),
   };
+}
+
+/** World center of an anchor cell with footprint `span x span` (1, 2, or 3). */
+export function footprintCenterWorld(
+  anchor: IsoGridCoord,
+  span: IsoGridSpan = 1,
+): IsoWorldPoint {
+  const offset = (span - 1) * 0.5;
+  return gridToWorld(anchor.gx + offset, anchor.gy + offset);
+}
+
+/** Visual sprite pixel dimension for a given tile span. */
+export function spriteSizeForSpan(span: IsoGridSpan = 1): number {
+  return ISO_SPRITE_SIZE * (1 + (span - 1) * 0.72);
 }
 
 export function worldToGrid(wx: number, wy: number): IsoGridCoord {
@@ -81,35 +93,35 @@ export function screenToGrid(
   return worldToGrid(wx, wy);
 }
 
-/** Painter's algorithm sort: back-to-front by (gx + gy), tie-break by gx. */
+/** Painter's algorithm sort: back-to-front by front-most corner (gx + gy + span). */
 export function sortFacilitiesByDepth(
   facilities: readonly IsoFacility[],
 ): IsoFacility[] {
   return [...facilities].sort((a, b) => {
-    const da = a.grid.gx + a.grid.gy;
-    const db = b.grid.gx + b.grid.gy;
+    const sa = a.span ?? 1;
+    const sb = b.span ?? 1;
+    const da = a.grid.gx + a.grid.gy + (sa - 1);
+    const db = b.grid.gx + b.grid.gy + (sb - 1);
     if (da !== db) return da - db;
     return a.grid.gx - b.grid.gx;
   });
 }
 
-/**
- * Hit-test facilities in reverse depth order (front-most first) using a
- * generous bounding box around each isometric building sprite.
- */
 export function hitTestFacility(
   wx: number,
   wy: number,
   facilities: readonly IsoFacility[],
 ): IsoFacility | null {
   const sorted = sortFacilitiesByDepth(facilities);
-  const halfHitW = ISO_TILE_W * 0.48;
-  const hitTop = ISO_SPRITE_SIZE * 0.56;
-  const hitBottom = ISO_TILE_H * 0.45;
 
   for (let i = sorted.length - 1; i >= 0; i -= 1) {
     const f = sorted[i];
-    const center = gridToWorld(f.grid.gx, f.grid.gy);
+    const span = f.span ?? 1;
+    const center = footprintCenterWorld(f.grid, span);
+    const spriteSz = spriteSizeForSpan(span);
+    const halfHitW = ISO_TILE_W * 0.48 * span;
+    const hitTop = spriteSz * 0.56;
+    const hitBottom = ISO_TILE_H * 0.45 * span;
     const dx = Math.abs(wx - center.wx);
     const dy = wy - center.wy;
     if (dx <= halfHitW && dy >= -hitTop && dy <= hitBottom) {

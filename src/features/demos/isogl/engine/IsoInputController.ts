@@ -13,6 +13,12 @@ export interface IsoInputCallbacks {
   onFacilityDragMove: (facility: IsoFacility, grid: IsoGridCoord) => void;
   onFacilityDragEnd: (facility: IsoFacility, grid: IsoGridCoord) => void;
   onBuildTileClick: (grid: IsoGridCoord) => void;
+  onContextMenu?: (payload: {
+    clientX: number;
+    clientY: number;
+    facility: IsoFacility | null;
+    tile: IsoGridCoord;
+  }) => void;
 }
 
 const DRAG_THRESHOLD_PX = 7;
@@ -48,6 +54,7 @@ export class IsoInputController {
     el.addEventListener('pointerup', this.onPointerUp);
     el.addEventListener('pointercancel', this.onPointerUp);
     el.addEventListener('wheel', this.onWheel, { passive: false });
+    el.addEventListener('contextmenu', this.onContextMenu);
   }
 
   private localCoords(e: PointerEvent | WheelEvent): { sx: number; sy: number } {
@@ -207,11 +214,35 @@ export class IsoInputController {
     this.cb.onCameraChange();
   };
 
+  private onContextMenu = (e: MouseEvent): void => {
+    e.preventDefault();
+    const rect = this.el.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const vp = this.cb.getViewport();
+    const { wx, wy } = screenToWorld(
+      sx,
+      sy,
+      this.camera.getState(),
+      vp.width,
+      vp.height,
+    );
+    const facility = hitTestFacility(wx, wy, this.cb.getFacilities());
+    const tile = screenToGrid(sx, sy, this.camera.getState(), vp.width, vp.height);
+    this.cb.onContextMenu?.({
+      clientX: e.clientX,
+      clientY: e.clientY,
+      facility,
+      tile,
+    });
+  };
+
   dispose(): void {
     this.el.removeEventListener('pointerdown', this.onPointerDown);
     this.el.removeEventListener('pointermove', this.onPointerMove);
     this.el.removeEventListener('pointerup', this.onPointerUp);
     this.el.removeEventListener('pointercancel', this.onPointerUp);
     this.el.removeEventListener('wheel', this.onWheel);
+    this.el.removeEventListener('contextmenu', this.onContextMenu);
   }
 }

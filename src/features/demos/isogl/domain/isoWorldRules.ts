@@ -2,24 +2,46 @@ import type {
   IsoBuildTemplate,
   IsoFacility,
   IsoGridCoord,
+  IsoGridSpan,
   IsoLinkKind,
   IsoProcessLink,
 } from './types';
 
 /**
  * ============================================================================
- * IsoGL — DOMAIN WORLD RULES (Pure Business Logic)
+ * IsoGL — DOMAIN WORLD RULES (Pure Business Logic + Multi-Tile Span Support)
  * ============================================================================
- * Encapsulates grid validation, collision checks, Manhattan isometric routing,
- * and entity creation rules without any UI or rendering dependencies.
  */
+
+export const ISO_MIN_GRID_RADIUS = 3;
+export const ISO_MAX_GRID_RADIUS = 9;
+
+export function getFacilitySpan(facility: Pick<IsoFacility, 'span'>): IsoGridSpan {
+  return facility.span ?? 1;
+}
+
+/** Returns all grid cells occupied by an anchor coord + span (1x1, 2x2, 3x3). */
+export function getFootprintCells(
+  anchor: IsoGridCoord,
+  span: IsoGridSpan = 1,
+): IsoGridCoord[] {
+  const cells: IsoGridCoord[] = [];
+  for (let dx = 0; dx < span; dx += 1) {
+    for (let dy = 0; dy < span; dy += 1) {
+      cells.push({ gx: anchor.gx + dx, gy: anchor.gy + dy });
+    }
+  }
+  return cells;
+}
 
 export function isWithinGridBounds(
   coord: IsoGridCoord,
   gridRadius: number,
+  span: IsoGridSpan = 1,
 ): boolean {
-  return (
-    Math.abs(coord.gx) <= gridRadius && Math.abs(coord.gy) <= gridRadius
+  const cells = getFootprintCells(coord, span);
+  return cells.every(
+    (c) => Math.abs(c.gx) <= gridRadius && Math.abs(c.gy) <= gridRadius,
   );
 }
 
@@ -27,13 +49,19 @@ export function isCellOccupied(
   facilities: readonly IsoFacility[],
   coord: IsoGridCoord,
   ignoreFacilityId?: string,
+  span: IsoGridSpan = 1,
 ): boolean {
-  return facilities.some(
-    (f) =>
-      f.id !== ignoreFacilityId &&
-      f.grid.gx === coord.gx &&
-      f.grid.gy === coord.gy,
-  );
+  const targetCells = getFootprintCells(coord, span);
+  for (const f of facilities) {
+    if (f.id === ignoreFacilityId) continue;
+    const fCells = getFootprintCells(f.grid, getFacilitySpan(f));
+    for (const tc of targetCells) {
+      if (fCells.some((fc) => fc.gx === tc.gx && fc.gy === tc.gy)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function canPlaceFacilityAt(
@@ -41,9 +69,27 @@ export function canPlaceFacilityAt(
   coord: IsoGridCoord,
   gridRadius: number,
   ignoreFacilityId?: string,
+  span: IsoGridSpan = 1,
 ): boolean {
-  if (!isWithinGridBounds(coord, gridRadius)) return false;
-  return !isCellOccupied(facilities, coord, ignoreFacilityId);
+  if (!isWithinGridBounds(coord, gridRadius, span)) return false;
+  return !isCellOccupied(facilities, coord, ignoreFacilityId, span);
+}
+
+export function canResizeFacility(
+  facilities: readonly IsoFacility[],
+  facilityId: string,
+  nextSpan: IsoGridSpan,
+  gridRadius: number,
+): boolean {
+  const target = facilities.find((f) => f.id === facilityId);
+  if (!target) return false;
+  return canPlaceFacilityAt(
+    facilities,
+    target.grid,
+    gridRadius,
+    facilityId,
+    nextSpan,
+  );
 }
 
 export function canRemoveFacility(facility: IsoFacility): boolean {
@@ -89,6 +135,8 @@ export function createFacilityFromTemplate(
     code: `${template.codePrefix}-${seq}`,
     label: template.label,
     spriteKey: template.spriteKey,
+    osglAppId: template.osglAppId,
+    span: template.defaultSpan ?? 1,
     grid: { gx: coord.gx, gy: coord.gy },
     status: 'active',
     kpi: template.defaultKpi,
@@ -97,10 +145,6 @@ export function createFacilityFromTemplate(
   };
 }
 
-/**
- * Generates an orthogonal (Manhattan / L-shaped) grid polyline between two
- * facilities so pipelines and conduits follow isometric tile axes cleanly.
- */
 export function computeManhattanRoute(
   from: IsoGridCoord,
   to: IsoGridCoord,
@@ -111,7 +155,6 @@ export function computeManhattanRoute(
   let cx = from.gx;
   let cy = from.gy;
 
-  // Step along X first, then Y for clean isometric 90-degree conduits
   while (cx !== to.gx) {
     cx += dx;
     path.push({ gx: cx, gy: cy });

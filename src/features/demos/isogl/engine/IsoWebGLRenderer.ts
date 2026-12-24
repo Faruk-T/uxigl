@@ -1,18 +1,23 @@
 import type {
   IsoFacility,
   IsoGridCoord,
+  IsoGridSpan,
   IsoProcessLink,
   IsoSpriteKey,
 } from '../domain/types';
-import { computeManhattanRoute } from '../domain/isoWorldRules';
 import {
-  ISO_SPRITE_SIZE,
+  computeManhattanRoute,
+  getFootprintCells,
+} from '../domain/isoWorldRules';
+import {
   ISO_SPRITE_Y_OFFSET,
   ISO_TILE_H,
   ISO_TILE_W,
+  footprintCenterWorld,
   gridToWorld,
   hexToRgba,
   sortFacilitiesByDepth,
+  spriteSizeForSpan,
   type IsoCameraState,
 } from './isoMath';
 import {
@@ -35,6 +40,7 @@ export interface IsoRenderScene {
   hoveredTile: IsoGridCoord | null;
   ghostTile: {
     grid: IsoGridCoord;
+    span: IsoGridSpan;
     spriteKey: IsoSpriteKey;
     valid: boolean;
   } | null;
@@ -342,14 +348,14 @@ export class IsoWebGLRenderer {
       const col: [number, number, number, number] = scene.ghostTile.valid
         ? [0.06, 0.72, 0.5, 0.35]
         : [0.94, 0.27, 0.27, 0.42];
-      this.drawSolid(
-        gl.TRIANGLES,
-        this.buildDiamondVerts(scene.ghostTile.grid.gx, scene.ghostTile.grid.gy, 0.96),
-        col,
-        camera,
-        vw,
-        vh,
-      );
+      const verts: number[] = [];
+      for (const cell of getFootprintCells(
+        scene.ghostTile.grid,
+        scene.ghostTile.span,
+      )) {
+        verts.push(...this.buildDiamondVerts(cell.gx, cell.gy, 0.96));
+      }
+      this.drawSolid(gl.TRIANGLES, verts, col, camera, vw, vh);
     }
   }
 
@@ -363,15 +369,21 @@ export class IsoWebGLRenderer {
     const sorted = sortFacilitiesByDepth(scene.facilities);
 
     for (const f of sorted) {
+      const span = f.span ?? 1;
       const isSelected =
         f.id === scene.selectedFacilityId || f.id === scene.connectSourceId;
       const isHovered = f.id === scene.hoveredFacilityId;
       const isDragging = f.id === scene.draggingFacilityId;
+      const cells = getFootprintCells(f.grid, span);
 
       if (isSelected || isHovered) {
+        const hiVerts: number[] = [];
+        for (const c of cells) {
+          hiVerts.push(...this.buildDiamondVerts(c.gx, c.gy, 0.94));
+        }
         this.drawSolid(
           gl.TRIANGLES,
-          this.buildDiamondVerts(f.grid.gx, f.grid.gy, 0.92),
+          hiVerts,
           hexToRgba(f.accent, isSelected ? 0.34 : 0.2),
           camera,
           vw,
@@ -379,11 +391,14 @@ export class IsoWebGLRenderer {
         );
       }
 
-      // Soft isometric shadow base
+      const shadowVerts: number[] = [];
+      for (const c of cells) {
+        shadowVerts.push(...this.buildDiamondVerts(c.gx, c.gy, 0.74));
+      }
       this.drawSolid(
         gl.TRIANGLES,
-        this.buildDiamondVerts(f.grid.gx, f.grid.gy, 0.72),
-        scene.isDark ? [0, 0, 0, 0.42] : [0.08, 0.15, 0.26, 0.14],
+        shadowVerts,
+        scene.isDark ? [0, 0, 0, 0.4] : [0.08, 0.15, 0.26, 0.14],
         camera,
         vw,
         vh,
@@ -392,6 +407,7 @@ export class IsoWebGLRenderer {
       this.drawSpriteGL(
         f.spriteKey,
         f.grid,
+        span,
         isDragging ? 0.45 : 1,
         isHovered ? -5 : 0,
         f.accent,
@@ -406,6 +422,7 @@ export class IsoWebGLRenderer {
       this.drawSpriteGL(
         scene.ghostTile.spriteKey,
         scene.ghostTile.grid,
+        scene.ghostTile.span,
         0.65,
         -8,
         scene.ghostTile.valid ? '#10B981' : '#EF4444',
@@ -420,6 +437,7 @@ export class IsoWebGLRenderer {
   private drawSpriteGL(
     spriteKey: IsoSpriteKey,
     grid: IsoGridCoord,
+    span: IsoGridSpan,
     alpha: number,
     liftY: number,
     accentHex: string,
@@ -442,9 +460,10 @@ export class IsoWebGLRenderer {
       return;
     }
 
-    const c = gridToWorld(grid.gx, grid.gy);
-    const half = ISO_SPRITE_SIZE * 0.5;
-    const cy = c.wy - ISO_SPRITE_Y_OFFSET + liftY;
+    const c = footprintCenterWorld(grid, span);
+    const size = spriteSizeForSpan(span);
+    const half = size * 0.5;
+    const cy = c.wy - ISO_SPRITE_Y_OFFSET * span + liftY;
     const x0 = c.wx - half;
     const x1 = c.wx + half;
     const y0 = cy - half;
@@ -503,20 +522,22 @@ export class IsoWebGLRenderer {
 
     const sorted = sortFacilitiesByDepth(scene.facilities);
     for (const f of sorted) {
-      const c = gridToWorld(f.grid.gx, f.grid.gy);
+      const span = f.span ?? 1;
+      const c = footprintCenterWorld(f.grid, span);
+      const sz = spriteSizeForSpan(span);
       const img = this.textures.getImage(f.spriteKey);
       if (img) {
         ctx.drawImage(
           img,
-          c.wx - ISO_SPRITE_SIZE * 0.5,
-          c.wy - ISO_SPRITE_Y_OFFSET - ISO_SPRITE_SIZE * 0.5,
-          ISO_SPRITE_SIZE,
-          ISO_SPRITE_SIZE,
+          c.wx - sz * 0.5,
+          c.wy - ISO_SPRITE_Y_OFFSET * span - sz * 0.5,
+          sz,
+          sz,
         );
       } else {
         ctx.fillStyle = f.accent;
         ctx.beginPath();
-        ctx.arc(c.wx, c.wy, 22, 0, Math.PI * 2);
+        ctx.arc(c.wx, c.wy, 22 * span, 0, Math.PI * 2);
         ctx.fill();
       }
     }

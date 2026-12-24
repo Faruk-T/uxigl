@@ -4,10 +4,8 @@ import type React from 'react';
  * ============================================================================
  * IsoGL — DOMAIN CONTRACTS (Zero-React, Pure DDD Core)
  * ============================================================================
- * Defines the domain aggregate (IsoBlueprint), entities (IsoFacility,
- * IsoProcessLink), and UI integration contracts so any industry or ERP
- * domain can be mounted onto the isometric WebGL engine without modifying
- * core engine code (Open/Closed & Dependency Inversion Principles).
+ * Supports both the flagship Isometric OSGL (uxiGL real modules) and custom
+ * plug-and-play DDD Blueprints, with variable 1x1 / 2x2 / 3x3 grid footprints.
  */
 
 export type IsoFacilityStatus = 'active' | 'warning' | 'idle';
@@ -18,7 +16,21 @@ export type IsoFlowState = 'flowing' | 'paused' | 'alert';
 
 export type IsoToolMode = 'select' | 'move' | 'connect' | 'build';
 
+export type IsoGridSpan = 1 | 2 | 3;
+
 export type IsoSpriteKey =
+  | 'iso-dashboard'
+  | 'iso-analytics'
+  | 'iso-sheetgl'
+  | 'iso-filemangl'
+  | 'iso-calendar'
+  | 'iso-messages'
+  | 'iso-forms'
+  | 'iso-components'
+  | 'iso-users'
+  | 'iso-commerce'
+  | 'iso-kanban'
+  | 'iso-reports'
   | 'nexus-core'
   | 'factory-workshop'
   | 'welding-qc'
@@ -51,7 +63,6 @@ export interface IsoModuleItemRow {
 
 export interface IsoFacilityModule {
   id: string;
-  /** Short 1-2 word tab label */
   label: string;
   metrics: readonly IsoMetricBadge[];
   items: readonly IsoModuleItemRow[];
@@ -59,18 +70,17 @@ export interface IsoFacilityModule {
 
 export interface IsoFacility {
   id: string;
-  /** Short code shown in radar/tags, e.g. 'QC-01' */
   code: string;
-  /** Concise 1-2 word facility name */
   label: string;
   spriteKey: IsoSpriteKey;
   grid: IsoGridCoord;
+  /** Isometric tile footprint: 1 (1x1), 2 (2x2), or 3 (3x3). Defaults to 1. */
+  span?: IsoGridSpan;
+  /** Optional real uxiGL / OSGL module id (e.g. 'overview', 'datatable-statcard', 'calendar') */
+  osglAppId?: string;
   status: IsoFacilityStatus;
-  /** Single primary KPI displayed on map badge */
   kpi: string;
-  /** Accent hex color for glow, badge, and window header */
   accent: string;
-  /** Protected center emblem cannot be deleted */
   isNexus?: boolean;
   modules: readonly IsoFacilityModule[];
 }
@@ -80,6 +90,8 @@ export interface IsoBuildTemplate {
   codePrefix: string;
   label: string;
   spriteKey: IsoSpriteKey;
+  osglAppId?: string;
+  defaultSpan?: IsoGridSpan;
   accent: string;
   defaultKpi: string;
   modules: readonly IsoFacilityModule[];
@@ -90,18 +102,14 @@ export interface IsoProcessLink {
   fromId: string;
   toId: string;
   kind: IsoLinkKind;
-  /** Short 1-2 word flow label, e.g. 'Borulama' */
   label: string;
   flowState: IsoFlowState;
 }
 
 export interface IsoBlueprint {
   id: string;
-  /** Short switcher label, e.g. 'Şantiye ERP' */
   shortLabel: string;
-  /** Command title on login & HUD */
   title: string;
-  /** Short operator role badge on login */
   roleLabel: string;
   gridRadius: number;
   defaultLinkKind: IsoLinkKind;
@@ -112,6 +120,7 @@ export interface IsoBlueprint {
 
 export interface IsoWorldSnapshot {
   blueprintId: string;
+  gridRadius: number;
   facilities: IsoFacility[];
   links: IsoProcessLink[];
 }
@@ -119,13 +128,9 @@ export interface IsoWorldSnapshot {
 export interface IsoGLDemoProps {
   onNavigate?: (sectionId: string, subItemId?: string) => void;
   onOpenThemeStudio?: () => void;
-  /** Custom domain blueprint (DDD plug-and-play injection) */
   blueprint?: IsoBlueprint;
-  /** Initial built-in blueprint ID when `blueprint` prop is omitted */
   initialBlueprintId?: string;
-  /** Skip tactical login gate and enter the isometric map directly */
   skipLogin?: boolean;
-  /** Optional custom renderer for a facility's game window body */
   renderModuleContent?: (
     facility: IsoFacility,
     activeModule: IsoFacilityModule,
