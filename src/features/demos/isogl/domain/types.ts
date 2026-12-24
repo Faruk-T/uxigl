@@ -122,6 +122,8 @@ export interface IsoProcessLink {
   kind: IsoLinkKind;
   label: string;
   flowState: IsoFlowState;
+  /** Optional intermediate grid waypoints for custom isometric routing. */
+  waypoints?: readonly IsoGridCoord[];
 }
 
 export interface IsoBlueprint {

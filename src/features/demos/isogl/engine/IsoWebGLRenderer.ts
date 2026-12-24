@@ -37,6 +37,7 @@ export interface IsoRenderScene {
   hoveredFacilityId: string | null;
   selectedFacilityId: string | null;
   connectSourceId: string | null;
+  connectWaypoints?: readonly IsoGridCoord[];
   linkVisibility?: 'all' | 'hover' | 'selected' | 'hidden';
   hoveredTile: IsoGridCoord | null;
   ghostTile: {
@@ -289,7 +290,13 @@ export class IsoWebGLRenderer {
         if (!matchesSelected) continue;
       }
 
-      const route = computeManhattanRoute(from.grid, to.grid);
+      const points = [from.grid, ...(link.waypoints ?? []), to.grid];
+      const route: IsoGridCoord[] = [];
+      for (let p = 0; p < points.length - 1; p += 1) {
+        const seg = computeManhattanRoute(points[p], points[p + 1]);
+        if (p === 0) route.push(...seg);
+        else route.push(...seg.slice(1));
+      }
       const baseHex =
         link.flowState === 'alert'
           ? '#F59E0B'
@@ -366,9 +373,22 @@ export class IsoWebGLRenderer {
           );
         };
         addDiamond(srcPt.wx, srcPt.wy, 10);
+        const wps = scene.connectWaypoints ?? [];
+        for (const wp of wps) {
+          const wpt = gridToWorld(wp.gx, wp.gy);
+          addDiamond(wpt.wx, wpt.wy, 7);
+        }
 
-        if (targetGrid) {
-          const previewRoute = computeManhattanRoute(source.grid, targetGrid);
+        const routePoints: IsoGridCoord[] = [source.grid, ...wps];
+        if (targetGrid) routePoints.push(targetGrid);
+
+        if (routePoints.length > 1) {
+          const previewRoute: IsoGridCoord[] = [];
+          for (let p = 0; p < routePoints.length - 1; p += 1) {
+            const seg = computeManhattanRoute(routePoints[p], routePoints[p + 1]);
+            if (p === 0) previewRoute.push(...seg);
+            else previewRoute.push(...seg.slice(1));
+          }
           const previewVerts: number[] = [];
           const pulseVerts: number[] = [];
           for (let i = 0; i < previewRoute.length - 1; i += 1) {
@@ -421,8 +441,10 @@ export class IsoWebGLRenderer {
             vh,
           );
 
-          const dstPt = gridToWorld(targetGrid.gx, targetGrid.gy);
-          addDiamond(dstPt.wx, dstPt.wy, 10);
+          if (targetGrid) {
+            const dstPt = gridToWorld(targetGrid.gx, targetGrid.gy);
+            addDiamond(dstPt.wx, dstPt.wy, 10);
+          }
         }
 
         this.drawSolid(

@@ -28,6 +28,7 @@ export interface UseIsoEngineOptions {
   activeTemplate: IsoBuildTemplate | null;
   selectedFacilityId: string | null;
   connectSourceId: string | null;
+  connectWaypoints?: readonly IsoGridCoord[];
   onFacilityClick: (facility: IsoFacility) => void;
   onMoveFacility: (facilityId: string, target: IsoGridCoord) => boolean;
   onBuildAtTile: (coord: IsoGridCoord) => void;
@@ -119,6 +120,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     options.activeTemplate,
     options.selectedFacilityId,
     options.connectSourceId,
+    options.connectWaypoints,
   ]);
 
   useEffect(() => {
@@ -266,6 +268,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
         hoveredFacilityId: hoveredFacilityRef.current,
         selectedFacilityId: cur.selectedFacilityId,
         connectSourceId: cur.connectSourceId,
+        connectWaypoints: cur.connectWaypoints,
         linkVisibility: cur.linkVisibility ?? 'all',
         hoveredTile: hoveredTileRef.current,
         ghostTile,
