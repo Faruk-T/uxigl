@@ -85,13 +85,31 @@ export const IsoTopHud: React.FC<IsoTopHudProps> = ({
         <img
           src={brandLogoSrc}
           alt={brandName}
-          width={22}
-          height={22}
+          width={48}
+          height={48}
           className="iso-brand-logo"
           data-testid="isogl-hud-logo"
         />
-        <span className="iso-status-led" aria-hidden="true" />
-        <strong className="iso-brand-name">{brandName}</strong>
+        <span
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            lineHeight: 1.05,
+            justifyContent: 'center',
+          }}
+        >
+          <strong className="iso-brand-name">{brandName}</strong>
+          <span
+            style={{
+              fontSize: 9.5,
+              fontWeight: 600,
+              color: 'var(--iso-text-muted)',
+              letterSpacing: '0.02em',
+            }}
+          >
+            v3.6
+          </span>
+        </span>
         <span className="iso-hud-chip">{isWebGL ? 'WebGL' : '2D'}</span>
         <span className="iso-hud-stat">{facilityCount} Birim</span>
         <span className="iso-hud-stat">{linkCount} Hat</span>
