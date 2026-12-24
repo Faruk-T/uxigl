@@ -52,13 +52,13 @@ interface LabelModeOption {
 const LABEL_MODE_OPTIONS: readonly LabelModeOption[] = [
   {
     value: 'hover',
-    label: 'Üstüne Gelince',
+    label: 'Üzerinde',
     hint: 'Yalnızca fareyle üzerine gelinen veya bağlanan modülün etiketi görünür.',
     icon: MousePointerClick,
   },
   {
     value: 'always',
-    label: 'Her Zaman',
+    label: 'Tümü',
     hint: 'Haritadaki tüm modüllerin isim ve durum etiketleri sürekli açık kalır.',
     icon: Eye,
   },
