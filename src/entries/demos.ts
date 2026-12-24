@@ -42,4 +42,9 @@ export {
   NuvestaGLDemo,
   type NuvestaGLDemoProps,
 } from '../features/demos/NuvestaGLDemo';
+export {
+  IsoGLDemo as IsoGLTemplate,
+  IsoGLDemo,
+  type IsoGLDemoProps,
+} from '../features/demos/IsoGLDemo';
 export * from '../features/landing-template';
