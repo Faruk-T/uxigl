@@ -67,11 +67,12 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
         <img
           src={src}
           alt={`${brandName} Logo`}
-          width={148}
-          height={148}
+          width={296}
+          height={296}
           style={{
             objectFit: 'contain',
-            filter: 'drop-shadow(0 18px 28px rgba(15, 23, 42, 0.28))',
+            marginBottom: -20,
+            filter: 'drop-shadow(0 24px 36px rgba(15, 23, 42, 0.28))',
           }}
         />
         <div>
