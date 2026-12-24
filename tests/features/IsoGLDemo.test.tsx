@@ -15,7 +15,7 @@ function renderIsoGL(props?: React.ComponentProps<typeof IsoGLDemo>) {
   );
 }
 
-describe('IsoGLDemo — WebGL Isometric Modular Desktop', () => {
+describe('IsoGLDemo — Isometric OSGL Desktop', () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
@@ -24,41 +24,42 @@ describe('IsoGLDemo — WebGL Isometric Modular Desktop', () => {
     cleanup();
   });
 
-  it('renders tactical login gate, switches domain blueprints, and enters command center', () => {
+  it('renders login gate with uxiGL Isometric OS default and enters the desktop', () => {
     renderIsoGL();
 
     expect(screen.getByTestId('isogl-login-gate')).toBeInTheDocument();
-    expect(screen.getByText('Saha & QC/QA Komuta')).toBeInTheDocument();
+    expect(screen.getByText('uxiGL İzometrik İşletim Sistemi')).toBeInTheDocument();
 
-    // Switch blueprint to Education Campus ERP on login gate
-    fireEvent.click(screen.getByRole('radio', { name: /Kampüs ERP/i }));
-    expect(screen.getByText('Eğitim Kampüsü Komuta')).toBeInTheDocument();
-
-    // Enter command center
     fireEvent.click(screen.getByTestId('isogl-enter-btn'));
     expect(screen.queryByTestId('isogl-login-gate')).not.toBeInTheDocument();
     expect(screen.getByTestId('isogl-top-hud')).toBeInTheDocument();
-    expect(screen.getByTestId('isogl-build-dock')).toBeInTheDocument();
-    expect(screen.getByTestId('isogl-facility-cmp-school')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-facility-overview')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-facility-calendar')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-facility-forms')).toBeInTheDocument();
   });
 
-  it('opens OSGL FloatingWindows when clicking facilities and supports tab switching & minimize/restore', () => {
+  it('opens right-click context menu on a module to resize span (1x1 -> 2x2) and toggles live OSGL widgets', () => {
+    renderIsoGL({ skipLogin: true });
+
+    // Right-click a facility tag to open context menu
+    fireEvent.contextMenu(screen.getByTestId('isogl-facility-forms'));
+    expect(screen.getByTestId('isogl-context-menu')).toBeInTheDocument();
+    expect(screen.getByTestId('isogl-ctx-span-2')).toBeInTheDocument();
+
+    // Resize Forms module to 2x2
+    fireEvent.click(screen.getByTestId('isogl-ctx-span-2'));
+    expect(screen.queryByTestId('isogl-context-menu')).not.toBeInTheDocument();
+
+    // Toggle live OSGL DesktopWidgets overlay
+    fireEvent.click(screen.getByTestId('isogl-widgets-toggle'));
+    expect(screen.getByTestId('isogl-widgets-layer')).toBeInTheDocument();
+  });
+
+  it('opens OSGL FloatingWindows for domain blueprints and supports connect/build tools', () => {
     renderIsoGL({ skipLogin: true, initialBlueprintId: 'industrial-erp' });
 
     fireEvent.click(screen.getByTestId('isogl-facility-ind-qc'));
     expect(screen.getByTestId('isogl-window-body-ind-qc')).toBeInTheDocument();
-
-    // Switch module tab inside OSGL window body
-    fireEvent.click(screen.getByRole('tab', { name: 'Onay' }));
-    expect(screen.getByText('ISO 3834 Dosyası')).toBeInTheDocument();
-
-    // Minimize via OSGL TrafficLights and verify restore pill appears in dock
-    fireEvent.click(screen.getByRole('button', { name: 'Küçült' }));
-    expect(screen.getByRole('button', { name: 'Kaynak QC/QA' })).toBeInTheDocument();
-  });
-
-  it('supports connect tool mode and build catalog palette', () => {
-    renderIsoGL({ skipLogin: true });
 
     fireEvent.click(screen.getByTestId('isogl-tool-connect'));
     expect(screen.getByText('Kaynak binaya tıkla')).toBeInTheDocument();

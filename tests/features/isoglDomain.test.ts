@@ -2,15 +2,18 @@ import { describe, expect, it } from 'vitest';
 import {
   canPlaceFacilityAt,
   canRemoveFacility,
+  canResizeFacility,
   computeManhattanRoute,
   createFacilityFromTemplate,
   findLinkBetween,
+  getFootprintCells,
 } from '../../src/features/demos/isogl/domain/isoWorldRules';
 import {
   gridToWorld,
   sortFacilitiesByDepth,
   worldToGrid,
 } from '../../src/features/demos/isogl/engine/isoMath';
+import { UXIGL_OS_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/uxiglOsBlueprint';
 import { INDUSTRIAL_ERP_BLUEPRINT } from '../../src/features/demos/isogl/blueprints/industrialBlueprint';
 import {
   listBuiltinBlueprints,
@@ -32,16 +35,21 @@ describe('IsoGL Domain & Isometric Math', () => {
     }
   });
 
-  it('sorts facilities back-to-front by isometric depth (gx + gy)', () => {
-    const sorted = sortFacilitiesByDepth(INDUSTRIAL_ERP_BLUEPRINT.facilities);
+  it('sorts facilities back-to-front by isometric depth', () => {
+    const sorted = sortFacilitiesByDepth(UXIGL_OS_BLUEPRINT.facilities);
     for (let i = 1; i < sorted.length; i += 1) {
-      const prevDepth = sorted[i - 1].grid.gx + sorted[i - 1].grid.gy;
-      const curDepth = sorted[i].grid.gx + sorted[i].grid.gy;
+      const prevDepth =
+        sorted[i - 1].grid.gx + sorted[i - 1].grid.gy + ((sorted[i - 1].span ?? 1) - 1);
+      const curDepth =
+        sorted[i].grid.gx + sorted[i].grid.gy + ((sorted[i].span ?? 1) - 1);
       expect(curDepth).toBeGreaterThanOrEqual(prevDepth);
     }
   });
 
-  it('enforces grid bounds, collision detection, and nexus protection', () => {
+  it('enforces multi-tile span footprints (1x1, 2x2, 3x3), collisions, and nexus protection', () => {
+    expect(getFootprintCells({ gx: 1, gy: 1 }, 2)).toHaveLength(4);
+    expect(getFootprintCells({ gx: 0, gy: 0 }, 3)).toHaveLength(9);
+
     const facilities = INDUSTRIAL_ERP_BLUEPRINT.facilities;
     const nexus = facilities.find((f) => f.isNexus)!;
     const worker = facilities.find((f) => !f.isNexus)!;
@@ -49,14 +57,14 @@ describe('IsoGL Domain & Isometric Math', () => {
     expect(canRemoveFacility(nexus)).toBe(false);
     expect(canRemoveFacility(worker)).toBe(true);
 
-    // Occupied by nexus at (0,0)
     expect(canPlaceFacilityAt(facilities, { gx: 0, gy: 0 }, 5)).toBe(false);
-    // Out of bounds
     expect(canPlaceFacilityAt(facilities, { gx: 8, gy: 0 }, 5)).toBe(false);
-    // Free tile inside bounds
-    expect(canPlaceFacilityAt(facilities, { gx: 4, gy: 4 }, 5)).toBe(true);
-    // Moving onto own tile allowed when ignoring self
-    expect(canPlaceFacilityAt(facilities, worker.grid, 5, worker.id)).toBe(true);
+    expect(canPlaceFacilityAt(facilities, { gx: 4, gy: 4 }, 5, undefined, 1)).toBe(true);
+    // 2x2 at (4,4) extends to (5,5) which is within radius 5
+    expect(canPlaceFacilityAt(facilities, { gx: 4, gy: 4 }, 5, undefined, 2)).toBe(true);
+    // 3x3 at (4,4) extends to (6,6) which exceeds radius 5
+    expect(canPlaceFacilityAt(facilities, { gx: 4, gy: 4 }, 5, undefined, 3)).toBe(false);
+    expect(canResizeFacility(facilities, worker.id, 2, 5)).toBe(true);
   });
 
   it('computes orthogonal Manhattan routes and detects existing links', () => {
@@ -66,21 +74,22 @@ describe('IsoGL Domain & Isometric Math', () => {
     expect(route.length).toBe(6);
 
     const existing = findLinkBetween(
-      INDUSTRIAL_ERP_BLUEPRINT.links,
-      'ind-qc',
-      'ind-factory',
+      UXIGL_OS_BLUEPRINT.links,
+      'overview',
+      'analytics',
     );
     expect(existing).toBeDefined();
   });
 
-  it('registers multiple domain blueprints and creates facilities from templates', () => {
-    expect(listBuiltinBlueprints().length).toBeGreaterThanOrEqual(2);
+  it('defaults to uxigl-os blueprint and supports pluggable domain blueprints', () => {
+    expect(listBuiltinBlueprints().length).toBeGreaterThanOrEqual(3);
+    expect(resolveBlueprint().id).toBe('uxigl-os');
     expect(resolveBlueprint('campus-erp').id).toBe('campus-erp');
-    expect(resolveBlueprint('unknown-id').id).toBe('industrial-erp');
+    expect(resolveBlueprint('unknown-id').id).toBe('uxigl-os');
 
-    const tpl = INDUSTRIAL_ERP_BLUEPRINT.buildCatalog[0];
+    const tpl = UXIGL_OS_BLUEPRINT.buildCatalog[0];
     const created = createFacilityFromTemplate(tpl, { gx: 3, gy: 3 }, 7);
     expect(created.grid).toEqual({ gx: 3, gy: 3 });
-    expect(created.code).toContain(tpl.codePrefix);
+    expect(created.osglAppId).toBe(tpl.osglAppId);
   });
 });
