@@ -1,10 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  GlassSlideToConfirm,
-  pullPage,
-  sweepFrom,
-  sweepPage,
-} from '../../../../components/liquid-glass';
+import React, { useEffect, useState } from 'react';
+import { GlassSlideToConfirm } from '../../../../components/liquid-glass';
 import { getSpriteUrl } from '../engine/IsoTextureLoader';
 
 export interface IsoLockScreenProps {
@@ -38,31 +33,17 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
   onUnlock,
 }) => {
   const [clock, setClock] = useState(() => formatClock(new Date()));
-  const sliderWrapRef = useRef<HTMLDivElement>(null);
+  const [unlocking, setUnlocking] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => setClock(formatClock(new Date())), 15000);
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    const wrap = sliderWrapRef.current;
-    if (!wrap) return;
-    const stop = pullPage(wrap);
-    return () => stop?.();
-  }, []);
-
   const handleUnlock = () => {
-    const wrap = sliderWrapRef.current;
-    if (wrap) {
-      const started = sweepPage({
-        ...sweepFrom(wrap),
-        change: onUnlock,
-        tune: { gather: 260, snap: 220, travel: 1050 },
-      });
-      if (started) return;
-    }
-    onUnlock();
+    if (unlocking) return;
+    setUnlocking(true);
+    window.setTimeout(onUnlock, 280);
   };
 
   const src = logoSrc ?? getSpriteUrl('iso-uxigl-logo');
@@ -76,6 +57,12 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
       style={{
         backdropFilter: 'blur(24px) saturate(160%)',
         WebkitBackdropFilter: 'blur(24px) saturate(160%)',
+        opacity: unlocking ? 0 : 1,
+        transform: unlocking ? 'scale(1.06)' : 'scale(1)',
+        transition:
+          'opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+        willChange: 'opacity, transform',
+        pointerEvents: unlocking ? 'none' : 'auto',
       }}
     >
       <div
@@ -125,10 +112,7 @@ export const IsoLockScreen: React.FC<IsoLockScreenProps> = ({
             {clock.date}
           </div>
         </div>
-        <div
-          ref={sliderWrapRef}
-          style={{ width: '100%', maxWidth: 300, marginTop: 8 }}
-        >
+        <div style={{ width: '100%', maxWidth: 300, marginTop: 8 }}>
           <GlassSlideToConfirm
             size="lg"
             pendingLabel="Açılıyor"
