@@ -35,6 +35,7 @@ import { Children, cloneElement, createContext, isValidElement, useContext, type
 
 import type { GlassTempo } from './engine'
 import { GlassPopupAnchor, GlassPopupContext, GlassPopupSurface, OVER_CENTER, OVER_EDGE, spellLabel, useGlassPopup } from './glass-popup'
+import type { GlassSurface } from './glass-surface'
 
 export type GlassDropdownMenuProps = MenuProps & {
   /**
@@ -50,6 +51,8 @@ export type GlassDropdownMenuProps = MenuProps & {
   from?: 'top' | 'bottom'
   /** `quick`: it opens in 250 ms and shuts in 200 (Emil Kowalski's timings for a list that opens), the same motion played faster. Default: the page's tempo (`setGlassTempo`), else `default`, the time it was made with. */
   tempo?: GlassTempo
+  /** Which glass the control is made of: `hybrid`, the kit's own `liquid` or the milky `frosted` (see glass-surface.tsx). Default: the nearest GlassSurfaceProvider's, else `hybrid`. */
+  surface?: GlassSurface
 }
 
 /** Where this menu lies over its control, if it does. */
@@ -66,8 +69,8 @@ export type GlassDropdownMenuContentProps = { children?: ReactNode; className?: 
 
 export type GlassDropdownMenuItemProps = { className?: string } & Omit<ComponentProps<typeof MenuItem>, 'className' | 'render'>
 
-export function GlassDropdownMenu({ children, over, from = 'top', tempo, ...options }: GlassDropdownMenuProps) {
-  const popup = useGlassPopup({ opening: over ? 'morph' : 'stretch', from, tempo })
+export function GlassDropdownMenu({ children, over, from = 'top', tempo, surface, ...options }: GlassDropdownMenuProps) {
+  const popup = useGlassPopup({ opening: over ? 'morph' : 'stretch', from, tempo, surface })
   return (
     <Menu {...options}>
       <OverContext.Provider value={over}>
@@ -85,12 +88,12 @@ export function GlassDropdownMenuTrigger({ children, asChild = false, className 
   return (
     <MenuTrigger
       data-glass-host=""
-      className={`inline-flex h-10 max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-sm font-semibold whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-sm font-semibold whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
       {...rest}
     >
       <GlassPopupAnchor popup={popup} />
       {/* One element, so the label sways with the glass when the neck pulls and snaps. With `over` the label leaves, and its text comes back letter by letter. */}
-      <span className="inline-flex min-w-0 items-center gap-[inherit] truncate">{over ? spellLabel(children) : children}</span>
+      <span className="inline-flex items-center gap-[inherit]">{over ? spellLabel(children) : children}</span>
     </MenuTrigger>
   )
 }
@@ -106,13 +109,12 @@ export function GlassDropdownMenuContent({ children, className = '', sideOffset,
       data-glass-skip=""
       sideOffset={sideOffset ?? (over ? 0 : 12)}
       align={align}
-      collisionPadding={12}
-      className={`group/glass w-max min-w-60 max-w-[min(380px,92vw)] rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${over && sideOffset === undefined ? (centered ? OVER_CENTER : OVER_EDGE) : ''} ${className}`}
+      className={`group/glass min-w-44 rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${over && sideOffset === undefined ? (centered ? OVER_CENTER : OVER_EDGE) : ''} ${className}`}
       {...rest}
       {...(centered ? { side: 'bottom' as const } : null)}
     >
       {popup && <GlassPopupSurface popup={popup} />}
-      <div data-glass-list="" className="flex max-h-[min(340px,65vh)] flex-col overflow-y-auto">
+      <div data-glass-list="" className="flex flex-col">
         {/* Each child's place in the queue. */}
         {Children.toArray(children).map((child, i) =>
           isValidElement<{ style?: CSSProperties }>(child) ? cloneElement(child, { style: { '--glass-i': i, ...child.props.style } as CSSProperties }) : child,
@@ -126,7 +128,7 @@ export function GlassDropdownMenuContent({ children, className = '', sideOffset,
 export function GlassDropdownMenuItem({ className = '', ...rest }: GlassDropdownMenuItemProps) {
   return (
     <MenuItem
-      className={`relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 py-2 leading-snug font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 data-[destructive]:text-red-600 group-data-[glass-tone=dark]/glass:data-[destructive]:text-red-400 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`relative flex h-10 cursor-pointer items-center gap-2.5 rounded-2xl px-3.5 font-medium whitespace-nowrap outline-none select-none data-[disabled]:cursor-not-allowed data-[highlighted]:bg-current/10 data-[destructive]:text-red-600 group-data-[glass-tone=dark]/glass:data-[destructive]:text-red-400 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
       {...rest}
     />
   )

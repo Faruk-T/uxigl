@@ -8,9 +8,7 @@ import type { IsoFacility, IsoGridCoord, IsoGridSpan } from '../domain/types';
 
 export const ISO_TILE_W = 136;
 export const ISO_TILE_H = 68;
-/** Matches locked 2:1 diamond template (diamond width = 760/1024 = 0.7422 of quad) */
-export const ISO_SPRITE_SIZE = 166;
-export const ISO_SPRITE_ANCHOR_Y = 0.674;
+export const ISO_SPRITE_SIZE = 136;
 export const ISO_SPRITE_Y_OFFSET = 20;
 
 export interface IsoWorldPoint {
@@ -45,9 +43,9 @@ export function footprintCenterWorld(
   return gridToWorld(anchor.gx + offset, anchor.gy + offset);
 }
 
-/** Visual sprite pixel dimension for a given tile span (exact proportional scaling). */
+/** Visual sprite pixel dimension for a given tile span. */
 export function spriteSizeForSpan(span: IsoGridSpan = 1): number {
-  return ISO_SPRITE_SIZE * span;
+  return ISO_SPRITE_SIZE * (1 + (span - 1) * 0.72);
 }
 
 export function worldToGrid(wx: number, wy: number): IsoGridCoord {

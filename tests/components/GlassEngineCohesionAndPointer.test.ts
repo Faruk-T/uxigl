@@ -18,7 +18,7 @@ describe('Liquid Glass Engine — Idle Pointer & Cohesion Cutout Guards', () => 
       'const hasPointer = pointer.active && pointer.x > -9000 && pointer.y > -9000'
     );
     expect(engineSource).toContain(
-      'const mix = m.cursorLight && hasPointer ? pointer.mix : 0'
+      'const mix = (m.cursorLight || m.face?.follow) && hasPointer ? pointer.mix : 0'
     );
   });
 
