@@ -63,6 +63,7 @@ import { Children, createContext, useEffect, useMemo, useRef, type CSSProperties
 import { drawAround, drawDom } from './dom-snapshot'
 import { GLOW, GLOW_SMALL, GOOEY, HANDED_ON, MENU, MORPH, MORPH_GLOW, MORPH_GLOW_SMALL, QUICK, SPRINGS, TEMPO_CSS, clamp, getGlassEngine, lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf, type GlassEngine, type GlassTempo, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'
 import { GlassStyles, whenSettled, type GlassOptics } from './glass-layer'
+import { createPopupFadeGuard } from './glass-popup-motion'
 import { lightSurfaceShadowScale } from './glass-shadow'
 import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
 
@@ -1304,7 +1305,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         return stepSwell(dt, snap) || morphing
       },
       lens: (refresh) => {
-        if (refresh) readColours()
+        if (refresh) {
+          readColours()
+          fadeGuard.checkAncestors()
+        }
         const s = shape()
         if (!s) return null
         carry(s)
@@ -1470,9 +1474,16 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       if (panelView) panelView.repaint = true
       e.wake()
     }
+    const fadeGuard = createPopupFadeGuard(el, canvas, () => {
+      for (const p of [...pages, panelPage]) if (p) p.stale = true
+      if (triggerView) triggerView.repaint = true
+      if (panelView) panelView.repaint = true
+      dirty()
+    })
     addEventListener('scroll', onScroll, { passive: true, capture: true })
     e.add(view)
     return () => {
+      fadeGuard.dispose()
       removeEventListener('keydown', onKey, { capture: true })
       removeEventListener('pointerdown', onPointer, { capture: true })
       el.removeEventListener('pointerdown', onGate, { capture: true })
