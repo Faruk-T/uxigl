@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { GripHorizontal, ZoomIn, ZoomOut } from 'lucide-react';
 import type { IsoFacility, IsoProcessLink } from '../domain/types';
 import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
@@ -10,6 +11,8 @@ export interface IsoMiniMapProps {
   camera?: { x: number; y: number; zoom: number };
   viewport?: { width: number; height: number };
   onPanToGrid?: (gx: number, gy: number) => void;
+  onZoomIn?: () => void;
+  onZoomOut?: () => void;
   onFocusFacility: (facility: IsoFacility) => void;
 }
 
@@ -26,12 +29,16 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
   camera,
   viewport,
   onPanToGrid,
+  onZoomIn,
+  onZoomOut,
   onFocusFacility,
 }) => {
   const size = 124;
   const center = size * 0.5;
   const scale = (size * 0.42) / Math.max(1, gridRadius);
-  const draggingRef = React.useRef(false);
+  const draggingRef = useRef(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const moveRef = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
 
   const toRadar = (gx: number, gy: number) => ({
     x: center + (gx - gy) * scale * 0.65,
@@ -75,8 +82,41 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
       className="iso-minimap iso-glass-capsule"
       data-glass-host=""
       aria-label="Mini Harita"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 4,
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+      }}
     >
       <IsoGlassCapsuleLayer />
+      <div
+        aria-label="Mini haritayı taşı"
+        style={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'center',
+          cursor: 'grab',
+          color: 'var(--iso-text-muted)',
+          touchAction: 'none',
+          lineHeight: 0,
+        }}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          moveRef.current = { sx: e.clientX, sy: e.clientY, ox: offset.x, oy: offset.y };
+        }}
+        onPointerMove={(e) => {
+          const m = moveRef.current;
+          if (!m) return;
+          setOffset({ x: m.ox + (e.clientX - m.sx), y: m.oy + (e.clientY - m.sy) });
+        }}
+        onPointerUp={() => { moveRef.current = null; }}
+        onPointerCancel={() => { moveRef.current = null; }}
+      >
+        <GripHorizontal size={14} aria-hidden="true" />
+      </div>
       <svg
         width={size}
         height={size}
@@ -157,6 +197,34 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
           />
         )}
       </svg>
+      {(onZoomOut || onZoomIn) && (
+        <div style={{ display: 'flex', width: '100%', gap: 4 }}>
+          {onZoomOut && (
+            <button
+              type="button"
+              className="iso-icon-btn"
+              onClick={onZoomOut}
+              aria-label="Uzaklaştır"
+              title="Uzaklaştır"
+              style={{ flex: 1, height: 24, borderRadius: 8 }}
+            >
+              <ZoomOut size={13} aria-hidden="true" />
+            </button>
+          )}
+          {onZoomIn && (
+            <button
+              type="button"
+              className="iso-icon-btn"
+              onClick={onZoomIn}
+              aria-label="Yakınlaştır"
+              title="Yakınlaştır"
+              style={{ flex: 1, height: 24, borderRadius: 8 }}
+            >
+              <ZoomIn size={13} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
     </aside>
   );
 };

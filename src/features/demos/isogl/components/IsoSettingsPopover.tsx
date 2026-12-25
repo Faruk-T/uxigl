@@ -33,6 +33,8 @@ export interface IsoSettingsPopoverProps {
   onClearAllLinks?: () => void;
   widgetsVisible: boolean;
   onToggleWidgets: () => void;
+  minimapVisible?: boolean;
+  onToggleMinimap?: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
   qualityMode: QualityMode;
@@ -118,6 +120,8 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   onClearAllLinks,
   widgetsVisible,
   onToggleWidgets,
+  minimapVisible = true,
+  onToggleMinimap,
   isDark,
   onToggleTheme,
   qualityMode,
@@ -363,6 +367,31 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
           </button>
         )}
       </div>
+
+      {onToggleMinimap && (
+        <div className="iso-settings-row">
+          <span className="iso-settings-row-label">Mini Harita</span>
+          {isQuality ? (
+            <GlassSwitch
+              size="sm"
+              checked={minimapVisible}
+              onChange={() => onToggleMinimap()}
+              aria-label="Mini Harita"
+              theme={themeName}
+            />
+          ) : (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={minimapVisible}
+              className={`iso-settings-switch ${minimapVisible ? 'is-on' : ''}`}
+              onClick={onToggleMinimap}
+            >
+              <span className="iso-settings-switch-thumb" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="iso-settings-row">
         <span className="iso-settings-row-label">Tema</span>

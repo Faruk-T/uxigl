@@ -106,6 +106,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     null,
   );
   const [widgetsVisible, setWidgetsVisible] = useState(false);
+  const [minimapVisible, setMinimapVisible] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [locked, setLocked] = useState(false);
   const {
@@ -432,6 +433,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 onClearAllLinks={world.clearAllLinks}
                 widgetsVisible={widgetsVisible}
                 onToggleWidgets={() => setWidgetsVisible((v) => !v)}
+                minimapVisible={minimapVisible}
+                onToggleMinimap={() => setMinimapVisible((v) => !v)}
                 isDark={isDark}
                 onToggleTheme={toggleMode}
                 qualityMode={qualityMode}
@@ -525,19 +528,23 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               />
             )}
 
-            <IsoMiniMap
-              gridRadius={world.gridRadius}
-              facilities={world.facilities}
-              links={world.links}
-              selectedFacilityId={world.selectedFacilityId}
-              camera={engine.camera}
-              viewport={engine.viewport}
-              onPanToGrid={(gx, gy) => engine.focusGrid(gx, gy)}
-              onFocusFacility={(f) => {
-                world.setSelectedFacilityId(f.id);
-                engine.focusGrid(f.grid.gx, f.grid.gy, 1.1);
-              }}
-            />
+            {minimapVisible && (
+              <IsoMiniMap
+                gridRadius={world.gridRadius}
+                facilities={world.facilities}
+                links={world.links}
+                selectedFacilityId={world.selectedFacilityId}
+                camera={engine.camera}
+                viewport={engine.viewport}
+                onPanToGrid={(gx, gy) => engine.focusGrid(gx, gy)}
+                onZoomIn={() => engine.zoomBy(1.2)}
+                onZoomOut={() => engine.zoomBy(1 / 1.2)}
+                onFocusFacility={(f) => {
+                  world.setSelectedFacilityId(f.id);
+                  engine.focusGrid(f.grid.gx, f.grid.gy, 1.1);
+                }}
+              />
+            )}
 
             <IsoBuildDock
               toolMode={world.toolMode}
