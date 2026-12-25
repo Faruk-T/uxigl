@@ -1,0 +1,39 @@
+/* ============================================================================
+ * IsoGL — THEME TOKENS (Light Daylight Diorama & Dark Tactical Command)
+ * ============================================================================ */
+
+.iso-demo-root {
+  --iso-bg: #eaf0f7;
+  --iso-surface: rgba(255, 255, 255, 0.86);
+  --iso-surface-strong: rgba(255, 255, 255, 0.96);
+  --iso-surface-elevated: #f8fafc;
+  --iso-border: rgba(15, 23, 42, 0.12);
+  --iso-border-strong: rgba(15, 23, 42, 0.2);
+  --iso-text: #0f172a;
+  --iso-text-muted: #475569;
+  --iso-accent: #0284c7;
+  --iso-accent-fg: #ffffff;
+  --iso-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --iso-win-shadow: 0 18px 46px rgba(15, 23, 42, 0.2);
+  --iso-tag-bg: rgba(255, 255, 255, 0.92);
+  --iso-tag-text: #0f172a;
+  --iso-bar-bg: rgba(15, 23, 42, 0.1);
+}
+
+.iso-demo-root[data-iso-theme='dark'] {
+  --iso-bg: #0a0f1b;
+  --iso-surface: rgba(15, 23, 42, 0.82);
+  --iso-surface-strong: rgba(15, 23, 42, 0.94);
+  --iso-surface-elevated: rgba(30, 41, 59, 0.9);
+  --iso-border: rgba(148, 163, 184, 0.22);
+  --iso-border-strong: rgba(56, 189, 248, 0.42);
+  --iso-text: #f1f5f9;
+  --iso-text-muted: #94a3b8;
+  --iso-accent: #06b6d4;
+  --iso-accent-fg: #04121d;
+  --iso-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --iso-win-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+  --iso-tag-bg: rgba(15, 23, 42, 0.9);
+  --iso-tag-text: #f8fafc;
+  --iso-bar-bg: rgba(148, 163, 184, 0.18);
+}

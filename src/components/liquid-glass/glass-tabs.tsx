@@ -20,8 +20,9 @@ import type { ReactNode } from 'react'
 
 import { GlassLayer } from './glass-layer'
 import { GlassLens } from './glass-lens'
+import { DEFAULT_SURFACE, useGlassSurface, type GlassSurface } from './glass-surface'
 
-export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string }
+export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string; 'data-testid'?: string }
 export type GlassTabsAppearance = 'default' | 'glass'
 export type GlassTabsActiveTone = 'neutral' | 'violet'
 
@@ -34,6 +35,8 @@ export type GlassTabsProps<T extends string> = {
   orientation?: 'horizontal' | 'vertical'
   /** Submits the selected value under this name with the form around it. */
   name?: string
+  /** Which glass: the kit's own `liquid`, the milky `frosted`, or `hybrid`, frosted with a brighter rim whose light follows the pointer (see glass-surface.tsx). Default: the nearest GlassSurfaceProvider's, else `hybrid` (`liquid` where you tint or tune the glass yourself). */
+  surface?: GlassSurface
   size?: 'sm' | 'md' | 'lg'
   /** Resting rail finish: `default` (matte pill rail) or `glass` (always-on frosted specular glass rail). */
   appearance?: GlassTabsAppearance
@@ -43,6 +46,13 @@ export type GlassTabsProps<T extends string> = {
   highlightClassName?: string
   className?: string
 }
+
+/** The lens takes the light of a press, not the track under it. */
+const TRACK = { pointerLight: false }
+
+/** Over text the track covers what is behind it as GlassCard does, and the labels are a shade stronger. (Not a track in a colour of yours.) */
+const COVERED = '[[data-glass-over-text]&]:bg-neutral-100/90 [[data-glass-over-text]&]:backdrop-blur-[3px] dark:[[data-glass-over-text]&]:bg-neutral-900/90'
+const LABEL_OVER_TEXT = '[[data-glass-over-text]_&]:not-hover:text-neutral-600 dark:[[data-glass-over-text]_&]:not-hover:text-neutral-300'
 
 const sizes = {
   sm: 'h-7 px-3 text-xs gap-1.5 [&_svg]:size-3.5',
@@ -57,12 +67,6 @@ const stacked = {
   lg: 'rounded-[24px]',
 }
 
-const trackAppearances: Record<GlassTabsAppearance, string> = {
-  default: 'bg-black/[0.05] dark:bg-white/[0.08]',
-  glass:
-    'box-border border border-black/10 bg-white/65 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_2px_10px_rgba(15,23,42,0.06)] dark:border-white/[0.16] dark:bg-white/[0.09] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_14px_rgba(0,0,0,0.32)]',
-}
-
 const activeToneHighlights: Record<GlassTabsActiveTone, string> = {
   neutral: 'bg-white dark:bg-neutral-700',
   violet: 'bg-[#5B46E8]',
@@ -75,23 +79,29 @@ export function GlassTabs<T extends string>({
   orientation = 'horizontal',
   name,
   size = 'md',
+  surface,
   appearance = 'default',
   activeTone = 'neutral',
   highlightClassName,
   className = '',
   ...aria
 }: GlassTabsProps<T>) {
+  // Frosted or hybrid, the track is glass too, and the lens over it bends it.
+  const isTintedActive = activeTone === 'violet'
+  const glass = useGlassSurface(
+    surface,
+    highlightClassName || isTintedActive || /(^|\s)!?bg-/.test(className) ? 'liquid' : DEFAULT_SURFACE,
+  ) // (A track or a highlight in a colour of yours is that of `liquid`.)
+  const frosted = glass !== 'liquid' || appearance === 'glass'
+  const highlight =
+    highlightClassName ??
+    (isTintedActive
+      ? activeToneHighlights.violet
+      : frosted
+        ? 'bg-black/[0.075] dark:bg-black/[0.34]'
+        : activeToneHighlights.neutral)
   const vertical = orientation === 'vertical'
   const corners = /(^|\s)!?rounded-/.test(className) ? '' : vertical ? stacked[size] : 'rounded-full'
-  const resolvedHighlight = highlightClassName ?? activeToneHighlights[activeTone]
-  const isTintedActive = activeTone === 'violet'
-  const selectedTextClasses = isTintedActive
-    ? '!text-white [[data-glass-traveling]_&]:!text-neutral-700 dark:[[data-glass-traveling]_&]:!text-neutral-200'
-    : '!text-neutral-900 dark:!text-white [[data-glass-traveling]_&]:!text-neutral-600 dark:[[data-glass-traveling]_&]:!text-neutral-300'
-  const inactiveTextClasses =
-    appearance === 'glass'
-      ? 'text-neutral-700 hover:text-neutral-950 hover:bg-black/[0.04] dark:text-neutral-200 dark:hover:text-white dark:hover:bg-white/[0.08]'
-      : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
   return (
     <SegmentedControl<T>
       aria-label={aria['aria-label']}
@@ -102,9 +112,11 @@ export function GlassTabs<T extends string>({
       orientation={orientation}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex box-border ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${appearance === 'glass' ? 'p-[5px]' : 'p-1'} ${trackAppearances[appearance]} ${className}`}
+      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${frosted ? 'bg-white/70 backdrop-blur-md dark:bg-neutral-800/70' : `bg-black/[0.05] dark:bg-white/[0.08] ${/(^|\s)!?bg-/.test(className) ? '' : COVERED}`} p-1 ${className}`}
     >
-      <GlassLens value={value} orientation={orientation} />
+      {/* The glass layer must be the host's first child. */}
+      {frosted && <GlassLayer surface={glass} swell={false} optics={TRACK} />}
+      <GlassLens value={value} orientation={orientation} surface={glass} />
       {options.map((o) => {
         const selected = o.value === value
         return (
@@ -112,27 +124,24 @@ export function GlassTabs<T extends string>({
             key={o.value}
             value={o.value}
             aria-label={o['aria-label']}
+            data-testid={o['data-testid']}
             className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${sizes[size]} ${
-              selected ? selectedTextClasses : inactiveTextClasses
+              selected && isTintedActive
+                ? '!text-white [[data-glass-traveling]_&]:!text-neutral-700 dark:[[data-glass-traveling]_&]:!text-neutral-200'
+                : frosted
+                  ? '!text-neutral-900 dark:!text-white'
+                  : selected
+                    ? '!text-neutral-900 dark:!text-white [[data-glass-traveling]_&]:!text-neutral-500 dark:[[data-glass-traveling]_&]:!text-neutral-400'
+                    : `text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white ${LABEL_OVER_TEXT}`
             }`}
           >
-            {selected &&
-              (isTintedActive ? (
-                <span
-                  aria-hidden
-                  data-glass-highlight=""
-                  data-glass-host=""
-                  className={`pointer-events-none absolute inset-0 z-10 rounded-full [[data-glass-moving]_&]:opacity-0 ${resolvedHighlight}`}
-                >
-                  <GlassLayer material="tinted" pull={false} />
-                </span>
-              ) : (
-                <span
-                  aria-hidden
-                  data-glass-highlight=""
-                  className={`absolute inset-0 rounded-full [[data-glass-moving]_&]:opacity-0 ${resolvedHighlight}`}
-                />
-              ))}
+            {selected && (
+              <span
+                aria-hidden
+                data-glass-highlight=""
+                className={`absolute inset-0 rounded-full [[data-glass-moving]_&]:opacity-0 ${highlight}`}
+              />
+            )}
             {o.icon && <span className="relative z-20 flex">{o.icon}</span>}
             {o.label !== undefined && o.label !== null && o.label !== '' && <span className="relative z-20">{o.label}</span>}
           </SegmentedControlItem>

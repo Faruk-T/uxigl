@@ -1,0 +1,130 @@
+/* ============================================================================
+ * IsoGL — VIEWPORT LAYOUT (100% Width Safe, Zero Horizontal Overflow)
+ * ============================================================================ */
+
+.iso-demo-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--iso-bg);
+  color: var(--iso-text);
+  font-family: var(--font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.iso-viewport-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.iso-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.iso-viewport-stage.mode-move .iso-webgl-canvas {
+  cursor: move;
+}
+
+.iso-viewport-stage.mode-connect .iso-webgl-canvas,
+.iso-viewport-stage.mode-build .iso-webgl-canvas {
+  cursor: crosshair;
+}
+
+.iso-label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.iso-facility-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #ffffff 68%, var(--iso-border));
+  background: color-mix(in srgb, var(--iso-tag-bg) 68%, transparent);
+  color: var(--iso-tag-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 8px 24px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 150ms ease, visibility 150ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.iso-label-layer.is-mode-hover .iso-facility-tag {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.iso-label-layer.is-mode-hover .iso-facility-tag.is-visible,
+.iso-label-layer.is-mode-hover .iso-facility-tag:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.iso-facility-tag:hover,
+.iso-facility-tag.is-selected {
+  border-color: color-mix(in srgb, #ffffff 85%, var(--iso-tag-accent, var(--iso-accent)));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 28px rgba(15, 23, 42, 0.2),
+    0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.iso-facility-tag.is-nexus {
+  padding: 6px 8px 6px 12px;
+  font-size: 12px;
+  border-width: 1px;
+}
+
+.iso-tag-kpi {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: color-mix(in srgb, var(--iso-tag-accent, var(--iso-accent)) 12%, transparent);
+  color: var(--iso-tag-accent, var(--iso-accent));
+  border: none;
+}
+
+.iso-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #10b981;
+}
+
+.iso-led.is-warning {
+  background: #f59e0b;
+}
+
+.iso-led.is-idle {
+  background: #94a3b8;
+}

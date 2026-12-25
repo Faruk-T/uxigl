@@ -1,0 +1,89 @@
+/* ============================================================================
+ * IsoGL — RESPONSIVE BREAKPOINTS (Tablet 1024px & Mobile 390px)
+ * ============================================================================ */
+
+@media (max-width: 1024px) {
+  .iso-hud-stat {
+    display: none;
+  }
+
+  .iso-minimap {
+    transform: scale(0.86);
+    transform-origin: bottom right;
+  }
+}
+
+@media (max-width: 680px) {
+  .iso-top-hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .iso-hud-brand {
+    padding: 4px 10px;
+  }
+
+  .iso-hud-chip {
+    display: none;
+  }
+
+  .iso-hud-switcher {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .iso-hud-tab {
+    flex: 1;
+    justify-content: center;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .iso-minimap,
+  .iso-minimap.iso-glass-capsule {
+    display: block;
+    top: 56px;
+    bottom: auto;
+    right: 8px;
+    width: auto;
+    height: fit-content;
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+
+  .iso-zoom-controls {
+    position: fixed;
+    top: 158px;
+    right: 8px;
+    z-index: 24;
+  }
+
+  .iso-dock-wrap {
+    bottom: 10px;
+    max-width: calc(100% - 16px);
+  }
+
+  .iso-tool-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .iso-game-window {
+    left: 8px !important;
+    right: 8px !important;
+    top: auto !important;
+    bottom: 68px !important;
+    width: auto !important;
+    max-height: 62vh;
+  }
+
+  .iso-game-window.is-maximized {
+    top: 94px !important;
+    bottom: 66px !important;
+    max-height: none;
+  }
+}

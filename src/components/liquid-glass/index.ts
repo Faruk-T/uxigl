@@ -1,4 +1,4 @@
-// Liquid Glass v3.4.21 — full public barrel (21 components + building blocks).
+// Liquid Glass v4.0.3 — full public barrel (22 components + building blocks).
 // Exported from `src/index.ts` so host apps (e.g. DijiOS) can import directly from `truncgil-uxigl`.
 
 // 1. Button & Action Controls
@@ -37,6 +37,19 @@ export {
   type GlassTabsActiveTone,
   type GlassTabOption,
 } from './glass-tabs';
+export {
+  GlassTabBar,
+  GlassTabBarPanel,
+  type GlassTabBarProps,
+  type GlassTabBarItem,
+  type GlassTabBarLens,
+} from './glass-tab-bar';
+export {
+  GlassSurfaceProvider,
+  useGlassSurface,
+  type GlassSurface,
+  type GlassLook,
+} from './glass-surface';
 export {
   GlassBadge,
   type GlassBadgeProps,

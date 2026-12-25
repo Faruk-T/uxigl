@@ -4,6 +4,8 @@
 // opacity inspection, capture-phase animationend/transitionend listener registry, and
 // viewport-prioritized frame budget constants for bulk initial mounts.
 
+import { isDarkScope } from './glass-backdrop-fallback'
+
 export type SurfaceInspection = {
   /** First painted ancestor background color, or the root color-scheme fallback. */
   color: string
@@ -96,9 +98,8 @@ export function invalidateElementFrameStyle(el: Element): void {
  */
 export function inspectSurfaceOf(el: Element | null): SurfaceInspection {
   if (!el) {
-    const rootStyle = getFrameComputedStyle(document.documentElement)
     return {
-      color: rootStyle.colorScheme.includes('dark') ? 'black' : 'white',
+      color: isDarkScope(null) ? 'rgb(10 15 27)' : 'rgb(255 255 255)',
       hasTranslucentAncestor: false,
     }
   }
@@ -125,8 +126,7 @@ export function inspectSurfaceOf(el: Element | null): SurfaceInspection {
   let color = hit ? hit.color : ''
   let hasTranslucentAncestor = hit ? hit.hasTranslucentAncestor : false
   if (!hit) {
-    const rootStyle = getFrameComputedStyle(document.documentElement)
-    color = rootStyle.colorScheme.includes('dark') ? 'black' : 'white'
+    color = isDarkScope(el) ? 'rgb(10 15 27)' : 'rgb(255 255 255)'
   }
 
   let result: SurfaceInspection = { color, hasTranslucentAncestor }

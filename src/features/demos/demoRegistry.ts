@@ -82,6 +82,16 @@ export const DEMO_REGISTRY: readonly DemoRegistryItem[] = [
     component: lazyNamed(() => import('./OSGLDemo'), 'OSGLDemo'),
   },
   {
+    id: 'isogl',
+    sectionId: 'demo-isogl',
+    subItemId: 'isogl',
+    fullscreenFixed: true,
+    commandTitle: 'IsoGL — WebGL İzometrik Modüler Masaüstü & Komut Merkezi',
+    commandSubtitle: 'Domain-Driven Blueprint, Nano Banana izometrik binalar, borulama/akış hatları ve yüzen oyun pencereleri',
+    commandShortcut: 'D I',
+    component: lazyNamed(() => import('./IsoGLDemo'), 'IsoGLDemo'),
+  },
+  {
     id: 'tessera',
     sectionId: 'demo-tessera',
     subItemId: 'tessera',

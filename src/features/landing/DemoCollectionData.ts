@@ -406,5 +406,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#0B101B',
       previewBgLight: '#F4F7FC',
     },
+    {
+      id: 'isogl',
+      testId: 'landing-demo-isogl',
+      title: 'IsoGL',
+      category: 'specialized',
+      href: '/demos/isogl',
+      sectionId: 'demo-isogl',
+      subItemId: 'isogl',
+      badgeLabel: isTR ? 'WebGL İzometrik OS' : 'WebGL Isometric OS',
+      badgeTone: 'info',
+      description: isTR
+        ? 'Domain-Driven WebGL izometrik masaüstü ve komut merkezi: Nano Banana izometrik binalar, sürükle-bırak yerleşim, akan borulama/süreç hatları ve çoklu oyun pencereleri.'
+        : 'Domain-Driven WebGL isometric desktop and command center with Nano Banana isometric buildings, drag-and-drop placement, animated process pipelines, and floating game windows.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/isogl-dark.jpg',
+      lightImageSrc: '/demos/isogl-light.jpg',
+      imageAlt: 'IsoGL — WebGL Isometric Modular Desktop Demo',
+      imagePosition: 'center',
+      previewBgDark: '#0A0F1B',
+      previewBgLight: '#EAF0F7',
+    },
   ];
 }
