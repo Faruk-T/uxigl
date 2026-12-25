@@ -14,6 +14,8 @@
 //
 // COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
+import { drawCanvasWithLightFallback } from './glass-backdrop-fallback'
+
 type Box = { x: number; y: number; w: number; h: number }
 type Drawable = HTMLImageElement | HTMLCanvasElement | HTMLVideoElement
 /** A box's corners: one length when the four are alike, else each corner's two radii, clockwise from the top left. */
@@ -1009,7 +1011,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       return
     }
     if (element instanceof HTMLCanvasElement) {
-      if (element.width && element.height && isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
+      drawCanvasWithLightFallback(ctx, element, box, onStale)
       return
     }
     if (element instanceof HTMLImageElement) {

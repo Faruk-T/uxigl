@@ -16,6 +16,8 @@
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
+import { resolveSurfaceCssColor } from './glass-backdrop-fallback'
+
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
 
@@ -1002,12 +1004,8 @@ export const rgbCss = (c: Rgb) => `rgb(${Math.round(c[0] * 255)} ${Math.round(c[
 const isVisibleColor = (c: string) => !!c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c) && !/\/\s*0\)$/.test(c)
 
 /** The colour an element sits on: the first ancestor with a painted background. */
-export function surfaceColorOf(el: Element | null): string {
-  for (let a = el; a; a = a.parentElement) {
-    const c = getComputedStyle(a).backgroundColor
-    if (isVisibleColor(c)) return c
-  }
-  return getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'black' : 'white'
+export function surfaceColorOf(el: Element | null, resolve?: (css: string) => Rgba): string {
+  return resolveSurfaceCssColor(el, resolve)
 }
 
 /** The lens is designed 120 units tall; every optic below is in those units. */
