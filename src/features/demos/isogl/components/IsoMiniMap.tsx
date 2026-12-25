@@ -67,12 +67,16 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
     if (!camera || !viewport || viewport.width < 1 || viewport.height < 1) {
       return null;
     }
-    const worldSpan = Math.max(1, gridRadius) * 2 * 64;
     const zoom = Math.max(0.2, camera.zoom);
-    const rw = Math.min(size - 16, Math.max(16, (viewport.width / (worldSpan * zoom)) * (size - 20)));
-    const rh = Math.min(size - 16, Math.max(12, (viewport.height / (worldSpan * 0.65 * zoom)) * (size - 24)));
-    const cx = center + (camera.x / (worldSpan * 0.5)) * (size * 0.34);
-    const cy = center + (camera.y / (worldSpan * 0.35)) * (size * 0.34);
+    // Exact inverse of worldToScreen using real isometric tile dimensions (TILE_W=128, TILE_H=64)
+    const halfW = viewport.width / (2 * zoom);
+    const halfH = viewport.height / (2 * zoom);
+    const rxPerWx = (scale * 0.65) / 64;
+    const ryPerWy = (scale * 0.42) / 32;
+    const cx = center + camera.x * rxPerWx;
+    const cy = center + camera.y * ryPerWy;
+    const rw = Math.min(size - 8, Math.max(12, halfW * 2 * rxPerWx));
+    const rh = Math.min(size - 8, Math.max(10, halfH * 2 * ryPerWy));
     return {
       x: Math.max(4, Math.min(size - rw - 4, cx - rw * 0.5)),
       y: Math.max(4, Math.min(size - rh - 4, cy - rh * 0.5)),
