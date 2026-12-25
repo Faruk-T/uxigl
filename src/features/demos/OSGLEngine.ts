@@ -257,8 +257,8 @@ export function startOSWebGLWallpaper(
   onReady?: (active: boolean) => void
 ): () => void {
   const gl =
-    canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' }) ||
-    canvas.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+    canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }) ||
+    canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 
   if (!gl) {
     onReady?.(false);

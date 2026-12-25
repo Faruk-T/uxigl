@@ -75,11 +75,15 @@ export class IsoWebGLRenderer {
     this.canvas = canvas;
     let gl: WebGLRenderingContext | null = null;
     try {
+      const glAttrs: WebGLContextAttributes = {
+        alpha: false,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      };
       gl =
-        (canvas.getContext('webgl2', { alpha: false, antialias: true }) as
+        (canvas.getContext('webgl2', glAttrs) as
           | WebGLRenderingContext
-          | null) ??
-        canvas.getContext('webgl', { alpha: false, antialias: true });
+          | null) ?? canvas.getContext('webgl', glAttrs);
     } catch {
       gl = null;
     }

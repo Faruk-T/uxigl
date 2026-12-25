@@ -128,11 +128,82 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const notifyGlassHosts = () => {
+      const root = canvas.closest('[data-liquid-glass-root]') ?? document;
+      root.querySelectorAll('[data-glass-host]').forEach((el) => {
+        el.dispatchEvent(new Event('glass-measure'));
+      });
+    };
+
     const renderer = new IsoWebGLRenderer(canvas, () => {
       dirtyRef.current = true;
+      notifyGlassHosts();
     });
     rendererRef.current = renderer;
     setIsWebGL(renderer.isWebGL);
+
+    const renderCurrentFrame = (nowMs: number) => {
+      const cur = optsRef.current;
+      let ghostTile: IsoRenderScene['ghostTile'] = null;
+      if (draggingRef.current) {
+        const { facility, grid } = draggingRef.current;
+        const span = facility.span ?? 1;
+        ghostTile = {
+          grid,
+          span,
+          spriteKey: facility.spriteKey,
+          valid: canPlaceFacilityAt(
+            cur.facilities,
+            grid,
+            cur.gridRadius,
+            facility.id,
+            span,
+          ),
+        };
+      } else if (
+        cur.toolMode === 'build' &&
+        cur.activeTemplate &&
+        hoveredTileRef.current
+      ) {
+        const span = cur.activeTemplate.defaultSpan ?? 1;
+        ghostTile = {
+          grid: hoveredTileRef.current,
+          span,
+          spriteKey: cur.activeTemplate.spriteKey,
+          valid: canPlaceFacilityAt(
+            cur.facilities,
+            hoveredTileRef.current,
+            cur.gridRadius,
+            undefined,
+            span,
+          ),
+        };
+      }
+
+      const scene: IsoRenderScene = {
+        gridRadius: cur.gridRadius,
+        facilities: cur.facilities,
+        links: cur.links,
+        isDark: cur.isDark,
+        hoveredFacilityId: hoveredFacilityRef.current,
+        selectedFacilityId: cur.selectedFacilityId,
+        connectSourceId: cur.connectSourceId,
+        connectWaypoints: cur.connectWaypoints,
+        linkVisibility: cur.linkVisibility ?? 'all',
+        hoveredTile: hoveredTileRef.current,
+        ghostTile,
+        draggingFacilityId: draggingRef.current?.facility.id ?? null,
+      };
+
+      const vp = viewportRef.current;
+      renderer.render(
+        scene,
+        cameraRef.current.getState(),
+        vp.width,
+        vp.height,
+        nowMs * 0.001,
+      );
+    };
 
     const updateSize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -145,6 +216,8 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
       dirtyRef.current = true;
     };
     updateSize();
+    renderCurrentFrame(performance.now());
+    notifyGlassHosts();
 
     const ro =
       typeof ResizeObserver !== 'undefined'
@@ -229,65 +302,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
       if (!dirtyRef.current && !camMoved && !hasLiveFlow) return;
       dirtyRef.current = false;
 
-      let ghostTile: IsoRenderScene['ghostTile'] = null;
-      if (draggingRef.current) {
-        const { facility, grid } = draggingRef.current;
-        const span = facility.span ?? 1;
-        ghostTile = {
-          grid,
-          span,
-          spriteKey: facility.spriteKey,
-          valid: canPlaceFacilityAt(
-            cur.facilities,
-            grid,
-            cur.gridRadius,
-            facility.id,
-            span,
-          ),
-        };
-      } else if (
-        cur.toolMode === 'build' &&
-        cur.activeTemplate &&
-        hoveredTileRef.current
-      ) {
-        const span = cur.activeTemplate.defaultSpan ?? 1;
-        ghostTile = {
-          grid: hoveredTileRef.current,
-          span,
-          spriteKey: cur.activeTemplate.spriteKey,
-          valid: canPlaceFacilityAt(
-            cur.facilities,
-            hoveredTileRef.current,
-            cur.gridRadius,
-            undefined,
-            span,
-          ),
-        };
-      }
-
-      const scene: IsoRenderScene = {
-        gridRadius: cur.gridRadius,
-        facilities: cur.facilities,
-        links: cur.links,
-        isDark: cur.isDark,
-        hoveredFacilityId: hoveredFacilityRef.current,
-        selectedFacilityId: cur.selectedFacilityId,
-        connectSourceId: cur.connectSourceId,
-        connectWaypoints: cur.connectWaypoints,
-        linkVisibility: cur.linkVisibility ?? 'all',
-        hoveredTile: hoveredTileRef.current,
-        ghostTile,
-        draggingFacilityId: draggingRef.current?.facility.id ?? null,
-      };
-
-      const vp = viewportRef.current;
-      renderer.render(
-        scene,
-        cameraRef.current.getState(),
-        vp.width,
-        vp.height,
-        now * 0.001,
-      );
+      renderCurrentFrame(now);
     };
     rafId = window.requestAnimationFrame(loop);
 

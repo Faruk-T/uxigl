@@ -31,12 +31,6 @@
   -webkit-backdrop-filter: blur(20px) saturate(185%);
 }
 
-/* Lock light-mode login card to a bright frosted tint so hybrid WebGL sampling never turns grey/dark */
-.iso-demo-root[data-iso-theme='light'] .iso-login-card.iso-glass-capsule[data-glass-ready] {
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-}
-
 .iso-demo-root[data-iso-theme='dark'] .iso-hud-group.iso-glass-capsule,
 .iso-demo-root[data-iso-theme='dark'] .iso-build-palette.iso-glass-capsule,
 .iso-demo-root[data-iso-theme='dark'] .iso-dock-bar.iso-glass-capsule,
