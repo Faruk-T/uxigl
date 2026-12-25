@@ -5,6 +5,7 @@ import {
   GlassButtonGroupItem,
 } from '../../../../components/liquid-glass';
 import type { IsoFacility, IsoProcessLink } from '../domain/types';
+import { ISO_TILE_H, ISO_TILE_W } from '../engine/isoMath';
 import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
 export interface IsoMiniMapProps {
@@ -68,11 +69,11 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
       return null;
     }
     const zoom = Math.max(0.2, camera.zoom);
-    // Exact inverse of worldToScreen using real isometric tile dimensions (TILE_W=128, TILE_H=64)
+    // Exact inverse of worldToScreen using real isometric tile dimensions
     const halfW = viewport.width / (2 * zoom);
     const halfH = viewport.height / (2 * zoom);
-    const rxPerWx = (scale * 0.65) / 64;
-    const ryPerWy = (scale * 0.42) / 32;
+    const rxPerWx = (scale * 0.65) / (ISO_TILE_W * 0.5);
+    const ryPerWy = (scale * 0.42) / (ISO_TILE_H * 0.5);
     const cx = center + camera.x * rxPerWx;
     const cy = center + camera.y * ryPerWy;
     const rw = Math.min(size - 8, Math.max(12, halfW * 2 * rxPerWx));

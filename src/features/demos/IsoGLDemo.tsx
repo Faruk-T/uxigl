@@ -536,7 +536,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 selectedFacilityId={world.selectedFacilityId}
                 camera={engine.cameraSnapshot}
                 viewport={engine.viewportSnapshot}
-                onPanToGrid={(gx, gy) => engine.focusGrid(gx, gy)}
+                onPanToGrid={(gx, gy) =>
+                  engine.focusGrid(gx, gy, engine.cameraSnapshot.zoom)
+                }
                 onZoomIn={() => engine.zoomStep(1.2)}
                 onZoomOut={() => engine.zoomStep(1 / 1.2)}
                 onFocusFacility={(f) => {
