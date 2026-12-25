@@ -1,5 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { GripHorizontal, ZoomIn, ZoomOut } from 'lucide-react';
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+} from '../../../../components/liquid-glass';
 import type { IsoFacility, IsoProcessLink } from '../domain/types';
 import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
 
@@ -198,31 +202,29 @@ export const IsoMiniMap: React.FC<IsoMiniMapProps> = ({
         )}
       </svg>
       {(onZoomOut || onZoomIn) && (
-        <div style={{ display: 'flex', width: '100%', gap: 4 }}>
-          {onZoomOut && (
-            <button
-              type="button"
-              className="iso-icon-btn"
-              onClick={onZoomOut}
-              aria-label="Uzaklaştır"
-              title="Uzaklaştır"
-              style={{ flex: 1, height: 24, borderRadius: 8 }}
-            >
-              <ZoomOut size={13} aria-hidden="true" />
-            </button>
-          )}
-          {onZoomIn && (
-            <button
-              type="button"
-              className="iso-icon-btn"
-              onClick={onZoomIn}
-              aria-label="Yakınlaştır"
-              title="Yakınlaştır"
-              style={{ flex: 1, height: 24, borderRadius: 8 }}
-            >
-              <ZoomIn size={13} aria-hidden="true" />
-            </button>
-          )}
+        <div style={{ paddingTop: 2, paddingBottom: 2 }}>
+          <GlassButtonGroup size="sm" aria-label="Yakınlaştırma Kontrolleri">
+            {onZoomOut && (
+              <GlassButtonGroupItem
+                type="button"
+                onClick={onZoomOut}
+                aria-label="Uzaklaştır"
+                title="Uzaklaştır"
+              >
+                <ZoomOut size={14} aria-hidden="true" />
+              </GlassButtonGroupItem>
+            )}
+            {onZoomIn && (
+              <GlassButtonGroupItem
+                type="button"
+                onClick={onZoomIn}
+                aria-label="Yakınlaştır"
+                title="Yakınlaştır"
+              >
+                <ZoomIn size={14} aria-hidden="true" />
+              </GlassButtonGroupItem>
+            )}
+          </GlassButtonGroup>
         </div>
       )}
     </aside>
