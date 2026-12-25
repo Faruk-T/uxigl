@@ -165,12 +165,26 @@ export function OSGLDemo({
           padding: 0 !important;
           overscroll-behavior: none !important;
         }
-        .macosgl-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-        .macosgl-scroll:hover { scrollbar-color: rgba(148, 163, 184, 0.35) transparent; }
-        .macosgl-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-        .macosgl-scroll::-webkit-scrollbar-track { background: transparent; }
-        .macosgl-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 999px; }
-        .macosgl-scroll:hover::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.38); }
+        .macosgl-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+        .macosgl-scroll::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
+        .macosgl-scroll::-webkit-scrollbar-thumb {
+          background-color: transparent;
+          border-radius: 999px;
+          border: 4px solid transparent;
+          background-clip: content-box;
+          transition: background-color 220ms ease;
+        }
+        .macosgl-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb,
+        .macosgl-scroll::-webkit-scrollbar-thumb:active {
+          background-color: rgba(148, 163, 184, 0.55);
+        }
+        .macosgl-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb:hover {
+          background-color: rgba(100, 116, 139, 0.72);
+        }
+        @supports not selector(::-webkit-scrollbar) {
+          .macosgl-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+          .macosgl-scroll[data-scrolling="true"] { scrollbar-color: rgba(148, 163, 184, 0.5) transparent; }
+        }
         .macosgl-app-btn { outline: none; }
         .macosgl-app-icon-box:not([data-glass-host]) { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease; }
         .macosgl-app-btn:hover .macosgl-app-icon-box:not([data-glass-host]) { transform: translateY(-3px) scale(1.05); }

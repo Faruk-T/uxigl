@@ -1,0 +1,238 @@
+/* ============================================================================
+ * IsoGL — VIEW & LABEL VISIBILITY SETTINGS POPOVER
+ * ============================================================================ */
+
+.iso-settings-popover {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 45;
+  width: 312px;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  border-radius: 15px;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border-strong);
+  box-shadow: var(--iso-win-shadow);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iso-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iso-settings-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--iso-text);
+}
+
+.iso-settings-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-settings-close:hover {
+  background: var(--iso-bar-bg);
+  color: var(--iso-text);
+}
+
+.iso-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iso-settings-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--iso-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.iso-settings-segment {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--iso-bar-bg);
+  border: 1px solid var(--iso-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.iso-settings-segment::-webkit-scrollbar {
+  display: none;
+}
+
+.iso-settings-seg-btn {
+  flex: 1 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--iso-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.iso-settings-seg-btn:hover {
+  color: var(--iso-text);
+}
+
+.iso-settings-seg-btn.is-active {
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--iso-accent) 32%, transparent);
+}
+
+.iso-settings-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--iso-text-muted);
+}
+
+.iso-settings-divider {
+  height: 1px;
+  background: var(--iso-border);
+}
+
+.iso-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.iso-settings-row-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--iso-text);
+}
+
+.iso-settings-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--iso-border);
+  background: var(--iso-bar-bg);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.iso-settings-switch.is-on {
+  background: var(--iso-accent);
+  border-color: var(--iso-accent);
+}
+
+.iso-settings-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms ease;
+}
+
+.iso-settings-switch.is-on .iso-settings-switch-thumb {
+  transform: translateX(16px);
+}
+
+.iso-settings-mini-group {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--iso-bar-bg);
+  border: 1px solid var(--iso-border);
+}
+
+.iso-settings-mini-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--iso-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-settings-mini-btn.is-active {
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+}
+
+.iso-settings-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iso-settings-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--iso-border);
+  background: transparent;
+  color: var(--iso-text);
+  cursor: pointer;
+}
+
+.iso-settings-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.iso-settings-step-val {
+  min-width: 34px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--iso-text);
+}
+
+@media (max-width: 680px) {
+  .iso-settings-popover {
+    top: 96px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+  }
+}

@@ -587,18 +587,18 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
     const isTaxValid = formTaxId.length >= 10;
 
     return (
-      <div className="uxu-stack-md">
-        <div className="uxu-stage-grid-2">
-          {/* Left Column: B2B Cari Hesap, Maskeli Girdiler & Döviz/Vade */}
+      <div className="uxu-forms-studio uxu-stack-md">
+        <div className="uxu-forms-layout">
+          {/* Left Column: Cari Hesap, Maskeli Girdiler & Döviz/Vade */}
           <Card
             variant="glass"
             glowOnHover
-            eyebrow="FORMS STUDIO • B2B, MUHASEBE & E-TİCARET KONTROLLERİ"
-            title="Kurumsal Cari Hesap & e-Fatura Oluşturucu"
-            subtitle="Maskeli Input (Telefon, TR IBAN, VKN/TCKN, Kart), Döviz/KDV ve Vade Seçici"
+            eyebrow="FORMS STUDIO"
+            title="Cari Hesap & e-Fatura"
+            subtitle="Maskeli alanlar, döviz/KDV ve vade"
             headerIcon={<FileText size={18} />}
             headerAction={
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="uxu-forms-header-actions">
                 <Button
                   variant="glass"
                   size="xs"
@@ -608,10 +608,10 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   leadingIcon={<RefreshCw size={12} />}
                   onToggle={setFormEInvoiceSync}
                 >
-                  GİB e-Fatura ({formEInvoiceSync ? 'Açık' : 'Kapalı'})
+                  GİB e-Fatura
                 </Button>
                 <Badge tone="success" size="xs" pulse>
-                  Canlı Doğrulama
+                  Canlı
                 </Badge>
               </div>
             }
@@ -633,9 +633,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   leadingIcon={<Filter size={14} />}
                   onExpandChange={setFormAdvancedExpanded}
                 >
-                  {formAdvancedExpanded
-                    ? 'Altyapı & SLA Ayarlarını Daralt'
-                    : 'Altyapı & SLA Ayarlarını Göster'}
+                  {formAdvancedExpanded ? 'Gelişmişi Gizle' : 'Gelişmiş'}
                 </Button>
 
                 <div style={{ display: 'flex', gap: 10 }}>
@@ -658,7 +656,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                     splitItems={[
                       {
                         id: 'draft',
-                        label: 'Taslak Fatura Olarak Kaydet',
+                        label: 'Taslak Olarak Kaydet',
                         onClick: () =>
                           notify({
                             title: 'Taslak Kaydedildi',
@@ -669,7 +667,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                       },
                       {
                         id: 'gib',
-                        label: 'GİB e-Fatura Olarak İmzala & Gönder',
+                        label: 'GİB e-Fatura İmzala & Gönder',
                         onClick: () =>
                           notify({
                             title: 'e-Fatura GİB Kuyruğuna İletildi',
@@ -688,7 +686,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                       })
                     }
                   >
-                    Faturayı & Cariyi Kaydet
+                    Kaydet
                   </Button>
                 </div>
               </div>
@@ -701,57 +699,55 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                 steps={[
                   {
                     id: 'st-1',
-                    title: 'Cari & VKN',
-                    subtitle: 'Mükellef Kaydı',
+                    title: 'Cari',
+                    subtitle: 'Mükellef',
                   },
                   {
                     id: 'st-2',
-                    title: 'Banka & Tutar',
-                    subtitle: 'IBAN ve KDV (%20)',
+                    title: 'Tutar',
+                    subtitle: 'IBAN & KDV',
                   },
                   {
                     id: 'st-3',
-                    title: 'GİB e-Fatura Onayı',
-                    subtitle: 'Mali Mühür & SLA',
+                    title: 'Onay',
+                    subtitle: 'e-Fatura',
                   },
                 ]}
               />
 
-              <div className="uxu-stage-grid-2">
+              <div className="uxu-forms-fields">
                 <Input
-                  label="Kurumsal Cari Unvanı"
+                  label="Cari Unvanı"
                   value={formProjectName}
                   onChange={setFormProjectName}
                   clearable
                   leadingIcon={<Building2 size={15} />}
                   validationState={formProjectName.length > 3 ? 'success' : 'default'}
-                  successText="Ticaret sicil kaydı doğrulandı"
+                  successText="Sicil doğrulandı"
                 />
                 <Input
-                  label="Finans / Muhasebe E-Posta"
+                  label="Muhasebe E-Posta"
                   value={formAdminEmail}
                   onChange={setFormAdminEmail}
                   clearable
                   validationState={isEmailValid ? 'success' : 'error'}
-                  successText="KEP / e-Fatura alıcı posta kutusu aktif"
+                  successText="KEP posta kutusu aktif"
                   errorText={
-                    !isEmailValid
-                      ? 'Lütfen geçerli bir kurumsal e-posta girin'
-                      : undefined
+                    !isEmailValid ? 'Geçerli bir e-posta girin' : undefined
                   }
                 />
               </div>
 
-              <div className="uxu-stage-grid-2">
+              <div className="uxu-forms-fields">
                 <Input
-                  label="Yetkili Telefon (mask='phone')"
+                  label="Telefon"
                   value={formPhone}
                   onChange={setFormPhone}
                   mask="phone"
                   leadingIcon={<Phone size={15} />}
                 />
                 <Input
-                  label="Vergi Kimlik / TCKN (mask='tax-id')"
+                  label="VKN / TCKN"
                   value={formTaxId}
                   onChange={setFormTaxId}
                   mask="tax-id"
@@ -759,24 +755,24 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   maxLength={11}
                   showCount
                   validationState={isTaxValid ? 'success' : 'warning'}
-                  warningText="10 haneli VKN veya 11 haneli TCKN giriniz"
-                  successText="Mükellef sorgusu başarılı"
+                  warningText="10 veya 11 hane girin"
+                  successText="Mükellef doğrulandı"
                 />
               </div>
 
-              <div className="uxu-stage-grid-2">
+              <div className="uxu-forms-fields">
                 <Input
-                  label="Banka Hesabı TR IBAN (mask='iban')"
+                  label="TR IBAN"
                   value={formIban}
                   onChange={setFormIban}
                   mask="iban"
                   leadingIcon={<Building2 size={15} />}
                   validationState={isIbanValid ? 'success' : 'warning'}
-                  successText="TR IBAN 26 hane kontrolü doğrulandı"
-                  warningText="TR IBAN 26 karakter olmalıdır"
+                  successText="26 hane doğrulandı"
+                  warningText="26 karakter olmalı"
                 />
                 <Input
-                  label="Kurumsal Ticari Kart (mask='credit-card')"
+                  label="Ticari Kart"
                   value={formCard}
                   onChange={setFormCard}
                   mask="credit-card"
@@ -785,9 +781,9 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                 />
               </div>
 
-              <div className="uxu-stage-grid-2">
+              <div className="uxu-forms-fields">
                 <CurrencyInput
-                  label="Sözleşme / Fatura Net Tutarı"
+                  label="Net Tutar"
                   value={formAmount}
                   onChange={setFormAmount}
                   currency={formCurrency}
@@ -795,7 +791,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   vatRate={20}
                 />
                 <DateTimePickerInput
-                  label="Fatura & Ödeme Vade Tarihi"
+                  label="Vade Tarihi"
                   dateValue={formInvoiceDate}
                   timeValue={formInvoiceTime}
                   onDateChange={setFormInvoiceDate}
@@ -803,9 +799,9 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                 />
               </div>
 
-              <div className="uxu-stage-grid-2">
+              <div className="uxu-forms-fields">
                 <Select
-                  label="Tahsilat Bankası Seçimi (<Select />)"
+                  label="Tahsilat Bankası"
                   value={formBank}
                   onChange={setFormBank}
                   options={[
@@ -830,7 +826,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   ]}
                 />
                 <Textarea
-                  label="e-Fatura Açıklama Notu (<Textarea />)"
+                  label="Açıklama Notu"
                   value={formNotes}
                   onChange={setFormNotes}
                   rows={2}
@@ -846,7 +842,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
               {formAdvancedExpanded && (
                 <div className="uxu-collapse-demo-panel uxu-stack-md">
                   <SegmentedControl<'tr' | 'eu' | 'us'>
-                    label="Birincil Veri Merkezi Bölgesi"
+                    label="Veri Merkezi Bölgesi"
                     value={formRegion}
                     onChange={setFormRegion}
                     fullWidth
@@ -858,7 +854,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                     ]}
                   />
                   <Slider
-                    label="Ayrılmış GPU & Bellek Kotası"
+                    label="GPU & Bellek Kotası"
                     value={formQuota}
                     onChange={setFormQuota}
                     min={10}
@@ -867,24 +863,24 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                     valueSuffix="%"
                     showTicks
                   />
-                  <div className="uxu-stage-grid-2">
+                  <div className="uxu-forms-fields">
                     <Switch
                       label="Otomatik Ölçekleme"
-                      description="Yük %80'i aştığında ek düğüm aç"
+                      description="Yük %80'de ek düğüm aç"
                       value={formAutoScale}
                       onChange={setFormAutoScale}
                       tone="primary"
                     />
                     <Switch
                       label="Zero-Trust Şifreleme"
-                      description="TLS 1.3 + Mali Mühür imzası"
+                      description="TLS 1.3 + Mali Mühür"
                       value={formZeroTrust}
                       onChange={setFormZeroTrust}
                       tone="success"
                     />
                   </div>
                   <Checkbox
-                    label="Kurumsal Hizmet Seviyesi Sözleşmesini (SLA %99.98) ve Mesafeli Ticari Şartları onaylıyorum"
+                    label="SLA (%99.98) ve ticari şartları onaylıyorum"
                     value={formTerms}
                     onChange={setFormTerms}
                     tone="primary"
@@ -898,21 +894,21 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
           <div className="uxu-stack-md">
             <Card
               variant="glass"
-              eyebrow="ETİKETLER & BELGE EKLERİ"
-              title="Çoklu Etiket Seçimi & Dosya Yükleme Alanı"
-              subtitle="MultiSelectTagInput ve sürükle-bırak FileUploadDropzone bileşenleri"
+              eyebrow="ETİKETLER & EKLER"
+              title="Etiketler & Belgeler"
+              subtitle="Etiket ekleyin veya dosya yükleyin"
               headerIcon={<Layers size={18} />}
             >
               <div className="uxu-stack-md">
                 <MultiSelectTagInput
-                  label="Müşteri Segmenti & Muhasebe Etiketleri"
+                  label="Segment Etiketleri"
                   tags={formTags}
                   onChange={setFormTags}
                   maxTags={8}
-                  helperText="Etiket eklemek için yazıp Enter tuşuna basın veya önerilere tıklayın."
+                  helperText="Yazıp Enter tuşuna basın veya öneri seçin."
                 />
                 <FileUploadDropzone
-                  label="Sözleşme, Vergi Levhası & Dekont Ekleri"
+                  label="Belge Ekleri"
                   files={formFiles}
                   onChange={setFormFiles}
                 />
@@ -921,9 +917,9 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
 
             <Card
               variant="tonal"
-              eyebrow="CANLI FORM ÖZETİ • JSON PAYLOAD"
-              title="Anlık Doğrulama & ERP Çıktı Önizlemesi"
-              subtitle="Form alanlarındaki her değişiklik anında doğrulama motoruna yansır"
+              eyebrow="CANLI ÖZET"
+              title="Doğrulama & JSON"
+              subtitle="Anlık ERP çıktı önizlemesi"
               headerIcon={<Sliders size={18} />}
             >
               <div className="uxu-stack-md">
@@ -932,10 +928,10 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                   variant="tonal"
                   title={
                     isIbanValid && isEmailValid && isTaxValid
-                      ? 'Tüm B2B & Muhasebe Doğrulamaları Başarılı'
-                      : 'Bazı Alanlar Format Kontrolü Bekliyor'
+                      ? 'Tüm doğrulamalar başarılı'
+                      : 'Format kontrolü bekliyor'
                   }
-                  description="VKN, TR IBAN (26 hane) ve KDV (%20) hesaplamaları GİB UBL-TR standardına uygundur."
+                  description="VKN, IBAN ve KDV (%20) UBL-TR standardına uygundur."
                 />
 
                 <pre
@@ -966,7 +962,7 @@ export const AdminSubViews: React.FC<AdminSubViewsProps> = ({
                 </pre>
 
                 <Progress
-                  label="Kurumsal Form Tamamlanma Oranı"
+                  label="Tamamlanma Oranı"
                   value={
                     isIbanValid && isEmailValid && isTaxValid && formTerms
                       ? 100

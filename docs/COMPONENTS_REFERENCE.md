@@ -75,6 +75,7 @@ import 'truncgil-uxigl/styles';
 | [LandingGLTemplate.md](./components/LandingGLTemplate.md) | `LandingGLTemplate` | Sıfır WebGL/Grid yüklü modüler ürün açılış sayfası şablonu / Zero-WebGL-overhead modular landing page template |
 | [SkilloraGLDemo.md](./components/SkilloraGLDemo.md) | `SkilloraGLDemo` | Sıcak editoryal stüdyo öğrenme paneli demosu / Warm editorial studio learning dashboard demo |
 | [NuvestaGLDemo.md](./components/NuvestaGLDemo.md) | `NuvestaGLDemo` | 3 kolonlu modern emlak pazaryeri ve konut keşif arayüzü / 3-column modern real estate marketplace demo |
+| [IsoGL.md](./components/IsoGL.md) | `IsoGLDemo` | Domain-Driven WebGL izometrik modüler masaüstü ve komut merkezi / Domain-Driven WebGL isometric modular desktop |
 
 ---
 

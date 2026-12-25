@@ -1,0 +1,398 @@
+/* ============================================================================
+ * IsoGL — ISOMETRIC 3D LOGIN PAGE (Light & Dark Adaptive, Zero Overflow)
+ * ============================================================================ */
+
+.iso-login-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--iso-accent) 10%, color-mix(in srgb, var(--iso-bg) 52%, transparent)),
+    color-mix(in srgb, var(--iso-bg) 74%, transparent) 75%
+  );
+  backdrop-filter: blur(10px);
+}
+
+.iso-login-card {
+  width: 100%;
+  max-width: 840px;
+  display: grid;
+  grid-template-columns: minmax(340px, 1.04fr) minmax(320px, 0.96fr);
+  border-radius: 24px;
+  overflow: visible;
+  background: var(--iso-surface-strong);
+  border: 1px solid var(--iso-border-strong);
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--iso-accent) 20%, var(--iso-border-strong)),
+    0 24px 64px rgba(15, 23, 42, 0.24);
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-card {
+  box-shadow:
+    0 6px 0 rgba(6, 182, 212, 0.24),
+    0 28px 72px rgba(0, 0, 0, 0.65);
+}
+
+/* Left Isometric Diorama Showcase Panel */
+.iso-login-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  overflow: visible;
+  border-radius: 24px 0 0 24px;
+  background:
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--iso-accent) 16%, transparent) 0%,
+      color-mix(in srgb, var(--iso-accent) 4%, transparent) 100%
+    );
+  border-right: 1px solid color-mix(in srgb, var(--iso-border) 55%, transparent);
+}
+
+.iso-login-iso-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(30deg, color-mix(in srgb, var(--iso-accent) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(150deg, color-mix(in srgb, var(--iso-accent) 18%, transparent) 1px, transparent 1px);
+  background-size: 36px 21px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 28%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 28%, transparent 82%);
+}
+
+.iso-login-pedestal {
+  position: relative;
+  z-index: 3;
+  width: 312px;
+  height: 300px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.iso-login-pedestal-ring {
+  position: absolute;
+  bottom: 10px;
+  width: 224px;
+  height: 224px;
+  border-radius: 32px;
+  border: 1.5px solid color-mix(in srgb, var(--iso-accent) 44%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--iso-accent) 24%, transparent) 0%,
+    transparent 70%
+  );
+  transform: rotateX(60deg) rotateZ(-45deg);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--iso-accent) 22%, transparent);
+}
+
+.iso-login-logo-img {
+  position: relative;
+  z-index: 4;
+  width: 416px;
+  height: 416px;
+  max-width: none;
+  flex-shrink: 0;
+  margin-top: -54px;
+  margin-bottom: -18px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.28));
+  animation: iso-logo-float 4.8s ease-in-out infinite;
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-logo-img {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes iso-logo-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.iso-login-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.iso-login-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--iso-text);
+}
+
+.iso-login-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--iso-text-muted);
+}
+
+/* Right Sign-In Form Panel */
+.iso-login-form-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 28px 26px;
+}
+
+.iso-login-form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iso-login-top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iso-input-eye-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-input-eye-inline:hover {
+  color: var(--iso-text);
+}
+
+.iso-login-enter-glass {
+  margin-top: 4px;
+}
+
+.iso-login-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--iso-text);
+}
+
+.iso-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.iso-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iso-field-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--iso-text);
+}
+
+.iso-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iso-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--iso-text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.iso-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 38px 10px 36px;
+  border-radius: 11px;
+  border: 1px solid var(--iso-border-strong);
+  background: var(--iso-surface-elevated);
+  color: var(--iso-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.iso-input:focus {
+  border-color: var(--iso-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--iso-accent) 22%, transparent);
+}
+
+.iso-input-eye {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-input-eye:hover {
+  color: var(--iso-text);
+}
+
+.iso-login-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+
+.iso-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--iso-text-muted);
+  cursor: pointer;
+}
+
+.iso-remember input {
+  accent-color: var(--iso-accent);
+}
+
+.iso-passkey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--iso-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iso-login-error {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.iso-demo-root[data-iso-theme='dark'] .iso-login-error {
+  color: #f87171;
+}
+
+.iso-login-enter {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--iso-accent);
+  color: var(--iso-accent-fg);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--iso-accent) 68%, #000);
+  transition: transform 100ms ease, box-shadow 100ms ease, filter 140ms ease;
+}
+
+.iso-login-enter:hover {
+  filter: brightness(1.06);
+}
+
+.iso-login-enter:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--iso-accent) 68%, #000);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-login-logo-img {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .iso-login-backdrop {
+    padding: 52px 20px 24px;
+  }
+
+  .iso-login-card {
+    max-width: 420px;
+    grid-template-columns: 1fr;
+  }
+
+  .iso-login-visual {
+    padding: 18px 20px 18px;
+    gap: 8px;
+    border-radius: 24px 24px 0 0;
+    border-right: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--iso-border) 55%, transparent);
+  }
+
+  .iso-login-pedestal {
+    width: 232px;
+    height: 196px;
+  }
+
+  .iso-login-pedestal-ring {
+    width: 164px;
+    height: 164px;
+    bottom: 6px;
+  }
+
+  .iso-login-logo-img {
+    width: 296px;
+    height: 296px;
+    margin-top: -58px;
+    margin-bottom: -14px;
+  }
+
+  .iso-login-form-pane {
+    padding: 20px;
+    gap: 14px;
+  }
+}

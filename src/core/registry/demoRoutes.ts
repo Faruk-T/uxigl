@@ -25,7 +25,8 @@ export type DemoSectionId =
   | 'demo-dwellio'
   | 'demo-cloudsync'
   | 'demo-skillora'
-  | 'demo-nuvesta';
+  | 'demo-nuvesta'
+  | 'demo-isogl';
 
 export interface DemoRouteEntry {
   id: string;
@@ -161,6 +162,13 @@ export const DEMO_ROUTE_ENTRIES: readonly DemoRouteEntry[] = [
     subItemId: 'nuvesta',
     path: '/demos/nuvesta',
     aliases: ['nuvesta', 'nuvestagl'],
+  },
+  {
+    id: 'isogl',
+    sectionId: 'demo-isogl',
+    subItemId: 'isogl',
+    path: '/demos/isogl',
+    aliases: ['isogl', 'iso', 'isometric'],
   },
 ];
 
