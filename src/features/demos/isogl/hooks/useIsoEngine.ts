@@ -287,6 +287,7 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
     });
 
     let rafId = 0;
+    let lastFlowRender = 0;
     const loop = (now: number) => {
       rafId = window.requestAnimationFrame(loop);
       if (!visibleRef.current) return;
@@ -299,8 +300,12 @@ export function useIsoEngine(options: UseIsoEngineOptions) {
 
       const hasLiveFlow =
         !cur.reducedMotion && cur.links.some((l) => l.flowState !== 'paused');
-      if (!dirtyRef.current && !camMoved && !hasLiveFlow) return;
+      const isUrgent = dirtyRef.current || camMoved;
+      if (!isUrgent) {
+        if (!hasLiveFlow || now - lastFlowRender < 33) return;
+      }
       dirtyRef.current = false;
+      lastFlowRender = now;
 
       renderCurrentFrame(now);
     };

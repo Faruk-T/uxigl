@@ -68,6 +68,31 @@ export class IsoWebGLRenderer {
   private solidProg: WebGLProgram | null = null;
   private spriteProg: WebGLProgram | null = null;
   private vbo: WebGLBuffer | null = null;
+  private solidLocs: {
+    aPos: number;
+    uViewport: WebGLUniformLocation | null;
+    uCamPos: WebGLUniformLocation | null;
+    uCamZoom: WebGLUniformLocation | null;
+    uColor: WebGLUniformLocation | null;
+  } | null = null;
+  private spriteLocs: {
+    aPos: number;
+    aUv: number;
+    uTex: WebGLUniformLocation | null;
+    uViewport: WebGLUniformLocation | null;
+    uCamPos: WebGLUniformLocation | null;
+    uCamZoom: WebGLUniformLocation | null;
+    uAlpha: WebGLUniformLocation | null;
+    uTint: WebGLUniformLocation | null;
+    uTintStrength: WebGLUniformLocation | null;
+  } | null = null;
+  private gridCache: {
+    radius: number;
+    even: Float32Array;
+    odd: Float32Array;
+    lines: Float32Array;
+  } | null = null;
+  private spriteQuadData = new Float32Array(24);
   private textures: IsoTextureLoader;
   readonly isWebGL: boolean;
 
@@ -100,6 +125,24 @@ export class IsoWebGLRenderer {
         this.solidProg = sp;
         this.spriteProg = tp;
         this.vbo = gl.createBuffer();
+        this.solidLocs = {
+          aPos: gl.getAttribLocation(sp, 'a_pos'),
+          uViewport: gl.getUniformLocation(sp, 'u_viewport'),
+          uCamPos: gl.getUniformLocation(sp, 'u_camPos'),
+          uCamZoom: gl.getUniformLocation(sp, 'u_camZoom'),
+          uColor: gl.getUniformLocation(sp, 'u_color'),
+        };
+        this.spriteLocs = {
+          aPos: gl.getAttribLocation(tp, 'a_pos'),
+          aUv: gl.getAttribLocation(tp, 'a_uv'),
+          uTex: gl.getUniformLocation(tp, 'u_tex'),
+          uViewport: gl.getUniformLocation(tp, 'u_viewport'),
+          uCamPos: gl.getUniformLocation(tp, 'u_camPos'),
+          uCamZoom: gl.getUniformLocation(tp, 'u_camZoom'),
+          uAlpha: gl.getUniformLocation(tp, 'u_alpha'),
+          uTint: gl.getUniformLocation(tp, 'u_tint'),
+          uTintStrength: gl.getUniformLocation(tp, 'u_tintStrength'),
+        };
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       }
@@ -164,7 +207,7 @@ export class IsoWebGLRenderer {
 
   private drawSolid(
     mode: number,
-    verts: number[],
+    verts: number[] | Float32Array,
     color: [number, number, number, number],
     camera: IsoCameraState,
     vw: number,
@@ -172,25 +215,20 @@ export class IsoWebGLRenderer {
   ): void {
     const gl = this.gl!;
     const prog = this.solidProg!;
+    const locs = this.solidLocs!;
+    const data = verts instanceof Float32Array ? verts : new Float32Array(verts);
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
 
-    const aPos = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(locs.aPos);
+    gl.vertexAttribPointer(locs.aPos, 2, gl.FLOAT, false, 0, 0);
 
-    gl.uniform2f(gl.getUniformLocation(prog, 'u_viewport'), vw, vh);
-    gl.uniform2f(gl.getUniformLocation(prog, 'u_camPos'), camera.x, camera.y);
-    gl.uniform1f(gl.getUniformLocation(prog, 'u_camZoom'), camera.zoom);
-    gl.uniform4f(
-      gl.getUniformLocation(prog, 'u_color'),
-      color[0],
-      color[1],
-      color[2],
-      color[3],
-    );
-    gl.drawArrays(mode, 0, verts.length / 2);
+    gl.uniform2f(locs.uViewport, vw, vh);
+    gl.uniform2f(locs.uCamPos, camera.x, camera.y);
+    gl.uniform1f(locs.uCamZoom, camera.zoom);
+    gl.uniform4f(locs.uColor, color[0], color[1], color[2], color[3]);
+    gl.drawArrays(mode, 0, data.length / 2);
   }
 
   private buildDiamondVerts(gx: number, gy: number, scale = 1): number[] {
@@ -213,27 +251,16 @@ export class IsoWebGLRenderer {
     ];
   }
 
-  private drawIsoGridGL(
-    scene: IsoRenderScene,
-    camera: IsoCameraState,
-    vw: number,
-    vh: number,
-  ): void {
-    const gl = this.gl!;
-    const r = scene.gridRadius;
-    const baseFill: [number, number, number, number] = scene.isDark
-      ? [0.068, 0.102, 0.172, 1]
-      : [0.976, 0.984, 0.996, 1];
-    const altFill: [number, number, number, number] = scene.isDark
-      ? [0.078, 0.118, 0.196, 1]
-      : [0.945, 0.961, 0.984, 1];
-
+  private getGridGeometry(radius: number) {
+    if (this.gridCache && this.gridCache.radius === radius) {
+      return this.gridCache;
+    }
     const evenVerts: number[] = [];
     const oddVerts: number[] = [];
     const lineVerts: number[] = [];
 
-    for (let gx = -r; gx <= r; gx += 1) {
-      for (let gy = -r; gy <= r; gy += 1) {
+    for (let gx = -radius; gx <= radius; gx += 1) {
+      for (let gy = -radius; gy <= radius; gy += 1) {
         const target = (gx + gy) % 2 === 0 ? evenVerts : oddVerts;
         target.push(...this.buildDiamondVerts(gx, gy, 0.985));
         const c = gridToWorld(gx, gy);
@@ -248,11 +275,35 @@ export class IsoWebGLRenderer {
       }
     }
 
-    this.drawSolid(gl.TRIANGLES, evenVerts, baseFill, camera, vw, vh);
-    this.drawSolid(gl.TRIANGLES, oddVerts, altFill, camera, vw, vh);
+    this.gridCache = {
+      radius,
+      even: new Float32Array(evenVerts),
+      odd: new Float32Array(oddVerts),
+      lines: new Float32Array(lineVerts),
+    };
+    return this.gridCache;
+  }
+
+  private drawIsoGridGL(
+    scene: IsoRenderScene,
+    camera: IsoCameraState,
+    vw: number,
+    vh: number,
+  ): void {
+    const gl = this.gl!;
+    const grid = this.getGridGeometry(scene.gridRadius);
+    const baseFill: [number, number, number, number] = scene.isDark
+      ? [0.068, 0.102, 0.172, 1]
+      : [0.976, 0.984, 0.996, 1];
+    const altFill: [number, number, number, number] = scene.isDark
+      ? [0.078, 0.118, 0.196, 1]
+      : [0.945, 0.961, 0.984, 1];
+
+    this.drawSolid(gl.TRIANGLES, grid.even, baseFill, camera, vw, vh);
+    this.drawSolid(gl.TRIANGLES, grid.odd, altFill, camera, vw, vh);
     this.drawSolid(
       gl.LINES,
-      lineVerts,
+      grid.lines,
       scene.isDark ? [0.22, 0.36, 0.54, 0.35] : [0.58, 0.67, 0.78, 0.38],
       camera,
       vw,
@@ -611,37 +662,35 @@ export class IsoWebGLRenderer {
     const y0 = cy - half;
     const y1 = cy + half;
 
-    const data = new Float32Array([
-      x0, y0, 0, 0,
-      x1, y0, 1, 0,
-      x1, y1, 1, 1,
-      x0, y0, 0, 0,
-      x1, y1, 1, 1,
-      x0, y1, 0, 1,
-    ]);
+    const data = this.spriteQuadData;
+    data[0] = x0; data[1] = y0; data[2] = 0; data[3] = 0;
+    data[4] = x1; data[5] = y0; data[6] = 1; data[7] = 0;
+    data[8] = x1; data[9] = y1; data[10] = 1; data[11] = 1;
+    data[12] = x0; data[13] = y0; data[14] = 0; data[15] = 0;
+    data[16] = x1; data[17] = y1; data[18] = 1; data[19] = 1;
+    data[20] = x0; data[21] = y1; data[22] = 0; data[23] = 1;
 
     const prog = this.spriteProg!;
+    const locs = this.spriteLocs!;
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
 
-    const aPos = gl.getAttribLocation(prog, 'a_pos');
-    const aUv = gl.getAttribLocation(prog, 'a_uv');
-    gl.enableVertexAttribArray(aPos);
-    gl.enableVertexAttribArray(aUv);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
-    gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+    gl.enableVertexAttribArray(locs.aPos);
+    gl.enableVertexAttribArray(locs.aUv);
+    gl.vertexAttribPointer(locs.aPos, 2, gl.FLOAT, false, 16, 0);
+    gl.vertexAttribPointer(locs.aUv, 2, gl.FLOAT, false, 16, 8);
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.uniform1i(gl.getUniformLocation(prog, 'u_tex'), 0);
-    gl.uniform2f(gl.getUniformLocation(prog, 'u_viewport'), vw, vh);
-    gl.uniform2f(gl.getUniformLocation(prog, 'u_camPos'), camera.x, camera.y);
-    gl.uniform1f(gl.getUniformLocation(prog, 'u_camZoom'), camera.zoom);
-    gl.uniform1f(gl.getUniformLocation(prog, 'u_alpha'), alpha);
+    gl.uniform1i(locs.uTex, 0);
+    gl.uniform2f(locs.uViewport, vw, vh);
+    gl.uniform2f(locs.uCamPos, camera.x, camera.y);
+    gl.uniform1f(locs.uCamZoom, camera.zoom);
+    gl.uniform1f(locs.uAlpha, alpha);
     const [tr, tg, tb] = hexToRgba(accentHex, 1);
-    gl.uniform3f(gl.getUniformLocation(prog, 'u_tint'), tr, tg, tb);
-    gl.uniform1f(gl.getUniformLocation(prog, 'u_tintStrength'), tintStrength);
+    gl.uniform3f(locs.uTint, tr, tg, tb);
+    gl.uniform1f(locs.uTintStrength, tintStrength);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
@@ -688,6 +737,9 @@ export class IsoWebGLRenderer {
 
   dispose(): void {
     this.textures.dispose();
+    this.gridCache = null;
+    this.solidLocs = null;
+    this.spriteLocs = null;
     if (this.gl) {
       if (this.vbo) this.gl.deleteBuffer(this.vbo);
       if (this.solidProg) this.gl.deleteProgram(this.solidProg);
