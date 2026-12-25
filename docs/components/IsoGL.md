@@ -38,14 +38,9 @@ flowchart TD
      - Giriş ekranı: `GlassInput` (e-posta & parola), `GlassCheckbox` (Oturumu açık tut), `GlassButton` (Giriş Yap / Passkey), `GlassButtonGroup` (tema & mod geçişi).
      - Alt Dock: `GlassTabBar` (`surface="hybrid" lens="frosted"` sürüklenebilir inşa kataloğu), `GlassTabs` (kayan lensli `Seç / Taşı / Bağla / İnşa` araçları), `GlassButtonGroup` (yakınlaştır/uzaklaştır) ve `GlassButton` (küçültülen pencere hapları).
      - Üst HUD & Ayarlar: `GlassTabs` (domain şablonu, etiket modu, tema, grafik modu), `GlassSwitch` (OSGL Widget'ları) ve `GlassButtonGroup` (aksiyonlar & ızgara boyutu).
+   - **WebGL Tampon Koruma & Açık Mod Beyaz Fallback (`glass-backdrop-fallback.ts`, `IsoWebGLRenderer.ts`):** `preserveDrawingBuffer: true` ve ilk kare senkron çizimiyle Liquid Glass kapsülleri canlı izometrik haritayı doğru örnekler; herhangi bir okuma/hesaplama yapılamadığında açık modda gri yerine saf beyaz (`#ffffff`) fallback kullanılır.
    - **Performans Modu:** Üst HUD, giriş ekranı veya Görünüm Ayarları üzerinden tek tıkla geçilir (veya `prefers-reduced-motion` aktifse otomatik seçilir); tüm kontroller sıfır WebGL2 maliyetli hafif CSS/native varyantlarına döner.
-5. **Kalite (Varsayılan — Liquid Glass v4) ve Performans Modu Mimarisi (`IsoLoginGate`, `IsoBuildDock`, `IsoTopHud`, `IsoSettingsPopover`, `isogl.glass.css`):**
-   - **Kalite Modu (varsayılan):** `LiquidGlassProvider` + `GlassSurfaceProvider surface="hybrid"` aktif açılır ve tüm etkileşimli kontroller resmi `liquid-glass` bileşenleriyle render edilir:
-     - Giriş ekranı: `GlassInput` (e-posta & parola), `GlassCheckbox` (Oturumu açık tut), `GlassButton` (Giriş Yap / Passkey), `GlassButtonGroup` (tema & mod geçişi).
-     - Alt Dock: `GlassTabBar` (`surface="hybrid" lens="frosted"` sürüklenebilir inşa kataloğu), `GlassTabs` (kayan lensli `Seç / Taşı / Bağla / İnşa` araçları), `GlassButtonGroup` (yakınlaştır/uzaklaştır) ve `GlassButton` (küçültülen pencere hapları).
-     - Üst HUD & Ayarlar: `GlassTabs` (domain şablonu, etiket modu, tema, grafik modu), `GlassSwitch` (OSGL Widget'ları) ve `GlassButtonGroup` (aksiyonlar & ızgara boyutu).
-   - **Performans Modu:** Üst HUD, giriş ekranı veya Görünüm Ayarları üzerinden tek tıkla geçilir (veya `prefers-reduced-motion` aktifse otomatik seçilir); tüm kontroller sıfır WebGL2 maliyetli hafif CSS/native varyantlarına döner.
-5. **İzometrik 3B Giriş Sayfası (`IsoLoginGate.tsx` & `isogl.login.css`):** Merkez 3B izometrik uygulama logosu, e-posta/parola doğrulama, Passkey hızlı giriş ve Light/Dark tema desteği sunar.
+6. **İzometrik 3B Giriş Sayfası (`IsoLoginGate.tsx` & `isogl.login.css`):** Merkez 3B izometrik uygulama logosu, e-posta/parola doğrulama, Passkey hızlı giriş ve Light/Dark tema desteği sunar.
 
 ## Kullanım / Usage (Props-First & DDD)
 
