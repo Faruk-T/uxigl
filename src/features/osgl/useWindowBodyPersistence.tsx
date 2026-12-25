@@ -37,6 +37,7 @@ export function PersistedWindowBody({
 }) {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
+  const scrollingStateTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -76,12 +77,24 @@ export function PersistedWindowBody({
       if (scrollTimerRef.current !== null) {
         window.clearTimeout(scrollTimerRef.current);
       }
+      if (scrollingStateTimerRef.current !== null) {
+        window.clearTimeout(scrollingStateTimerRef.current);
+      }
     };
   }, []);
 
   const handleScroll = useCallback(() => {
-    if (!bodyRef.current) return;
-    const top = bodyRef.current.scrollTop;
+    const el = bodyRef.current;
+    if (!el) return;
+    el.setAttribute('data-scrolling', 'true');
+    if (scrollingStateTimerRef.current !== null) {
+      window.clearTimeout(scrollingStateTimerRef.current);
+    }
+    scrollingStateTimerRef.current = window.setTimeout(() => {
+      bodyRef.current?.removeAttribute('data-scrolling');
+    }, 850);
+
+    const top = el.scrollTop;
     if (scrollTimerRef.current !== null) {
       window.clearTimeout(scrollTimerRef.current);
     }

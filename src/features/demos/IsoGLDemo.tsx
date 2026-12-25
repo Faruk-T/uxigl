@@ -35,7 +35,11 @@ import type {
   IsoToolMode,
 } from './isogl/domain/types';
 import { resolveBrandLogoUrl } from './isogl/engine/IsoTextureLoader';
-import { adaptFacilitiesToOSApps } from './isogl/adapters/facilityToOSApp';
+import {
+  adaptFacilitiesToOSApps,
+  createIsoSettingsOSApp,
+  ISOGL_SETTINGS_APP_ID,
+} from './isogl/adapters/facilityToOSApp';
 import { useIsoWorldState } from './isogl/hooks/useIsoWorldState';
 import { useIsoEngine } from './isogl/hooks/useIsoEngine';
 import { useIsoPreferences } from './isogl/hooks/useIsoPreferences';
@@ -107,7 +111,6 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
   const [widgetsVisible, setWidgetsVisible] = useState(false);
   const [minimapVisible, setMinimapVisible] = useState(true);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [locked, setLocked] = useState(false);
   const {
     labelVisibility,
@@ -195,8 +198,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
   );
 
   const osApps = useMemo(
-    () => adaptFacilitiesToOSApps(renderedFacilities, handleRemoveFacility),
-    [renderedFacilities, handleRemoveFacility],
+    () => [
+      ...adaptFacilitiesToOSApps(renderedFacilities),
+      createIsoSettingsOSApp(),
+    ],
+    [renderedFacilities],
   );
 
   const osWin = useWindowManager({
@@ -295,8 +301,55 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     [world],
   );
 
+  const settingsOpen = isMobile
+    ? mobileOpenAppId === ISOGL_SETTINGS_APP_ID
+    : osWin.windows.some(
+        (w) => w.appId === ISOGL_SETTINGS_APP_ID && !w.minimized,
+      );
+
+  const handleToggleSettings = useCallback(() => {
+    if (isMobile) {
+      setMobileOpenAppId((cur) =>
+        cur === ISOGL_SETTINGS_APP_ID ? null : ISOGL_SETTINGS_APP_ID,
+      );
+      return;
+    }
+    const existing = osWin.windows.find(
+      (w) => w.appId === ISOGL_SETTINGS_APP_ID,
+    );
+    if (existing && !existing.minimized) {
+      osWin.closeWindow(existing.id);
+    } else {
+      osWin.openApp(ISOGL_SETTINGS_APP_ID);
+    }
+  }, [isMobile, osWin]);
+
   const renderFacilityBody = useCallback(
     (appId: string) => {
+      if (appId === ISOGL_SETTINGS_APP_ID) {
+        return (
+          <IsoSettingsPopover
+            embedded
+            labelVisibility={labelVisibility}
+            onChangeLabelVisibility={setLabelVisibility}
+            linkVisibility={linkVisibility}
+            onChangeLinkVisibility={setLinkVisibility}
+            linkCount={world.links.length}
+            onClearAllLinks={world.clearAllLinks}
+            widgetsVisible={widgetsVisible}
+            onToggleWidgets={() => setWidgetsVisible((v) => !v)}
+            minimapVisible={minimapVisible}
+            onToggleMinimap={() => setMinimapVisible((v) => !v)}
+            isDark={isDark}
+            onToggleTheme={toggleMode}
+            qualityMode={qualityMode}
+            onChangeQualityMode={setQualityOverride}
+            gridRadius={world.gridRadius}
+            onResizeGrid={world.resizeGrid}
+          />
+        );
+      }
+
       const facility = world.facilities.find((f) => f.id === appId);
       if (!facility) return null;
 
@@ -318,7 +371,21 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
         />
       );
     },
-    [world, engine, osWin, renderModuleContent],
+    [
+      world,
+      engine,
+      osWin,
+      renderModuleContent,
+      labelVisibility,
+      setLabelVisibility,
+      linkVisibility,
+      setLinkVisibility,
+      widgetsVisible,
+      minimapVisible,
+      isDark,
+      toggleMode,
+      qualityMode,
+    ],
   );
 
   const connectSourceLabel = useMemo(() => {
@@ -394,7 +461,7 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               qualityMode={qualityMode}
               onChangeQualityMode={setQualityOverride}
               onToggleWidgets={() => setWidgetsVisible((v) => !v)}
-              onToggleSettings={() => setSettingsOpen((v) => !v)}
+              onToggleSettings={handleToggleSettings}
               onSelectBlueprint={handleSelectBlueprint}
               onToggleTheme={toggleMode}
               onFocusCenter={() => engine.focusCenter(0.95)}
@@ -404,13 +471,11 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 setMobileOpenAppId(null);
               }}
               onLockScreen={() => {
-                setSettingsOpen(false);
                 setLocked(true);
               }}
               onLock={() => {
                 osWin.setWindows([]);
                 setMobileOpenAppId(null);
-                setSettingsOpen(false);
                 setEntered(false);
               }}
             />
@@ -420,28 +485,6 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                 brandName={brandLogo?.name}
                 logoSrc={brandLogo?.src}
                 onUnlock={() => setLocked(false)}
-              />
-            )}
-
-            {settingsOpen && (
-              <IsoSettingsPopover
-                labelVisibility={labelVisibility}
-                onChangeLabelVisibility={setLabelVisibility}
-                linkVisibility={linkVisibility}
-                onChangeLinkVisibility={setLinkVisibility}
-                linkCount={world.links.length}
-                onClearAllLinks={world.clearAllLinks}
-                widgetsVisible={widgetsVisible}
-                onToggleWidgets={() => setWidgetsVisible((v) => !v)}
-                minimapVisible={minimapVisible}
-                onToggleMinimap={() => setMinimapVisible((v) => !v)}
-                isDark={isDark}
-                onToggleTheme={toggleMode}
-                qualityMode={qualityMode}
-                onChangeQualityMode={setQualityOverride}
-                gridRadius={world.gridRadius}
-                onResizeGrid={world.resizeGrid}
-                onClose={() => setSettingsOpen(false)}
               />
             )}
 

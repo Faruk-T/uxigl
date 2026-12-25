@@ -1,9 +1,40 @@
 import React from 'react';
-import { Trash2 } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import type { OSWorkspaceApp } from '../../../osgl/types';
-import { canRemoveFacility } from '../domain/isoWorldRules';
 import type { IsoFacility } from '../domain/types';
 import { getSpriteUrl } from '../engine/IsoTextureLoader';
+
+export const ISOGL_SETTINGS_APP_ID = '__isogl-settings__';
+
+export function createIsoSettingsOSApp(): OSWorkspaceApp {
+  return {
+    id: ISOGL_SETTINGS_APP_ID,
+    label: 'Görünüm Ayarları',
+    shortLabel: 'Ayarlar',
+    googleIcon: 'settings',
+    badge: 'SET',
+    category: 'Sistem',
+    gradient: 'transparent',
+    defaultSize: { width: 420, height: 560 },
+    iconNode: (
+      <span
+        aria-hidden="true"
+        style={{
+          width: 24,
+          height: 24,
+          borderRadius: 7,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'rgba(14, 165, 233, 0.14)',
+          color: '#0284c7',
+        }}
+      >
+        <SlidersHorizontal size={14} />
+      </span>
+    ),
+  };
+}
 
 /**
  * ============================================================================
@@ -15,10 +46,8 @@ import { getSpriteUrl } from '../engine/IsoTextureLoader';
  */
 export function adaptFacilitiesToOSApps(
   facilities: readonly IsoFacility[],
-  onRemoveFacility: (facilityId: string) => void,
 ): OSWorkspaceApp[] {
   return facilities.map((facility) => {
-    const removable = canRemoveFacility(facility);
     return {
       id: facility.id,
       label: facility.label,
@@ -49,20 +78,6 @@ export function adaptFacilitiesToOSApps(
           }}
         />
       ),
-      headerActions: removable ? (
-        <button
-          type="button"
-          className="iso-win-remove-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            onRemoveFacility(facility.id);
-          }}
-          aria-label="Birim Kaldır"
-          title="Birim Kaldır"
-        >
-          <Trash2 size={13} aria-hidden="true" />
-        </button>
-      ) : undefined,
     };
   });
 }

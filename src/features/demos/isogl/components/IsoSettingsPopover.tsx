@@ -41,7 +41,8 @@ export interface IsoSettingsPopoverProps {
   onChangeQualityMode: (mode: QualityMode) => void;
   gridRadius: number;
   onResizeGrid: (delta: 1 | -1) => void;
-  onClose: () => void;
+  onClose?: () => void;
+  embedded?: boolean;
 }
 
 interface LabelModeOption {
@@ -129,8 +130,10 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   gridRadius,
   onResizeGrid,
   onClose,
+  embedded = false,
 }) => {
   useEffect(() => {
+    if (embedded || !onClose) return;
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target;
       if (
@@ -150,7 +153,7 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, [embedded, onClose]);
 
   const isQuality = qualityMode === 'quality';
   const themeName = isDark ? 'dark' : 'light';
@@ -192,44 +195,8 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
     dragRef.current = null;
   };
 
-  return (
-    <section
-      className={`iso-settings-popover ${isQuality ? 'iso-glass-capsule' : ''}`}
-      data-glass-host={isQuality ? '' : undefined}
-      role="dialog"
-      aria-label="IsoGL Görünüm Ayarları"
-      data-testid="isogl-settings-popover"
-      style={{
-        width: 392,
-        maxWidth: 'calc(100vw - 24px)',
-        maxHeight: 'calc(100vh - 96px)',
-        overflowX: 'hidden',
-        overflowY: 'auto',
-        boxSizing: 'border-box',
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-      }}
-      onPointerDown={(e) => e.stopPropagation()}
-    >
-      {isQuality && <IsoGlassCapsuleLayer />}
-      <div
-        className="iso-settings-header"
-        style={{ cursor: 'grab', userSelect: 'none', touchAction: 'none' }}
-        onPointerDown={handleHeaderPointerDown}
-        onPointerMove={handleHeaderPointerMove}
-        onPointerUp={handleHeaderPointerUp}
-        onPointerCancel={handleHeaderPointerUp}
-      >
-        <strong className="iso-settings-title">Görünüm Ayarları</strong>
-        <button
-          type="button"
-          className="iso-settings-close"
-          onClick={onClose}
-          aria-label="Ayarları Kapat"
-        >
-          <X size={14} aria-hidden="true" />
-        </button>
-      </div>
-
+  const content = (
+    <>
       <div className="iso-settings-section">
         <span className="iso-settings-label" id="iso-label-visibility-heading">
           Modül Etiketleri
@@ -535,6 +502,68 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
           )}
         </div>
       </div>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        className="iso-settings-window-body"
+        data-testid="isogl-settings-popover"
+        style={{
+          padding: 16,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+          boxSizing: 'border-box',
+          width: '100%',
+        }}
+      >
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      className={`iso-settings-popover ${isQuality ? 'iso-glass-capsule' : ''}`}
+      data-glass-host={isQuality ? '' : undefined}
+      role="dialog"
+      aria-label="IsoGL Görünüm Ayarları"
+      data-testid="isogl-settings-popover"
+      style={{
+        width: 392,
+        maxWidth: 'calc(100vw - 24px)',
+        maxHeight: 'calc(100vh - 96px)',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        boxSizing: 'border-box',
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+      }}
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      {isQuality && <IsoGlassCapsuleLayer />}
+      <div
+        className="iso-settings-header"
+        style={{ cursor: 'grab', userSelect: 'none', touchAction: 'none' }}
+        onPointerDown={handleHeaderPointerDown}
+        onPointerMove={handleHeaderPointerMove}
+        onPointerUp={handleHeaderPointerUp}
+        onPointerCancel={handleHeaderPointerUp}
+      >
+        <strong className="iso-settings-title">Görünüm Ayarları</strong>
+        {onClose && (
+          <button
+            type="button"
+            className="iso-settings-close"
+            onClick={onClose}
+            aria-label="Ayarları Kapat"
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {content}
     </section>
   );
 };

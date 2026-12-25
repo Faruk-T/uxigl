@@ -13,24 +13,6 @@
   pointer-events: auto;
 }
 
-.iso-win-remove-btn {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
-  color: var(--iso-text-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.iso-win-remove-btn:hover {
-  background: rgba(239, 68, 68, 0.16);
-  color: #ef4444;
-}
-
 .iso-win-body {
   display: flex;
   flex-direction: column;
