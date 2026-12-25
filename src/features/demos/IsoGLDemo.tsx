@@ -602,8 +602,6 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
               facilities={world.facilities}
               qualityMode={qualityMode}
               onRestoreWindow={(winId) => osWin.focusWindow(winId)}
-              onZoomIn={() => engine.zoomStep(1.18)}
-              onZoomOut={() => engine.zoomStep(0.84)}
             />
 
             {contextMenu && (

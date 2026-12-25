@@ -6,8 +6,6 @@ import {
   Hammer,
   MousePointer2,
   Move,
-  ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import {
   GlassButton,
@@ -40,8 +38,6 @@ export interface IsoBuildDockProps {
   facilities: readonly IsoFacility[];
   qualityMode?: QualityMode;
   onRestoreWindow: (windowId: string) => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
 }
 
 const TOOLS: Array<{
@@ -71,8 +67,6 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
   facilities,
   qualityMode = 'quality',
   onRestoreWindow,
-  onZoomIn,
-  onZoomOut,
 }) => {
   const isQuality = qualityMode === 'quality';
   const tabShellRef = useRef<HTMLDivElement>(null);
@@ -338,27 +332,6 @@ export const IsoBuildDock: React.FC<IsoBuildDockProps> = ({
               <span>{label}</span>
             </button>
           ))}
-
-          <span className="iso-dock-sep" aria-hidden="true" />
-
-          <button
-            type="button"
-            className="iso-icon-btn"
-            onClick={onZoomOut}
-            aria-label="Uzaklaştır"
-            title="Uzaklaştır"
-          >
-            <ZoomOut size={15} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="iso-icon-btn"
-            onClick={onZoomIn}
-            aria-label="Yakınlaştır"
-            title="Yakınlaştır"
-          >
-            <ZoomIn size={15} aria-hidden="true" />
-          </button>
         </nav>
       )}
     </div>
