@@ -4,7 +4,7 @@
 
 .iso-osgl-window-layer {
   position: absolute;
-  inset: 0;
+  inset: 58px 8px 68px 8px;
   pointer-events: none;
   z-index: 30;
 }
