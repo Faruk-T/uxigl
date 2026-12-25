@@ -311,10 +311,10 @@ export function FloatingWindows({
                         borderRadius: 6,
                         background: iconSurf.background,
                         color: iconSurf.color,
-                        border: iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)',
+                        border: app.iconNode ? 'none' : (iconSurf.border ?? '1px solid rgba(255, 255, 255, 0.28)'),
                         boxShadow: 'none',
                         flexShrink: 0,
-                        overflow: 'hidden',
+                        overflow: app.iconNode ? 'visible' : 'hidden',
                       }}
                     >
                       {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={titleGlyphSize} />}

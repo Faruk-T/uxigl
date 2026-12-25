@@ -117,6 +117,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     setLabelVisibility,
     linkVisibility,
     setLinkVisibility,
+    windowPrefs,
+    updateWindowPrefs,
   } = useIsoPreferences(defaultLabelVisibility);
   const [widgetPositions, setWidgetPositions] = useState<
     Record<DesktopWidgetId, WidgetPosition>
@@ -215,7 +217,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
     windowMinimizeAnimation: 'scale',
     qualityMode,
     dockVisible: true,
-    windowOpenMode: 'optimum',
+    windowOpenMode: windowPrefs.windowOpenMode,
+    fixedWindowSize: windowPrefs.fixedWindowSize,
     notify: NOOP_NOTIFY,
   });
 
@@ -346,6 +349,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
             onChangeQualityMode={setQualityOverride}
             gridRadius={world.gridRadius}
             onResizeGrid={world.resizeGrid}
+            windowPrefs={windowPrefs}
+            onUpdateWindowPrefs={updateWindowPrefs}
           />
         );
       }
@@ -380,6 +385,8 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
       setLabelVisibility,
       linkVisibility,
       setLinkVisibility,
+      windowPrefs,
+      updateWindowPrefs,
       widgetsVisible,
       minimapVisible,
       isDark,
@@ -533,9 +540,9 @@ export const IsoGLDemo: React.FC<IsoGLDemoProps> = ({
                   highlightedWindowId={osWin.highlightedWindowId}
                   windowAnimation={!preferences.reducedMotion}
                   windowMinimizeAnimation="scale"
-                  windowSnapEnabled
-                  windowControlsSide="right"
-                  windowHeaderColorMode="soft-gradient"
+                  windowSnapEnabled={windowPrefs.windowSnapEnabled}
+                  windowControlsSide={windowPrefs.windowControlsSide}
+                  windowHeaderColorMode={windowPrefs.windowHeaderColorMode}
                   isDark={isDark}
                   qualityMode={qualityMode}
                   glassOpacity={0.88}

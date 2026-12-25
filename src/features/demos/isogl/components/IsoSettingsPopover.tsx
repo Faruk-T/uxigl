@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AppWindow,
   Eye,
   EyeOff,
   Focus,
+  Map as MapIcon,
   Minus,
   MousePointerClick,
   Plus,
@@ -16,13 +18,17 @@ import {
   GlassSwitch,
   GlassTabs,
 } from '../../../../components/liquid-glass';
+import { WindowBehaviorsTab } from '../../../osgl/theme-studio/WindowBehaviorsTab';
 import type { QualityMode } from '../../osgl/types';
 import {
   ISO_MAX_GRID_RADIUS,
   ISO_MIN_GRID_RADIUS,
 } from '../domain/isoWorldRules';
 import type { IsoLabelVisibility, IsoLinkVisibility } from '../domain/types';
+import type { IsoWindowPreferences } from '../hooks/useIsoPreferences';
 import { IsoGlassCapsuleLayer } from './IsoGlassPrimitives';
+
+type IsoSettingsTab = 'map' | 'windows';
 
 export interface IsoSettingsPopoverProps {
   labelVisibility: IsoLabelVisibility;
@@ -41,6 +47,8 @@ export interface IsoSettingsPopoverProps {
   onChangeQualityMode: (mode: QualityMode) => void;
   gridRadius: number;
   onResizeGrid: (delta: 1 | -1) => void;
+  windowPrefs?: IsoWindowPreferences;
+  onUpdateWindowPrefs?: (patch: Partial<IsoWindowPreferences>) => void;
   onClose?: () => void;
   embedded?: boolean;
 }
@@ -129,9 +137,13 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
   onChangeQualityMode,
   gridRadius,
   onResizeGrid,
+  windowPrefs,
+  onUpdateWindowPrefs,
   onClose,
   embedded = false,
 }) => {
+  const [activeTab, setActiveTab] = useState<IsoSettingsTab>('map');
+  const hasWindowSettings = Boolean(windowPrefs && onUpdateWindowPrefs);
   useEffect(() => {
     if (embedded || !onClose) return;
     const onPointerDown = (e: PointerEvent) => {
@@ -195,7 +207,7 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
     dragRef.current = null;
   };
 
-  const content = (
+  const mapContent = (
     <>
       <div className="iso-settings-section">
         <span className="iso-settings-label" id="iso-label-visibility-heading">
@@ -502,6 +514,96 @@ export const IsoSettingsPopover: React.FC<IsoSettingsPopoverProps> = ({
           )}
         </div>
       </div>
+    </>
+  );
+
+  const tabBar = hasWindowSettings ? (
+    isQuality ? (
+      <GlassTabs
+        aria-label="Görünüm Ayarları Sekmeleri"
+        size="sm"
+        surface="hybrid"
+        value={activeTab}
+        onValueChange={(next) => setActiveTab(next as IsoSettingsTab)}
+        className="w-full justify-between"
+        options={[
+          {
+            value: 'map',
+            label: 'Harita',
+            icon: <MapIcon size={12} />,
+            'data-testid': 'isogl-settings-tab-map',
+          },
+          {
+            value: 'windows',
+            label: 'Pencereler',
+            icon: <AppWindow size={12} />,
+            'data-testid': 'isogl-settings-tab-windows',
+          },
+        ]}
+      />
+    ) : (
+      <div
+        className="iso-settings-segment"
+        role="tablist"
+        aria-label="Görünüm Ayarları Sekmeleri"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'map'}
+          className={`iso-settings-seg-btn ${activeTab === 'map' ? 'is-active' : ''}`}
+          data-testid="isogl-settings-tab-map"
+          onClick={() => setActiveTab('map')}
+        >
+          <MapIcon size={14} />
+          <span>Harita</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'windows'}
+          className={`iso-settings-seg-btn ${activeTab === 'windows' ? 'is-active' : ''}`}
+          data-testid="isogl-settings-tab-windows"
+          onClick={() => setActiveTab('windows')}
+        >
+          <AppWindow size={14} />
+          <span>Pencereler</span>
+        </button>
+      </div>
+    )
+  ) : null;
+
+  const content = (
+    <>
+      {tabBar}
+      {activeTab === 'windows' && windowPrefs && onUpdateWindowPrefs ? (
+        <div data-testid="isogl-settings-windows-panel">
+          <WindowBehaviorsTab
+            windowControlsSide={windowPrefs.windowControlsSide}
+            setWindowControlsSide={(windowControlsSide) =>
+              onUpdateWindowPrefs({ windowControlsSide })
+            }
+            windowOpenMode={windowPrefs.windowOpenMode}
+            setWindowOpenMode={(windowOpenMode) =>
+              onUpdateWindowPrefs({ windowOpenMode })
+            }
+            fixedWindowSize={windowPrefs.fixedWindowSize}
+            setFixedWindowSize={(fixedWindowSize) =>
+              onUpdateWindowPrefs({ fixedWindowSize })
+            }
+            windowHeaderColorMode={windowPrefs.windowHeaderColorMode}
+            setWindowHeaderColorMode={(windowHeaderColorMode) =>
+              onUpdateWindowPrefs({ windowHeaderColorMode })
+            }
+            windowSnapEnabled={windowPrefs.windowSnapEnabled}
+            setWindowSnapEnabled={(windowSnapEnabled) =>
+              onUpdateWindowPrefs({ windowSnapEnabled })
+            }
+          />
+        </div>
+      ) : (
+        mapContent
+      )}
     </>
   );
 

@@ -64,16 +64,16 @@ export function adaptFacilitiesToOSApps(
           src={getSpriteUrl(facility.spriteKey)}
           alt=""
           aria-hidden="true"
-          width={40}
-          height={40}
+          width={64}
+          height={64}
           style={{
-            width: 40,
-            height: 40,
+            width: 64,
+            height: 64,
             maxWidth: 'none',
             objectFit: 'contain',
-            marginLeft: -10,
-            marginTop: -10,
-            filter: 'drop-shadow(0 6px 10px rgba(15, 23, 42, 0.24))',
+            marginLeft: -22,
+            marginTop: 0,
+            filter: 'drop-shadow(0 8px 14px rgba(15, 23, 42, 0.26))',
             pointerEvents: 'none',
           }}
         />
