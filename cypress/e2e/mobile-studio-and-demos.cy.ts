@@ -136,6 +136,24 @@ function auditMobileViewport(label: string) {
       }
     }
 
+    // Check truncated ("...") ellipsis toolbar/segmented buttons (excluding duration-sized Gantt bars)
+    const toolbarItems = Array.from(
+      doc.querySelectorAll('button, [role="tab"], .uxu-segmented__item, .uxu-segmented__label')
+    ).filter((el) => {
+      if (el.classList.contains('tflow-gantt-bar')) return false;
+      const st = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+    });
+    for (const item of toolbarItems) {
+      const st = getComputedStyle(item);
+      if (st.textOverflow === 'ellipsis' && item.scrollWidth > item.clientWidth + 1) {
+        issues.push(
+          `ELLIPSIS TRUNCATED: ${selectorHint(item)} ("${(item.textContent || '').trim().slice(0, 24)}") scrollW=${item.scrollWidth}px > clientW=${item.clientWidth}px`
+        );
+      }
+    }
+
     if (issues.length > 0) {
       cy.log(`[AUDIT FAIL] ${label}: ${issues.join(' | ')}`);
     }
@@ -182,8 +200,8 @@ describe('Mobile Studio, TopHeader, ThemeStudio & Demos E2E Audit (390x844)', ()
     cy.get('.uxu-theme-modal button[aria-label*="kapat"], .uxu-theme-modal button[aria-label*="Kapat"]').click();
   });
 
-  it('Studio Component Playground (/inputs/button & /surfaces/card)', () => {
-    for (const path of ['/inputs/button', '/surfaces/card']) {
+  it('Studio Component Playground (/components/inputs/button & /components/surfaces/card)', () => {
+    for (const path of ['/components/inputs/button', '/components/surfaces/card']) {
       cy.visit(path);
       cy.get('.uxu-dash-header', { timeout: 15000 }).should('be.visible');
       cy.wait(600);
@@ -198,5 +216,41 @@ describe('Mobile Studio, TopHeader, ThemeStudio & Demos E2E Audit (390x844)', ()
       cy.wait(1200);
       auditMobileViewport(route);
     });
+  });
+
+  it('Quality Mode mobile audit (390x844): Studio pages, Theme Studio & screenshots', () => {
+    cy.visit('/dashboard/overview');
+    cy.get('[data-testid="topbar-quality-toggle"]', { timeout: 15000 }).should('be.visible').then(($btn) => {
+      if ($btn.attr('data-quality-mode') !== 'quality') {
+        cy.wrap($btn).click();
+      }
+    });
+    cy.get('[data-testid="topbar-quality-toggle"]').should('have.attr', 'data-quality-mode', 'quality');
+    cy.wait(1000);
+    auditMobileViewport('QUALITY:/dashboard/overview');
+    cy.screenshot('quality-overview-mobile', { capture: 'viewport' });
+
+    cy.visit('/dashboard/crm-orders');
+    cy.get('.uxu-dash-header', { timeout: 15000 }).should('be.visible');
+    cy.wait(1000);
+    auditMobileViewport('QUALITY:/dashboard/crm-orders');
+    cy.screenshot('quality-orders-mobile', { capture: 'viewport' });
+
+    cy.visit('/components/inputs/button');
+    cy.get('.uxu-dash-header', { timeout: 15000 }).should('be.visible');
+    cy.wait(1000);
+    auditMobileViewport('QUALITY:/components/inputs/button');
+    cy.screenshot('quality-playground-mobile', { capture: 'viewport' });
+
+    cy.visit('/components/surfaces/card');
+    cy.get('.uxu-dash-header', { timeout: 15000 }).should('be.visible');
+    cy.wait(1000);
+    auditMobileViewport('QUALITY:/components/surfaces/card');
+    cy.screenshot('quality-cards-mobile', { capture: 'viewport' });
+
+    cy.get('.uxu-header-theme-btn').click({ force: true });
+    cy.get('.uxu-theme-modal', { timeout: 10000 }).should('be.visible');
+    cy.wait(400);
+    cy.screenshot('quality-themestudio-mobile', { capture: 'viewport' });
   });
 });
