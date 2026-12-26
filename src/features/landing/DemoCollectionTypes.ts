@@ -5,6 +5,7 @@ export type DemoCategoryId =
   | 'enterprise'
   | 'project'
   | 'ai-creative'
+  | 'agent-ops'
   | 'specialized'
   | 'landing';
 

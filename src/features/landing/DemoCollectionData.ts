@@ -6,6 +6,7 @@ export function buildDemoCategories(isTR: boolean): DemoCategoryDef[] {
     { id: 'enterprise', label: isTR ? 'Kurumsal & Operasyon' : 'Enterprise & Ops' },
     { id: 'project', label: isTR ? 'Proje & Ekip' : 'Projects & Teams' },
     { id: 'ai-creative', label: isTR ? 'AI & İçerik' : 'AI & Content' },
+    { id: 'agent-ops', label: isTR ? 'Ajan & DevOps' : 'Agent & DevOps' },
     { id: 'specialized', label: isTR ? 'Eğitim & OS' : 'EdTech & OS' },
     { id: 'landing', label: isTR ? 'Landing & İletişim' : 'Landing & Comms' },
   ];
@@ -426,6 +427,27 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       imagePosition: 'center',
       previewBgDark: '#0A0F1B',
       previewBgLight: '#EAF0F7',
+    },
+    {
+      id: 'agoragl',
+      testId: 'landing-demo-agoragl',
+      title: 'AgoraGL',
+      category: 'agent-ops',
+      href: '/demos/agoragl',
+      sectionId: 'demo-agora',
+      subItemId: 'agoragl',
+      badgeLabel: isTR ? 'Ajan Orkestrasyon' : 'Agent Orchestration',
+      badgeTone: 'primary',
+      description: isTR
+        ? 'Dark/Light uyumlu çoklu ajan orkestrasyon merkezi: pencere başlığı olmadan Conversation, Terminal, Files ve Changes sekmeleri, adım kartları ve canlı telemetri rayı.'
+        : 'Dark/Light multi-agent orchestration workspace featuring chrome-free Conversation, Terminal, Files, and Changes tabs, pipeline step cards, and live telemetry rail.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/agoragl-dark.jpg',
+      lightImageSrc: '/demos/agoragl-light.jpg',
+      imageAlt: 'AgoraGL — Multi-Agent Orchestration Demo',
+      imagePosition: 'top left',
+      previewBgDark: '#131317',
+      previewBgLight: '#F5F6FA',
     },
   ];
 }

@@ -47,4 +47,9 @@ export {
   IsoGLDemo,
   type IsoGLDemoProps,
 } from '../features/demos/IsoGLDemo';
+export {
+  AgoraGLDemo as AgoraGLTemplate,
+  AgoraGLDemo,
+  type AgoraGLDemoProps,
+} from '../features/demos/AgoraGLDemo';
 export * from '../features/landing-template';

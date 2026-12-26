@@ -26,7 +26,8 @@ export type DemoSectionId =
   | 'demo-cloudsync'
   | 'demo-skillora'
   | 'demo-nuvesta'
-  | 'demo-isogl';
+  | 'demo-isogl'
+  | 'demo-agora';
 
 export interface DemoRouteEntry {
   id: string;
@@ -169,6 +170,13 @@ export const DEMO_ROUTE_ENTRIES: readonly DemoRouteEntry[] = [
     subItemId: 'isogl',
     path: '/demos/isogl',
     aliases: ['isogl', 'iso', 'isometric'],
+  },
+  {
+    id: 'agoragl',
+    sectionId: 'demo-agora',
+    subItemId: 'agoragl',
+    path: '/demos/agoragl',
+    aliases: ['agoragl', 'agora', 'agent-mesh'],
   },
 ];
 

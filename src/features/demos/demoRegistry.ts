@@ -229,6 +229,15 @@ export const DEMO_REGISTRY: readonly DemoRegistryItem[] = [
     commandShortcut: 'D C',
     component: lazyNamed(() => import('./CloudSyncGLDemo'), 'CloudSyncGLDemo'),
   },
+  {
+    id: 'agoragl',
+    sectionId: 'demo-agora',
+    subItemId: 'agoragl',
+    commandTitle: 'AgoraGL — Çoklu Ajan Orkestrasyon & Telemetri Merkezi',
+    commandSubtitle: 'Dark/Light uyumlu Conversation, Terminal, Files, Changes sekmeleri ve canlı telemetri rayı',
+    commandShortcut: 'D M',
+    component: lazyNamed(() => import('./AgoraGLDemo'), 'AgoraGLDemo'),
+  },
 ];
 
 const DEMO_BY_SECTION = new Map<string, DemoRegistryItem>(

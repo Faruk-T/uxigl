@@ -12,7 +12,7 @@ const COPY_INDICES = [0, 1, 2] as const;
  * 3x-cloned marquee strip to featured highlights (max 14) so DOM node count
  * stays bounded, while all demos remain browsable in category/grid views.
  */
-export const MAX_UNBOUNDED_MARQUEE_ITEMS = 20;
+export const MAX_UNBOUNDED_MARQUEE_ITEMS = 24;
 export const MARQUEE_FEATURED_CAP = 14;
 const PRIORITY_CARD_COUNT = 3;
 
@@ -34,6 +34,7 @@ export const DemoCollectionMarquee: React.FC<DemoCollectionMarqueeProps> = ({
       enterprise: 0,
       project: 0,
       'ai-creative': 0,
+      'agent-ops': 0,
       specialized: 0,
       landing: 0,
     };
