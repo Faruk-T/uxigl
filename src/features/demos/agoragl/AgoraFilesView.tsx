@@ -1,15 +1,18 @@
 import React, { useMemo, useState } from 'react';
-import { Copy, FileCode2, Search } from 'lucide-react';
+import { Copy, Search } from 'lucide-react';
+import { SkillIcon } from './SkillIcon';
 import type { AgoraFileNode } from './agoraTypes';
 import { renderHighlightedLine } from './highlightCode';
 
 export interface AgoraFilesViewProps {
   files: readonly AgoraFileNode[];
+  isDark?: boolean;
   onNotify: (title: string, description: string) => void;
 }
 
 export const AgoraFilesView: React.FC<AgoraFilesViewProps> = ({
   files,
+  isDark = true,
   onNotify,
 }) => {
   const [query, setQuery] = useState('');
@@ -72,7 +75,7 @@ export const AgoraFilesView: React.FC<AgoraFilesViewProps> = ({
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => setSelectedId(file.id)}
                 >
-                  <FileCode2 size={14} color="var(--ag-violet-text)" aria-hidden="true" />
+                  <SkillIcon name={file.path} size={15} isDark={isDark} />
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {file.path}
                   </span>

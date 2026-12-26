@@ -1,14 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { Check, GitCommitHorizontal } from 'lucide-react';
+import { SkillIcon } from './SkillIcon';
 import type { AgoraDiffFile } from './agoraTypes';
 
 export interface AgoraChangesViewProps {
   diffFiles: readonly AgoraDiffFile[];
+  isDark?: boolean;
   onNotify: (title: string, description: string) => void;
 }
 
 export const AgoraChangesView: React.FC<AgoraChangesViewProps> = ({
   diffFiles,
+  isDark = true,
   onNotify,
 }) => {
   const [selectedId, setSelectedId] = useState(diffFiles[0]?.id ?? '');
@@ -112,12 +115,22 @@ export const AgoraChangesView: React.FC<AgoraChangesViewProps> = ({
                       textAlign: 'left',
                       fontSize: 12,
                       cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 7,
                       overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
                     }}
                   >
-                    {file.path}
+                    <SkillIcon name={file.path} size={14} isDark={isDark} />
+                    <span
+                      style={{
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {file.path}
+                    </span>
                   </button>
                   <span className={`ag-git-flag${file.status === 'A' ? ' is-added' : ''}`}>
                     {file.status}

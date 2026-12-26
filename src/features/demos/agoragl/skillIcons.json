@@ -1,0 +1,45 @@
+{
+  "cdnBase": "https://cdn.jsdelivr.net/gh/LelouchFR/skill-icons@main/icons",
+  "extensions": {
+    "ts": "TypeScript",
+    "tsx": "React-Dark",
+    "js": "JavaScript",
+    "jsx": "React-Dark",
+    "json": "NodeJS-Dark",
+    "css": "CSS",
+    "html": "HTML",
+    "md": "Markdown-Dark",
+    "py": "Python-Dark",
+    "rs": "Rust",
+    "sh": "Bash-Dark",
+    "yml": "GitHubActions-Dark",
+    "yaml": "GitHubActions-Dark",
+    "svg": "SVG-Dark"
+  },
+  "extensionsLight": {
+    "tsx": "React-Light",
+    "jsx": "React-Light",
+    "json": "NodeJS-Light",
+    "md": "Markdown-Light",
+    "py": "Python-Light",
+    "sh": "Bash-Light",
+    "yml": "GitHubActions-Light",
+    "yaml": "GitHubActions-Light",
+    "svg": "SVG-Light"
+  },
+  "os": {
+    "ubuntu": "Ubuntu-Dark",
+    "windows": "Windows-Dark",
+    "macos": "Apple-Dark",
+    "linux": "Linux-Dark",
+    "docker": "Docker"
+  },
+  "osLight": {
+    "ubuntu": "Ubuntu-Light",
+    "windows": "Windows-Light",
+    "macos": "Apple-Light",
+    "linux": "Linux-Light"
+  },
+  "defaultIcon": "VSCode-Dark",
+  "defaultIconLight": "VSCode-Light"
+}

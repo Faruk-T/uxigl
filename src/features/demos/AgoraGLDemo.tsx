@@ -357,12 +357,17 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         )}
 
         {activeTab === 'files' && (
-          <AgoraFilesView files={AGORA_FILES} onNotify={handleNotify} />
+          <AgoraFilesView
+            files={AGORA_FILES}
+            isDark={isDark}
+            onNotify={handleNotify}
+          />
         )}
 
         {activeTab === 'changes' && (
           <AgoraChangesView
             diffFiles={AGORA_DIFF_FILES}
+            isDark={isDark}
             onNotify={handleNotify}
           />
         )}
