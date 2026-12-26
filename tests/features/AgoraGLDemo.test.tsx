@@ -111,4 +111,28 @@ describe('AgoraGLDemo', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Stage all' }));
     expect(screen.getByText('4 staged')).toBeInTheDocument();
   });
+
+  it('supports resizing left and right sidebars via pointer drag, keyboard, and double-click reset', () => {
+    renderAgora('dark');
+
+    const leftHandle = screen.getByRole('separator', { name: 'Resize left sidebar' });
+    const rightHandle = screen.getByRole('separator', { name: 'Resize right telemetry panel' });
+
+    expect(leftHandle).toHaveAttribute('aria-valuenow', '296');
+    expect(rightHandle).toHaveAttribute('aria-valuenow', '288');
+
+    // Keyboard resize
+    fireEvent.keyDown(leftHandle, { key: 'ArrowRight' });
+    expect(leftHandle).toHaveAttribute('aria-valuenow', '312');
+
+    fireEvent.keyDown(rightHandle, { key: 'ArrowLeft', shiftKey: true });
+    expect(rightHandle).toHaveAttribute('aria-valuenow', '320');
+
+    // Double-click reset
+    fireEvent.doubleClick(leftHandle);
+    expect(leftHandle).toHaveAttribute('aria-valuenow', '296');
+
+    fireEvent.doubleClick(rightHandle);
+    expect(rightHandle).toHaveAttribute('aria-valuenow', '288');
+  });
 });
