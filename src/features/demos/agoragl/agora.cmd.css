@@ -1,0 +1,145 @@
+/* AgoraGL Scoped Command Palette — Matches Demo Theme (Light / Dark / Liquid Glass) */
+
+.ag-cmd-backdrop {
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ag-cmd-backdrop.is-dark {
+  background: rgba(6, 7, 12, 0.62);
+}
+
+.ag-cmd-palette {
+  --uxu-primary: #7c3aed;
+  --uxu-primary-container: rgba(124, 58, 237, 0.14);
+  --uxu-on-primary-container: #4c1d95;
+  --uxu-surface: #ffffff;
+  --uxu-surface-tonal: rgba(15, 23, 42, 0.045);
+  --uxu-text-primary: #0f172a;
+  --uxu-text-secondary: #475569;
+  --uxu-text-tertiary: #64748b;
+  --uxu-border: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.ag-cmd-palette.is-dark {
+  --uxu-primary: #9b82f3;
+  --uxu-primary-container: rgba(124, 92, 230, 0.28);
+  --uxu-on-primary-container: #f4f4f7;
+  --uxu-surface: #18181e;
+  --uxu-surface-tonal: rgba(255, 255, 255, 0.055);
+  --uxu-text-primary: #f4f4f7;
+  --uxu-text-secondary: #b6b6c6;
+  --uxu-text-tertiary: #8c8c9c;
+  --uxu-border: rgba(255, 255, 255, 0.1);
+  background: #18181e;
+  color: #f4f4f7;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.6);
+}
+
+/* Quality Mode — Liquid Glass Palette */
+.ag-cmd-palette.is-quality {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 64px rgba(15, 23, 42, 0.16);
+}
+
+.ag-cmd-palette.is-dark.is-quality {
+  background: rgba(22, 22, 30, 0.68);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 28px 72px rgba(0, 0, 0, 0.62);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__search {
+  border-bottom: 1px solid var(--uxu-border);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__input {
+  color: var(--uxu-text-primary);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__esc,
+.ag-cmd-palette .uxu-cmd-palette__footer kbd,
+.ag-cmd-palette .uxu-cmd-palette__kbd {
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border);
+  color: var(--uxu-text-secondary);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__item {
+  border: 1px solid transparent;
+  color: var(--uxu-text-primary);
+  border-radius: 10px;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__item--selected {
+  border-color: rgba(124, 58, 237, 0.36);
+}
+
+.ag-cmd-palette.is-dark .uxu-cmd-palette__item--selected {
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__item-icon {
+  color: var(--uxu-primary);
+}
+
+.ag-cmd-palette .uxu-cmd-palette__category {
+  background: var(--uxu-surface-tonal);
+  border: 1px solid var(--uxu-border);
+  color: var(--uxu-text-secondary);
+  white-space: nowrap;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__item--selected .uxu-cmd-palette__category {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(124, 58, 237, 0.32);
+  color: #6d28d9;
+}
+
+.ag-cmd-palette.is-dark .uxu-cmd-palette__item--selected .uxu-cmd-palette__category {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #e9d5ff;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__footer {
+  border-top: 1px solid var(--uxu-border);
+  color: var(--uxu-text-tertiary);
+}
+
+/* On-demand thin scrollbar inside command list */
+.ag-cmd-palette .uxu-cmd-palette__list {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__list:hover {
+  scrollbar-color: var(--uxu-border) transparent;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.ag-cmd-palette .uxu-cmd-palette__list:hover::-webkit-scrollbar-thumb {
+  background: var(--uxu-border);
+}

@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { CommandPalette } from '../../components/composites/CommandPalette/CommandPalette';
 import { useTheme } from '../../providers/ThemeProvider';
 import { useToast } from '../../providers/ToastProvider';
 import './agoragl/agora.theme.css';
@@ -7,6 +8,7 @@ import './agoragl/agora.conversation.css';
 import './agoragl/agora.views.css';
 import './agoragl/agora.scroll.css';
 import './agoragl/agora.glass.css';
+import './agoragl/agora.cmd.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
@@ -20,6 +22,7 @@ import { AgoraTerminalView } from './agoragl/AgoraTerminalView';
 import { AgoraFilesView } from './agoragl/AgoraFilesView';
 import { AgoraChangesView } from './agoragl/AgoraChangesView';
 import { AgoraTelemetryRail } from './agoragl/AgoraTelemetryRail';
+import { buildAgoraCommandActions } from './agoragl/buildAgoraCommandActions';
 import {
   MAX_PANE_WIDTH,
   MIN_PANE_WIDTH,
@@ -45,12 +48,27 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   machines = AGORA_MACHINES,
   initialTab = 'conversation',
 }) => {
-  const { resolvedMode, preferences, setMode } = useTheme();
+  const { resolvedMode, preferences, setMode, setWebglEnabled, setReducedMotion } =
+    useTheme();
   const { notify } = useToast();
 
   const isQualityMode = Boolean(
     preferences.webglEnabled && !preferences.reducedMotion,
   );
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  // Intercept Cmd/Ctrl+K inside AgoraGL so it opens the demo-scoped palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        e.stopPropagation();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, []);
 
   const forcedTheme =
     typeof window !== 'undefined'
@@ -149,6 +167,45 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
       return next;
     });
   };
+
+  const commandActions = useMemo(
+    () =>
+      buildAgoraCommandActions({
+        agents: allAgents,
+        sessions: AGORA_TERMINAL_SESSIONS,
+        files: AGORA_FILES,
+        diffFiles: AGORA_DIFF_FILES,
+        isDark,
+        isQualityMode,
+        isStopped,
+        bypassPermissions,
+        onSelectAgent: setSelectedAgentId,
+        onSelectTab: setActiveTab,
+        onToggleTheme: () => setMode(isDark ? 'light' : 'dark'),
+        onToggleQuality: () => {
+          if (isQualityMode) {
+            setWebglEnabled(false);
+          } else {
+            if (preferences.reducedMotion) setReducedMotion(false);
+            setWebglEnabled(true);
+          }
+        },
+        onRestart: handleRestart,
+        onToggleStop: handleToggleStop,
+        onToggleBypass: () => setBypassPermissions((v) => !v),
+      }),
+    [
+      allAgents,
+      bypassPermissions,
+      isDark,
+      isQualityMode,
+      isStopped,
+      preferences.reducedMotion,
+      setMode,
+      setReducedMotion,
+      setWebglEnabled,
+    ],
+  );
 
   return (
     <div
@@ -249,6 +306,16 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
           onOpenTerminal={() => setActiveTab('terminal')}
         />
       </main>
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        actions={commandActions}
+        placeholder="Ajan, sekme, terminal, dosya veya komut ara..."
+        dialogLabel="AgoraGL Komut Paleti"
+        className={`ag-cmd-palette${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+        backdropClassName={`ag-cmd-backdrop${isDark ? ' is-dark' : ''}`}
+      />
     </div>
   );
 };
