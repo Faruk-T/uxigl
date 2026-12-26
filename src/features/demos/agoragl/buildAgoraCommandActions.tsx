@@ -117,7 +117,7 @@ export function buildAgoraCommandActions({
     {
       id: 'act-theme',
       title: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-      subtitle: 'AgoraGL arayüz temasını açık / koyu olarak değiştir',
+      subtitle: 'Trunçgil arayüz temasını açık / koyu olarak değiştir',
       category: 'Tema',
       icon: isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />,
       onSelect: onToggleTheme,

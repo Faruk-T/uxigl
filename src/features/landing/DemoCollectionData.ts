@@ -431,7 +431,7 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'agoragl',
       testId: 'landing-demo-agoragl',
-      title: 'AgoraGL',
+      title: 'Trunçgil',
       category: 'agent-ops',
       href: '/demos/agoragl',
       sectionId: 'demo-agora',

@@ -43,7 +43,7 @@ export const AgoraTerminalView: React.FC<AgoraTerminalViewProps> = ({
         ? 'Commands: status, sync, clear, help'
         : cmd === 'status'
           ? 'Mesh healthy · 5 machines online · 18 working · 0 errors'
-          : `[agora-mesh] executed "${cmd}" on blackview (exit code 0)`;
+          : `[truncgil-mesh] executed "${cmd}" on blackview (exit code 0)`;
 
     const added: AgoraTerminalLine[] = [
       { id: `${Date.now()}-c`, time, kind: 'command', text: `$ ${cmd}` },

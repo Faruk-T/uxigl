@@ -313,7 +313,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         onClose={() => setCmdOpen(false)}
         actions={commandActions}
         placeholder="Ajan, sekme, terminal, dosya veya komut ara..."
-        dialogLabel="AgoraGL Komut Paleti"
+        dialogLabel="Trunçgil Komut Paleti"
         className={`ag-cmd-palette${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
         backdropClassName={`ag-cmd-backdrop${isDark ? ' is-dark' : ''}`}
       />
