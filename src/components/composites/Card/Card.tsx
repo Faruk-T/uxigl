@@ -1,5 +1,12 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
+import { useLiquidGlassActive } from '../../../providers/LiquidGlassContext';
 import type { SurfaceContract } from '../../../core/contracts/ComponentContracts';
+
+const LazyGlassCardBridge = lazy(() =>
+  import('../../liquid-glass-bridge/GlassCardBridge').then((m) => ({
+    default: m.GlassCardBridge,
+  }))
+);
 
 /**
  * ============================================================================
@@ -59,7 +66,9 @@ export const Card: React.FC<CardProps> = ({
     title || subtitle || eyebrow || headerIcon || headerAction
   );
 
-  return (
+  const isLiquidGlassActive = useLiquidGlassActive();
+
+  const standardCard = (
     <div
       id={id}
       style={style}
@@ -97,4 +106,32 @@ export const Card: React.FC<CardProps> = ({
       {footer && <div className="uxu-card__footer">{footer}</div>}
     </div>
   );
+
+  if (isLiquidGlassActive && variant === 'glass') {
+    return (
+      <Suspense fallback={standardCard}>
+        <LazyGlassCardBridge
+          id={id}
+          className={className}
+          style={style}
+          variant={variant}
+          material={material}
+          interactive={interactive}
+          padding={padding}
+          title={title}
+          subtitle={subtitle}
+          eyebrow={eyebrow}
+          headerIcon={headerIcon}
+          headerAction={headerAction}
+          footer={footer}
+          glowOnHover={glowOnHover}
+          onClick={onClick}
+        >
+          {children}
+        </LazyGlassCardBridge>
+      </Suspense>
+    );
+  }
+
+  return standardCard;
 };

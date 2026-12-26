@@ -117,7 +117,7 @@ export const Button: React.FC<ButtonProps> = ({
   splitItems,
   onSplitSelect,
   badgeCount,
-  liquidGlass = false,
+  liquidGlass = true,
   disableLiquidGlass = false,
   type = 'button',
   onClick,

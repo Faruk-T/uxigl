@@ -38,10 +38,10 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
   splitAction: _splitAction,
   splitItems: _splitItems,
   onSplitSelect: _onSplitSelect,
-  badgeCount: _badgeCount,
+  badgeCount,
   liquidGlass: _liquidGlass,
   disableLiquidGlass: _disableLiquidGlass,
-  pill: _pill,
+  pill = false,
   ...rest
 }) => {
   const material =
@@ -94,7 +94,12 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
       aria-label={ariaLabel}
       onClick={(e) => onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement>)}
       style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 6,
         ...variantStyle,
+        ...(pill ? { borderRadius: 9999 } : null),
         ...(fullWidth ? { width: '100%' } : null),
         ...style,
       }}
@@ -104,6 +109,9 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
       {!loading && leadingIcon}
       {(!iconOnly || loadingText) && (loading && loadingText ? loadingText : children)}
       {iconOnly && !loading && !leadingIcon && children}
+      {badgeCount !== undefined && !iconOnly && (
+        <span className="uxu-btn__badge">{badgeCount}</span>
+      )}
       {!loading && trailingIcon}
     </GlassButton>
   );

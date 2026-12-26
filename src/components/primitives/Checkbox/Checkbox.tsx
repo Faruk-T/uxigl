@@ -53,33 +53,10 @@ export const Checkbox: React.FC<CheckboxProps> = ({
   const hasVisibleLabel =
     typeof label === 'string' ? label.trim().length > 0 : Boolean(label);
 
-  if (isLiquidGlassActive && variant === 'box' && !indeterminate) {
-    return (
-      <Suspense fallback={null}>
-        <LazyGlassCheckboxBridge
-          id={id}
-          data-testid={dataTestId}
-          className={className}
-          style={style}
-          value={value}
-          onChange={onChange}
-          label={label}
-          aria-label={ariaLabel}
-          description={description}
-          helperText={helperText}
-          disabled={disabled}
-          size={size}
-          tone={tone}
-          name={name}
-        />
-      </Suspense>
-    );
-  }
-
   const isActive = value || indeterminate;
   const isChecked = Boolean(value) && !indeterminate;
 
-  return (
+  const standardCheckbox = (
     <label
       htmlFor={checkboxId}
       className={`uxu-checkbox-row uxu-checkbox-row--${size} ${
@@ -135,4 +112,29 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       )}
     </label>
   );
+
+  if (isLiquidGlassActive && variant === 'box' && !indeterminate) {
+    return (
+      <Suspense fallback={standardCheckbox}>
+        <LazyGlassCheckboxBridge
+          id={id}
+          data-testid={dataTestId}
+          className={className}
+          style={style}
+          value={value}
+          onChange={onChange}
+          label={label}
+          aria-label={ariaLabel}
+          description={description}
+          helperText={helperText}
+          disabled={disabled}
+          size={size}
+          tone={tone}
+          name={name}
+        />
+      </Suspense>
+    );
+  }
+
+  return standardCheckbox;
 };
