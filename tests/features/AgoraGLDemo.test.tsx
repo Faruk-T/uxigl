@@ -155,4 +155,26 @@ describe('AgoraGLDemo', () => {
     fireEvent.click(toggle);
     expect(root).toHaveAttribute('data-render-mode', initialMode);
   });
+
+  it('opens AgoraGL-themed command palette on Cmd/Ctrl+K with demo-specific items', () => {
+    renderAgora('dark');
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+
+    const dialog = screen.getByRole('dialog', { name: 'AgoraGL Komut Paleti' });
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.className).toContain('ag-cmd-palette');
+    expect(dialog.className).toContain('is-dark');
+
+    const input = screen.getByPlaceholderText(
+      'Ajan, sekme, terminal, dosya veya komut ara...',
+    );
+    fireEvent.change(input, { target: { value: 'shell-2' } });
+    fireEvent.click(screen.getByRole('option', { name: /shell-2 · agora-mesh/i }));
+
+    expect(screen.getByRole('tab', { name: 'Terminal' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  });
 });
