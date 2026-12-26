@@ -30,9 +30,20 @@ export const INPUTS_BASIC_GUIDES: DocComponentGuideItem[] = [
 <Button variant="glass" toggleable statusDot pressed={sync} onToggle={setSync}>
   Sync
 </Button>
-<Button variant="tonal" collapsible expanded={open} onExpandChange={setOpen}>
+<Button
+  variant="tonal"
+  collapsible
+  expanded={open}
+  badgeCount={activeFilters.length}
+  onExpandChange={setOpen}
+>
   Filters
-</Button>`,
+</Button>
+{open && (
+  <div role="region" aria-label="Filters" className="filter-panel">
+    {/* Toggleable filter chips or checkboxes */}
+  </div>
+)}`,
     propsTable: [
       { name: 'variant', type: "'filled' | 'tonal' | 'glass' | 'outlined' | 'ghost' | 'danger' | 'success' | 'warning'", defaultValue: "'filled'", description: 'Visual surface and semantic tone.' },
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", defaultValue: "'md'", description: 'Height and horizontal padding scale.' },

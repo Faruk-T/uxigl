@@ -3,6 +3,7 @@ import { Download, Mail, Phone, Sparkles } from 'lucide-react';
 import {
   Button,
   Checkbox,
+  Chip,
   Input,
   PasswordInput,
   Select,
@@ -28,9 +29,26 @@ const PLAN_OPTIONS = [
   { value: 'starter', label: 'Starter', disabled: false },
 ];
 
+const FILTER_OPTIONS = [
+  { id: 'status', label: 'Status: Active' },
+  { id: 'region', label: 'Region: EU-Central' },
+  { id: 'tier', label: 'Tier: Enterprise' },
+  { id: '2fa', label: '2FA: Required' },
+] as const;
+
 export const ButtonAtomicDemo: React.FC = () => {
   const [syncOn, setSyncOn] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>(
+    FILTER_OPTIONS.map((f) => f.id)
+  );
+  const [lastExport, setLastExport] = useState<string | null>(null);
+
+  const toggleFilter = (id: string) => {
+    setActiveFilters((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   return (
     <div className="uxu-doc-demo-stack">
@@ -56,7 +74,7 @@ export const ButtonAtomicDemo: React.FC = () => {
           variant="tonal"
           collapsible
           expanded={expanded}
-          badgeCount={4}
+          badgeCount={activeFilters.length}
           onExpandChange={setExpanded}
         >
           Filters
@@ -65,6 +83,7 @@ export const ButtonAtomicDemo: React.FC = () => {
           variant="filled"
           leadingIcon={<Download size={14} aria-hidden="true" />}
           splitAction
+          onSplitSelect={(id) => setLastExport(id)}
           splitItems={[
             { id: 'xlsx', label: 'Export Excel (.xlsx)' },
             { id: 'csv', label: 'Export CSV (.csv)' },
@@ -73,6 +92,31 @@ export const ButtonAtomicDemo: React.FC = () => {
           Export
         </Button>
       </div>
+      {expanded && (
+        <div
+          data-testid="button-demo-filters-panel"
+          role="region"
+          aria-label="Filters"
+          style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 12, borderRadius: 12, border: '1px solid var(--uxu-border-subtle)', background: 'var(--uxu-bg-elevated)' }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {FILTER_OPTIONS.map((opt) => (
+              <Chip key={opt.id} size="sm" selected={activeFilters.includes(opt.id)} onClick={() => toggleFilter(opt.id)}>
+                {opt.label}
+              </Chip>
+            ))}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: '0.78rem', color: 'var(--uxu-text-secondary)' }}>
+            <span>{activeFilters.length} active filters</span>
+            <Button variant="ghost" size="xs" onClick={() => setActiveFilters(FILTER_OPTIONS.map((f) => f.id))}>Reset</Button>
+          </div>
+        </div>
+      )}
+      {lastExport && (
+        <div data-testid="button-demo-export-status" style={{ fontSize: '0.78rem', color: 'var(--uxu-text-secondary)' }}>
+          Last export: <strong style={{ color: 'var(--uxu-text-primary)' }}>.{lastExport}</strong>
+        </div>
+      )}
     </div>
   );
 };
