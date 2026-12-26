@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { GripHorizontal, Palette, RotateCcw } from 'lucide-react';
 import { Badge } from '../../components/primitives';
 import { OverlayCloseButton } from '../../components/composites/OverlayCloseButton/OverlayCloseButton';
@@ -6,6 +6,32 @@ import type { SidebarVariant } from '../../core/contracts/NavigationContract';
 import type { ConcreteWorkspaceShellId } from '../../core/contracts/ThemeContract';
 import { ThemeStudioPanel } from './ThemeStudioPanel';
 import { useFloatingStudioWindow } from './useFloatingStudioWindow';
+
+function useCompactViewport(query = '(max-width: 768px)'): boolean {
+  const [isCompact, setIsCompact] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia(query).matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mql = window.matchMedia(query);
+    const onChange = (e: MediaQueryListEvent) => setIsCompact(e.matches);
+    setIsCompact(mql.matches);
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', onChange);
+      return () => mql.removeEventListener('change', onChange);
+    }
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }, [query]);
+
+  return isCompact;
+}
 
 export interface ThemeStudioDrawerProps {
   open: boolean;
@@ -31,6 +57,7 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
   onOpenInstitutionBranding,
 }) => {
   const win = useFloatingStudioWindow(open, onClose);
+  const isCompactViewport = useCompactViewport();
 
   if (!open) return null;
 
@@ -82,7 +109,9 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
                 }}
               >
                 <GripHorizontal size={13} style={{ opacity: 0.7 }} />
-                2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin
+                {isCompactViewport
+                  ? 'Tema & Görünüm Ayarları'
+                  : '2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin'}
               </span>
             </div>
           </div>
@@ -105,6 +134,7 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
         </div>
 
         <ThemeStudioPanel
+          layout={isCompactViewport ? 'tabs' : 'sidebar'}
           sidebarVariant={sidebarVariant}
           onSidebarVariantChange={onSidebarVariantChange}
           sidebarAccent={sidebarAccent}

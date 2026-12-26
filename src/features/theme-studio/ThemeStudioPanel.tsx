@@ -143,7 +143,10 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
               background: 'var(--uxu-surface-tonal)',
               display: 'flex',
               flexDirection: 'row',
-              flexWrap: 'wrap',
+              flexWrap: 'nowrap',
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'none',
               gap: 6,
             }
           : {
@@ -255,6 +258,7 @@ export const ThemeStudioPanel: React.FC<ThemeStudioPanelProps> = ({
         flexDirection: isHorizontal ? 'column' : undefined,
         gridTemplateColumns: isHorizontal ? undefined : 'minmax(232px, 244px) minmax(0, 1fr)',
         flex: 1,
+        minWidth: 0,
         minHeight: 0,
         overflow: 'hidden',
         ...style,

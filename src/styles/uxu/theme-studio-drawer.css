@@ -6,9 +6,22 @@
 @media (max-width: 768px) {
   .uxu-theme-modal {
     left: 12px !important;
+    right: 12px !important;
     top: 64px !important;
-    width: calc(100vw - 24px) !important;
-    max-height: calc(100vh - 80px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 24px) !important;
+    height: calc(100dvh - 80px) !important;
+    max-height: calc(100dvh - 80px) !important;
+  }
+  .uxu-theme-modal__resizer {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .uxu-palette-grid {
+    grid-template-columns: 1fr;
   }
 }
 
