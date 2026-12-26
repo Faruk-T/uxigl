@@ -17,7 +17,8 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 ## Modüler Alt Bileşenler (`src/features/demos/agoragl/`)
 
 - **`AgoraTopbar.tsx`** — Breadcrumb (`Agents > Agora > claude-code · violet 305`), sekmeli geçiş (`Conversation`, `Terminal`, `Files`, `Changes`), **Performans / Kalite (Liquid Glass)** anahtarı (`QualityModeToggle`), tema değiştirici, `Restart` ve `Stop/Start` aksiyonları.
-- **`AgoraSidebar.tsx`** — `Filter agents` (`⌘F`) araması, katlanabilir makine/klasör ağacı, aktif ajan vurgusu, `Leader` rozeti ve alt durum çubuğu (`5 machines online · 18 working · 314 unread`).
+- **`AgoraSidebar.tsx`** — `Filter agents` (`⌘F`) araması, yeni makine ekleme (`+`) butonu, Material Icon işletim sistemi simgeli sunucular (`Windows Server`, `Ubuntu 24.04`, `macOS Studio`), `Leader` rozeti ve alt durum çubuğu (`5 machines online · 18 working · 314 unread`).
+- **`AgoraAddMachineModal.tsx`** & **`agoraMachineOs.ts`** — `Ubuntu`, `Windows`, `macOS`, `Linux`, `Docker` işletim sistemlerini Material Icon (`GoogleIcon`) kartlarıyla seçip yeni sunucu/ajan ekleme modalı.
 - **`AgoraConversationView.tsx`** — 5 aşamalı yatay pipeline stepper, semantik adım kartları (`01`–`05`), `Agent Output (Full Transcript)` tooltip popover, alt mesaj bestecisi ve `Bypass permissions` anahtarı.
 - **`AgoraTerminalView.tsx`** — Çoklu kabuk oturumu (`shell-1`, `shell-2`, `shell-3`), renkli log akışı, kopyalama/temizleme ve etkileşimli `$` komut girişi.
 - **`AgoraFilesView.tsx`** — Dosya ağacı filtresi, git durum rozetleri (`M`, `A`), satır numaralı **syntax-highlighted** kaynak görüntüleyici (`highlightCode.tsx`) ve kopyalama.
