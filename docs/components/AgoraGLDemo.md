@@ -1,8 +1,8 @@
-# AgoraGLDemo (`src/features/demos/AgoraGLDemo.tsx`)
+# AgentMan (`AgoraGLDemo` — `src/features/demos/AgoraGLDemo.tsx`)
 
 Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çoklu ajan orkestrasyon ve canlı telemetri çalışma alanı.
 
-- **Rota:** `/demos/agoragl` (alias: `agoragl`, `agora`, `agent-mesh`)
+- **Rota:** `/demos/agentman` (alias: `agentman`, `agent-man`, `agoragl`, `agora`, `agent-mesh`)
 - **Landing Kategorisi:** `agent-ops` (*Ajan & DevOps* / *Agent & DevOps*)
 - **Seçici Kurulum (CLI):** `npx truncgil-uxigl add screen:agoragl`
 
