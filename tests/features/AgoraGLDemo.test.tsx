@@ -99,10 +99,16 @@ describe('AgoraGLDemo', () => {
     fireEvent.submit(termInput.closest('form')!);
     expect(screen.getByText(/Mesh healthy · 5 machines online/i)).toBeInTheDocument();
 
-    // Files tab & selection
+    // Files tab, selection & syntax highlighting
     fireEvent.click(screen.getByRole('tab', { name: 'Files' }));
+    const tsFileView = screen.getByLabelText('Workspace files');
+    expect(tsFileView.querySelectorAll('.ag-tok-keyword').length).toBeGreaterThan(0);
+    expect(tsFileView.querySelectorAll('.ag-tok-type').length).toBeGreaterThan(0);
+    expect(tsFileView.querySelectorAll('.ag-tok-string').length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: /agora\.config\.json/i }));
-    expect(screen.getByText(/"meshVersion": "2.4.0"/)).toBeInTheDocument();
+    expect(screen.getByText('"meshVersion"')).toBeInTheDocument();
+    expect(screen.getByText('"2.4.0"')).toBeInTheDocument();
+    expect(tsFileView.querySelectorAll('.ag-tok-prop').length).toBeGreaterThan(0);
 
     // Changes tab & staging / split view toggle
     fireEvent.click(screen.getByRole('tab', { name: 'Changes' }));
