@@ -31,6 +31,11 @@ export function GlassSegmentedControlBridge<T extends string>({
         fullWidth ? 'uxu-segmented-wrapper--full uxu-segmented-glass--full' : ''
       } ${className}`.trim()}
       style={{
+        maxWidth: '100%',
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        scrollbarWidth: 'none',
+        padding: 2,
         ...(fullWidth ? { width: '100%' } : null),
         ...style,
       }}

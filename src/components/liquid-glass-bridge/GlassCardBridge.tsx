@@ -27,6 +27,7 @@ export const GlassCardBridge: React.FC<CardProps> = ({
     `uxu-card--pad-${padding}`,
     interactive || Boolean(onClick) ? 'uxu-card--interactive' : '',
     glowOnHover ? 'uxu-card--glow' : '',
+    'rounded-[inherit]',
     className,
   ]
     .filter(Boolean)
@@ -39,7 +40,12 @@ export const GlassCardBridge: React.FC<CardProps> = ({
   return (
     <GlassCard
       id={id}
-      style={style}
+      style={{
+        minWidth: 0,
+        maxWidth: '100%',
+        borderRadius: 'var(--uxu-radius-lg)',
+        ...style,
+      }}
       className={classes}
       onClick={onClick}
       role={onClick ? 'button' : undefined}
