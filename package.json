@@ -134,8 +134,8 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@ui-sdk/core": "^0.1.0-beta.25",
-    "@ui-sdk/react": "^0.1.0-beta.25",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/react": "^0.1.0-beta.26",
     "filemangl": "^1.0.9",
     "lucide-react": "^1.16.0",
     "sheetgl": "^2.4.4"
