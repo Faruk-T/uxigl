@@ -21,6 +21,10 @@ dist-ssr/
 .env.test.local
 .env.production.local
 
+# Cypress
+cypress/screenshots/
+cypress/videos/
+
 # Editor / OS
 .DS_Store
 Thumbs.db

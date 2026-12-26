@@ -126,6 +126,7 @@
     "update:liquid-glass:all": "node ./scripts/update-liquid-glass.mjs --with-deps",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "cypress run --browser chrome",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
   },
@@ -150,6 +151,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.0",
+    "cypress": "^16.7.0",
     "jsdom": "^31.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
