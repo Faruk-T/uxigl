@@ -31,6 +31,7 @@ import {
   getDemoRegistryItem,
   getDemoTargetForShell,
 } from './features/demos/demoRegistry';
+import { useDemoSeo } from './features/demos/seo/useDemoSeo';
 import { buildAppSidebarGroups } from './app/AppSidebarConfig';
 import { buildAppCommandActions } from './app/AppCommandActions';
 
@@ -353,6 +354,7 @@ export const App: React.FC = () => {
   );
 
   const activeDemo = getDemoRegistryItem(activeSectionId);
+  useDemoSeo(activeDemo);
 
   return (
     <div className="uxu-app-frame">
