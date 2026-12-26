@@ -10,6 +10,7 @@ import './agoragl/agora.scroll.css';
 import './agoragl/agora.glass.css';
 import './agoragl/agora.cmd.css';
 import './agoragl/agora.syntax.css';
+import './agoragl/agora.modal.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
@@ -23,6 +24,11 @@ import { AgoraTerminalView } from './agoragl/AgoraTerminalView';
 import { AgoraFilesView } from './agoragl/AgoraFilesView';
 import { AgoraChangesView } from './agoragl/AgoraChangesView';
 import { AgoraTelemetryRail } from './agoragl/AgoraTelemetryRail';
+import {
+  AgoraAddMachineModal,
+  type AddMachinePayload,
+} from './agoragl/AgoraAddMachineModal';
+import { getAgoraOsMeta } from './agoragl/agoraMachineOs';
 import { buildAgoraCommandActions } from './agoragl/buildAgoraCommandActions';
 import {
   MAX_PANE_WIDTH,
@@ -82,15 +88,20 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         ? false
         : resolvedMode === 'dark';
 
+  const [machineList, setMachineList] = useState<readonly AgoraMachineGroup[]>(
+    () => machines,
+  );
+  const [addMachineOpen, setAddMachineOpen] = useState(false);
+
   const allAgents = useMemo<AgoraAgent[]>(() => {
     const out: AgoraAgent[] = [];
-    for (const machine of machines) {
+    for (const machine of machineList) {
       for (const folder of machine.folders) {
         out.push(...folder.agents);
       }
     }
     return out;
-  }, [machines]);
+  }, [machineList]);
 
   const [selectedAgentId, setSelectedAgentId] = useState<string>(
     AGORA_DEFAULT_AGENT_ID,
@@ -208,6 +219,74 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
     ],
   );
 
+  const handleAddMachine = ({ os, name, folder, model }: AddMachinePayload) => {
+    const meta = getAgoraOsMeta(os);
+    const idSuffix = Date.now().toString(36).slice(-4);
+    const agentId = `${os}-${idSuffix}`;
+    const newAgent: AgoraAgent = {
+      id: agentId,
+      name: `claude-code · ${os} (${idSuffix})`,
+      shortNumber: `#${idSuffix}`,
+      model,
+      folder,
+      machine: name,
+      accentColor: meta.accentColor,
+      status: 'running',
+      branch: 'main',
+      sharedCount: 1,
+      tokensUsedLabel: '0 tokens used',
+      pipelineStages: [
+        { id: 'init', label: 'Init (2s)', state: 'done' },
+        { id: 'sync', label: 'Sync (live)', state: 'running' },
+        { id: 'verify', label: 'Verify (Pending)', state: 'pending' },
+      ],
+      steps: [
+        {
+          id: `${agentId}-01`,
+          number: '01',
+          tone: 'emerald',
+          icon: 'zap',
+          title: 'Server Provisioned & Connected',
+          timestamp: 'Just now',
+          subtitle: `${meta.label} host mounted ${folder} (${model})`,
+          logSnippet: `${name}: Handshake verified over truncgil-mesh.`,
+          statusLabel: 'Completed (2s)',
+          statusState: 'completed',
+        },
+      ],
+      telemetry: {
+        contextPercent: 8,
+        contextDetail: '10.2k / 128k ctx',
+        autoCompactPercent: 2,
+        autoCompactDetail: 'until auto-compact',
+        costTotal: '$0.12',
+        costRate: '+1.20 / hr',
+        costSparkline: [2, 3, 3, 4, 5, 6, 7, 8],
+        tokensLabel: '1.2k tokens',
+        tokensRate: '42 t/s',
+        tokensPercent: 18,
+        cpuPercent: 6,
+        ramUsed: '1.8 GB / 16 GB',
+        ramPercent: 11,
+        runningShells: 1,
+        uptime: '0d 0h uptime',
+        resetLabel: 'just connected',
+        totalCalls: '1 total agent call',
+      },
+    };
+    const newMachine: AgoraMachineGroup = {
+      id: `machine-${idSuffix}`,
+      name,
+      os,
+      badgeCount: '1 · 1',
+      folders: [{ id: `folder-${idSuffix}`, name: folder, agents: [newAgent] }],
+    };
+    setMachineList((prev) => [...prev, newMachine]);
+    setSelectedAgentId(agentId);
+    setActiveTab('conversation');
+    handleNotify('Machine added', `${name} (${meta.label}) joined ${folder}.`);
+  };
+
   return (
     <div
       className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
@@ -236,11 +315,12 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         }
       >
         <AgoraSidebar
-          machines={machines}
+          machines={machineList}
           selectedAgentId={activeAgent.id}
           isOpenMobile={sidebarOpenMobile}
           onSelectAgent={setSelectedAgentId}
           onCloseMobile={() => setSidebarOpenMobile(false)}
+          onOpenAddMachine={() => setAddMachineOpen(true)}
         />
 
         <div
@@ -316,6 +396,14 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         dialogLabel="Trunçgil Komut Paleti"
         className={`ag-cmd-palette${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
         backdropClassName={`ag-cmd-backdrop${isDark ? ' is-dark' : ''}`}
+      />
+
+      <AgoraAddMachineModal
+        open={addMachineOpen}
+        isDark={isDark}
+        isQualityMode={isQualityMode}
+        onClose={() => setAddMachineOpen(false)}
+        onAdd={handleAddMachine}
       />
     </div>
   );

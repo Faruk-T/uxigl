@@ -4,11 +4,14 @@ import {
   ChevronRight,
   Folder,
   FolderOpen,
+  Plus,
   Search,
   Server,
   User,
 } from 'lucide-react';
+import { GoogleIcon } from '../../../components/primitives';
 import { AGORA_FOOTER_STATS } from './agoraData';
+import { getAgoraOsMeta } from './agoraMachineOs';
 import type { AgoraMachineGroup } from './agoraTypes';
 
 export interface AgoraSidebarProps {
@@ -17,6 +20,7 @@ export interface AgoraSidebarProps {
   isOpenMobile: boolean;
   onSelectAgent: (agentId: string) => void;
   onCloseMobile: () => void;
+  onOpenAddMachine: () => void;
 }
 
 export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
@@ -25,6 +29,7 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
   isOpenMobile,
   onSelectAgent,
   onCloseMobile,
+  onOpenAddMachine,
 }) => {
   const [query, setQuery] = useState('');
   const [collapsedMachines, setCollapsedMachines] = useState<Record<string, boolean>>({});
@@ -71,21 +76,33 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
         className={`ag-sidebar${isOpenMobile ? ' is-open' : ''}`}
         aria-label="Connected agents"
       >
-        <div className="ag-search-wrap">
-          <Search size={14} color="var(--ag-text-muted)" aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter agents"
-            aria-label="Filter agents"
-          />
-          <span className="ag-kbd">⌘F</span>
+        <div className="ag-sidebar-search-row">
+          <div className="ag-search-wrap">
+            <Search size={14} color="var(--ag-text-muted)" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter agents"
+              aria-label="Filter agents"
+            />
+            <span className="ag-kbd">⌘F</span>
+          </div>
+          <button
+            type="button"
+            className="ag-add-machine-btn"
+            aria-label="Add machine"
+            title="Add machine"
+            onClick={onOpenAddMachine}
+          >
+            <Plus size={16} aria-hidden="true" />
+          </button>
         </div>
 
         <div className="ag-tree-scroll">
           {filteredMachines.map((machine) => {
             const isMachineCollapsed = Boolean(collapsedMachines[machine.id]);
+            const osMeta = getAgoraOsMeta(machine.os);
             return (
               <div key={machine.id} className="ag-machine-group">
                 <button
@@ -99,7 +116,11 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                   ) : (
                     <ChevronDown size={13} aria-hidden="true" />
                   )}
-                  <Server size={13} color="var(--ag-text-muted)" aria-hidden="true" />
+                  <GoogleIcon
+                    name={osMeta.materialIcon}
+                    size={15}
+                    style={{ color: osMeta.accentColor, flexShrink: 0 }}
+                  />
                   <span>{machine.name}</span>
                   <span className="ag-count-pill">{machine.badgeCount}</span>
                 </button>

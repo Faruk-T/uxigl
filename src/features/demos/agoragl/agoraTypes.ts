@@ -82,9 +82,12 @@ export interface AgoraFolderGroup {
   agents: AgoraAgent[];
 }
 
+export type AgoraMachineOs = 'windows' | 'ubuntu' | 'macos' | 'linux' | 'docker';
+
 export interface AgoraMachineGroup {
   id: string;
   name: string;
+  os?: AgoraMachineOs;
   badgeCount: string;
   folders: AgoraFolderGroup[];
 }

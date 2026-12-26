@@ -218,8 +218,9 @@ export const AGORA_DEFAULT_AGENT_ID = 'violet-305';
 
 export const AGORA_MACHINES: AgoraMachineGroup[] = [
   {
-    id: 'aero',
-    name: 'AERO',
+    id: 'windows-server',
+    name: 'Windows Server',
+    os: 'windows',
     badgeCount: '1 · 2',
     folders: [
       {
@@ -232,7 +233,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
             '#12',
             'gpt-6.1-sel',
             'SheetGL',
-            'AERO',
+            'Windows Server',
             '#F59E0B',
             'running',
             42,
@@ -247,7 +248,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
             '#5',
             'claude-opus-5-6',
             'SheetGL',
-            'AERO',
+            'Windows Server',
             '#F43F5E',
             'idle',
             21,
@@ -261,8 +262,9 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
     ],
   },
   {
-    id: 'blackview',
-    name: 'blackview',
+    id: 'ubuntu-prod',
+    name: 'Ubuntu 24.04',
+    os: 'ubuntu',
     badgeCount: '3 · 6',
     folders: [
       {
@@ -275,7 +277,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
             shortNumber: '#305',
             model: 'claude-opus-5-6',
             folder: 'Trunçgil',
-            machine: 'blackview',
+            machine: 'Ubuntu 24.04',
             accentColor: '#8B5CF6',
             isLeader: true,
             status: 'running',
@@ -384,8 +386,9 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
     ],
   },
   {
-    id: 'gmktec-ubuntu',
-    name: 'gmktec-ubuntu',
+    id: 'macos-studio',
+    name: 'macOS Studio',
+    os: 'macos',
     badgeCount: '3 · 6',
     folders: [
       {
@@ -398,7 +401,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
             '#69',
             'claude-opus-5-6',
             'uxiGL',
-            'gmktec-ubuntu',
+            'macOS Studio',
             '#F59E0B',
             'running',
             56,
