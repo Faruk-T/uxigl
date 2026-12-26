@@ -1,9 +1,40 @@
 {
-  "version": "3.6.6",
-  "generatedAt": "2026-12-23",
-  "screenCount": 19,
-  "blockCount": 107,
+  "version": "4.0.4",
+  "generatedAt": "2026-12-26",
+  "screenCount": 23,
+  "blockCount": 126,
   "screens": {
+    "agoragl": {
+      "id": "agoragl",
+      "title": "AgoraglScreen",
+      "entry": "src/features/demos/agoragl/AgoraChangesView.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraChangesView.tsx",
+        "src/features/demos/agoragl/AgoraConversationView.tsx",
+        "src/features/demos/agoragl/AgoraFilesView.tsx",
+        "src/features/demos/agoragl/AgoraSidebar.tsx",
+        "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
+        "src/features/demos/agoragl/AgoraTerminalView.tsx",
+        "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "blocks": [
+        "agoragl-agora-changes-view",
+        "agoragl-agora-conversation-view",
+        "agoragl-agora-files-view",
+        "agoragl-agora-sidebar",
+        "agoragl-agora-telemetry-rail",
+        "agoragl-agora-terminal-view",
+        "agoragl-agora-topbar"
+      ],
+      "optionalPeers": []
+    },
     "cloudsync": {
       "id": "cloudsync",
       "title": "CloudSyncGLDemo",
@@ -173,6 +204,67 @@
         "havendesk-haven-desk-work-orders-table"
       ],
       "optionalPeers": []
+    },
+    "isogl": {
+      "id": "isogl",
+      "title": "IsoglScreen",
+      "entry": "src/features/demos/isogl/adapters/facilityToOSApp.tsx",
+      "files": [
+        "src/features/demos/isogl/adapters/facilityToOSApp.tsx",
+        "src/features/demos/isogl/blueprints/uxiglOsBlueprint.ts",
+        "src/features/demos/isogl/components/IsoBuildDock.tsx",
+        "src/features/demos/isogl/components/IsoContextMenu.tsx",
+        "src/features/demos/isogl/components/IsoFacilityWindowBody.tsx",
+        "src/features/demos/isogl/components/IsoGlassPrimitives.tsx",
+        "src/features/demos/isogl/components/IsoLockScreen.tsx",
+        "src/features/demos/isogl/components/IsoLoginGate.tsx",
+        "src/features/demos/isogl/components/IsoMiniMap.tsx",
+        "src/features/demos/isogl/components/IsoOSModuleContent.tsx",
+        "src/features/demos/isogl/components/IsoSettingsPopover.tsx",
+        "src/features/demos/isogl/components/IsoTopHud.tsx",
+        "src/features/demos/isogl/components/IsoViewportCanvas.tsx",
+        "src/features/demos/isogl/domain/blueprintRegistry.ts",
+        "src/features/demos/isogl/domain/isoWorldRules.ts",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/engine/IsoCamera.ts",
+        "src/features/demos/isogl/engine/IsoInputController.ts",
+        "src/features/demos/isogl/engine/IsoShaders.ts",
+        "src/features/demos/isogl/engine/IsoTextureLoader.ts",
+        "src/features/demos/isogl/engine/IsoWebGLRenderer.ts",
+        "src/features/demos/isogl/engine/isoMath.ts",
+        "src/features/demos/isogl/hooks/useIsoEngine.ts",
+        "src/features/demos/isogl/hooks/useIsoPreferences.ts",
+        "src/features/demos/isogl/hooks/useIsoWorldState.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "blocks": [
+        "isogl-facility-to-osapp",
+        "isogl-iso-build-dock",
+        "isogl-iso-context-menu",
+        "isogl-iso-facility-window-body",
+        "isogl-iso-glass-primitives",
+        "isogl-iso-lock-screen",
+        "isogl-iso-login-gate",
+        "isogl-iso-mini-map",
+        "isogl-iso-osmodule-content",
+        "isogl-iso-settings-popover",
+        "isogl-iso-top-hud",
+        "isogl-iso-viewport-canvas"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "filemangl",
+        "sheetgl"
+      ]
     },
     "livacord": {
       "id": "livacord",
@@ -447,6 +539,16 @@
       "blocks": [],
       "optionalPeers": []
     },
+    "agora": {
+      "id": "agora",
+      "title": "AgoraGLDemo",
+      "entry": "src/features/demos/AgoraGLDemo.tsx",
+      "files": [
+        "src/features/demos/AgoraGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
     "cargo": {
       "id": "cargo",
       "title": "CargoGLDemo",
@@ -466,6 +568,19 @@
       ],
       "blocks": [],
       "optionalPeers": []
+    },
+    "iso": {
+      "id": "iso",
+      "title": "IsoGLDemo",
+      "entry": "src/features/demos/IsoGLDemo.tsx",
+      "files": [
+        "src/features/demos/IsoGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
     },
     "os": {
       "id": "os",
@@ -499,6 +614,125 @@
     }
   },
   "blocks": {
+    "agoragl-agora-changes-view": {
+      "id": "agoragl-agora-changes-view",
+      "screenId": "agoragl",
+      "name": "AgoraChangesView",
+      "entry": "src/features/demos/agoragl/AgoraChangesView.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraChangesView.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-conversation-view": {
+      "id": "agoragl-agora-conversation-view",
+      "screenId": "agoragl",
+      "name": "AgoraConversationView",
+      "entry": "src/features/demos/agoragl/AgoraConversationView.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraConversationView.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-files-view": {
+      "id": "agoragl-agora-files-view",
+      "screenId": "agoragl",
+      "name": "AgoraFilesView",
+      "entry": "src/features/demos/agoragl/AgoraFilesView.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraFilesView.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-sidebar": {
+      "id": "agoragl-agora-sidebar",
+      "screenId": "agoragl",
+      "name": "AgoraSidebar",
+      "entry": "src/features/demos/agoragl/AgoraSidebar.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraSidebar.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-telemetry-rail": {
+      "id": "agoragl-agora-telemetry-rail",
+      "screenId": "agoragl",
+      "name": "AgoraTelemetryRail",
+      "entry": "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-terminal-view": {
+      "id": "agoragl-agora-terminal-view",
+      "screenId": "agoragl",
+      "name": "AgoraTerminalView",
+      "entry": "src/features/demos/agoragl/AgoraTerminalView.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraTerminalView.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-agora-topbar": {
+      "id": "agoragl-agora-topbar",
+      "screenId": "agoragl",
+      "name": "AgoraTopbar",
+      "entry": "src/features/demos/agoragl/AgoraTopbar.tsx",
+      "files": [
+        "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
     "cloudsync-cloud-sync-cta-banner": {
       "id": "cloudsync-cloud-sync-cta-banner",
       "screenId": "cloudsync",
@@ -1060,6 +1294,270 @@
         "src/features/demos/havendesk/havendesk.rail.css",
         "src/features/demos/havendesk/havendesk.sidebar.css",
         "src/features/demos/havendesk/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "isogl-facility-to-osapp": {
+      "id": "isogl-facility-to-osapp",
+      "screenId": "isogl",
+      "name": "facilityToOSApp",
+      "entry": "src/features/demos/isogl/adapters/facilityToOSApp.tsx",
+      "files": [
+        "src/features/demos/isogl/adapters/facilityToOSApp.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": []
+    },
+    "isogl-iso-build-dock": {
+      "id": "isogl-iso-build-dock",
+      "screenId": "isogl",
+      "name": "IsoBuildDock",
+      "entry": "src/features/demos/isogl/components/IsoBuildDock.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoBuildDock.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-context-menu": {
+      "id": "isogl-iso-context-menu",
+      "screenId": "isogl",
+      "name": "IsoContextMenu",
+      "entry": "src/features/demos/isogl/components/IsoContextMenu.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoContextMenu.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": []
+    },
+    "isogl-iso-facility-window-body": {
+      "id": "isogl-iso-facility-window-body",
+      "screenId": "isogl",
+      "name": "IsoFacilityWindowBody",
+      "entry": "src/features/demos/isogl/components/IsoFacilityWindowBody.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoFacilityWindowBody.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": []
+    },
+    "isogl-iso-glass-primitives": {
+      "id": "isogl-iso-glass-primitives",
+      "screenId": "isogl",
+      "name": "IsoGlassPrimitives",
+      "entry": "src/features/demos/isogl/components/IsoGlassPrimitives.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoGlassPrimitives.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-lock-screen": {
+      "id": "isogl-iso-lock-screen",
+      "screenId": "isogl",
+      "name": "IsoLockScreen",
+      "entry": "src/features/demos/isogl/components/IsoLockScreen.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoLockScreen.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-login-gate": {
+      "id": "isogl-iso-login-gate",
+      "screenId": "isogl",
+      "name": "IsoLoginGate",
+      "entry": "src/features/demos/isogl/components/IsoLoginGate.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoLoginGate.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-mini-map": {
+      "id": "isogl-iso-mini-map",
+      "screenId": "isogl",
+      "name": "IsoMiniMap",
+      "entry": "src/features/demos/isogl/components/IsoMiniMap.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoMiniMap.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-osmodule-content": {
+      "id": "isogl-iso-osmodule-content",
+      "screenId": "isogl",
+      "name": "IsoOSModuleContent",
+      "entry": "src/features/demos/isogl/components/IsoOSModuleContent.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoOSModuleContent.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "filemangl",
+        "sheetgl"
+      ]
+    },
+    "isogl-iso-settings-popover": {
+      "id": "isogl-iso-settings-popover",
+      "screenId": "isogl",
+      "name": "IsoSettingsPopover",
+      "entry": "src/features/demos/isogl/components/IsoSettingsPopover.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoSettingsPopover.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-top-hud": {
+      "id": "isogl-iso-top-hud",
+      "screenId": "isogl",
+      "name": "IsoTopHud",
+      "entry": "src/features/demos/isogl/components/IsoTopHud.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoTopHud.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
+      ],
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
+    },
+    "isogl-iso-viewport-canvas": {
+      "id": "isogl-iso-viewport-canvas",
+      "screenId": "isogl",
+      "name": "IsoViewportCanvas",
+      "entry": "src/features/demos/isogl/components/IsoViewportCanvas.tsx",
+      "files": [
+        "src/features/demos/isogl/components/IsoViewportCanvas.tsx",
+        "src/features/demos/isogl/domain/types.ts",
+        "src/features/demos/isogl/styles/isogl.dock.css",
+        "src/features/demos/isogl/styles/isogl.glass.css",
+        "src/features/demos/isogl/styles/isogl.hud.css",
+        "src/features/demos/isogl/styles/isogl.layout.css",
+        "src/features/demos/isogl/styles/isogl.login.css",
+        "src/features/demos/isogl/styles/isogl.responsive.css",
+        "src/features/demos/isogl/styles/isogl.settings.css",
+        "src/features/demos/isogl/styles/isogl.tokens.css",
+        "src/features/demos/isogl/styles/isogl.windows.css"
       ],
       "optionalPeers": []
     },
