@@ -229,7 +229,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           makeSecondaryAgent(
             'codex-12',
-            'Codex · amber (#12)',
+            'Codex · grid-sync (#12)',
             '#12',
             'gpt-6.1-sel',
             'SheetGL',
@@ -244,7 +244,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
           ),
           makeSecondaryAgent(
             'rose-5',
-            'claude-code · rose 5 (#5)',
+            'claude-code · audit (#5)',
             '#5',
             'claude-opus-5-6',
             'SheetGL',
@@ -273,7 +273,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           {
             id: 'violet-305',
-            name: 'claude-code · violet 305 (#305)',
+            name: 'claude-code · orchestrator (#305)',
             shortNumber: '#305',
             model: 'claude-opus-5-6',
             folder: 'Trunçgil',
@@ -290,7 +290,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
           },
           makeSecondaryAgent(
             'teal-304',
-            'claude-code · teal (#304)',
+            'claude-code · transport (#304)',
             '#304',
             'claude-opus-5-6',
             'Trunçgil',
@@ -305,7 +305,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
           ),
           makeSecondaryAgent(
             'rose-320',
-            'wrongstack · rose (#320)',
+            'codex · verifier (#320)',
             '#320',
             'gpt-5-2-salus',
             'Trunçgil',
@@ -316,7 +316,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
             '$149.60',
             7,
             '640M tokens used',
-            'Queued regression replay after violet 305 web suite finishes.',
+            'Queued regression replay after orchestrator (#305) web suite finishes.',
           ),
         ],
       },
@@ -326,7 +326,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           makeSecondaryAgent(
             'slate-321',
-            'claude-code · slate 321 (#321)',
+            'claude-code · vfs-core (#321)',
             '#321',
             'claude-opus-5-6',
             'FileManGL',
@@ -347,7 +347,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           makeSecondaryAgent(
             'mint-323',
-            'claude-code · mint 323 (#323)',
+            'claude-code · os-shell (#323)',
             '#323',
             'claude-opus-5-6',
             'dijiOS',
@@ -368,7 +368,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           makeSecondaryAgent(
             'sky-322',
-            'claude-code · sky 322 (3222)',
+            'claude-code · webrtc (#322)',
             '#322',
             'claude-opus-5-6',
             'LivaCord',
@@ -397,7 +397,7 @@ export const AGORA_MACHINES: AgoraMachineGroup[] = [
         agents: [
           makeSecondaryAgent(
             'amber-69',
-            'claude-code · amber 69 (#69)',
+            'claude-code · ui-tests (#69)',
             '#69',
             'claude-opus-5-6',
             'uxiGL',

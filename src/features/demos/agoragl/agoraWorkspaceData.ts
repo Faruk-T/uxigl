@@ -29,7 +29,7 @@ export const AGORA_TERMINAL_SESSIONS: AgoraTerminalSession[] = [
     status: 'exit-0',
     cwd: '~/workspace/truncgil',
     lines: [
-      { id: 'm1', time: '01:08:11', kind: 'command', text: '$ truncgil-mesh sync --link --leader violet-305' },
+      { id: 'm1', time: '01:08:11', kind: 'command', text: '$ truncgil-mesh sync --link --leader orchestrator-305' },
       { id: 'm2', time: '01:08:12', kind: 'info', text: 'Resolving workspace links for SheetGL, Trunçgil, FileManGL, dijiOS, LivaCord, uxiGL...' },
       { id: 'm3', time: '01:08:14', kind: 'success', text: 'Linked 14 policy files (SHA-256 parity confirmed)' },
       { id: 'm4', time: '01:08:17', kind: 'success', text: 'Turn 34 checkpoint broadcast to 6 peer agents (exit code 0)' },
@@ -117,16 +117,16 @@ export function computeManifestHash(rules: readonly string[]): string {
 }`,
   },
   {
-    id: 'violet-agent',
-    path: 'src/agents/violet305.ts',
-    name: 'violet305.ts',
+    id: 'orchestrator-agent',
+    path: 'src/agents/orchestrator305.ts',
+    name: 'orchestrator305.ts',
     folder: 'src/agents',
     language: 'typescript',
     status: 'A',
     sizeLabel: '1.8 KB',
     updatedAt: '1m ago',
-    content: `export const VIOLET_305_PROFILE = {
-  id: 'violet-305',
+    content: `export const ORCHESTRATOR_305_PROFILE = {
+  id: 'orchestrator-305',
   role: 'leader',
   model: 'claude-opus-5-6',
   branch: 'main',
@@ -162,7 +162,7 @@ describe('web-mesh acceptance', () => {
       },
     };
 
-    const result = await synchronizeMeshRules('violet-305', [peer], ['strict-ts']);
+    const result = await synchronizeMeshRules('orchestrator-305', [peer], ['strict-ts']);
     expect(recorded).toHaveLength(1);
     expect(result.revision).toBe(34);
   });
@@ -239,8 +239,8 @@ export const AGORA_DIFF_FILES: AgoraDiffFile[] = [
     ],
   },
   {
-    id: 'diff-violet-agent',
-    path: 'src/agents/violet305.ts',
+    id: 'diff-orchestrator-agent',
+    path: 'src/agents/orchestrator305.ts',
     status: 'A',
     additions: 24,
     deletions: 0,
@@ -249,8 +249,8 @@ export const AGORA_DIFF_FILES: AgoraDiffFile[] = [
         id: 'h3',
         header: '@@ -0,0 +1,11 @@',
         lines: [
-          { type: 'add', newLine: 1, content: 'export const VIOLET_305_PROFILE = {' },
-          { type: 'add', newLine: 2, content: "  id: 'violet-305'," },
+          { type: 'add', newLine: 1, content: 'export const ORCHESTRATOR_305_PROFILE = {' },
+          { type: 'add', newLine: 2, content: "  id: 'orchestrator-305'," },
           { type: 'add', newLine: 3, content: "  role: 'leader'," },
           { type: 'add', newLine: 4, content: "  model: 'claude-opus-5-6'," },
           { type: 'add', newLine: 5, content: "  branch: 'main'," },
@@ -272,7 +272,7 @@ export const AGORA_DIFF_FILES: AgoraDiffFile[] = [
         id: 'h4',
         header: '@@ -10,5 +10,9 @@ describe(\'web-mesh acceptance\', () => {',
         lines: [
-          { type: 'context', oldLine: 10, newLine: 10, content: "    const result = await synchronizeMeshRules('violet-305', [peer], ['strict-ts']);" },
+          { type: 'context', oldLine: 10, newLine: 10, content: "    const result = await synchronizeMeshRules('orchestrator-305', [peer], ['strict-ts']);" },
           { type: 'remove', oldLine: 11, content: '    expect(result.revision).toBe(33);' },
           { type: 'add', newLine: 11, content: '    expect(recorded).toHaveLength(1);' },
           { type: 'add', newLine: 12, content: '    expect(result.revision).toBe(34);' },
