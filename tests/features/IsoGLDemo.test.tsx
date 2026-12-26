@@ -42,10 +42,16 @@ describe('IsoGLDemo — Isometric OSGL Desktop', () => {
       screen.queryByText('uxiGL İzometrik İşletim Sistemi'),
     ).not.toBeInTheDocument();
 
+    // Enter button must keep explicit tinted fill and readable contrast in Quality Mode
+    const enterBtn = screen.getByTestId('isogl-enter-btn');
+    expect(enterBtn.style.width).toBe('100%');
+    expect(enterBtn.style.backgroundColor).toBe('var(--iso-accent, #0284c7)');
+    expect(enterBtn.style.color).toBe('var(--iso-accent-fg, #ffffff)');
+
     // Empty email validation keeps user on the login page
     const emailInput = screen.getByTestId('isogl-login-email');
     fireEvent.change(emailInput, { target: { value: '' } });
-    fireEvent.click(screen.getByTestId('isogl-enter-btn'));
+    fireEvent.click(enterBtn);
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByTestId('isogl-login-gate')).toBeInTheDocument();
 

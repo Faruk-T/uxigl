@@ -401,6 +401,11 @@ export const IsoLoginGate: React.FC<IsoLoginGateProps> = ({
                 icon={<ArrowRight size={16} aria-hidden="true" />}
                 iconPosition="end"
                 className="w-full bg-sky-600 text-white iso-login-enter-glass"
+                style={{
+                  width: '100%',
+                  backgroundColor: 'var(--iso-accent, #0284c7)',
+                  color: 'var(--iso-accent-fg, #ffffff)',
+                }}
                 data-testid="isogl-enter-btn"
               >
                 Giriş Yap
