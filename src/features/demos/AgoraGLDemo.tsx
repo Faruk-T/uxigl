@@ -5,6 +5,7 @@ import './agoragl/agora.theme.css';
 import './agoragl/agora.layout.css';
 import './agoragl/agora.conversation.css';
 import './agoragl/agora.views.css';
+import './agoragl/agora.scroll.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
@@ -18,6 +19,11 @@ import { AgoraTerminalView } from './agoragl/AgoraTerminalView';
 import { AgoraFilesView } from './agoragl/AgoraFilesView';
 import { AgoraChangesView } from './agoragl/AgoraChangesView';
 import { AgoraTelemetryRail } from './agoragl/AgoraTelemetryRail';
+import {
+  MAX_PANE_WIDTH,
+  MIN_PANE_WIDTH,
+  useAgoraPaneResize,
+} from './agoragl/useAgoraPaneResize';
 import type {
   AgoraAgent,
   AgoraMachineGroup,
@@ -72,6 +78,14 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   const [extraStepsByAgent, setExtraStepsByAgent] = useState<
     Record<string, AgoraStepCard[]>
   >({});
+  const {
+    leftWidth,
+    rightWidth,
+    activeSide,
+    startResize,
+    handleKeyDown,
+    resetSide,
+  } = useAgoraPaneResize();
 
   const activeAgent =
     allAgents.find((agent) => agent.id === selectedAgentId) ?? allAgents[0];
@@ -148,13 +162,36 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         onOpenSidebar={() => setSidebarOpenMobile(true)}
       />
 
-      <main className="ag-workspace">
+      <main
+        className={`ag-workspace${activeSide ? ' is-resizing' : ''}`}
+        style={
+          {
+            '--ag-left-w': `${leftWidth}px`,
+            '--ag-right-w': `${rightWidth}px`,
+          } as React.CSSProperties
+        }
+      >
         <AgoraSidebar
           machines={machines}
           selectedAgentId={activeAgent.id}
           isOpenMobile={sidebarOpenMobile}
           onSelectAgent={setSelectedAgentId}
           onCloseMobile={() => setSidebarOpenMobile(false)}
+        />
+
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label="Resize left sidebar"
+          aria-valuemin={MIN_PANE_WIDTH}
+          aria-valuemax={MAX_PANE_WIDTH}
+          aria-valuenow={leftWidth}
+          title="Drag to resize · Double-click to reset"
+          className={`ag-resize-handle ag-resize-handle-left${activeSide === 'left' ? ' is-active' : ''}`}
+          onPointerDown={(e) => startResize('left', e)}
+          onKeyDown={(e) => handleKeyDown('left', e)}
+          onDoubleClick={() => resetSide('left')}
         />
 
         {activeTab === 'conversation' && (
@@ -185,6 +222,21 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
             onNotify={handleNotify}
           />
         )}
+
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label="Resize right telemetry panel"
+          aria-valuemin={MIN_PANE_WIDTH}
+          aria-valuemax={MAX_PANE_WIDTH}
+          aria-valuenow={rightWidth}
+          title="Drag to resize · Double-click to reset"
+          className={`ag-resize-handle ag-resize-handle-right${activeSide === 'right' ? ' is-active' : ''}`}
+          onPointerDown={(e) => startResize('right', e)}
+          onKeyDown={(e) => handleKeyDown('right', e)}
+          onDoubleClick={() => resetSide('right')}
+        />
 
         <AgoraTelemetryRail
           telemetry={activeAgent.telemetry}

@@ -1,0 +1,155 @@
+/* AgoraGL Resizable Panes & On-Demand Thin Scrollbars */
+
+.ag-workspace.is-resizing {
+  user-select: none;
+}
+
+.ag-resize-handle {
+  position: relative;
+  width: 5px;
+  background: var(--ag-border);
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 15;
+  transition: background 0.14s ease;
+}
+
+.ag-resize-handle::after {
+  content: '';
+  position: absolute;
+  inset: 0 -3px;
+}
+
+.ag-resize-handle:hover,
+.ag-resize-handle:focus-visible,
+.ag-resize-handle.is-active {
+  background: var(--ag-violet);
+  outline: none;
+}
+
+.ag-resize-handle:focus-visible {
+  box-shadow: 0 0 0 2px var(--ag-violet-soft);
+}
+
+/* On-demand scrollbars: hidden until overflow + hover/focus/scroll */
+.ag-tree-scroll,
+.ag-center-scroll,
+.ag-telemetry,
+.ag-terminal-stream,
+.ag-code-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.ag-tree-scroll:hover,
+.ag-tree-scroll:focus-within,
+.ag-center-scroll:hover,
+.ag-center-scroll:focus-within,
+.ag-telemetry:hover,
+.ag-telemetry:focus-within,
+.ag-terminal-stream:hover,
+.ag-terminal-stream:focus-within,
+.ag-code-scroll:hover,
+.ag-code-scroll:focus-within {
+  scrollbar-color: var(--ag-border-strong) transparent;
+}
+
+.ag-tree-scroll::-webkit-scrollbar,
+.ag-center-scroll::-webkit-scrollbar,
+.ag-telemetry::-webkit-scrollbar,
+.ag-terminal-stream::-webkit-scrollbar,
+.ag-code-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ag-tree-scroll::-webkit-scrollbar-track,
+.ag-center-scroll::-webkit-scrollbar-track,
+.ag-telemetry::-webkit-scrollbar-track,
+.ag-terminal-stream::-webkit-scrollbar-track,
+.ag-code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ag-tree-scroll::-webkit-scrollbar-thumb,
+.ag-center-scroll::-webkit-scrollbar-thumb,
+.ag-telemetry::-webkit-scrollbar-thumb,
+.ag-terminal-stream::-webkit-scrollbar-thumb,
+.ag-code-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.ag-tree-scroll:hover::-webkit-scrollbar-thumb,
+.ag-center-scroll:hover::-webkit-scrollbar-thumb,
+.ag-telemetry:hover::-webkit-scrollbar-thumb,
+.ag-terminal-stream:hover::-webkit-scrollbar-thumb,
+.ag-code-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--ag-border-strong);
+}
+
+.ag-tree-scroll::-webkit-scrollbar-thumb:hover,
+.ag-center-scroll::-webkit-scrollbar-thumb:hover,
+.ag-telemetry::-webkit-scrollbar-thumb:hover,
+.ag-terminal-stream::-webkit-scrollbar-thumb:hover,
+.ag-code-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--ag-text-muted);
+}
+
+/* Desktop split-pane viewport lock so each pane scrolls only when needed */
+@media (min-width: 1181px) {
+  .ag-shell {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .ag-workspace {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ag-sidebar,
+  .ag-center,
+  .ag-panel-view,
+  .ag-telemetry {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .ag-sidebar,
+  .ag-center,
+  .ag-panel-view {
+    overflow: hidden;
+  }
+
+  .ag-sidebar {
+    border-right: 0;
+  }
+
+  .ag-telemetry {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .ag-resize-handle-right {
+    display: none;
+  }
+
+  .ag-sidebar {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .ag-resize-handle-left {
+    display: none;
+  }
+
+  .ag-sidebar {
+    border-right: 1px solid var(--ag-border);
+  }
+}

@@ -171,12 +171,12 @@
   background: var(--ag-emerald);
 }
 
-/* Main 3-Column Grid */
+/* Main 3-Column Resizable Grid */
 .ag-workspace {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 296px minmax(0, 1fr) 288px;
+  grid-template-columns: var(--ag-left-w, 296px) 5px minmax(0, 1fr) 5px var(--ag-right-w, 288px);
 }
 
 /* Left Sidebar */
@@ -376,7 +376,7 @@
 
 @media (max-width: 1180px) {
   .ag-workspace {
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: var(--ag-left-w, 248px) 5px minmax(0, 1fr);
   }
 }
 
