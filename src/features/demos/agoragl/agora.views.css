@@ -256,6 +256,8 @@
 
 /* Right Telemetry Rail */
 .ag-telemetry {
+  container-type: inline-size;
+  container-name: ag-telemetry;
   background: var(--ag-surface);
   border-left: 1px solid var(--ag-border);
   padding: 14px;
@@ -296,6 +298,7 @@
   text-align: center;
   gap: 6px;
   padding: 12px 10px;
+  min-width: 0;
 }
 
 .ag-metric-label {
@@ -315,6 +318,11 @@
   font-size: 11px;
   color: var(--ag-text-muted);
   white-space: nowrap;
+}
+
+.ag-ring-card .ag-metric-sub {
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .ag-progress-track {
@@ -356,6 +364,17 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
+}
+
+@container ag-telemetry (max-width: 256px) {
+  .ag-ring-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ag-metric-card .ag-row-between {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 1180px) {
