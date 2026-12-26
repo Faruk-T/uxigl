@@ -20,7 +20,7 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 - **`AgoraSidebar.tsx`** — `Filter agents` (`⌘F`) araması, katlanabilir makine/klasör ağacı, aktif ajan vurgusu, `Leader` rozeti ve alt durum çubuğu (`5 machines online · 18 working · 314 unread`).
 - **`AgoraConversationView.tsx`** — 5 aşamalı yatay pipeline stepper, semantik adım kartları (`01`–`05`), `Agent Output (Full Transcript)` tooltip popover, alt mesaj bestecisi ve `Bypass permissions` anahtarı.
 - **`AgoraTerminalView.tsx`** — Çoklu kabuk oturumu (`shell-1`, `shell-2`, `shell-3`), renkli log akışı, kopyalama/temizleme ve etkileşimli `$` komut girişi.
-- **`AgoraFilesView.tsx`** — Dosya ağacı filtresi, git durum rozetleri (`M`, `A`), satır numaralı kaynak görüntüleyici ve kopyalama.
+- **`AgoraFilesView.tsx`** — Dosya ağacı filtresi, git durum rozetleri (`M`, `A`), satır numaralı **syntax-highlighted** kaynak görüntüleyici (`highlightCode.tsx`) ve kopyalama.
 - **`AgoraChangesView.tsx`** — Diff özeti (`+148 / -23`), dosya bazlı stage/unstage, `Unified` ve `Split` görünüm anahtarı.
 - **`AgoraTelemetryRail.tsx`** — `Context` & `Auto-Compact` SVG halkaları, `Cost & Spend` sparkline kartı, `Token Usage` çubuğu, `Resources` (CPU/RAM + Terminal bağlantılı `running shell`) ve `Session` özeti.
 - **`useAgoraPaneResize.ts`** — Sol ve sağ paneller için sürükle-bırak (`pointer`), klavye (`ArrowLeft` / `ArrowRight` / `Home`) ve çift tıkla sıfırlama destekli genişlik kontrolü (`220px`–`480px`).
@@ -34,6 +34,8 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 - `agora.views.css` — Terminal, Files, Changes (Unified & Split) ve Telemetry ray stilleri.
 - `agora.scroll.css` — Resize tutamaçları ve yalnızca ihtiyaç anında (hover/focus/taşma) görünen ince scrollbar kuralları.
 - `agora.glass.css` — Kalite modunda (`.ag-shell.is-quality`) etkinleşen ambient aurora ve optik Liquid Glass cam yüzeyleri (Performans modunda sıfır `backdrop-filter` maliyeti).
+- `agora.cmd.css` — AgoraGL temasına uyumlu `⌘K` komut paleti stilleri.
+- `agora.syntax.css` — Light ve Dark temada WCAG AA uyumlu TypeScript/JSON sözdizimi renklendirme tokenları.
 
 ## Kullanım / Usage
 
