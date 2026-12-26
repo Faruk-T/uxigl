@@ -324,7 +324,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
         </header>
 
         {/* search + stats */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(200px, 1fr) repeat(3, minmax(210px, 1fr))', gap: 16, overflowX: 'auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}>
           <label style={{ ...CARD, display: 'flex', alignItems: 'center', gap: 10, borderRadius: 999, padding: '0 18px', alignSelf: 'center', height: 48 }}>
             <Search size={16} />
             <input

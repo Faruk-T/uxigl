@@ -59,7 +59,7 @@ export const ContentProHeader: React.FC<ContentProHeaderProps> = ({
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div className="cpro-topbar-right">
         <label className="cpro-search">
           <Search size={15} aria-hidden="true" />
           <input
@@ -97,7 +97,7 @@ export const ContentProHeader: React.FC<ContentProHeaderProps> = ({
       </div>
     </header>
 
-    <div style={{ padding: '22px 28px 0', display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="cpro-page-head">
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: '-0.025em' }}>

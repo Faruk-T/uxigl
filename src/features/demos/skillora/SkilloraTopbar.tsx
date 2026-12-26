@@ -45,7 +45,7 @@ export const SkilloraTopbar: React.FC<SkilloraTopbarProps> = ({
   onBellClick,
 }) => (
   <header className="skillora-card skillora-topbar">
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, maxWidth: '100%', minWidth: 0 }}>
       <button
         type="button"
         className="skillora-icon-btn skillora-mobile-menu-btn"
