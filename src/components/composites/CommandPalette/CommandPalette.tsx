@@ -46,6 +46,12 @@ export interface CommandPaletteProps {
   actions: CommandActionItem[];
   /** Search input placeholder and accessible label. */
   placeholder?: string;
+  /** Optional accessible dialog label override. */
+  dialogLabel?: string;
+  /** Optional extra CSS class on the palette dialog surface. */
+  className?: string;
+  /** Optional extra CSS class on the backdrop overlay. */
+  backdropClassName?: string;
 }
 
 const CLEAR_BUTTON_STYLE: React.CSSProperties = {
@@ -92,6 +98,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   actions,
   placeholder = 'Bileşen, tema, sayfa veya komut ara...',
+  dialogLabel = 'Komut Paleti',
+  className = '',
+  backdropClassName = '',
 }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -177,7 +186,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const content = (
     <div
-      className="uxu-modal-backdrop uxu-cmd-backdrop"
+      className={`uxu-modal-backdrop uxu-cmd-backdrop${backdropClassName ? ` ${backdropClassName}` : ''}`}
       style={{ zIndex: 9999 }}
       onMouseDown={(e) => {
         mouseDownOnBackdropRef.current = e.target === e.currentTarget;
@@ -191,10 +200,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       role="presentation"
     >
       <div
-        className="uxu-cmd-palette"
+        className={`uxu-cmd-palette${className ? ` ${className}` : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Komut Paleti"
+        aria-label={dialogLabel}
         onMouseDown={() => {
           mouseDownOnBackdropRef.current = false;
         }}
