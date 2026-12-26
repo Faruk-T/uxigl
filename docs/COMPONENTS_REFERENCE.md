@@ -78,6 +78,7 @@ import 'truncgil-uxigl/styles';
 | [SkilloraGLDemo.md](./components/SkilloraGLDemo.md) | `SkilloraGLDemo` | Sıcak editoryal stüdyo öğrenme paneli demosu / Warm editorial studio learning dashboard demo |
 | [NuvestaGLDemo.md](./components/NuvestaGLDemo.md) | `NuvestaGLDemo` | 3 kolonlu modern emlak pazaryeri ve konut keşif arayüzü / 3-column modern real estate marketplace demo |
 | [IsoGL.md](./components/IsoGL.md) | `IsoGLDemo` | Domain-Driven WebGL izometrik modüler masaüstü ve komut merkezi / Domain-Driven WebGL isometric modular desktop |
+| [AgoraGLDemo.md](./components/AgoraGLDemo.md) | `AgoraGLDemo` | Dark/Light çoklu ajan orkestrasyon ve telemetri çalışma alanı / Dark/Light multi-agent orchestration workspace |
 
 ---
 
