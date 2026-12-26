@@ -72,7 +72,7 @@ export function Switch({
     dragPos: null as number | null,
   })
   // One pointer at a time (a second finger changes nothing), and where it has been lately: a flick toggles whatever the knob's place.
-  const drag = useRef<{ id: number; startX: number; startPos: number; moved: boolean; trail: { x: number; t: number }[] } | null>(null)
+  const drag = useRef<{ id: number; startX: number; startPos: number; moved: boolean; rectLeft: number; trail: { x: number; t: number }[] } | null>(null)
   const pointerToggled = useRef(false)
 
   const { canvasRef, failed } = useGlassCanvas({
@@ -80,6 +80,7 @@ export function Switch({
     height: (TRACK.h + MARGIN.top + MARGIN.bottom) * unit,
     unit,
     cursorLight: true,
+    usesForeground: false,
     step(dt, reduced) {
       const s = sim.current
       const target = s.dragPos ?? (on ? 1 : 0)
@@ -123,19 +124,21 @@ export function Switch({
     },
   })
 
-  const localX = (e: PointerEvent<HTMLButtonElement>) => e.clientX - e.currentTarget.getBoundingClientRect().left
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
     if (disabled || e.button !== 0 || drag.current) return
-    e.currentTarget.setPointerCapture(e.pointerId)
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    const rectLeft = e.currentTarget.getBoundingClientRect().left
+    const x = e.clientX - rectLeft
     sim.current.pressed = true
-    drag.current = { id: e.pointerId, startX: localX(e), startPos: on ? 1 : 0, moved: false, trail: [{ x: localX(e), t: e.timeStamp }] }
+    drag.current = { id: e.pointerId, startX: x, startPos: on ? 1 : 0, moved: false, rectLeft, trail: [{ x, t: e.timeStamp }] }
   }
   const onPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
     const d = drag.current
     if (!d || e.pointerId !== d.id) return
-    d.trail.push({ x: localX(e), t: e.timeStamp })
+    const x = e.clientX - d.rectLeft
+    d.trail.push({ x, t: e.timeStamp })
     while (d.trail.length > 2 && e.timeStamp - d.trail[0].t > FLICK.window) d.trail.shift()
-    const dx = localX(e) - d.startX
+    const dx = x - d.startX
     if (!d.moved && Math.abs(dx) < 3) return
     d.moved = true
     sim.current.dragPos = saturate(d.startPos + dx / (travel * unit))
@@ -154,7 +157,7 @@ export function Switch({
     }
     const first = d.trail[0]
     const span = e.timeStamp - first.t
-    const speed = span > 0 && span <= FLICK.window * 2 ? (localX(e) - first.x) / span : 0
+    const speed = span > 0 && span <= FLICK.window * 2 ? (e.clientX - d.rectLeft - first.x) / span : 0
     const next = !d.moved ? !on : Math.abs(speed) >= FLICK.speed ? speed > 0 : (s.dragPos ?? 0) > 0.5
     s.dragPos = null
     pointerToggled.current = true

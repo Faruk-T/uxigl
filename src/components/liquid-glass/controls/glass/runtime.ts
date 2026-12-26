@@ -24,6 +24,8 @@ export type GlassViewSpec = {
   draw: (bg: CanvasRenderingContext2D, fg: CanvasRenderingContext2D, tokens: GlassTokens, theme: GlassThemeName) => LensState
   /** 1 = foreground hides inside the clear lens so the refracted backdrop shows (segmented labels). */
   fgUnderLens?: number
+  /** False skips clearing, resizing, and uploading the foreground texture (uses a shared 1x1 transparent texture). */
+  usesForeground?: boolean
   /** Rim highlight leans toward the cursor. Off = fixed studio lighting. */
   cursorLight?: boolean
   /** Redraw every frame even while nothing moves (the naive loop the site's demo compares against). */
@@ -52,12 +54,15 @@ type View = {
   bgCanvas: HTMLCanvasElement
   fgCanvas: HTMLCanvasElement
   bgTex: WebGLTexture | null
+  bgTexW: number
+  bgTexH: number
   fgTex: WebGLTexture | null
   u: ReturnType<typeof createUniforms>
   devW: number
   devH: number
   dpr: number
   dirty: boolean
+  surfaceDirty: boolean
   visible: boolean
   surface: string
   /** Last lens centre in design units, for aiming the cursor light. */
@@ -393,6 +398,8 @@ async function createRuntime() {
   /** Where each member of the Lens block starts, in floats, and the block as it is sent. */
   let at: Record<(typeof UNIFORMS)[number], number>
   let block = new Float32Array(0)
+  /** Shared 1x1 transparent texture bound when a view draws no foreground layer. */
+  let emptyFgTex: WebGLTexture | null = null
   /** False between a lost context and its return: nothing is drawn. */
   let alive = false
 
@@ -441,12 +448,20 @@ async function createRuntime() {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
+    emptyFgTex = gl.createTexture()
+    gl.activeTexture(gl.TEXTURE1)
+    gl.bindTexture(gl.TEXTURE_2D, emptyFgTex)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]))
     return true
   }
   alive = setUp()
 
-  /** Uploads a layer into its texture (made on first use), the backdrop with its mipmaps for the blur. */
-  function upload(tex: WebGLTexture | null, unit: number, layer: HTMLCanvasElement, mipmapped: boolean) {
+  /** Uploads a layer into its texture (made on first use), reusing storage via texSubImage2D when size is unchanged. */
+  function upload(tex: WebGLTexture | null, unit: number, layer: HTMLCanvasElement, mipmapped: boolean, reuse: boolean) {
     gl.activeTexture(gl.TEXTURE0 + unit)
     if (!tex) {
       tex = gl.createTexture()
@@ -455,8 +470,15 @@ async function createRuntime() {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mipmapped ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR)
-    } else gl.bindTexture(gl.TEXTURE_2D, tex)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+    } else {
+      gl.bindTexture(gl.TEXTURE_2D, tex)
+      if (reuse) {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+      } else {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, layer)
+      }
+    }
     if (mipmapped) gl.generateMipmap(gl.TEXTURE_2D)
     return tex
   }
@@ -491,8 +513,11 @@ async function createRuntime() {
   glCanvas.addEventListener('webglcontextrestored', () => {
     for (const v of views) {
       v.bgTex = v.fgTex = null
+      v.bgTexW = v.bgTexH = 0
       v.dirty = true
+      v.surfaceDirty = true
     }
+    emptyFgTex = null
     glW = glCanvas.width
     glH = glCanvas.height
     alive = setUp()
@@ -513,7 +538,10 @@ async function createRuntime() {
   })
   // Theme switches anywhere re-render every view.
   const themeChanged = () => {
-    views.forEach((v) => (v.dirty = true))
+    views.forEach((v) => {
+      v.dirty = true
+      v.surfaceDirty = true
+    })
     wake()
   }
   new MutationObserver(themeChanged).observe(document.documentElement, {
@@ -524,8 +552,10 @@ async function createRuntime() {
   // class="dark" is only watched on <html> (a subtree class watch would fire on every re-render).
   new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
+  const coarsePointer = typeof window.matchMedia === 'function' ? window.matchMedia('(pointer: coarse)') : null
   function resizeLayers(v: View, spec: GlassViewSpec) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const maxDpr = coarsePointer?.matches || window.innerWidth <= 900 ? 1.5 : 2
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
     const devW = Math.max(2, Math.round(spec.width * dpr))
     const devH = Math.max(2, Math.round(spec.height * dpr))
     if (devW === v.devW && devH === v.devH && dpr === v.dpr) return
@@ -534,9 +564,11 @@ async function createRuntime() {
     v.dpr = dpr
     v.canvas.width = devW
     v.canvas.height = devH
-    for (const c of [v.bgCanvas, v.fgCanvas]) {
-      c.width = devW
-      c.height = devH
+    v.bgCanvas.width = devW
+    v.bgCanvas.height = devH
+    if (spec.usesForeground !== false || spec.fgUnderLens) {
+      v.fgCanvas.width = devW
+      v.fgCanvas.height = devH
     }
   }
 
@@ -546,6 +578,7 @@ async function createRuntime() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (e.pointerType !== 'mouse') return
       pointer.x = e.clientX
       pointer.y = e.clientY
       pointer.active = true
@@ -693,7 +726,8 @@ async function createRuntime() {
   }
 
   function present(v: View) {
-    if (!alive || !v.bgTex || !v.fgTex) return
+    const fgTex = v.fgTex ?? emptyFgTex
+    if (!alive || !v.bgTex || !fgTex) return
     // The shared GL canvas only grows, and each view is drawn into its top-left corner. Sizing
     // it to every view in turn gave it a new drawing buffer for each control on each frame: the
     // costliest call of a page with several controls.
@@ -705,7 +739,7 @@ async function createRuntime() {
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, v.bgTex)
     gl.activeTexture(gl.TEXTURE1)
-    gl.bindTexture(gl.TEXTURE_2D, v.fgTex)
+    gl.bindTexture(gl.TEXTURE_2D, fgTex)
     const u = v.u
     block.set(u.size, at.uSize)
     block[at.uUnit] = u.unit
@@ -744,24 +778,33 @@ async function createRuntime() {
     v.ctx.drawImage(glCanvas, 0, 0, v.devW, v.devH, 0, 0, v.devW, v.devH)
   }
 
-  function render(v: View, refresh: boolean) {
+  function render(v: View, _refresh: boolean) {
     const t0 = performance.now()
     const spec = v.spec()
     resizeLayers(v, spec)
     const theme = themeOf(v.canvas)
     const tokens = glassTokens[theme]
+    const useFg = spec.usesForeground !== false || Boolean(spec.fgUnderLens)
 
     const bg = v.bgCanvas.getContext('2d')!
+    bg.setTransform(1, 0, 0, 1, 0, 0)
+    bg.clearRect(0, 0, v.devW, v.devH)
+    bg.setTransform(v.dpr, 0, 0, v.dpr, 0, 0)
     const fg = v.fgCanvas.getContext('2d')!
-    for (const ctx of [bg, fg]) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      ctx.clearRect(0, 0, v.devW, v.devH)
-      ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0)
+    if (useFg) {
+      fg.setTransform(1, 0, 0, 1, 0, 0)
+      fg.clearRect(0, 0, v.devW, v.devH)
+      fg.setTransform(v.dpr, 0, 0, v.dpr, 0, 0)
     }
     const lens = spec.draw(bg, fg, tokens, theme)
     if (alive) {
-      v.bgTex = upload(v.bgTex, 0, v.bgCanvas, true)
-      v.fgTex = upload(v.fgTex, 1, v.fgCanvas, false)
+      const sameBgSize = v.bgTex !== null && v.bgTexW === v.devW && v.bgTexH === v.devH
+      v.bgTex = upload(v.bgTex, 0, v.bgCanvas, true, sameBgSize)
+      v.bgTexW = v.devW
+      v.bgTexH = v.devH
+      if (useFg) {
+        v.fgTex = upload(v.fgTex, 1, v.fgCanvas, false, false)
+      }
     }
 
     const u = v.u
@@ -796,7 +839,10 @@ async function createRuntime() {
     setVec3(u.frostCenter, lens.frostCenter ?? tokens.frostCenter)
     setVec3(u.frostEdge, lens.frostEdge ?? tokens.frostEdge)
     // What the glass sits on (a card, the page) comes from CSS so nested glass matches it.
-    if (refresh || !v.surface) v.surface = getComputedStyle(v.canvas).getPropertyValue('--glass-surface').trim() || tokens.surface
+    if (v.surfaceDirty || !v.surface) {
+      v.surface = getComputedStyle(v.canvas).getPropertyValue('--glass-surface').trim() || tokens.surface
+      v.surfaceDirty = false
+    }
     setVec3(u.surface, v.surface.startsWith('#') ? v.surface : tokens.surface)
     u.lensOn = lens.visible === false ? 0 : 1
     u.fgHide = spec.fgUnderLens ?? 0
@@ -804,7 +850,7 @@ async function createRuntime() {
     v.lensY = lens.y
     v.lensHx = lens.visible === false ? 0 : lens.hx * lens.stretchX
     v.lensHy = lens.visible === false ? 0 : lens.hy * lens.stretchY
-    aimLight(v, spec)
+    if (spec.cursorLight && pointer.mix > 0) aimLight(v, spec)
     present(v)
     v.renders++
     v.renderMs += performance.now() - t0
@@ -858,12 +904,15 @@ async function createRuntime() {
         bgCanvas: makeLayer(),
         fgCanvas: makeLayer(),
         bgTex: null,
+        bgTexW: 0,
+        bgTexH: 0,
         fgTex: null,
         u: createUniforms(),
         devW: 0,
         devH: 0,
         dpr: 0,
         dirty: true,
+        surfaceDirty: true,
         visible: true,
         surface: '',
         lensX: 0,

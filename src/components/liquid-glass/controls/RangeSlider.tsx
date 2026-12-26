@@ -7,7 +7,7 @@
 import { scrubTo } from '@ui-sdk/core/number'
 import { Field, FieldLabel } from '@ui-sdk/react/field'
 import { Slider, SliderThumb, SliderTrack } from '@ui-sdk/react/slider'
-import { useRef, type PointerEvent } from 'react'
+import { useEffect, useRef, type PointerEvent } from 'react'
 
 import { GlassCounter } from '../glass-counter'
 import { drawTrack, scaleOptics } from './glass/draw'
@@ -55,7 +55,7 @@ const REST = { w: 132, h: 68 }
 const PRESS_LEAD = 22
 /** The smallest `lensScale`: a held lens as tall as the thumb at rest. Above 1 it would leave the canvas. */
 const MIN_LENS = REST.h / LENS.h
-const MARGIN = { x: 80, top: 80, bottom: 220 }
+const MARGIN = { x: 68, top: 74, bottom: 138 }
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 }
 
 export function RangeSlider({
@@ -91,11 +91,51 @@ export function RangeSlider({
   const unit = trackHeights[size] / TRACK
   const length = Math.max(areaW / unit, 1)
   const areaH = REST.h * unit + 8
+  const hitAreaH = Math.max(areaH, 36)
   const fraction = max > min ? saturate((current - min) / (max - min)) : 0
 
-  const sim = useRef({ value: { x: fraction, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring, stretch: 0, pressed: false })
-  // One pointer at a time (a second finger changes nothing). `before`: the value the press found, put back if the browser takes the touch for a scroll before it has moved the thumb.
-  const drag = useRef<{ id: number; startX: number; startFraction: number; before: number; moved: boolean } | null>(null)
+  const sim = useRef({
+    value: { x: fraction, v: 0 } as Spring,
+    press: { x: 0, v: 0 } as Spring,
+    stretch: 0,
+    pressed: false,
+    isTouch: false,
+    liveFraction: null as number | null,
+  })
+  // One pointer at a time (a second finger changes nothing). Cache track rect on pointerdown to avoid layout thrashing on every pointermove.
+  const drag = useRef<{
+    id: number
+    startX: number
+    startFraction: number
+    before: number
+    moved: boolean
+    rectLeft: number
+    rectWidth: number
+  } | null>(null)
+  const pendingValueRef = useRef<number | null>(null)
+  const rafIdRef = useRef<number>(0)
+
+  const flushPendingValue = () => {
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current)
+      rafIdRef.current = 0
+    }
+    if (pendingValueRef.current !== null) {
+      const next = pendingValueRef.current
+      pendingValueRef.current = null
+      setCurrent(next)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current)
+        rafIdRef.current = 0
+      }
+    }
+  }, [])
+
   const scale = Math.min(1, Math.max(MIN_LENS, lensScale)) || 1
   const full = { ...sliderOptics, refraction, dispersion, rimIntensity, magnification }
   // At 1 nothing is scaled: the lens and its optics are the ones the slider has always had.
@@ -107,26 +147,30 @@ export function RangeSlider({
     const lens = pressedLens(s.press.x, REST, held, restFrost, optics)
     const pc = saturate(s.press.x)
     const inset = lens.hx * (1 - 0.44 * pc)
+    const lead = s.pressed && s.isTouch ? 0 : PRESS_LEAD * scale * pc
     // The plain CSS thumb has no springs: it stands where the value is.
     if (failed) return { lens, x: Math.min(length - REST.w / 2, Math.max(REST.w / 2, fraction * length)) }
-    return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - PRESS_LEAD * scale * pc)) }
+    return { lens, x: Math.min(length - inset, Math.max(inset, s.value.x * length - lead)) }
   }
 
-  const { canvasRef, failed } = useGlassCanvas({
+  const { canvasRef, failed, invalidate } = useGlassCanvas({
     width: areaW + MARGIN.x * 2 * unit,
     height: (MARGIN.top + MARGIN.bottom) * unit,
     unit,
     cursorLight: true,
+    usesForeground: false,
     step(dt, reduced) {
       const s = sim.current
+      const targetFraction = s.liveFraction ?? fraction
       const pressTarget = s.pressed ? 1 : 0
       if (reduced) {
-        s.value = { x: fraction, v: 0 }
+        s.value = { x: targetFraction, v: 0 }
         s.press = { x: pressTarget, v: 0 }
         s.stretch = 0
         return false
       }
-      const moving = stepSpring(s.value, fraction, Math.max(motionSmoothing, 0.01), 1, dt)
+      const omega = s.pressed && s.isTouch ? 95 : Math.max(motionSmoothing, 0.01)
+      const moving = stepSpring(s.value, targetFraction, omega, 1, dt)
       // Velocity-driven squash & stretch
       const speed = s.value.v * length
       const stretch = Math.max(-0.04, Math.min(0.04, speed * 3e-5 * motionStretch))
@@ -161,41 +205,73 @@ export function RangeSlider({
     },
   })
 
-  const setFraction = (f: number) => {
-    const raw = min + saturate(f) * (max - min)
-    setCurrent(scrubTo(raw, { min, max, step }).value)
+  const scheduleValue = (f: number) => {
+    const clamped = saturate(f)
+    sim.current.liveFraction = clamped
+    const raw = min + clamped * (max - min)
+    pendingValueRef.current = scrubTo(raw, { min, max, step }).value
+    invalidate()
+    if (!rafIdRef.current) {
+      rafIdRef.current = requestAnimationFrame(flushPendingValue)
+    }
   }
-  const localX = (e: PointerEvent<HTMLDivElement>) => e.clientX - e.currentTarget.getBoundingClientRect().left
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || drag.current) return
-    e.currentTarget.setPointerCapture(e.pointerId)
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    const rect = e.currentTarget.getBoundingClientRect()
+    const width = Math.max(rect.width || areaW, 1)
     sim.current.pressed = true
-    const x = localX(e)
+    sim.current.isTouch = e.pointerType === 'touch'
+    const x = e.clientX - rect.left
     const { lens, x: gx } = glassCenter()
     let start = fraction
     // Clicked the track rather than the glass: jump there, then drag relative to it.
     if (Math.abs(x / unit - gx) > lens.hx + 8) {
-      start = x / areaW
-      setFraction(start)
+      start = saturate(x / width)
+      sim.current.liveFraction = start
+      const raw = min + start * (max - min)
+      setCurrent(scrubTo(raw, { min, max, step }).value)
+    } else {
+      sim.current.liveFraction = start
     }
-    drag.current = { id: e.pointerId, startX: x, startFraction: start, before: current, moved: false }
+    invalidate()
+    drag.current = {
+      id: e.pointerId,
+      startX: x,
+      startFraction: start,
+      before: current,
+      moved: false,
+      rectLeft: rect.left,
+      rectWidth: width,
+    }
     e.preventDefault()
   }
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current
     if (!d || e.pointerId !== d.id) return
-    const dx = localX(e) - d.startX
+    const dx = e.clientX - d.rectLeft - d.startX
     if (Math.abs(dx) > 3) d.moved = true
-    setFraction(d.startFraction + dx / areaW)
+    scheduleValue(d.startFraction + dx / d.rectWidth)
   }
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current
     if (d && e.pointerId !== d.id) return
-    // A touch the page took for a scroll leaves the value as it found it.
-    if (d && e.type === 'pointercancel' && !d.moved) setCurrent(d.before)
+    if (d && e.type === 'pointercancel' && !d.moved) {
+      pendingValueRef.current = null
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current)
+        rafIdRef.current = 0
+      }
+      setCurrent(d.before)
+    } else {
+      flushPendingValue()
+    }
     drag.current = null
     sim.current.pressed = false
+    sim.current.isTouch = false
+    sim.current.liveFraction = null
+    invalidate()
   }
 
   return (
@@ -230,8 +306,8 @@ export function RangeSlider({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="relative flex-1 cursor-grab touch-pan-y [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
-          style={{ height: areaH }}
+          className="relative flex-1 cursor-grab touch-none [-webkit-tap-highlight-color:transparent] rounded-full select-none active:cursor-grabbing has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#3291FF]"
+          style={{ height: hitAreaH, touchAction: 'none' }}
         >
           <canvas
             ref={canvasRef}
@@ -239,7 +315,7 @@ export function RangeSlider({
             className="pointer-events-none absolute"
             style={{
               left: -MARGIN.x * unit,
-              top: areaH / 2 - MARGIN.top * unit,
+              top: hitAreaH / 2 - MARGIN.top * unit,
               width: areaW + MARGIN.x * 2 * unit,
               height: (MARGIN.top + MARGIN.bottom) * unit,
               visibility: failed ? 'hidden' : undefined,

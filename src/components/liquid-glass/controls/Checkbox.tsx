@@ -67,6 +67,7 @@ export function useGlassCap({
     ...size,
     unit,
     cursorLight: true,
+    usesForeground: false,
     step(dt, reduced) {
       const s = sim.current
       if (reduced) {

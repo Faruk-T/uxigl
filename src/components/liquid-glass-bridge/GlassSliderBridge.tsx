@@ -3,7 +3,7 @@ import { RangeSlider } from '../liquid-glass/controls/RangeSlider';
 import { GlassCounter } from '../liquid-glass/glass-counter';
 import type { SliderProps } from '../primitives/Slider/Slider';
 
-export const GlassSliderBridge: React.FC<SliderProps> = ({
+export const GlassSliderBridge: React.FC<SliderProps> = React.memo(({
   id,
   className = '',
   style,
@@ -43,7 +43,7 @@ export const GlassSliderBridge: React.FC<SliderProps> = ({
             </span>
           )}
           {showValue && (
-            <span className="uxu-slider-group__value" style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+            <span className="uxu-slider-group__value" style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontVariantNumeric: 'tabular-nums' }}>
               <GlassCounter value={value} />
               {valueSuffix}
             </span>
@@ -67,4 +67,4 @@ export const GlassSliderBridge: React.FC<SliderProps> = ({
       {helperText && <div className="uxu-slider-group__helper">{helperText}</div>}
     </div>
   );
-};
+});
