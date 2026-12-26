@@ -249,7 +249,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         >
           <GoogleIcon name="search" size={14} />
           <span className="uxu-hide-mobile">Ara...</span>
-          <kbd className="uxu-spotlight-trigger__kbd">⌘K</kbd>
+          <kbd className="uxu-spotlight-trigger__kbd uxu-hide-mobile">⌘K</kbd>
         </button>
 
         {/* Quick Dark/Light Mode Switch */}
@@ -277,7 +277,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             href="https://github.com/umitunc/uxigl"
             target="_blank"
             rel="noopener noreferrer"
-            className="uxu-btn uxu-btn--glass uxu-btn--sm"
+            className="uxu-btn uxu-btn--glass uxu-btn--sm uxu-hide-xs"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -407,21 +407,6 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             </div>
           )}
         </div>
-
-        <Tooltip
-          content={resolvedMode === 'dark' ? 'Aydınlık Mod' : 'Karanlık Mod'}
-        >
-          <Button
-            variant="filled"
-            size="sm"
-            iconOnly
-            pill
-            onClick={toggleMode}
-            aria-label="Dark / Light Modu"
-          >
-            {resolvedMode === 'dark' ? <GoogleIcon name="light_mode" size={15} /> : <GoogleIcon name="dark_mode" size={15} />}
-          </Button>
-        </Tooltip>
       </div>
     </header>
   );

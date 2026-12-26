@@ -29,9 +29,18 @@
   gap: 10px;
 }
 
+.uxu-dash-header__left {
+  min-width: 0;
+}
+
+.uxu-dash-header__right {
+  flex-shrink: 0;
+}
+
 .uxu-dash-header__menu-btn {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   border-radius: var(--uxu-radius-sm);
   border: 1px solid var(--uxu-border-subtle);
   background: var(--uxu-surface-tonal);
@@ -47,6 +56,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.82rem;
+  min-width: 0;
 }
 
 .uxu-sidebar__brand,
@@ -78,6 +88,9 @@
   color: var(--uxu-text-secondary);
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .uxu-breadcrumbs__link:hover {
@@ -86,6 +99,9 @@
 
 .uxu-breadcrumbs__item {
   color: var(--uxu-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .uxu-breadcrumbs__item--current {

@@ -56,7 +56,31 @@
     transform: translateX(0);
   }
   .uxu-workspace-viewport {
-    padding: 14px;
+    padding: 72px 12px 24px 12px;
+    scroll-padding-top: 72px;
+  }
+  .uxu-dash-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .uxu-dash-header__left {
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .uxu-dash-header__right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .uxu-spotlight-trigger {
+    padding: 0 8px;
+    height: 32px;
+    gap: 0;
+  }
+  .uxu-breadcrumbs {
+    min-width: 0;
+    overflow: hidden;
   }
   .uxu-stage-grid-2,
   .uxu-inspiration-grid,
@@ -64,6 +88,39 @@
   .uxu-kpi-grid,
   .uxu-token-swatch-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .uxu-catalog-list,
+  .uxu-comp-directory-grid {
+    grid-template-columns: 1fr;
+  }
+  .uxu-media-player,
+  .uxu-climate-dial-row,
+  .uxu-import-bar,
+  .uxu-dash-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .uxu-media-player__controls,
+  .uxu-dash-toolbar__right {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .uxu-hide-xs {
+    display: none !important;
+  }
+  .uxu-notif-popover {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    width: auto;
   }
 }
 
