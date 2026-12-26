@@ -127,6 +127,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "cypress run --browser chrome",
+    "test:e2e:pipeline": "node ./scripts/run-e2e-pipeline.mjs",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
   },
