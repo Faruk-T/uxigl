@@ -1,0 +1,32 @@
+/* AgoraGL Syntax Highlighting Tokens — Light & Dark WCAG AA Palettes */
+
+.ag-shell {
+  --ag-tok-keyword: #7c3aed;
+  --ag-tok-string: #047857;
+  --ag-tok-number: #b45309;
+  --ag-tok-type: #0369a1;
+  --ag-tok-fn: #1d4ed8;
+  --ag-tok-prop: #0e7490;
+  --ag-tok-comment: #64748b;
+  --ag-tok-punct: #64748b;
+}
+
+.ag-shell.is-dark {
+  --ag-tok-keyword: #c084fc;
+  --ag-tok-string: #6ee7b7;
+  --ag-tok-number: #fbbf24;
+  --ag-tok-type: #67e8f9;
+  --ag-tok-fn: #93c5fd;
+  --ag-tok-prop: #7dd3fc;
+  --ag-tok-comment: #8c8c9c;
+  --ag-tok-punct: #9ca3af;
+}
+
+.ag-tok-keyword { color: var(--ag-tok-keyword); font-weight: 500; }
+.ag-tok-string  { color: var(--ag-tok-string); }
+.ag-tok-number  { color: var(--ag-tok-number); }
+.ag-tok-type    { color: var(--ag-tok-type); }
+.ag-tok-fn      { color: var(--ag-tok-fn); }
+.ag-tok-prop    { color: var(--ag-tok-prop); }
+.ag-tok-comment { color: var(--ag-tok-comment); font-style: italic; }
+.ag-tok-punct   { color: var(--ag-tok-punct); }

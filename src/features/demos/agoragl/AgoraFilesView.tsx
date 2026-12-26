@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Copy, FileCode2, Search } from 'lucide-react';
 import type { AgoraFileNode } from './agoraTypes';
+import { renderHighlightedLine } from './highlightCode';
 
 export interface AgoraFilesViewProps {
   files: readonly AgoraFileNode[];
@@ -97,7 +98,7 @@ export const AgoraFilesView: React.FC<AgoraFilesViewProps> = ({
             {lines.map((text, idx) => (
               <div key={idx} className="ag-code-line">
                 <span className="ag-code-ln">{idx + 1}</span>
-                <span>{text || ' '}</span>
+                <span>{renderHighlightedLine(text, activeFile.language)}</span>
               </div>
             ))}
           </div>

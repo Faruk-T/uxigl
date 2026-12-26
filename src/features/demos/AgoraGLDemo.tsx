@@ -9,6 +9,7 @@ import './agoragl/agora.views.css';
 import './agoragl/agora.scroll.css';
 import './agoragl/agora.glass.css';
 import './agoragl/agora.cmd.css';
+import './agoragl/agora.syntax.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
