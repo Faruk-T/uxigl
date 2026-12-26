@@ -253,4 +253,55 @@ describe('Mobile Studio, TopHeader, ThemeStudio & Demos E2E Audit (390x844)', ()
     cy.wait(400);
     cy.screenshot('quality-themestudio-mobile', { capture: 'viewport' });
   });
+
+  it('Quality Mode mobile slider drag audit (/components/inputs/slider)', () => {
+    cy.visit('/components/inputs/slider');
+    cy.get('[data-testid="topbar-quality-toggle"]', { timeout: 15000 })
+      .should('be.visible')
+      .then(($btn) => {
+        if ($btn.attr('data-quality-mode') !== 'quality') {
+          cy.wrap($btn).click();
+        }
+      });
+    cy.get('[data-testid="topbar-quality-toggle"]').should('have.attr', 'data-quality-mode', 'quality');
+    cy.wait(800);
+    auditMobileViewport('QUALITY:/components/inputs/slider');
+
+    cy.get('.touch-none')
+      .first()
+      .should('have.css', 'touch-action', 'none')
+      .then(($track) => {
+        const rect = $track[0].getBoundingClientRect();
+        cy.wrap($track)
+          .trigger('pointerdown', {
+            button: 0,
+            pointerId: 1,
+            pointerType: 'touch',
+            clientX: rect.left + rect.width * 0.2,
+            clientY: rect.top + rect.height / 2,
+            force: true,
+          })
+          .trigger('pointermove', {
+            button: 0,
+            pointerId: 1,
+            pointerType: 'touch',
+            clientX: rect.left + rect.width * 0.85,
+            clientY: rect.top + rect.height / 2 + 12,
+            force: true,
+          })
+          .trigger('pointerup', {
+            button: 0,
+            pointerId: 1,
+            pointerType: 'touch',
+            clientX: rect.left + rect.width * 0.85,
+            clientY: rect.top + rect.height / 2 + 12,
+            force: true,
+          });
+      });
+
+    cy.get('input[type="range"], [role="slider"]').first().then(($el) => {
+      const val = Number($el.attr('aria-valuenow') ?? $el.val());
+      expect(val, 'slider value after mobile touch drag').to.be.at.least(70);
+    });
+  });
 });
