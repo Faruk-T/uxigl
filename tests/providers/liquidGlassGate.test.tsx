@@ -11,6 +11,7 @@ import { Button } from '../../src/components/primitives/Button/Button';
 import { Slider } from '../../src/components/primitives/Slider/Slider';
 import { Switch } from '../../src/components/primitives/Switch/Switch';
 import { Badge } from '../../src/components/primitives/Badge/Badge';
+import { Card } from '../../src/components/composites/Card/Card';
 
 function ActiveProbe() {
   const active = useLiquidGlassActive();
@@ -26,6 +27,7 @@ describe('LiquidGlassProvider zero-overhead gate', () => {
         <Slider value={50} onChange={() => {}} label="Volume" />
         <Switch value={true} onChange={() => {}} label="Toggle" />
         <Badge>Standard Badge</Badge>
+        <Card title="Standard Card">Body</Card>
       </LiquidGlassProvider>
     );
 
@@ -34,6 +36,9 @@ describe('LiquidGlassProvider zero-overhead gate', () => {
       'uxu-btn'
     );
     expect(screen.getByText('Standard Badge').closest('.uxu-badge')).toBeTruthy();
+    const card = screen.getByText('Standard Card').closest('.uxu-card');
+    expect(card).toBeTruthy();
+    expect(card).not.toHaveAttribute('data-glass-host');
   });
 
   it('returns false in jsdom when WebGL2 is unavailable even if active={true}', () => {
