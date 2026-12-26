@@ -254,14 +254,16 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 
         {/* Quick Dark/Light Mode Switch */}
         <Tooltip content={resolvedMode === 'dark' ? 'Aydınlık Moda Geç' : 'Karanlık Moda Geç'}>
-          <button
-            type="button"
-            className="uxu-btn uxu-btn--glass uxu-btn--sm uxu-btn--icon-only"
+          <Button
+            variant="glass"
+            size="sm"
+            iconOnly
+            className="uxu-header-icon-btn"
             onClick={toggleMode}
             aria-label="Karanlık/Aydınlık Modu Değiştir"
           >
             {resolvedMode === 'dark' ? <GoogleIcon name="light_mode" size={16} /> : <GoogleIcon name="dark_mode" size={16} />}
-          </button>
+          </Button>
         </Tooltip>
 
         <QualityModeToggle
@@ -277,7 +279,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             href="https://github.com/umitunc/uxigl"
             target="_blank"
             rel="noopener noreferrer"
-            className="uxu-btn uxu-btn--glass uxu-btn--sm uxu-hide-xs"
+            className="uxu-btn uxu-btn--glass uxu-btn--sm uxu-hide-mobile"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -299,8 +301,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <Button
             variant="glass"
             size="sm"
+            className="uxu-header-theme-btn"
             leadingIcon={<GoogleIcon name="palette" size={15} />}
             onClick={onOpenThemeStudio}
+            aria-label="Tema & Font Stüdyosu"
           >
             <span className="uxu-hide-mobile">Tema</span>
           </Button>
