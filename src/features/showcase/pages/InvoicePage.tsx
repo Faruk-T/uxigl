@@ -17,7 +17,7 @@ export const InvoicePage: React.FC = () => {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
         gap: 20,
         alignItems: 'start',
       }}
@@ -253,7 +253,7 @@ export const InvoicePage: React.FC = () => {
           </div>
 
           <Input label="Kart Üzerindeki İsim" value={cardHolder} onChange={setCardHolder} />
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 10 }}>
             <Input label="Kart Numarası" value={cardNumber} onChange={setCardNumber} />
             <Input label="CVV" value={cardCvv} onChange={setCardCvv} />
           </div>

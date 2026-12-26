@@ -165,7 +165,53 @@ export const AdlumeGLDemo: React.FC<AdlumeGLDemoProps> = ({ onNavigate, onOpenTh
       }}
     >
       {/* top bar */}
-      <header style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+      <style>{`
+        .adlume-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .adlume-sales-card {
+          display: grid;
+          grid-template-columns: 64px minmax(0, 1fr);
+          gap: 16px;
+        }
+        .adlume-sales-rail {
+          background: ${P_DARK};
+          border-radius: 22px;
+          padding: 14px 8px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+          min-height: 520px;
+        }
+        .adlume-platform-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(170px, 190px);
+          gap: 18px;
+        }
+        @media (max-width: 768px) {
+          .adlume-header {
+            gap: 8px;
+          }
+          .adlume-sales-card {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .adlume-sales-rail {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            min-height: auto;
+            padding: 10px;
+          }
+          .adlume-platform-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+      `}</style>
+      <header className="adlume-header">
         {['Overview', 'Activity', 'Support', 'Settings'].map((t) => (
           <button
             key={t}
@@ -197,7 +243,7 @@ export const AdlumeGLDemo: React.FC<AdlumeGLDemoProps> = ({ onNavigate, onOpenTh
         <button type="button" onClick={() => toast('Davet bağlantısı kopyalandı')} style={{ ...PILL, background: '#0f0f12', color: '#fff', border: 0 }}>Invite Friend</button>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: 18, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 18, alignItems: 'start' }}>
         {/* LEFT COLUMN */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
@@ -212,8 +258,8 @@ export const AdlumeGLDemo: React.FC<AdlumeGLDemoProps> = ({ onNavigate, onOpenTh
             </div>
           </div>
 
-          <section style={{ ...CARD, display: 'grid', gridTemplateColumns: '64px minmax(0,1fr)', gap: 16 }} aria-label="Sales & Marketing Management">
-            <nav aria-label="Yan menü" style={{ background: P_DARK, borderRadius: 22, padding: '14px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, minHeight: 520 }}>
+          <section className="adlume-sales-card" style={CARD} aria-label="Sales & Marketing Management">
+            <nav className="adlume-sales-rail" aria-label="Yan menü">
               {[LayoutGrid, BarChart3, Megaphone, Users, FileText].map((Icon, i) => (
                 <button
                   key={i}
@@ -400,7 +446,7 @@ export const AdlumeGLDemo: React.FC<AdlumeGLDemoProps> = ({ onNavigate, onOpenTh
             </div>
           </section>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(170px, 190px)', gap: 18 }}>
+          <div className="adlume-platform-grid">
             <section style={{ ...CARD, padding: 0, overflowX: 'auto' }} aria-label="Platforms">
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                 <thead>

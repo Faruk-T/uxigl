@@ -286,3 +286,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 680px) {
+  .plusgap-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .plusgap-topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

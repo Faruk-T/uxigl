@@ -1145,7 +1145,7 @@ export const FlowWorkspaceDemo: React.FC<FlowWorkspaceDemoProps> = ({
                     <div
                       style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
                         gap: 16,
                         paddingTop: 18,
                         borderTop: `1px solid ${palette.border}`,
@@ -1192,15 +1192,15 @@ export const FlowWorkspaceDemo: React.FC<FlowWorkspaceDemoProps> = ({
                     </h3>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr', alignItems: 'center', gap: 12 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', alignItems: 'center', gap: 12 }}>
                         <span style={{ fontSize: 14, color: palette.muted }}>Estimated spend</span>
                         <span style={{ fontSize: 15, fontWeight: 600 }}>{selectedVendor.estimatedSpend}</span>
                       </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr', alignItems: 'center', gap: 12 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', alignItems: 'center', gap: 12 }}>
                         <span style={{ fontSize: 14, color: palette.muted }}>Contract value</span>
                         <span style={{ fontSize: 15, fontWeight: 600 }}>{selectedVendor.contractValue}</span>
                       </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr', alignItems: 'center', gap: 12 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', alignItems: 'center', gap: 12 }}>
                         <span style={{ fontSize: 14, color: palette.muted }}>Business owner</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                           <Avatar name={selectedVendor.ownerName} size="sm" tone="info" />

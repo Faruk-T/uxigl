@@ -513,3 +513,16 @@
     border-bottom: 1px solid var(--sk-border);
   }
 }
+
+@media (max-width: 680px) {
+  .skillora-topbar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .skillora-topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

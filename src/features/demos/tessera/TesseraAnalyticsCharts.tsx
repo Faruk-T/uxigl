@@ -396,7 +396,7 @@ export const TesseraAnalyticsCharts: React.FC<TesseraAnalyticsChartsProps> = ({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))',
                 gap: 10,
               }}
             >
@@ -501,7 +501,7 @@ export const TesseraAnalyticsCharts: React.FC<TesseraAnalyticsChartsProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))',
               gap: 10,
               marginTop: 10,
             }}

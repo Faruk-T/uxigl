@@ -233,3 +233,17 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 680px) {
+  .hdesk-topbar,
+  .hdesk-header-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hdesk-topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

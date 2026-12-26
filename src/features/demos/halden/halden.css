@@ -406,4 +406,8 @@
   .halden-kpi-cell:last-child {
     border-bottom: none;
   }
+  .halden-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 }

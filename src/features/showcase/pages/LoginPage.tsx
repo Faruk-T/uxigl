@@ -72,7 +72,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             borderRadius: 'var(--uxu-radius-xl, 24px)',
             overflow: 'hidden',
             border: '1px solid var(--uxu-border-subtle)',

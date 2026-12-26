@@ -255,3 +255,15 @@
     padding-inline: 16px;
   }
 }
+
+@media (max-width: 680px) {
+  .cpro-topbar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .cpro-content-body {
+    padding-inline: 12px;
+  }
+}

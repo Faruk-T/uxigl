@@ -176,10 +176,8 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
   return (
     <div
       data-testid="projectprogl-root"
+      className="ppro-shell"
       style={{
-        display: 'grid',
-        gridTemplateColumns: '216px minmax(0, 1fr)',
-        gap: 16,
         minHeight: '100vh',
         padding: 16,
         background: 'var(--uxu-bg-canvas, #f4f4fb)',
@@ -187,8 +185,59 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
         fontFamily: 'inherit',
       }}
     >
+      <style>{`
+        .ppro-shell {
+          display: grid;
+          grid-template-columns: 216px minmax(0, 1fr);
+          gap: 16px;
+        }
+        .ppro-sidebar {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          padding: 16px;
+        }
+        .ppro-nav-list {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .ppro-topbar {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 900px) {
+          .ppro-shell {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 12px;
+            gap: 12px;
+          }
+          .ppro-sidebar {
+            padding: 12px;
+          }
+          .ppro-nav-list {
+            flex-direction: row;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+          }
+          .ppro-nav-list button {
+            flex-shrink: 0;
+            white-space: nowrap;
+          }
+          .ppro-upgrade-card,
+          .ppro-sidebar-spacer {
+            display: none !important;
+          }
+          .ppro-topbar {
+            gap: 8px;
+          }
+        }
+      `}</style>
       {/* SIDEBAR */}
-      <aside style={{ ...CARD, display: 'flex', flexDirection: 'column', gap: 6, padding: 16 }}>
+      <aside className="ppro-sidebar" style={CARD}>
         <button
           type="button"
           onClick={() => onNavigate?.('landing')}
@@ -200,6 +249,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
           </span>
           <span style={{ fontWeight: 800, fontSize: 17 }}>ProjectPro</span>
         </button>
+        <div className="ppro-nav-list">
         {NAV.map(({ id, label, icon: Icon }) => {
           const active = nav === id;
           return (
@@ -219,8 +269,9 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
             </button>
           );
         })}
-        <div style={{ flex: 1 }} />
-        <div style={{ borderRadius: 16, padding: 14, background: 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 10%, transparent)' }}>
+        </div>
+        <div className="ppro-sidebar-spacer" style={{ flex: 1 }} />
+        <div className="ppro-upgrade-card" style={{ borderRadius: 16, padding: 14, background: 'color-mix(in srgb, var(--uxu-primary, #6c4cf5) 10%, transparent)' }}>
           <Rocket size={28} color="currentColor" style={{ float: 'right' }} />
           <div style={{ fontWeight: 700, fontSize: 13 }}>Upgrade to Pro</div>
           <div style={{ ...MUTED, margin: '4px 0 10px' }}>Unlock more features for your team.</div>
@@ -244,7 +295,7 @@ export const ProjectProGLDemo: React.FC<ProjectProGLDemoProps> = ({ onNavigate, 
       {/* MAIN */}
       <main style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
         {/* top bar */}
-        <header style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <header className="ppro-topbar">
           <nav style={{ ...CARD, display: 'flex', gap: 4, padding: 6, borderRadius: 999, overflowX: 'auto' }} aria-label="Üst menü">
             {TOP_TABS.map((t) => (
               <button
