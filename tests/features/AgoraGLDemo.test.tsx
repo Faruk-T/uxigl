@@ -105,7 +105,7 @@ describe('AgoraGLDemo', () => {
     expect(tsFileView.querySelectorAll('.ag-tok-keyword').length).toBeGreaterThan(0);
     expect(tsFileView.querySelectorAll('.ag-tok-type').length).toBeGreaterThan(0);
     expect(tsFileView.querySelectorAll('.ag-tok-string').length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: /agora\.config\.json/i }));
+    fireEvent.click(screen.getByRole('button', { name: /truncgil\.config\.json/i }));
     expect(screen.getByText('"meshVersion"')).toBeInTheDocument();
     expect(screen.getByText('"2.4.0"')).toBeInTheDocument();
     expect(tsFileView.querySelectorAll('.ag-tok-prop').length).toBeGreaterThan(0);
@@ -167,7 +167,7 @@ describe('AgoraGLDemo', () => {
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
 
-    const dialog = screen.getByRole('dialog', { name: 'AgoraGL Komut Paleti' });
+    const dialog = screen.getByRole('dialog', { name: 'Trunçgil Komut Paleti' });
     expect(dialog).toBeInTheDocument();
     expect(dialog.className).toContain('ag-cmd-palette');
     expect(dialog.className).toContain('is-dark');
@@ -176,7 +176,7 @@ describe('AgoraGLDemo', () => {
       'Ajan, sekme, terminal, dosya veya komut ara...',
     );
     fireEvent.change(input, { target: { value: 'shell-2' } });
-    fireEvent.click(screen.getByRole('option', { name: /shell-2 · agora-mesh/i }));
+    fireEvent.click(screen.getByRole('option', { name: /shell-2 · truncgil-mesh/i }));
 
     expect(screen.getByRole('tab', { name: 'Terminal' })).toHaveAttribute(
       'aria-selected',
