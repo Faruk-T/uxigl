@@ -69,11 +69,11 @@ describe('AgoraGLDemo', () => {
     renderAgora('dark');
 
     const filterInput = screen.getByLabelText('Filter agents');
-    fireEvent.change(filterInput, { target: { value: 'amber 69' } });
-    fireEvent.click(screen.getByText(/claude-code · amber 69/i));
+    fireEvent.change(filterInput, { target: { value: 'ui-tests' } });
+    fireEvent.click(screen.getByText(/claude-code · ui-tests/i));
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'claude-code · amber 69',
+      'claude-code · ui-tests',
     );
     expect(screen.getByText('$684.72')).toBeInTheDocument();
   });
@@ -205,5 +205,19 @@ describe('AgoraGLDemo', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /claude-code · docker/i,
     );
+  });
+
+  it('removes legacy wrongstack/violet agent names and renders skill-icons in Files', () => {
+    renderAgora('dark');
+
+    expect(screen.queryByText(/wrongstack/i)).toBeNull();
+    expect(screen.queryByText(/violet 305/i)).toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Files' }));
+    const tsImg = screen
+      .getByLabelText('Workspace files')
+      .querySelector('img[data-skill-icon="src/mesh/syncRules.ts"]');
+    expect(tsImg?.getAttribute('src')).toContain('LelouchFR/skill-icons');
+    expect(tsImg?.getAttribute('src')).toContain('TypeScript.svg');
   });
 });
