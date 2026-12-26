@@ -23,13 +23,15 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 - **`AgoraFilesView.tsx`** — Dosya ağacı filtresi, git durum rozetleri (`M`, `A`), satır numaralı kaynak görüntüleyici ve kopyalama.
 - **`AgoraChangesView.tsx`** — Diff özeti (`+148 / -23`), dosya bazlı stage/unstage, `Unified` ve `Split` görünüm anahtarı.
 - **`AgoraTelemetryRail.tsx`** — `Context` & `Auto-Compact` SVG halkaları, `Cost & Spend` sparkline kartı, `Token Usage` çubuğu, `Resources` (CPU/RAM + Terminal bağlantılı `running shell`) ve `Session` özeti.
+- **`useAgoraPaneResize.ts`** — Sol ve sağ paneller için sürükle-bırak (`pointer`), klavye (`ArrowLeft` / `ArrowRight` / `Home`) ve çift tıkla sıfırlama destekli genişlik kontrolü (`220px`–`480px`).
 
 ## Stil & Tema Modülleri
 
 - `agora.theme.css` — Light (`.ag-shell`) ve Dark (`.ag-shell.is-dark`) CSS değişkenleri (`--ag-*`).
-- `agora.layout.css` — 52px topbar, 3 kolonlu responsive grid ve mobil yan çekmece.
+- `agora.layout.css` — 52px topbar, 3 kolonlu yeniden boyutlandırılabilir grid ve mobil yan çekmece.
 - `agora.conversation.css` — Pipeline stepper, semantik adım kartları, popover ve composer.
 - `agora.views.css` — Terminal, Files, Changes (Unified & Split) ve Telemetry ray stilleri.
+- `agora.scroll.css` — Resize tutamaçları ve yalnızca ihtiyaç anında (hover/focus/taşma) görünen ince scrollbar kuralları.
 
 ## Kullanım / Usage
 
