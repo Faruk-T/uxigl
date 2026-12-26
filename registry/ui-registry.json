@@ -2,7 +2,7 @@
   "version": "4.0.4",
   "generatedAt": "2026-12-26",
   "screenCount": 23,
-  "blockCount": 126,
+  "blockCount": 127,
   "screens": {
     "agoragl": {
       "id": "agoragl",
@@ -16,6 +16,7 @@
         "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
         "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -25,6 +26,7 @@
         "src/features/demos/agoragl/agoraData.ts",
         "src/features/demos/agoragl/agoraTypes.ts",
         "src/features/demos/agoragl/agoraWorkspaceData.ts",
+        "src/features/demos/agoragl/buildAgoraCommandActions.tsx",
         "src/features/demos/agoragl/useAgoraPaneResize.ts"
       ],
       "blocks": [
@@ -34,7 +36,8 @@
         "agoragl-agora-sidebar",
         "agoragl-agora-telemetry-rail",
         "agoragl-agora-terminal-view",
-        "agoragl-agora-topbar"
+        "agoragl-agora-topbar",
+        "agoragl-build-agora-command-actions"
       ],
       "optionalPeers": []
     },
@@ -624,6 +627,7 @@
       "entry": "src/features/demos/agoragl/AgoraChangesView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraChangesView.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -643,6 +647,7 @@
       "entry": "src/features/demos/agoragl/AgoraConversationView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraConversationView.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -662,6 +667,7 @@
       "entry": "src/features/demos/agoragl/AgoraFilesView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraFilesView.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -681,6 +687,7 @@
       "entry": "src/features/demos/agoragl/AgoraSidebar.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraSidebar.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -700,6 +707,7 @@
       "entry": "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -719,6 +727,7 @@
       "entry": "src/features/demos/agoragl/AgoraTerminalView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -738,6 +747,7 @@
       "entry": "src/features/demos/agoragl/AgoraTopbar.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
@@ -747,6 +757,26 @@
         "src/features/demos/agoragl/agoraData.ts",
         "src/features/demos/agoragl/agoraTypes.ts",
         "src/features/demos/agoragl/agoraWorkspaceData.ts"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-build-agora-command-actions": {
+      "id": "agoragl-build-agora-command-actions",
+      "screenId": "agoragl",
+      "name": "buildAgoraCommandActions",
+      "entry": "src/features/demos/agoragl/buildAgoraCommandActions.tsx",
+      "files": [
+        "src/features/demos/agoragl/agora.cmd.css",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.scroll.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts",
+        "src/features/demos/agoragl/buildAgoraCommandActions.tsx"
       ],
       "optionalPeers": []
     },

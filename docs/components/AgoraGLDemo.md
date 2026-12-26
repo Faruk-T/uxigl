@@ -24,6 +24,7 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 - **`AgoraChangesView.tsx`** — Diff özeti (`+148 / -23`), dosya bazlı stage/unstage, `Unified` ve `Split` görünüm anahtarı.
 - **`AgoraTelemetryRail.tsx`** — `Context` & `Auto-Compact` SVG halkaları, `Cost & Spend` sparkline kartı, `Token Usage` çubuğu, `Resources` (CPU/RAM + Terminal bağlantılı `running shell`) ve `Session` özeti.
 - **`useAgoraPaneResize.ts`** — Sol ve sağ paneller için sürükle-bırak (`pointer`), klavye (`ArrowLeft` / `ArrowRight` / `Home`) ve çift tıkla sıfırlama destekli genişlik kontrolü (`220px`–`480px`).
+- **`buildAgoraCommandActions.tsx`** — `⌘K` / `Ctrl+K` için AgoraGL temasına uyumlu komut paleti içerikleri (ajanlar, sekmeler, terminal oturumları, çalışma alanı dosyaları, diff dosyaları ve hızlı aksiyonlar).
 
 ## Stil & Tema Modülleri
 
