@@ -16,7 +16,7 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 
 ## Modüler Alt Bileşenler (`src/features/demos/agoragl/`)
 
-- **`AgoraTopbar.tsx`** — Breadcrumb (`Agents > Agora > claude-code · violet 305`), sekmeli geçiş (`Conversation`, `Terminal`, `Files`, `Changes`), tema değiştirici, `Restart` ve `Stop/Start` aksiyonları.
+- **`AgoraTopbar.tsx`** — Breadcrumb (`Agents > Agora > claude-code · violet 305`), sekmeli geçiş (`Conversation`, `Terminal`, `Files`, `Changes`), **Performans / Kalite (Liquid Glass)** anahtarı (`QualityModeToggle`), tema değiştirici, `Restart` ve `Stop/Start` aksiyonları.
 - **`AgoraSidebar.tsx`** — `Filter agents` (`⌘F`) araması, katlanabilir makine/klasör ağacı, aktif ajan vurgusu, `Leader` rozeti ve alt durum çubuğu (`5 machines online · 18 working · 314 unread`).
 - **`AgoraConversationView.tsx`** — 5 aşamalı yatay pipeline stepper, semantik adım kartları (`01`–`05`), `Agent Output (Full Transcript)` tooltip popover, alt mesaj bestecisi ve `Bypass permissions` anahtarı.
 - **`AgoraTerminalView.tsx`** — Çoklu kabuk oturumu (`shell-1`, `shell-2`, `shell-3`), renkli log akışı, kopyalama/temizleme ve etkileşimli `$` komut girişi.
@@ -32,6 +32,7 @@ Dark ve Light tema uyumlu, macOS pencere başlığı olmadan tasarlanmış çokl
 - `agora.conversation.css` — Pipeline stepper, semantik adım kartları, popover ve composer.
 - `agora.views.css` — Terminal, Files, Changes (Unified & Split) ve Telemetry ray stilleri.
 - `agora.scroll.css` — Resize tutamaçları ve yalnızca ihtiyaç anında (hover/focus/taşma) görünen ince scrollbar kuralları.
+- `agora.glass.css` — Kalite modunda (`.ag-shell.is-quality`) etkinleşen ambient aurora ve optik Liquid Glass cam yüzeyleri (Performans modunda sıfır `backdrop-filter` maliyeti).
 
 ## Kullanım / Usage
 

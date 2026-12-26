@@ -17,6 +17,7 @@
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
         "src/features/demos/agoragl/AgoraTopbar.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -624,6 +625,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraChangesView.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -642,6 +644,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraConversationView.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -660,6 +663,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraFilesView.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -678,6 +682,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraSidebar.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -696,6 +701,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -714,6 +720,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
@@ -732,6 +739,7 @@
       "files": [
         "src/features/demos/agoragl/AgoraTopbar.tsx",
         "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
         "src/features/demos/agoragl/agora.layout.css",
         "src/features/demos/agoragl/agora.scroll.css",
         "src/features/demos/agoragl/agora.theme.css",
