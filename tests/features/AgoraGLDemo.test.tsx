@@ -135,4 +135,24 @@ describe('AgoraGLDemo', () => {
     fireEvent.doubleClick(rightHandle);
     expect(rightHandle).toHaveAttribute('aria-valuenow', '288');
   });
+
+  it('toggles between Performance and Quality (Liquid Glass) render modes', () => {
+    renderAgora('dark');
+
+    const root = screen.getByTestId('agoragl-demo-root');
+    const toggle = screen.getByTestId('agoragl-quality-toggle');
+    const initialMode = root.getAttribute('data-render-mode');
+
+    fireEvent.click(toggle);
+    const toggledMode = initialMode === 'quality' ? 'performance' : 'quality';
+    expect(root).toHaveAttribute('data-render-mode', toggledMode);
+    if (toggledMode === 'quality') {
+      expect(root.className).toContain('is-quality');
+    } else {
+      expect(root.className).not.toContain('is-quality');
+    }
+
+    fireEvent.click(toggle);
+    expect(root).toHaveAttribute('data-render-mode', initialMode);
+  });
 });
