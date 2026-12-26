@@ -1,0 +1,196 @@
+import React, { useMemo, useState } from 'react';
+import { useTheme } from '../../providers/ThemeProvider';
+import { useToast } from '../../providers/ToastProvider';
+import './agoragl/agora.theme.css';
+import './agoragl/agora.layout.css';
+import './agoragl/agora.conversation.css';
+import './agoragl/agora.views.css';
+import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
+import {
+  AGORA_DIFF_FILES,
+  AGORA_FILES,
+  AGORA_TERMINAL_SESSIONS,
+} from './agoragl/agoraWorkspaceData';
+import { AgoraTopbar } from './agoragl/AgoraTopbar';
+import { AgoraSidebar } from './agoragl/AgoraSidebar';
+import { AgoraConversationView } from './agoragl/AgoraConversationView';
+import { AgoraTerminalView } from './agoragl/AgoraTerminalView';
+import { AgoraFilesView } from './agoragl/AgoraFilesView';
+import { AgoraChangesView } from './agoragl/AgoraChangesView';
+import { AgoraTelemetryRail } from './agoragl/AgoraTelemetryRail';
+import type {
+  AgoraAgent,
+  AgoraMachineGroup,
+  AgoraStepCard,
+  AgoraTabId,
+} from './agoragl/agoraTypes';
+
+export interface AgoraGLDemoProps {
+  /** Optional navigation callback when embedded in a host shell */
+  onNavigate?: (sectionId: string, subItemId?: string) => void;
+  /** Optional custom machine/agent hierarchy (defaults to built-in showcase data) */
+  machines?: readonly AgoraMachineGroup[];
+  /** Optional initial active workspace tab */
+  initialTab?: AgoraTabId;
+}
+
+export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
+  machines = AGORA_MACHINES,
+  initialTab = 'conversation',
+}) => {
+  const { resolvedMode, setMode } = useTheme();
+  const { notify } = useToast();
+
+  const forcedTheme =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('theme')
+      : null;
+  const isDark =
+    forcedTheme === 'dark'
+      ? true
+      : forcedTheme === 'light'
+        ? false
+        : resolvedMode === 'dark';
+
+  const allAgents = useMemo<AgoraAgent[]>(() => {
+    const out: AgoraAgent[] = [];
+    for (const machine of machines) {
+      for (const folder of machine.folders) {
+        out.push(...folder.agents);
+      }
+    }
+    return out;
+  }, [machines]);
+
+  const [selectedAgentId, setSelectedAgentId] = useState<string>(
+    AGORA_DEFAULT_AGENT_ID,
+  );
+  const [activeTab, setActiveTab] = useState<AgoraTabId>(initialTab);
+  const [isStopped, setIsStopped] = useState(false);
+  const [bypassPermissions, setBypassPermissions] = useState(true);
+  const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
+  const [extraStepsByAgent, setExtraStepsByAgent] = useState<
+    Record<string, AgoraStepCard[]>
+  >({});
+
+  const activeAgent =
+    allAgents.find((agent) => agent.id === selectedAgentId) ?? allAgents[0];
+
+  const steps = useMemo<AgoraStepCard[]>(() => {
+    if (!activeAgent) return [];
+    return [...activeAgent.steps, ...(extraStepsByAgent[activeAgent.id] ?? [])];
+  }, [activeAgent, extraStepsByAgent]);
+
+  if (!activeAgent) return null;
+
+  const handleNotify = (title: string, description: string) => {
+    notify({ title, description, tone: 'primary', durationMs: 2200 });
+  };
+
+  const handleSendMessage = (text: string) => {
+    const nextNumber = String(steps.length + 1).padStart(2, '0');
+    const nowLabel = new Date().toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    const newStep: AgoraStepCard = {
+      id: `user-${Date.now()}`,
+      number: nextNumber,
+      tone: 'violet',
+      icon: 'message',
+      title: 'Operator Instruction Dispatched',
+      timestamp: nowLabel,
+      subtitle: 'Queued via interactive composer',
+      logSnippet: text,
+      statusLabel: 'Queued',
+      statusState: 'queued',
+    };
+
+    setExtraStepsByAgent((prev) => ({
+      ...prev,
+      [activeAgent.id]: [...(prev[activeAgent.id] ?? []), newStep],
+    }));
+    handleNotify('Instruction sent', `Delivered to ${activeAgent.shortNumber}.`);
+  };
+
+  const handleRestart = () => {
+    setIsStopped(false);
+    handleNotify('Agent restarted', `${activeAgent.name} is syncing mesh state.`);
+  };
+
+  const handleToggleStop = () => {
+    setIsStopped((prev) => {
+      const next = !prev;
+      handleNotify(
+        next ? 'Agent stopped' : 'Agent resumed',
+        next
+          ? `${activeAgent.shortNumber} execution paused.`
+          : `${activeAgent.shortNumber} resumed streaming.`,
+      );
+      return next;
+    });
+  };
+
+  return (
+    <div
+      className={`ag-shell${isDark ? ' is-dark' : ''}`}
+      data-testid="agoragl-demo-root"
+    >
+      <AgoraTopbar
+        agent={activeAgent}
+        activeTab={activeTab}
+        isDark={isDark}
+        isStopped={isStopped}
+        onTabChange={setActiveTab}
+        onToggleTheme={() => setMode(isDark ? 'light' : 'dark')}
+        onRestart={handleRestart}
+        onToggleStop={handleToggleStop}
+        onOpenSidebar={() => setSidebarOpenMobile(true)}
+      />
+
+      <main className="ag-workspace">
+        <AgoraSidebar
+          machines={machines}
+          selectedAgentId={activeAgent.id}
+          isOpenMobile={sidebarOpenMobile}
+          onSelectAgent={setSelectedAgentId}
+          onCloseMobile={() => setSidebarOpenMobile(false)}
+        />
+
+        {activeTab === 'conversation' && (
+          <AgoraConversationView
+            agent={activeAgent}
+            steps={steps}
+            isStopped={isStopped}
+            bypassPermissions={bypassPermissions}
+            onToggleBypass={() => setBypassPermissions((v) => !v)}
+            onSendMessage={handleSendMessage}
+          />
+        )}
+
+        {activeTab === 'terminal' && (
+          <AgoraTerminalView
+            sessions={AGORA_TERMINAL_SESSIONS}
+            onNotify={handleNotify}
+          />
+        )}
+
+        {activeTab === 'files' && (
+          <AgoraFilesView files={AGORA_FILES} onNotify={handleNotify} />
+        )}
+
+        {activeTab === 'changes' && (
+          <AgoraChangesView
+            diffFiles={AGORA_DIFF_FILES}
+            onNotify={handleNotify}
+          />
+        )}
+
+        <AgoraTelemetryRail
+          telemetry={activeAgent.telemetry}
+          onOpenTerminal={() => setActiveTab('terminal')}
+        />
+      </main>
+    </div>
+  );
+};
