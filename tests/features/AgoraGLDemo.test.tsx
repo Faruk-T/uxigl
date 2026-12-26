@@ -1,0 +1,114 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import React from 'react';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { ThemeProvider } from '../../src/providers/ThemeProvider';
+import { ToastProvider } from '../../src/providers/ToastProvider';
+import { AgoraGLDemo } from '../../src/features/demos/AgoraGLDemo';
+import { RouteService } from '../../src/core/services/RouteService';
+
+function renderAgora(mode: 'light' | 'dark' = 'dark') {
+  return render(
+    <ThemeProvider initialPreferences={{ mode }}>
+      <ToastProvider>
+        <AgoraGLDemo />
+      </ToastProvider>
+    </ThemeProvider>,
+  );
+}
+
+describe('AgoraGLDemo', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('registers /demos/agoragl route in RouteService', () => {
+    expect(RouteService.buildPath('demo-agora', 'agoragl')).toBe('/demos/agoragl');
+    expect(RouteService.parsePath('/demos/agoragl')).toEqual({
+      sectionId: 'demo-agora',
+      subItemId: 'agoragl',
+      path: '/demos/agoragl',
+    });
+  });
+
+  it('renders dark and light modes without a macOS window header', () => {
+    const { unmount } = renderAgora('dark');
+    const root = screen.getByTestId('agoragl-demo-root');
+    expect(root.className).toContain('is-dark');
+    expect(screen.queryByPlaceholderText('Search or run a command...')).toBeNull();
+    unmount();
+    window.localStorage.clear();
+
+    renderAgora('light');
+    expect(screen.getByTestId('agoragl-demo-root').className).not.toContain('is-dark');
+  });
+
+  it('shows all 5 conversation step cards, transcript tooltip, and telemetry metrics', () => {
+    renderAgora('dark');
+
+    expect(screen.getByTestId('agora-step-01')).toBeInTheDocument();
+    expect(screen.getByTestId('agora-step-02')).toBeInTheDocument();
+    expect(screen.getByTestId('agora-step-03')).toBeInTheDocument();
+    expect(screen.getByTestId('agora-step-04')).toBeInTheDocument();
+    expect(screen.getByTestId('agora-step-05')).toBeInTheDocument();
+
+    expect(screen.getByText('$1,000.43')).toBeInTheDocument();
+    expect(screen.getByText('35%')).toBeInTheDocument();
+    expect(screen.getByText('5d 2h uptime')).toBeInTheDocument();
+
+    const step01 = screen.getByTestId('agora-step-01');
+    const tooltipBtn = step01.querySelector('.ag-tooltip-trigger');
+    expect(tooltipBtn).not.toBeNull();
+    fireEvent.click(tooltipBtn!);
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    expect(screen.getByText(/Agent Output \(Full Transcript\)/i)).toBeInTheDocument();
+  });
+
+  it('filters agents in sidebar and switches selected agent', () => {
+    renderAgora('dark');
+
+    const filterInput = screen.getByLabelText('Filter agents');
+    fireEvent.change(filterInput, { target: { value: 'amber 69' } });
+    fireEvent.click(screen.getByText(/claude-code · amber 69/i));
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'claude-code · amber 69',
+    );
+    expect(screen.getByText('$684.72')).toBeInTheDocument();
+  });
+
+  it('appends a new queued step when submitting a composer instruction', () => {
+    renderAgora('dark');
+
+    const input = screen.getByLabelText('Message agent or run command');
+    fireEvent.change(input, { target: { value: 'Re-run mesh handshake check' } });
+    fireEvent.click(screen.getByLabelText('Send message'));
+
+    expect(screen.getByTestId('agora-step-06')).toBeInTheDocument();
+    expect(screen.getByText('Re-run mesh handshake check')).toBeInTheDocument();
+  });
+
+  it('switches to Terminal, Files, and Changes tabs cleanly', () => {
+    renderAgora('dark');
+
+    // Terminal tab & interactive command
+    fireEvent.click(screen.getByRole('tab', { name: 'Terminal' }));
+    const termInput = screen.getByLabelText('Terminal command input');
+    fireEvent.change(termInput, { target: { value: 'status' } });
+    fireEvent.submit(termInput.closest('form')!);
+    expect(screen.getByText(/Mesh healthy · 5 machines online/i)).toBeInTheDocument();
+
+    // Files tab & selection
+    fireEvent.click(screen.getByRole('tab', { name: 'Files' }));
+    fireEvent.click(screen.getByRole('button', { name: /agora\.config\.json/i }));
+    expect(screen.getByText(/"meshVersion": "2.4.0"/)).toBeInTheDocument();
+
+    // Changes tab & staging / split view toggle
+    fireEvent.click(screen.getByRole('tab', { name: 'Changes' }));
+    expect(screen.getByText('4 files changed')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Split' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Stage all' }));
+    expect(screen.getByText('4 staged')).toBeInTheDocument();
+  });
+});

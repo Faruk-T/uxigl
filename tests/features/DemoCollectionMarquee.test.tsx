@@ -35,7 +35,7 @@ describe('DemoCollectionMarquee', () => {
     return { ...utils, onNavigate };
   }
 
-  it('renders 3 infinite copies of all 20 demos with accessible primary copy', () => {
+  it('renders 3 infinite copies of all 21 demos with accessible primary copy', () => {
     renderMarquee();
 
     const marquee = screen.getByTestId('demo-collection-marquee');
@@ -47,8 +47,8 @@ describe('DemoCollectionMarquee', () => {
     expect(sets[1].getAttribute('aria-hidden')).toBeNull();
     expect(sets[2].getAttribute('aria-hidden')).toBe('true');
 
-    // All 20 demo cards exist in each set (60 total)
-    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(60);
+    // All 21 demo cards exist in each set (63 total)
+    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(63);
 
     // Preserved test ids appear once (on the primary copy)
     expect(screen.getByTestId('landing-demo-projectpro')).toBeDefined();
@@ -65,6 +65,7 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-skillora')).toBeDefined();
     expect(screen.getByTestId('landing-demo-nuvesta')).toBeDefined();
     expect(screen.getByTestId('landing-demo-isogl')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-agoragl')).toBeDefined();
   });
 
   it('navigates when clicking a demo launch button', () => {
@@ -181,6 +182,10 @@ describe('DemoCollectionMarquee', () => {
     fireEvent.click(enterpriseTab);
     expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(6);
     expect(screen.getByTestId('landing-demo-havendesk')).toBeDefined();
+
+    fireEvent.click(screen.getByTestId('demo-category-agent-ops'));
+    expect(grid.querySelectorAll('.uxi-demo-marquee-card').length).toBe(1);
+    expect(screen.getByTestId('landing-demo-agoragl')).toBeDefined();
 
     fireEvent.click(screen.getByTestId('demo-category-all'));
     expect(screen.getByTestId('demo-collection-marquee')).toBeDefined();
