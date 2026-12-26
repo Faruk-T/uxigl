@@ -183,4 +183,27 @@ describe('AgoraGLDemo', () => {
       'true',
     );
   });
+
+  it('shows real OS server names and adds a new machine via the Add Machine modal', () => {
+    renderAgora('dark');
+
+    expect(screen.getByText('Windows Server')).toBeInTheDocument();
+    expect(screen.getByText('Ubuntu 24.04')).toBeInTheDocument();
+    expect(screen.getByText('macOS Studio')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add machine' }));
+    const dialog = screen.getByRole('dialog', { name: 'Add Machine' });
+    expect(dialog).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('radio', { name: /Docker/i }));
+    fireEvent.change(screen.getByLabelText('Machine Name'), {
+      target: { value: 'Docker Prod-01' },
+    });
+    fireEvent.click(dialog.querySelector('button[type="submit"]')!);
+
+    expect(screen.getByText('Docker Prod-01')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      /claude-code · docker/i,
+    );
+  });
 });
