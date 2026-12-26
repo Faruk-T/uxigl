@@ -23,12 +23,17 @@ describe('AgoraGLDemo', () => {
     window.localStorage.clear();
   });
 
-  it('registers /demos/agoragl route in RouteService', () => {
-    expect(RouteService.buildPath('demo-agora', 'agoragl')).toBe('/demos/agoragl');
+  it('registers /demos/agentman route and preserves /demos/agoragl alias', () => {
+    expect(RouteService.buildPath('demo-agora', 'agentman')).toBe('/demos/agentman');
+    expect(RouteService.parsePath('/demos/agentman')).toEqual({
+      sectionId: 'demo-agora',
+      subItemId: 'agentman',
+      path: '/demos/agentman',
+    });
     expect(RouteService.parsePath('/demos/agoragl')).toEqual({
       sectionId: 'demo-agora',
-      subItemId: 'agoragl',
-      path: '/demos/agoragl',
+      subItemId: 'agentman',
+      path: '/demos/agentman',
     });
   });
 
@@ -167,7 +172,7 @@ describe('AgoraGLDemo', () => {
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
 
-    const dialog = screen.getByRole('dialog', { name: 'Trunçgil Komut Paleti' });
+    const dialog = screen.getByRole('dialog', { name: 'AgentMan Komut Paleti' });
     expect(dialog).toBeInTheDocument();
     expect(dialog.className).toContain('ag-cmd-palette');
     expect(dialog.className).toContain('is-dark');
