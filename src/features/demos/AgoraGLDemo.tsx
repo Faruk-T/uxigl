@@ -6,6 +6,7 @@ import './agoragl/agora.layout.css';
 import './agoragl/agora.conversation.css';
 import './agoragl/agora.views.css';
 import './agoragl/agora.scroll.css';
+import './agoragl/agora.glass.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
@@ -44,8 +45,12 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   machines = AGORA_MACHINES,
   initialTab = 'conversation',
 }) => {
-  const { resolvedMode, setMode } = useTheme();
+  const { resolvedMode, preferences, setMode } = useTheme();
   const { notify } = useToast();
+
+  const isQualityMode = Boolean(
+    preferences.webglEnabled && !preferences.reducedMotion,
+  );
 
   const forcedTheme =
     typeof window !== 'undefined'
@@ -147,7 +152,8 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
 
   return (
     <div
-      className={`ag-shell${isDark ? ' is-dark' : ''}`}
+      className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+      data-render-mode={isQualityMode ? 'quality' : 'performance'}
       data-testid="agoragl-demo-root"
     >
       <AgoraTopbar

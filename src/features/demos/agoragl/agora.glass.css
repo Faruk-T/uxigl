@@ -1,0 +1,161 @@
+/* AgoraGL Quality Mode — Optical Liquid Glass Layer (0 blur cost in Performance Mode) */
+
+.ag-quality-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-surface-subtle);
+  color: var(--ag-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ag-quality-btn:hover {
+  background: var(--ag-hover-row);
+  border-color: var(--ag-border-strong);
+  color: var(--ag-text);
+}
+
+.ag-quality-btn[data-quality-mode='quality'] {
+  border-color: var(--ag-violet-border);
+  background: var(--ag-violet-soft);
+  color: var(--ag-violet-text);
+}
+
+/* Light theme ambient aurora + frosted Liquid Glass surfaces */
+.ag-shell.is-quality {
+  background-color: #eef1f8;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 12% 8%, rgba(124, 58, 237, 0.18), transparent 62%),
+    radial-gradient(ellipse 68% 50% at 88% 12%, rgba(14, 165, 233, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 52% 92%, rgba(16, 185, 129, 0.14), transparent 62%);
+}
+
+.ag-shell.is-quality .ag-center {
+  background: transparent;
+}
+
+.ag-shell.is-quality .ag-topbar,
+.ag-shell.is-quality .ag-sidebar,
+.ag-shell.is-quality .ag-telemetry,
+.ag-shell.is-quality .ag-composer-bar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+
+.ag-shell.is-quality .ag-topbar {
+  border-bottom-color: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ag-shell.is-quality .ag-tabs {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.ag-shell.is-quality .ag-metric-card,
+.ag-shell.is-quality .ag-card-surface,
+.ag-shell.is-quality .ag-terminal-box,
+.ag-shell.is-quality .ag-tooltip-popover {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ag-shell.is-quality .ag-step-card {
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.ag-shell.is-quality .ag-composer-input-wrap,
+.ag-shell.is-quality .ag-bypass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Dark theme ambient aurora + obsidian Liquid Glass surfaces */
+.ag-shell.is-dark.is-quality {
+  background-color: #0d0e14;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 14% 8%, rgba(124, 58, 237, 0.28), transparent 60%),
+    radial-gradient(ellipse 68% 50% at 86% 12%, rgba(20, 184, 166, 0.2), transparent 60%),
+    radial-gradient(ellipse 62% 52% at 50% 94%, rgba(245, 158, 11, 0.12), transparent 62%);
+}
+
+.ag-shell.is-dark.is-quality .ag-topbar,
+.ag-shell.is-dark.is-quality .ag-sidebar,
+.ag-shell.is-dark.is-quality .ag-telemetry,
+.ag-shell.is-dark.is-quality .ag-composer-bar {
+  background: rgba(22, 22, 30, 0.56);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+.ag-shell.is-dark.is-quality .ag-topbar {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+.ag-shell.is-dark.is-quality .ag-tabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ag-shell.is-dark.is-quality .ag-metric-card,
+.ag-shell.is-dark.is-quality .ag-card-surface,
+.ag-shell.is-dark.is-quality .ag-terminal-box,
+.ag-shell.is-dark.is-quality .ag-tooltip-popover {
+  background: rgba(28, 28, 38, 0.58);
+  border-color: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.ag-shell.is-dark.is-quality .ag-step-card {
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.ag-shell.is-dark.is-quality .ag-composer-input-wrap,
+.ag-shell.is-dark.is-quality .ag-bypass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.ag-shell.is-dark.is-quality .ag-resize-handle {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-shell.is-quality .ag-topbar,
+  .ag-shell.is-quality .ag-sidebar,
+  .ag-shell.is-quality .ag-telemetry,
+  .ag-shell.is-quality .ag-step-card,
+  .ag-shell.is-quality .ag-metric-card {
+    transition: none;
+  }
+}

@@ -8,6 +8,7 @@ import {
   Square,
   Sun,
 } from 'lucide-react';
+import { QualityModeToggle } from '../../../components/composites';
 import type { AgoraAgent, AgoraTabId } from './agoraTypes';
 
 const TABS: readonly { id: AgoraTabId; label: string }[] = [
@@ -82,6 +83,13 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
       </div>
 
       <div className="ag-topbar-right">
+        <QualityModeToggle
+          locale="tr"
+          compact
+          className="ag-quality-btn"
+          data-testid="agoragl-quality-toggle"
+        />
+
         <button
           type="button"
           className="ag-icon-btn"
