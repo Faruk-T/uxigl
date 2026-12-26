@@ -172,11 +172,11 @@ export const DEMO_ROUTE_ENTRIES: readonly DemoRouteEntry[] = [
     aliases: ['isogl', 'iso', 'isometric'],
   },
   {
-    id: 'agoragl',
+    id: 'agentman',
     sectionId: 'demo-agora',
-    subItemId: 'agoragl',
-    path: '/demos/agoragl',
-    aliases: ['agoragl', 'agora', 'agent-mesh'],
+    subItemId: 'agentman',
+    path: '/demos/agentman',
+    aliases: ['agentman', 'agent-man', 'agoragl', 'agora', 'agent-mesh'],
   },
 ];
 

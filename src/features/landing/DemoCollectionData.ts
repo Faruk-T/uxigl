@@ -431,20 +431,20 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
     {
       id: 'agoragl',
       testId: 'landing-demo-agoragl',
-      title: 'Trunçgil',
+      title: 'AgentMan',
       category: 'agent-ops',
-      href: '/demos/agoragl',
+      href: '/demos/agentman',
       sectionId: 'demo-agora',
-      subItemId: 'agoragl',
+      subItemId: 'agentman',
       badgeLabel: isTR ? 'Ajan Orkestrasyon' : 'Agent Orchestration',
       badgeTone: 'primary',
       description: isTR
-        ? 'Dark/Light uyumlu çoklu ajan orkestrasyon merkezi: pencere başlığı olmadan Conversation, Terminal, Files ve Changes sekmeleri, adım kartları ve canlı telemetri rayı.'
-        : 'Dark/Light multi-agent orchestration workspace featuring chrome-free Conversation, Terminal, Files, and Changes tabs, pipeline step cards, and live telemetry rail.',
+        ? 'AgentMan: Dark/Light ve Kalite (Liquid Glass) modlu çoklu ajan orkestrasyon merkezi. Gerçek OS sunucu yönetimi, syntax-highlighted Files, Changes, Terminal ve canlı telemetri.'
+        : 'AgentMan: Dark/Light & Quality (Liquid Glass) multi-agent orchestration workspace with OS server management, syntax-highlighted Files, Changes, Terminal, and live telemetry.',
       ctaVariant: 'filled',
       darkImageSrc: '/demos/agoragl-dark.jpg',
       lightImageSrc: '/demos/agoragl-light.jpg',
-      imageAlt: 'AgoraGL — Multi-Agent Orchestration Demo',
+      imageAlt: 'AgentMan — Multi-Agent Orchestration Demo',
       imagePosition: 'top left',
       previewBgDark: '#131317',
       previewBgLight: '#F5F6FA',
