@@ -4,8 +4,8 @@
  * ============================================================================
  * Ensures hardware/gesture Back buttons on mobile (Android/iOS/PWA) and desktop
  * browser Back buttons dismiss the topmost transient UI layer (nested Modal ->
- * Modal -> Drawer -> CommandPalette -> Dropdown -> Mobile OS App Sheet) instead
- * of closing the entire window or jumping away from the current screen.
+ * Modal -> Drawer -> Tab Step -> Dropdown -> Mobile OS App Sheet) instead of
+ * closing the entire window or jumping away from the current screen.
  */
 
 export interface BackStackEntry {
@@ -15,15 +15,35 @@ export interface BackStackEntry {
   pushedHistory: boolean;
 }
 
+export interface BackStackPushOptions {
+  /** Optional target URL (`pathname + search + hash`) recorded in `history.pushState`. */
+  url?: string;
+}
+
 class BackStackManager {
   private entries: BackStackEntry[] = [];
   private listenerAttached = false;
   private programmaticUnwindCount = 0;
+  private unwindSafetyTimer: ReturnType<typeof setTimeout> | null = null;
   private tokenSeq = 0;
+
+  private armUnwindSafetyReset(): void {
+    if (this.unwindSafetyTimer !== null) {
+      clearTimeout(this.unwindSafetyTimer);
+    }
+    this.unwindSafetyTimer = setTimeout(() => {
+      this.programmaticUnwindCount = 0;
+      this.unwindSafetyTimer = null;
+    }, 120);
+  }
 
   private readonly handlePopState = (event: PopStateEvent): void => {
     if (this.programmaticUnwindCount > 0) {
       this.programmaticUnwindCount -= 1;
+      if (this.programmaticUnwindCount === 0 && this.unwindSafetyTimer !== null) {
+        clearTimeout(this.unwindSafetyTimer);
+        this.unwindSafetyTimer = null;
+      }
       event.stopImmediatePropagation();
       return;
     }
@@ -47,16 +67,23 @@ class BackStackManager {
   }
 
   /**
-   * Registers or updates an active transient overlay in the LIFO back stack.
+   * Registers or updates an active transient overlay or tab step in the LIFO back stack.
    * Idempotent for identical `id` (safe under React 19 StrictMode double-effects).
    */
-  public push(id: string, onBack: () => void): void {
+  public push(id: string, onBack: () => void, options?: BackStackPushOptions): void {
     if (typeof window === 'undefined' || !id) return;
     this.ensureListener();
 
     const existing = this.entries.find((item) => item.id === id);
     if (existing) {
       existing.onBack = onBack;
+      if (options?.url) {
+        try {
+          window.history.replaceState(window.history.state, '', options.url);
+        } catch {
+          // Ignore sandboxed history errors
+        }
+      }
       return;
     }
 
@@ -70,6 +97,7 @@ class BackStackManager {
           ? (window.history.state as Record<string, unknown>)
           : {};
       const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      const targetUrl = options?.url || currentHref || '/';
       window.history.pushState(
         {
           ...prevState,
@@ -77,7 +105,7 @@ class BackStackManager {
           __uxuDepth: this.entries.length + 1,
         },
         '',
-        currentHref || '/'
+        targetUrl
       );
       pushedHistory = true;
     } catch {
@@ -89,8 +117,7 @@ class BackStackManager {
 
   /**
    * Removes an entry when dismissed programmatically (close button, Escape, backdrop).
-   * If the entry is still on the stack (not already popped via `popstate`),
-   * unwinds its synthetic history record silently without triggering `onBack` again.
+   * Unwinds its synthetic history record silently without triggering `onBack` again.
    */
   public remove(id: string): void {
     if (typeof window === 'undefined' || !id) return;
@@ -102,10 +129,47 @@ class BackStackManager {
 
     try {
       this.programmaticUnwindCount += 1;
+      this.armUnwindSafetyReset();
       window.history.back();
     } catch {
       this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
     }
+  }
+
+  /**
+   * Atomically removes all entries whose `id` starts with `prefix` in a single
+   * `history.go(-count)` traversal (ideal when closing a parent sheet/drawer with inner tab trail).
+   */
+  public removePrefix(prefix: string): number {
+    if (typeof window === 'undefined' || !prefix) return 0;
+    let pushedCount = 0;
+    let removedTotal = 0;
+    const kept: BackStackEntry[] = [];
+    for (const item of this.entries) {
+      if (item.id.startsWith(prefix)) {
+        removedTotal += 1;
+        if (item.pushedHistory) pushedCount += 1;
+      } else {
+        kept.push(item);
+      }
+    }
+    if (removedTotal === 0) return 0;
+    this.entries = kept;
+
+    if (pushedCount > 0) {
+      try {
+        this.programmaticUnwindCount += 1;
+        this.armUnwindSafetyReset();
+        if (pushedCount === 1) {
+          window.history.back();
+        } else {
+          window.history.go(-pushedCount);
+        }
+      } catch {
+        this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
+      }
+    }
+    return removedTotal;
   }
 
   /** Returns current active overlay depth. */
@@ -122,6 +186,10 @@ class BackStackManager {
   public resetForTests(): void {
     this.entries = [];
     this.programmaticUnwindCount = 0;
+    if (this.unwindSafetyTimer !== null) {
+      clearTimeout(this.unwindSafetyTimer);
+      this.unwindSafetyTimer = null;
+    }
   }
 }
 

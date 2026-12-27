@@ -14,30 +14,33 @@ describe('BackStackService & useBackStackEntry', () => {
     BackStackService.resetForTests();
   });
 
-  it('dismisses overlays strictly in LIFO order on hardware/browser popstate without navigating away', () => {
+  it('dismisses overlays and tab steps strictly in LIFO order with URL sync', () => {
     const closedOrder: string[] = [];
     const underlyingRouteListener = vi.fn();
     window.addEventListener('popstate', underlyingRouteListener);
 
     try {
-      BackStackService.push('drawer-1', () => closedOrder.push('drawer-1'));
+      BackStackService.push('sheet-1', () => closedOrder.push('sheet-1'));
+      BackStackService.push('tab-step-1', () => closedOrder.push('tab-step-1'), {
+        url: '/test-screen?tab=security',
+      });
+      expect(window.location.search).toBe('?tab=security');
       BackStackService.push('modal-1', () => closedOrder.push('modal-1'));
       BackStackService.push('confirm-1', () => closedOrder.push('confirm-1'));
 
-      expect(BackStackService.getDepth()).toBe(3);
+      expect(BackStackService.getDepth()).toBe(4);
 
       window.dispatchEvent(new PopStateEvent('popstate'));
       expect(closedOrder).toEqual(['confirm-1']);
-      expect(BackStackService.getDepth()).toBe(2);
-      expect(underlyingRouteListener).not.toHaveBeenCalled();
 
       window.dispatchEvent(new PopStateEvent('popstate'));
       expect(closedOrder).toEqual(['confirm-1', 'modal-1']);
-      expect(BackStackService.getDepth()).toBe(1);
-      expect(underlyingRouteListener).not.toHaveBeenCalled();
 
       window.dispatchEvent(new PopStateEvent('popstate'));
-      expect(closedOrder).toEqual(['confirm-1', 'modal-1', 'drawer-1']);
+      expect(closedOrder).toEqual(['confirm-1', 'modal-1', 'tab-step-1']);
+
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      expect(closedOrder).toEqual(['confirm-1', 'modal-1', 'tab-step-1', 'sheet-1']);
       expect(BackStackService.getDepth()).toBe(0);
       expect(underlyingRouteListener).not.toHaveBeenCalled();
 
@@ -48,9 +51,10 @@ describe('BackStackService & useBackStackEntry', () => {
     }
   });
 
-  it('is idempotent for duplicate push ids and cleans up via useBackStackEntry unmount/close', () => {
+  it('is idempotent for duplicate push ids and cleans up via useBackStackEntry & removePrefix', () => {
     const onBack = vi.fn();
     const backSpy = vi.spyOn(window.history, 'back');
+    const goSpy = vi.spyOn(window.history, 'go');
 
     const { rerender, unmount } = renderHook(
       ({ open }) =>
@@ -74,7 +78,15 @@ describe('BackStackService & useBackStackEntry', () => {
     expect(backSpy).toHaveBeenCalledTimes(1);
     expect(onBack).not.toHaveBeenCalled();
 
+    BackStackService.push('tabs:1', () => {});
+    BackStackService.push('tabs:2', () => {});
+    BackStackService.push('tabs:3', () => {});
+    expect(BackStackService.removePrefix('tabs:')).toBe(3);
+    expect(goSpy).toHaveBeenCalledWith(-3);
+    expect(BackStackService.getDepth()).toBe(0);
+
     backSpy.mockRestore();
+    goSpy.mockRestore();
     unmount();
   });
 });
