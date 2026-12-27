@@ -117,7 +117,7 @@ describe('ThemeEngineService', () => {
         customPrimaryHex: 'not-a-hex',
       };
       const tokens = resolveEffectiveModeTokens(prefs, 'dark');
-      expect(tokens.primary).toBe(SEED_PALETTES['cupertino-blue'].dark.primary);
+      expect(tokens.primary).toBe(SEED_PALETTES['graphite-mono'].dark.primary);
     });
   });
 

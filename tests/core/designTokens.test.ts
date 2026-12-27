@@ -11,7 +11,7 @@ describe('designTokens', () => {
   describe('DEFAULT_THEME_PREFERENCES', () => {
     it('provides sensible dark mode defaults', () => {
       expect(DEFAULT_THEME_PREFERENCES.mode).toBe('dark');
-      expect(DEFAULT_THEME_PREFERENCES.seedPalette).toBe('cupertino-blue');
+      expect(DEFAULT_THEME_PREFERENCES.seedPalette).toBe('graphite-mono');
       expect(DEFAULT_THEME_PREFERENCES.radiusScale).toBe('squircle');
       expect(DEFAULT_THEME_PREFERENCES.customRadiusPx).toBe(12);
       expect(DEFAULT_THEME_PREFERENCES.density).toBe('comfortable');
