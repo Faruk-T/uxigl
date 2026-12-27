@@ -31,7 +31,7 @@ const ACCENT_HEX: Record<AgoraAccentId, string> = {
   violet: '#8b5cf6',
   blue: '#3b82f6',
   emerald: '#10b981',
-  amber: '#f59e0b',
+  rose: '#f43f5e',
 };
 
 function renderStepIcon(icon: AgoraStepIconName) {

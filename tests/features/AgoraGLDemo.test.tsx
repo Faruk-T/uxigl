@@ -240,7 +240,7 @@ describe('AgoraGLDemo', () => {
     fireEvent.click(screen.getByTestId('agentman-accent-emerald'));
     expect(root).toHaveAttribute('data-accent', 'emerald');
 
-    fireEvent.click(screen.getByTestId('agentman-accent-amber'));
-    expect(root).toHaveAttribute('data-accent', 'amber');
+    fireEvent.click(screen.getByTestId('agentman-accent-rose'));
+    expect(root).toHaveAttribute('data-accent', 'rose');
   });
 });

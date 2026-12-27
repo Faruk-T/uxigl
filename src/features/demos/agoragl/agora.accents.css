@@ -83,30 +83,30 @@
   --ag-aurora-3: rgba(52, 211, 153, 0.14);
 }
 
-/* Amber Accent */
-.ag-shell[data-accent='amber'] {
-  --ag-violet: #d97706;
-  --ag-violet-soft: rgba(245, 158, 11, 0.14);
-  --ag-violet-border: rgba(217, 119, 6, 0.36);
-  --ag-violet-text: #b45309;
-  --ag-active-row: rgba(245, 158, 11, 0.14);
-  --ag-active-row-border: rgba(217, 119, 6, 0.38);
-  --ag-aurora-1: rgba(245, 158, 11, 0.2);
-  --ag-aurora-2: rgba(249, 115, 22, 0.16);
-  --ag-aurora-3: rgba(234, 179, 8, 0.14);
+/* Rose Accent */
+.ag-shell[data-accent='rose'] {
+  --ag-violet: #e11d48;
+  --ag-violet-soft: rgba(225, 29, 72, 0.12);
+  --ag-violet-border: rgba(225, 29, 72, 0.34);
+  --ag-violet-text: #be123c;
+  --ag-active-row: rgba(225, 29, 72, 0.11);
+  --ag-active-row-border: rgba(225, 29, 72, 0.36);
+  --ag-aurora-1: rgba(244, 63, 94, 0.18);
+  --ag-aurora-2: rgba(236, 72, 153, 0.15);
+  --ag-aurora-3: rgba(168, 85, 247, 0.12);
 }
 
-.ag-shell.is-dark[data-accent='amber'] {
-  --ag-violet: #fbbf24;
-  --ag-violet-soft: rgba(245, 158, 11, 0.22);
-  --ag-violet-border: rgba(251, 191, 36, 0.42);
-  --ag-violet-text: #fde68a;
-  --ag-active-row: rgba(245, 158, 11, 0.22);
-  --ag-active-row-border: rgba(251, 191, 36, 0.42);
-  --ag-aurora-bg-dark: #161108;
-  --ag-aurora-1: rgba(245, 158, 11, 0.26);
-  --ag-aurora-2: rgba(249, 115, 22, 0.2);
-  --ag-aurora-3: rgba(234, 179, 8, 0.13);
+.ag-shell.is-dark[data-accent='rose'] {
+  --ag-violet: #fb7185;
+  --ag-violet-soft: rgba(244, 63, 94, 0.22);
+  --ag-violet-border: rgba(251, 113, 133, 0.42);
+  --ag-violet-text: #fda4af;
+  --ag-active-row: rgba(244, 63, 94, 0.2);
+  --ag-active-row-border: rgba(251, 113, 133, 0.42);
+  --ag-aurora-bg-dark: #160a10;
+  --ag-aurora-1: rgba(244, 63, 94, 0.28);
+  --ag-aurora-2: rgba(236, 72, 153, 0.2);
+  --ag-aurora-3: rgba(168, 85, 247, 0.14);
 }
 
 /* Make progress bars react to active accent */

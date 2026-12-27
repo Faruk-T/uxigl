@@ -23,7 +23,7 @@ const TABS: readonly GlassTabOption<AgoraTabId>[] = [
   { value: 'changes', label: 'Changes' },
 ];
 
-export type AgoraAccentId = 'violet' | 'blue' | 'emerald' | 'amber';
+export type AgoraAccentId = 'violet' | 'blue' | 'emerald' | 'rose';
 
 export interface AgoraTopbarProps {
   agent: AgoraAgent;
@@ -44,7 +44,7 @@ const ACCENT_SWATCHES: readonly { id: AgoraAccentId; label: string; color: strin
   { id: 'violet', label: 'Purple accent', color: '#8b5cf6' },
   { id: 'blue', label: 'Blue accent', color: '#3b82f6' },
   { id: 'emerald', label: 'Emerald accent', color: '#10b981' },
-  { id: 'amber', label: 'Amber accent', color: '#f59e0b' },
+  { id: 'rose', label: 'Rose accent', color: '#f43f5e' },
 ];
 
 export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
