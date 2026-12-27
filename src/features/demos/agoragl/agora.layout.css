@@ -21,7 +21,7 @@
 .ag-topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 200;
   height: 46px;
   padding: 0 12px;
   display: flex;

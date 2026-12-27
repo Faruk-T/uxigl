@@ -224,7 +224,7 @@
 .ag-step-card:hover,
 .ag-step-card:focus-within,
 .ag-step-card.is-tooltip-open {
-  z-index: 60;
+  z-index: 10;
 }
 
 .ag-step-card.is-completed {
