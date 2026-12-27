@@ -292,6 +292,19 @@ describe('AgoraGLDemo', () => {
       expect(pipeline).toHaveTextContent('Web Test (7s)');
       expect(pipeline).toHaveTextContent('Compact (Done)');
       expect(pipeline.querySelectorAll('.ag-pipe-stage.is-done')).toHaveLength(5);
+
+      // Restart replays cleanly from step 01
+      fireEvent.click(screen.getByRole('button', { name: /Restart/i }));
+      expect(screen.getByTestId('agora-step-01')).toHaveTextContent(/Running/i);
+      expect(screen.getByTestId('agora-step-02')).toHaveTextContent(/Queued/i);
+      expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Queued/i);
+
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+
+      expect(screen.getByTestId('agora-step-01')).toHaveTextContent(/Completed/i);
+      expect(screen.getByTestId('agora-step-02')).toHaveTextContent(/Running/i);
     } finally {
       vi.useRealTimers();
     }
