@@ -87,7 +87,7 @@ export const AgoraSettingsPopover: React.FC<AgoraSettingsPopoverProps> = ({
           <div className="ag-settings-row">
             <span>Render Mode</span>
             <QualityModeToggle
-              locale="tr"
+              locale="en"
               className="ag-quality-btn"
               data-testid="agoragl-quality-toggle"
             />

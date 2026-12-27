@@ -433,8 +433,8 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
         actions={commandActions}
-        placeholder="Ajan, sekme, terminal, dosya veya komut ara..."
-        dialogLabel="AgentMan Komut Paleti"
+        placeholder="Search agents, tabs, shells, files, or commands..."
+        dialogLabel="AgentMan Command Palette"
         className={`ag-cmd-palette${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
         backdropClassName={`ag-cmd-backdrop${isDark ? ' is-dark' : ''}`}
       />

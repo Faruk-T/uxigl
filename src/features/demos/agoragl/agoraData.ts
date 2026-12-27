@@ -27,7 +27,7 @@ const VIOLET_305_STEPS: AgoraStepCard[] = [
     tooltipLabel: 'Tooltip',
     tooltipTitle: 'Agent Output (Full Transcript)',
     tooltipBody:
-      '"agent-69\'un kendi ağacındaki son testler de iyi gidiyor: şimdiye kadar 930 test geçti, hata yok. Kabul testinin ilk iki durumunu da yazmaya başladı. Sahte ajanlar kendilerine gerçekten ne yazıldığını kendileri kaydedecek..."',
+      '"Recent tests on agent-69\'s worktree are green: 930 passed with zero errors. The first two acceptance test cases are underway, and mock agents now record exact incoming payloads."',
     footerHint: 'Hover to view full agent output',
     statusLabel: 'Completed (7s)',
     statusState: 'completed',

@@ -175,13 +175,13 @@ describe('AgoraGLDemo', () => {
 
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
 
-    const dialog = screen.getByRole('dialog', { name: 'AgentMan Komut Paleti' });
+    const dialog = screen.getByRole('dialog', { name: 'AgentMan Command Palette' });
     expect(dialog).toBeInTheDocument();
     expect(dialog.className).toContain('ag-cmd-palette');
     expect(dialog.className).toContain('is-dark');
 
     const input = screen.getByPlaceholderText(
-      'Ajan, sekme, terminal, dosya veya komut ara...',
+      'Search agents, tabs, shells, files, or commands...',
     );
     fireEvent.change(input, { target: { value: 'shell-2' } });
     fireEvent.click(screen.getByRole('option', { name: /shell-2 · truncgil-mesh/i }));

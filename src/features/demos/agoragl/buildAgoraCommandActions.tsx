@@ -61,8 +61,8 @@ export function buildAgoraCommandActions({
     {
       id: 'tab-conversation',
       title: 'Conversation',
-      subtitle: 'Pipeline adımları, transkriptler ve mesaj bestecisi',
-      category: 'Görünüm',
+      subtitle: 'Pipeline stages, transcripts, and message composer',
+      category: 'View',
       icon: <MessageSquare size={16} aria-hidden="true" />,
       shortcut: '1',
       onSelect: () => onSelectTab('conversation'),
@@ -70,8 +70,8 @@ export function buildAgoraCommandActions({
     {
       id: 'tab-terminal',
       title: 'Terminal',
-      subtitle: 'Canlı kabuk oturumları ve etkileşimli komut satırı',
-      category: 'Görünüm',
+      subtitle: 'Live shell sessions and interactive command prompt',
+      category: 'View',
       icon: <TerminalSquare size={16} aria-hidden="true" />,
       shortcut: '2',
       onSelect: () => onSelectTab('terminal'),
@@ -79,8 +79,8 @@ export function buildAgoraCommandActions({
     {
       id: 'tab-files',
       title: 'Files',
-      subtitle: 'Çalışma alanı dosyaları ve satır numaralı kaynak görüntüleyici',
-      category: 'Görünüm',
+      subtitle: 'Workspace files and syntax-highlighted code viewer',
+      category: 'View',
       icon: <FileCode2 size={16} aria-hidden="true" />,
       shortcut: '3',
       onSelect: () => onSelectTab('files'),
@@ -88,8 +88,8 @@ export function buildAgoraCommandActions({
     {
       id: 'tab-changes',
       title: 'Changes',
-      subtitle: 'Git diff, stage/unstage ve Unified / Split karşılaştırma',
-      category: 'Görünüm',
+      subtitle: 'Git diff, stage/unstage, and Unified / Split view',
+      category: 'View',
       icon: <GitCommitHorizontal size={16} aria-hidden="true" />,
       shortcut: '4',
       onSelect: () => onSelectTab('changes'),
@@ -97,16 +97,16 @@ export function buildAgoraCommandActions({
     {
       id: 'act-restart',
       title: 'Restart Agent',
-      subtitle: 'Seçili ajanı yeniden başlat ve mesh durumunu eşitle',
-      category: 'Aksiyon',
+      subtitle: 'Restart the selected agent and re-sync mesh state',
+      category: 'Action',
       icon: <RotateCcw size={16} aria-hidden="true" />,
       onSelect: onRestart,
     },
     {
       id: 'act-stop',
       title: isStopped ? 'Start Agent' : 'Stop Agent',
-      subtitle: isStopped ? 'Durdurulmuş ajanı tekrar çalıştır' : 'Aktif ajan yürütmesini durdur',
-      category: 'Aksiyon',
+      subtitle: isStopped ? 'Resume paused agent execution' : 'Pause active agent execution',
+      category: 'Action',
       icon: isStopped ? (
         <Play size={16} aria-hidden="true" />
       ) : (
@@ -117,8 +117,8 @@ export function buildAgoraCommandActions({
     {
       id: 'act-theme',
       title: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-      subtitle: 'AgentMan arayüz temasını açık / koyu olarak değiştir',
-      category: 'Tema',
+      subtitle: 'Toggle AgentMan interface theme between dark and light',
+      category: 'Theme',
       icon: isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />,
       onSelect: onToggleTheme,
     },
@@ -126,17 +126,17 @@ export function buildAgoraCommandActions({
       id: 'act-quality',
       title: isQualityMode ? 'Switch to Performance Mode' : 'Enable Quality Mode (Liquid Glass)',
       subtitle: isQualityMode
-        ? 'Blur efektlerini kapatıp Performans moduna geç'
-        : 'Ambient aurora ve Liquid Glass cam yüzeylerini aç',
-      category: 'Mod',
+        ? 'Disable optical blur and switch to Performance mode'
+        : 'Enable ambient aurora and WebGL2 Liquid Glass surfaces',
+      category: 'Mode',
       icon: <Sparkles size={16} aria-hidden="true" />,
       onSelect: onToggleQuality,
     },
     {
       id: 'act-bypass',
       title: bypassPermissions ? 'Disable Bypass Permissions' : 'Enable Bypass Permissions',
-      subtitle: 'Ajan izin onay davranışını değiştir',
-      category: 'Aksiyon',
+      subtitle: 'Toggle agent permission confirmation behavior',
+      category: 'Action',
       icon: <ShieldCheck size={16} aria-hidden="true" />,
       onSelect: onToggleBypass,
     },
@@ -147,7 +147,7 @@ export function buildAgoraCommandActions({
       id: `agent-${agent.id}`,
       title: agent.name,
       subtitle: `${agent.machine} / ${agent.folder} · ${agent.model} · ${agent.branch}`,
-      category: agent.isLeader ? 'Leader Ajan' : 'Ajan',
+      category: agent.isLeader ? 'Leader Agent' : 'Agent',
       icon: <User size={16} color={agent.accentColor} aria-hidden="true" />,
       onSelect: () => {
         onSelectAgent(agent.id);
@@ -172,7 +172,7 @@ export function buildAgoraCommandActions({
       id: `file-${file.id}`,
       title: file.path,
       subtitle: `${file.language} · ${file.sizeLabel} · ${file.updatedAt}`,
-      category: file.status ? `Dosya (${file.status})` : 'Dosya',
+      category: file.status ? `File (${file.status})` : 'File',
       icon: <FileCode2 size={15} aria-hidden="true" />,
       onSelect: () => onSelectTab('files'),
     });
@@ -182,7 +182,7 @@ export function buildAgoraCommandActions({
     actions.push({
       id: `diff-${diff.id}`,
       title: diff.path,
-      subtitle: `+${diff.additions} / -${diff.deletions} değişiklik`,
+      subtitle: `+${diff.additions} / -${diff.deletions} changes`,
       category: `Diff (${diff.status})`,
       icon: <GitCommitHorizontal size={15} aria-hidden="true" />,
       onSelect: () => onSelectTab('changes'),
