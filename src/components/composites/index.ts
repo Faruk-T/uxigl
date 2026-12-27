@@ -1,6 +1,7 @@
 export * from './Card/Card';
 export * from './SegmentedControl/SegmentedControl';
 export * from './Tabs/Tabs';
+export * from './ResponsiveSidebarTabs';
 export * from './Accordion/Accordion';
 export * from './Modal/Modal';
 export * from './Drawer/Drawer';

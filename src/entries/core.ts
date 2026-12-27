@@ -15,6 +15,7 @@ export * from '../components/primitives';
 export * from '../components/composites/Card/Card';
 export * from '../components/composites/SegmentedControl/SegmentedControl';
 export * from '../components/composites/Tabs/Tabs';
+export * from '../components/composites/ResponsiveSidebarTabs';
 export * from '../components/composites/Accordion/Accordion';
 export * from '../components/composites/Modal/Modal';
 export * from '../components/composites/Drawer/Drawer';
@@ -54,6 +55,10 @@ export {
   useBackStackEntry,
   type UseBackStackEntryOptions,
 } from '../hooks/useBackStackEntry';
+export {
+  useHorizontalTabSwipe,
+  type UseHorizontalTabSwipeOptions,
+} from '../hooks/useHorizontalTabSwipe';
 
 // Core Contracts, Tokens & Services
 export * from '../core/contracts/ComponentContracts';

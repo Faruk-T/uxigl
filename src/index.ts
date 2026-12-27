@@ -118,6 +118,10 @@ export {
   useBackStackEntry,
   type UseBackStackEntryOptions,
 } from './hooks/useBackStackEntry';
+export {
+  useHorizontalTabSwipe,
+  type UseHorizontalTabSwipeOptions,
+} from './hooks/useHorizontalTabSwipe';
 
 // 6. Core Contracts, Tokens & Services
 export * from './core/contracts/ComponentContracts';
