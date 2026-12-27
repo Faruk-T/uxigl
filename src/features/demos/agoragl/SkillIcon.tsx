@@ -47,7 +47,8 @@ export function resolveSkillIconUrl(
         REGISTRY.extensions[key] ||
         (isDark ? REGISTRY.defaultIcon : REGISTRY.defaultIconLight);
 
-  return `${REGISTRY.cdnBase}/${iconId}.svg`;
+  const theme = isDark ? 'dark' : 'light';
+  return `${REGISTRY.cdnBase}?i=${iconId}&theme=${theme}`;
 }
 
 export const SkillIcon: React.FC<SkillIconProps> = ({

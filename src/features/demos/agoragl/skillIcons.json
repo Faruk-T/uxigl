@@ -1,45 +1,30 @@
 {
-  "cdnBase": "https://cdn.jsdelivr.net/gh/LelouchFR/skill-icons@main/icons",
+  "cdnBase": "https://skillicons.dev/icons",
   "extensions": {
-    "ts": "TypeScript",
-    "tsx": "React-Dark",
-    "js": "JavaScript",
-    "jsx": "React-Dark",
-    "json": "NodeJS-Dark",
-    "css": "CSS",
-    "html": "HTML",
-    "md": "Markdown-Dark",
-    "py": "Python-Dark",
-    "rs": "Rust",
-    "sh": "Bash-Dark",
-    "yml": "GitHubActions-Dark",
-    "yaml": "GitHubActions-Dark",
-    "svg": "SVG-Dark"
+    "ts": "ts",
+    "tsx": "react",
+    "js": "js",
+    "jsx": "react",
+    "json": "nodejs",
+    "css": "css",
+    "html": "html",
+    "md": "markdown",
+    "py": "python",
+    "rs": "rust",
+    "sh": "bash",
+    "yml": "githubactions",
+    "yaml": "githubactions",
+    "svg": "svg"
   },
-  "extensionsLight": {
-    "tsx": "React-Light",
-    "jsx": "React-Light",
-    "json": "NodeJS-Light",
-    "md": "Markdown-Light",
-    "py": "Python-Light",
-    "sh": "Bash-Light",
-    "yml": "GitHubActions-Light",
-    "yaml": "GitHubActions-Light",
-    "svg": "SVG-Light"
-  },
+  "extensionsLight": {},
   "os": {
-    "ubuntu": "Ubuntu-Dark",
-    "windows": "Windows-Dark",
-    "macos": "Apple-Dark",
-    "linux": "Linux-Dark",
-    "docker": "Docker"
+    "ubuntu": "ubuntu",
+    "windows": "windows",
+    "macos": "apple",
+    "linux": "linux",
+    "docker": "docker"
   },
-  "osLight": {
-    "ubuntu": "Ubuntu-Light",
-    "windows": "Windows-Light",
-    "macos": "Apple-Light",
-    "linux": "Linux-Light"
-  },
-  "defaultIcon": "VSCode-Dark",
-  "defaultIconLight": "VSCode-Light"
+  "osLight": {},
+  "defaultIcon": "vscode",
+  "defaultIconLight": "vscode"
 }
