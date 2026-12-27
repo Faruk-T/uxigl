@@ -63,4 +63,36 @@ describe('RangeSlider mobile touch drag optimization', () => {
     const lastValue = onChange.mock.calls[onChange.mock.calls.length - 1][0];
     expect(lastValue).toBe(80);
   });
+
+  it('throttles rapid drag commits to keep 60fps glass thumb responsive and flushes final value on pointerup', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <RangeSlider value={10} min={0} max={100} step={1} showValue={false} onChange={onChange} aria-label="Scale" />
+    );
+
+    const track = container.querySelector('.touch-none') as HTMLElement;
+    vi.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      right: 200,
+      bottom: 40,
+      width: 200,
+      height: 40,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.pointerDown(track, { button: 0, pointerId: 2, pointerType: 'mouse', clientX: 20, clientY: 20 });
+    onChange.mockClear();
+    for (let x = 30; x <= 140; x += 10) {
+      fireEvent.pointerMove(track, { button: 0, pointerId: 2, pointerType: 'mouse', clientX: x, clientY: 20 });
+    }
+    // No synchronous parent state storm during rapid mouse moves
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.pointerUp(track, { button: 0, pointerId: 2, pointerType: 'mouse', clientX: 140, clientY: 20 });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(70);
+  });
 });
