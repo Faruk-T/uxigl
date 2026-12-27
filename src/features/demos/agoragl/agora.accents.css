@@ -1,0 +1,106 @@
+/* AgentMan Accent Presets — 4 Theme-Aware Palettes (Light & Dark) */
+
+.ag-accent-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-surface-subtle);
+  flex-shrink: 0;
+}
+
+.ag-accent-swatch {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ag-accent-swatch:hover {
+  transform: scale(1.14);
+}
+
+.ag-accent-swatch.is-active {
+  border-color: var(--ag-text);
+  box-shadow: 0 0 0 2px var(--ag-surface);
+}
+
+/* Blue Accent */
+.ag-shell[data-accent='blue'] {
+  --ag-violet: #2563eb;
+  --ag-violet-soft: rgba(37, 99, 235, 0.13);
+  --ag-violet-border: rgba(37, 99, 235, 0.34);
+  --ag-violet-text: #1d4ed8;
+  --ag-active-row: rgba(37, 99, 235, 0.12);
+  --ag-active-row-border: rgba(37, 99, 235, 0.36);
+}
+
+.ag-shell.is-dark[data-accent='blue'] {
+  --ag-violet: #60a5fa;
+  --ag-violet-soft: rgba(59, 130, 246, 0.24);
+  --ag-violet-border: rgba(96, 165, 250, 0.42);
+  --ag-violet-text: #93c5fd;
+  --ag-active-row: rgba(59, 130, 246, 0.24);
+  --ag-active-row-border: rgba(96, 165, 250, 0.42);
+}
+
+/* Emerald Accent */
+.ag-shell[data-accent='emerald'] {
+  --ag-violet: #059669;
+  --ag-violet-soft: rgba(16, 185, 129, 0.13);
+  --ag-violet-border: rgba(5, 150, 105, 0.34);
+  --ag-violet-text: #047857;
+  --ag-active-row: rgba(16, 185, 129, 0.12);
+  --ag-active-row-border: rgba(5, 150, 105, 0.36);
+}
+
+.ag-shell.is-dark[data-accent='emerald'] {
+  --ag-violet: #34d399;
+  --ag-violet-soft: rgba(16, 185, 129, 0.22);
+  --ag-violet-border: rgba(52, 211, 153, 0.4);
+  --ag-violet-text: #6ee7b7;
+  --ag-active-row: rgba(16, 185, 129, 0.22);
+  --ag-active-row-border: rgba(52, 211, 153, 0.4);
+}
+
+/* Amber Accent */
+.ag-shell[data-accent='amber'] {
+  --ag-violet: #d97706;
+  --ag-violet-soft: rgba(245, 158, 11, 0.14);
+  --ag-violet-border: rgba(217, 119, 6, 0.36);
+  --ag-violet-text: #b45309;
+  --ag-active-row: rgba(245, 158, 11, 0.14);
+  --ag-active-row-border: rgba(217, 119, 6, 0.38);
+}
+
+.ag-shell.is-dark[data-accent='amber'] {
+  --ag-violet: #fbbf24;
+  --ag-violet-soft: rgba(245, 158, 11, 0.22);
+  --ag-violet-border: rgba(251, 191, 36, 0.42);
+  --ag-violet-text: #fde68a;
+  --ag-active-row: rgba(245, 158, 11, 0.22);
+  --ag-active-row-border: rgba(251, 191, 36, 0.42);
+}
+
+/* Make progress bars react to active accent */
+.ag-shell .ag-progress-fill {
+  background: linear-gradient(90deg, var(--ag-violet) 0%, var(--ag-violet-text) 100%);
+}
+
+@media (max-width: 640px) {
+  .ag-accent-picker {
+    padding: 0 5px;
+    gap: 4px;
+  }
+
+  .ag-accent-swatch {
+    width: 12px;
+    height: 12px;
+  }
+}

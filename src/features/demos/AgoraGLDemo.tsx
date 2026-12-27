@@ -11,13 +11,14 @@ import './agoragl/agora.glass.css';
 import './agoragl/agora.cmd.css';
 import './agoragl/agora.syntax.css';
 import './agoragl/agora.modal.css';
+import './agoragl/agora.accents.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
   AGORA_FILES,
   AGORA_TERMINAL_SESSIONS,
 } from './agoragl/agoraWorkspaceData';
-import { AgoraTopbar } from './agoragl/AgoraTopbar';
+import { AgoraTopbar, type AgoraAccentId } from './agoragl/AgoraTopbar';
 import { AgoraSidebar } from './agoragl/AgoraSidebar';
 import { AgoraConversationView } from './agoragl/AgoraConversationView';
 import { AgoraTerminalView } from './agoragl/AgoraTerminalView';
@@ -107,6 +108,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
     AGORA_DEFAULT_AGENT_ID,
   );
   const [activeTab, setActiveTab] = useState<AgoraTabId>(initialTab);
+  const [accent, setAccent] = useState<AgoraAccentId>('violet');
   const [isStopped, setIsStopped] = useState(false);
   const [bypassPermissions, setBypassPermissions] = useState(true);
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
@@ -290,14 +292,17 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   return (
     <div
       className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+      data-accent={accent}
       data-render-mode={isQualityMode ? 'quality' : 'performance'}
       data-testid="agoragl-demo-root"
     >
       <AgoraTopbar
         agent={activeAgent}
         activeTab={activeTab}
+        accent={accent}
         isDark={isDark}
         isStopped={isStopped}
+        onAccentChange={setAccent}
         onTabChange={setActiveTab}
         onToggleTheme={() => setMode(isDark ? 'light' : 'dark')}
         onRestart={handleRestart}

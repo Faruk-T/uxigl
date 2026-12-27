@@ -18,11 +18,15 @@ const TABS: readonly { id: AgoraTabId; label: string }[] = [
   { id: 'changes', label: 'Changes' },
 ];
 
+export type AgoraAccentId = 'violet' | 'blue' | 'emerald' | 'amber';
+
 export interface AgoraTopbarProps {
   agent: AgoraAgent;
   activeTab: AgoraTabId;
+  accent: AgoraAccentId;
   isDark: boolean;
   isStopped: boolean;
+  onAccentChange: (accent: AgoraAccentId) => void;
   onTabChange: (tab: AgoraTabId) => void;
   onToggleTheme: () => void;
   onRestart: () => void;
@@ -30,11 +34,20 @@ export interface AgoraTopbarProps {
   onOpenSidebar: () => void;
 }
 
+const ACCENT_SWATCHES: readonly { id: AgoraAccentId; label: string; color: string }[] = [
+  { id: 'violet', label: 'Purple accent', color: '#8b5cf6' },
+  { id: 'blue', label: 'Blue accent', color: '#3b82f6' },
+  { id: 'emerald', label: 'Emerald accent', color: '#10b981' },
+  { id: 'amber', label: 'Amber accent', color: '#f59e0b' },
+];
+
 export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   agent,
   activeTab,
+  accent,
   isDark,
   isStopped,
+  onAccentChange,
   onTabChange,
   onToggleTheme,
   onRestart,
@@ -83,6 +96,30 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
       </div>
 
       <div className="ag-topbar-right">
+        <div
+          className="ag-accent-picker"
+          role="radiogroup"
+          aria-label="Accent color"
+        >
+          {ACCENT_SWATCHES.map((swatch) => {
+            const isActive = accent === swatch.id;
+            return (
+              <button
+                key={swatch.id}
+                type="button"
+                role="radio"
+                aria-checked={isActive}
+                aria-label={swatch.label}
+                title={swatch.label}
+                data-testid={`agentman-accent-${swatch.id}`}
+                className={`ag-accent-swatch${isActive ? ' is-active' : ''}`}
+                style={{ backgroundColor: swatch.color }}
+                onClick={() => onAccentChange(swatch.id)}
+              />
+            );
+          })}
+        </div>
+
         <QualityModeToggle
           locale="tr"
           compact
