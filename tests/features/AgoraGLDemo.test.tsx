@@ -236,8 +236,8 @@ describe('AgoraGLDemo', () => {
     const tsImg = screen
       .getByLabelText('Workspace files')
       .querySelector('img[data-skill-icon="src/mesh/syncRules.ts"]');
-    expect(tsImg?.getAttribute('src')).toContain('LelouchFR/skill-icons');
-    expect(tsImg?.getAttribute('src')).toContain('TypeScript.svg');
+    expect(tsImg?.getAttribute('src')).toContain('skillicons.dev/icons');
+    expect(tsImg?.getAttribute('src')).toContain('i=ts');
   });
 
   it('switches accent color and toggles background aurora inside Theme Settings popover', () => {
