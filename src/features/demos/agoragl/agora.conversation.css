@@ -227,24 +227,56 @@
   z-index: 60;
 }
 
-.ag-step-card.tone-emerald {
-  border-color: var(--ag-emerald-border);
-  background: var(--ag-emerald-card);
+.ag-step-card.is-completed {
+  border-color: var(--ag-border);
+  background: var(--ag-surface-subtle);
+  opacity: 0.7;
+  transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
-.ag-step-card.tone-teal {
-  border-color: var(--ag-teal-border);
-  background: var(--ag-teal-card);
+.ag-step-card.is-completed:hover,
+.ag-step-card.is-completed:focus-within {
+  opacity: 0.96;
+  border-color: var(--ag-border-strong);
 }
 
-.ag-step-card.tone-violet {
-  border-color: var(--ag-violet-border);
-  background: var(--ag-violet-card);
+.ag-step-card.is-completed .ag-step-icon-box {
+  background: var(--ag-badge-bg);
+  color: var(--ag-text-muted);
 }
 
-.ag-step-card.tone-amber {
+.ag-step-card.is-completed .ag-step-rail {
+  color: var(--ag-text-muted);
+}
+
+.ag-step-card.is-queued {
+  border-color: var(--ag-border);
+  background: var(--ag-surface);
+  opacity: 0.56;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.ag-step-card.is-queued:hover,
+.ag-step-card.is-queued:focus-within {
+  opacity: 0.88;
+}
+
+.ag-step-card.is-running {
+  opacity: 1;
   border-color: var(--ag-amber-border);
   background: var(--ag-amber-card);
+  box-shadow:
+    0 0 0 1px var(--ag-amber-border),
+    0 12px 32px -12px rgba(245, 158, 11, 0.34);
+}
+
+.ag-step-card.is-running .ag-step-rail {
+  color: var(--ag-amber);
+}
+
+.ag-step-card.is-running .ag-step-icon-box {
+  background: var(--ag-amber-soft);
+  color: var(--ag-amber);
 }
 
 .ag-step-rail {

@@ -1,21 +1,6 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  Archive,
-  ArrowUp,
-  CheckCircle2,
-  Circle,
-  GitBranch,
-  Info,
-  Loader2,
-  MessageSquare,
-  Paperclip,
-  Play,
-  ShieldCheck,
-  Sparkles,
-  TerminalSquare,
-  Zap,
-} from 'lucide-react';
+import { GoogleIcon } from '../../../components/primitives';
 import {
   GlassButton,
   GlassInput,
@@ -39,19 +24,19 @@ const ACCENT_HEX: Record<AgoraAccentId, string> = {
 function renderStepIcon(icon: AgoraStepIconName) {
   switch (icon) {
     case 'zap':
-      return <Zap size={16} aria-hidden="true" />;
+      return <GoogleIcon name="bolt" filled size={18} />;
     case 'git-branch':
-      return <GitBranch size={16} aria-hidden="true" />;
+      return <GoogleIcon name="device_hub" filled size={17} />;
     case 'shield-check':
-      return <ShieldCheck size={16} aria-hidden="true" />;
+      return <GoogleIcon name="verified_user" filled size={17} />;
     case 'play':
-      return <Play size={14} fill="currentColor" aria-hidden="true" />;
+      return <GoogleIcon name="play_arrow" filled size={19} />;
     case 'archive':
-      return <Archive size={16} aria-hidden="true" />;
+      return <GoogleIcon name="inventory_2" filled size={17} />;
     case 'terminal':
-      return <TerminalSquare size={16} aria-hidden="true" />;
+      return <GoogleIcon name="terminal" filled size={17} />;
     default:
-      return <MessageSquare size={15} aria-hidden="true" />;
+      return <GoogleIcon name="chat_bubble" filled size={16} />;
   }
 }
 
@@ -156,11 +141,11 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
               >
                 <span className="ag-pipe-icon" aria-hidden="true">
                   {stage.state === 'done' ? (
-                    <CheckCircle2 size={15} />
+                    <GoogleIcon name="check_circle" filled size={15} />
                   ) : stage.state === 'running' ? (
-                    <Play size={13} fill="currentColor" />
+                    <GoogleIcon name="play_circle" filled size={15} />
                   ) : (
-                    <Circle size={14} />
+                    <GoogleIcon name="schedule" filled size={14} />
                   )}
                 </span>
                 <span className="ag-pipe-label">{stage.label}</span>
@@ -185,16 +170,16 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
             return (
               <article
                 key={step.id}
-                className={`ag-step-card tone-${step.tone}${isDetailOpen ? ' is-detail-open' : ''}${isTooltipOpen ? ' is-tooltip-open' : ''}`}
+                className={`ag-step-card tone-${step.tone} is-${step.statusState}${isDetailOpen ? ' is-detail-open' : ''}${isTooltipOpen ? ' is-tooltip-open' : ''}`}
                 data-testid={`agora-step-${step.number}`}
               >
                 <div className="ag-step-rail">
                   {step.statusState === 'completed' ? (
-                    <CheckCircle2 size={16} color={`var(--ag-${step.tone === 'slate' ? 'text-muted' : step.tone})`} aria-hidden="true" />
+                    <GoogleIcon name="check_circle" filled size={16} />
                   ) : step.statusState === 'running' ? (
-                    <Loader2 size={16} color="var(--ag-amber)" aria-hidden="true" />
+                    <GoogleIcon name="play_circle" filled size={17} />
                   ) : (
-                    <Circle size={16} color="var(--ag-text-muted)" aria-hidden="true" />
+                    <GoogleIcon name="schedule" filled size={15} />
                   )}
                   <span className="ag-step-num">{step.number}</span>
                 </div>
@@ -261,9 +246,9 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                     {step.footerHint && (
                       <div className="ag-step-footer">
                         {step.footerLoading ? (
-                          <Sparkles size={12} aria-hidden="true" />
+                          <GoogleIcon name="auto_awesome" filled size={13} />
                         ) : (
-                          <Info size={12} aria-hidden="true" />
+                          <GoogleIcon name="info" filled size={13} />
                         )}
                         <span>{step.footerHint}</span>
                       </div>
@@ -274,11 +259,11 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                 <div className="ag-step-actions">
                   <div className={`ag-step-badge is-${step.statusState}`}>
                     {step.statusState === 'completed' ? (
-                      <CheckCircle2 size={12} aria-hidden="true" />
+                      <GoogleIcon name="check_circle" filled size={13} />
                     ) : step.statusState === 'running' ? (
-                      <Play size={10} fill="currentColor" aria-hidden="true" />
+                      <GoogleIcon name="play_arrow" filled size={13} />
                     ) : (
-                      <Circle size={11} aria-hidden="true" />
+                      <GoogleIcon name="schedule" filled size={12} />
                     )}
                     <span>{step.statusLabel}</span>
                   </div>
@@ -317,7 +302,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={`Message ${displayName} or run command...`}
                 aria-label="Message agent or run command"
-                start={<TerminalSquare size={15} color="var(--ag-text-muted)" aria-hidden="true" />}
+                start={<GoogleIcon name="terminal" filled size={16} />}
                 end={
                   <button
                     type="button"
@@ -326,7 +311,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                     aria-label="Attach file"
                     title="Attach file"
                   >
-                    <Paperclip size={14} />
+                    <GoogleIcon name="attach_file" filled size={15} />
                   </button>
                 }
                 clearLabel="Clear message"
@@ -338,12 +323,12 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
               surface="hybrid"
               className="ag-glass-send-btn rounded-full"
               aria-label="Send message"
-              icon={<ArrowUp size={16} aria-hidden="true" />}
+              icon={<GoogleIcon name="arrow_upward" filled size={17} />}
             />
           </div>
         ) : (
           <div className="ag-composer-input-wrap">
-            <TerminalSquare size={15} color="var(--ag-text-muted)" aria-hidden="true" />
+            <GoogleIcon name="terminal" filled size={16} />
             <input
               type="text"
               value={draft}
@@ -358,10 +343,10 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
               aria-label="Attach file"
               title="Attach file"
             >
-              <Paperclip size={15} />
+              <GoogleIcon name="attach_file" filled size={16} />
             </button>
             <button type="submit" className="ag-send-btn" aria-label="Send message">
-              <ArrowUp size={14} />
+              <GoogleIcon name="arrow_upward" filled size={15} />
             </button>
           </div>
         )}
@@ -407,7 +392,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
             }}
           >
             <div className="ag-tooltip-title">
-              <MessageSquare size={12} aria-hidden="true" />
+              <GoogleIcon name="chat_bubble" filled size={13} />
               <span>{openTooltip.step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
             </div>
             <div className="ag-tooltip-body">{openTooltip.step.tooltipBody}</div>
