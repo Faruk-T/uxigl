@@ -106,15 +106,25 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
         <div className="ag-pipeline" aria-label="Execution pipeline">
           {agent.pipelineStages.map((stage, idx) => (
             <React.Fragment key={stage.id}>
-              <div className={`ag-pipe-stage is-${stage.state}`}>
-                {stage.state === 'done' ? (
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                ) : stage.state === 'running' ? (
-                  <Play size={12} fill="currentColor" aria-hidden="true" />
-                ) : (
-                  <Circle size={13} aria-hidden="true" />
-                )}
-                <span>{stage.label}</span>
+              <div
+                className={`ag-pipe-stage is-${stage.state}`}
+                title={stage.label}
+                aria-label={stage.label}
+                tabIndex={0}
+              >
+                <span className="ag-pipe-icon" aria-hidden="true">
+                  {stage.state === 'done' ? (
+                    <CheckCircle2 size={15} />
+                  ) : stage.state === 'running' ? (
+                    <Play size={13} fill="currentColor" />
+                  ) : (
+                    <Circle size={14} />
+                  )}
+                </span>
+                <span className="ag-pipe-label">{stage.label}</span>
+                <span className="ag-pipe-tooltip" aria-hidden="true">
+                  {stage.label}
+                </span>
               </div>
               {idx < agent.pipelineStages.length - 1 && (
                 <div

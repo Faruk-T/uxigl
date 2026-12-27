@@ -1,6 +1,8 @@
 /* AgoraGL Center Conversation, Pipeline Stepper, Cards & Composer */
 
 .ag-center {
+  container-type: inline-size;
+  container-name: ag-center;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -83,10 +85,10 @@
   align-items: center;
   gap: 8px;
   padding: 10px 4px 6px;
-  overflow-x: auto;
 }
 
 .ag-pipe-stage {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -94,6 +96,33 @@
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
+  outline: none;
+}
+
+.ag-pipe-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ag-pipe-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ag-border-strong);
+  background: var(--ag-tooltip-bg);
+  color: var(--ag-text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--ag-tooltip-shadow);
+  pointer-events: none;
+  z-index: 35;
 }
 
 .ag-pipe-stage.is-done {
@@ -111,13 +140,58 @@
 
 .ag-pipe-line {
   flex: 1;
-  min-width: 18px;
+  min-width: 12px;
   height: 1px;
   background: var(--ag-border-strong);
 }
 
 .ag-pipe-line.is-done {
   background: var(--ag-emerald-border);
+}
+
+/* Medium pane width: icon on top, label below */
+@container ag-center (max-width: 680px) {
+  .ag-pipeline {
+    align-items: flex-start;
+  }
+
+  .ag-pipe-stage {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    text-align: center;
+  }
+
+  .ag-pipe-label {
+    max-width: 82px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .ag-pipe-line {
+    margin-top: 8px;
+  }
+}
+
+/* Narrow pane width: icon only + hover/focus tooltip */
+@container ag-center (max-width: 440px) {
+  .ag-pipeline {
+    align-items: center;
+  }
+
+  .ag-pipe-label {
+    display: none;
+  }
+
+  .ag-pipe-line {
+    margin-top: 0;
+  }
+
+  .ag-pipe-stage:hover .ag-pipe-tooltip,
+  .ag-pipe-stage:focus-visible .ag-pipe-tooltip {
+    display: block;
+  }
 }
 
 /* Step Cards */
