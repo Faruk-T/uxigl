@@ -203,6 +203,7 @@
 
 .ag-step-card {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 28px 34px minmax(0, 1fr) auto;
   align-items: flex-start;
@@ -212,6 +213,12 @@
   border: 1px solid var(--ag-slate-border);
   background: var(--ag-slate-card);
   transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.ag-step-card:hover,
+.ag-step-card:focus-within,
+.ag-step-card:has(.ag-tooltip-popover) {
+  z-index: 40;
 }
 
 .ag-step-card.tone-emerald {
@@ -340,7 +347,7 @@
   top: calc(100% + 8px);
   left: 0;
   width: min(330px, 78vw);
-  z-index: 30;
+  z-index: 60;
   padding: 12px 13px;
   border-radius: 10px;
   border: 1px solid var(--ag-border-strong);
