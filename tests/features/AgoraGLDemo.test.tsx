@@ -151,6 +151,7 @@ describe('AgoraGLDemo', () => {
     renderAgora('dark');
 
     const root = screen.getByTestId('agoragl-demo-root');
+    fireEvent.click(screen.getByTestId('agentman-settings-btn'));
     const toggle = screen.getByTestId('agoragl-quality-toggle');
     const initialMode = root.getAttribute('data-render-mode');
 
@@ -231,11 +232,14 @@ describe('AgoraGLDemo', () => {
     expect(tsImg?.getAttribute('src')).toContain('TypeScript.svg');
   });
 
-  it('switches accent color between the 4 header swatches', () => {
+  it('switches accent color and toggles background aurora inside Theme Settings popover', () => {
     renderAgora('dark');
 
     const root = screen.getByTestId('agoragl-demo-root');
     expect(root).toHaveAttribute('data-accent', 'blue');
+
+    fireEvent.click(screen.getByTestId('agentman-settings-btn'));
+    expect(screen.getByTestId('agentman-settings-popover')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('agentman-accent-violet'));
     expect(root).toHaveAttribute('data-accent', 'violet');
@@ -245,6 +249,13 @@ describe('AgoraGLDemo', () => {
 
     fireEvent.click(screen.getByTestId('agentman-accent-rose'));
     expect(root).toHaveAttribute('data-accent', 'rose');
+
+    const auroraToggle = screen.getByTestId('agentman-aurora-toggle');
+    expect(root.className).not.toContain('no-aurora');
+    fireEvent.click(auroraToggle);
+    expect(root.className).toContain('no-aurora');
+    fireEvent.click(auroraToggle);
+    expect(root.className).not.toContain('no-aurora');
   });
 
   it('simulates sequential queue execution automatically', () => {
