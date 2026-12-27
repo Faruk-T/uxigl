@@ -15,7 +15,11 @@ import {
   TerminalSquare,
   Zap,
 } from 'lucide-react';
-import { GlassSwitch } from '../../../components/liquid-glass';
+import {
+  GlassButton,
+  GlassInput,
+  GlassSwitch,
+} from '../../../components/liquid-glass';
 import type {
   AgoraAgent,
   AgoraStepCard,
@@ -263,28 +267,66 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
       </div>
 
       <form className="ag-composer-bar" onSubmit={handleSubmit}>
-        <div className="ag-composer-input-wrap">
-          <TerminalSquare size={15} color="var(--ag-text-muted)" aria-hidden="true" />
-          <input
-            type="text"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={`Message ${displayName} or run command...`}
-            aria-label="Message agent or run command"
-          />
-          <button
-            type="button"
-            className="ag-icon-btn"
-            style={{ border: 0, background: 'transparent' }}
-            aria-label="Attach file"
-            title="Attach file"
+        {isQualityMode ? (
+          <div
+            className="ag-glass-composer-wrap"
+            style={{ flex: 1, minWidth: 200, display: 'flex', alignItems: 'center', gap: 8 }}
+            data-testid="agentman-glass-composer"
           >
-            <Paperclip size={15} />
-          </button>
-          <button type="submit" className="ag-send-btn" aria-label="Send message">
-            <ArrowUp size={14} />
-          </button>
-        </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <GlassInput
+                size="md"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder={`Message ${displayName} or run command...`}
+                aria-label="Message agent or run command"
+                start={<TerminalSquare size={15} color="var(--ag-text-muted)" aria-hidden="true" />}
+                end={
+                  <button
+                    type="button"
+                    className="ag-icon-btn"
+                    style={{ border: 0, background: 'transparent', width: 24, height: 24 }}
+                    aria-label="Attach file"
+                    title="Attach file"
+                  >
+                    <Paperclip size={14} />
+                  </button>
+                }
+                clearLabel="Clear message"
+              />
+            </div>
+            <GlassButton
+              type="submit"
+              size="sm"
+              surface="hybrid"
+              aria-label="Send message"
+              icon={<ArrowUp size={14} aria-hidden="true" />}
+            />
+          </div>
+        ) : (
+          <div className="ag-composer-input-wrap">
+            <TerminalSquare size={15} color="var(--ag-text-muted)" aria-hidden="true" />
+            <input
+              type="text"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={`Message ${displayName} or run command...`}
+              aria-label="Message agent or run command"
+            />
+            <button
+              type="button"
+              className="ag-icon-btn"
+              style={{ border: 0, background: 'transparent' }}
+              aria-label="Attach file"
+              title="Attach file"
+            >
+              <Paperclip size={15} />
+            </button>
+            <button type="submit" className="ag-send-btn" aria-label="Send message">
+              <ArrowUp size={14} />
+            </button>
+          </div>
+        )}
 
         {isQualityMode ? (
           <div className="ag-bypass-pill" data-testid="agentman-glass-switch">
