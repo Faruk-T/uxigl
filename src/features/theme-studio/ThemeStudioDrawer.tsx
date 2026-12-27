@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { GripHorizontal, Palette, RotateCcw } from 'lucide-react';
+import { Palette, RotateCcw } from 'lucide-react';
 import { Badge } from '../../components/primitives';
 import { OverlayCloseButton } from '../../components/composites/OverlayCloseButton/OverlayCloseButton';
 import type { SidebarVariant } from '../../core/contracts/NavigationContract';
@@ -97,22 +97,11 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <h3 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 700 }}>uxiGL Tema Stüdyosu</h3>
+                <h3 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 700 }}>Tema Ayarları</h3>
                 {activeUserLabel && (
                   <Badge tone="success" variant="tonal" size="xs">{activeUserLabel}</Badge>
                 )}
               </div>
-              <span
-                style={{
-                  fontSize: '0.72rem', color: 'var(--uxu-text-secondary)',
-                  marginTop: 2, display: 'flex', alignItems: 'center', gap: 4,
-                }}
-              >
-                <GripHorizontal size={13} style={{ opacity: 0.7 }} />
-                {isCompactViewport
-                  ? 'Tema & Görünüm Ayarları'
-                  : '2 Sütunlu Sistem Ayarları • Başlıktan sürükleyin'}
-              </span>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

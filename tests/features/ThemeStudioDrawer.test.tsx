@@ -34,7 +34,7 @@ describe('ThemeStudioDrawer Feature Component', () => {
     const { onClose } = renderStudio(true);
 
     expect(screen.getByRole('dialog')).toBeDefined();
-    expect(screen.getByText('uxiGL Tema Stüdyosu')).toBeDefined();
+    expect(screen.getByText('Tema Ayarları')).toBeDefined();
     expect(screen.getByText('Aktif: DARK')).toBeDefined();
 
     const closeBtn = screen.getByRole('button', { name: /Paneli kapat/i });
