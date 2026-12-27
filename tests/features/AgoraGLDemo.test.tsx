@@ -159,8 +159,10 @@ describe('AgoraGLDemo', () => {
     expect(root).toHaveAttribute('data-render-mode', toggledMode);
     if (toggledMode === 'quality') {
       expect(root.className).toContain('is-quality');
+      expect(screen.getByTestId('agentman-glass-tabs')).toBeInTheDocument();
     } else {
       expect(root.className).not.toContain('is-quality');
+      expect(screen.queryByTestId('agentman-glass-tabs')).toBeNull();
     }
 
     fireEvent.click(toggle);
