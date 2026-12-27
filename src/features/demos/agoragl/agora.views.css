@@ -399,7 +399,43 @@
 }
 
 @media (max-width: 720px) {
+  .ag-panel-view {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .ag-terminal-box {
+    min-height: 280px;
+  }
+
+  .ag-term-line {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 11px;
+  }
+
   .ag-files-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .ag-files-grid > .ag-card-surface:first-child {
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .ag-diff-split-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ag-diff-split-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--ag-border);
+  }
+
+  .ag-telemetry {
+    padding: 12px;
+    gap: 8px;
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -590,13 +590,32 @@
 }
 
 @media (max-width: 640px) {
-  .ag-step-card {
-    grid-template-columns: 24px 30px minmax(0, 1fr);
+  .ag-composer-bar {
+    padding: 9px 12px 10px;
+    gap: 7px;
   }
 
-  .ag-step-badge {
-    grid-column: 3;
-    justify-self: flex-start;
-    margin-top: 4px;
+  .ag-composer-input-wrap,
+  .ag-glass-composer-wrap {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .ag-bypass-pill {
+    width: 100%;
+    height: 34px;
+    justify-content: space-between;
+  }
+
+  .ag-tooltip-popover {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    z-index: 90;
   }
 }

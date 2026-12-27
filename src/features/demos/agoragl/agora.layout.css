@@ -405,18 +405,36 @@
   .ag-topbar {
     height: auto;
     flex-wrap: wrap;
-    padding: 8px 12px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .ag-topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ag-topbar-right {
+    flex: 0 0 auto;
+    gap: 6px;
   }
 
   .ag-menu-btn {
     display: inline-flex;
   }
 
-  .ag-tabs {
+  .ag-tabs,
+  .ag-glass-tabs-wrap {
     order: 3;
     width: 100%;
     overflow-x: auto;
+    scrollbar-width: none;
     justify-content: space-between;
+  }
+
+  .ag-tabs::-webkit-scrollbar,
+  .ag-glass-tabs-wrap::-webkit-scrollbar {
+    display: none;
   }
 
   .ag-workspace {
@@ -446,5 +464,36 @@
     inset: 0;
     z-index: 50;
     background: rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (max-width: 560px) {
+  .ag-breadcrumb > span:first-of-type,
+  .ag-breadcrumb > svg:first-of-type {
+    display: none;
+  }
+
+  .ag-action-btn,
+  .ag-stop-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .ag-tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ag-action-btn span {
+    display: none;
+  }
+
+  .ag-action-btn {
+    width: 28px;
+    padding: 0;
   }
 }
