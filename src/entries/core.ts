@@ -50,6 +50,10 @@ export {
 export { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 export { useCopyToClipboard } from '../hooks/useCopyToClipboard';
 export { useInfiniteMarquee } from '../hooks/useInfiniteMarquee';
+export {
+  useBackStackEntry,
+  type UseBackStackEntryOptions,
+} from '../hooks/useBackStackEntry';
 
 // Core Contracts, Tokens & Services
 export * from '../core/contracts/ComponentContracts';
@@ -59,6 +63,10 @@ export * from '../core/contracts/ThemeContract';
 export * from '../core/tokens/designTokens';
 export * from '../core/tokens/workspaceShellPresets';
 export { RouteService } from '../core/services/RouteService';
+export {
+  BackStackService,
+  type BackStackEntry,
+} from '../core/services/BackStackService';
 export { CodeGeneratorService } from '../core/services/CodeGeneratorService';
 export {
   CssVariableThemeEngine,
