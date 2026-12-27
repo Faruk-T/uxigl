@@ -10,9 +10,9 @@ const ACCENT_SWATCHES: readonly { id: AgoraAccentId; label: string; color: strin
   { id: 'rose', label: 'Rose accent', color: '#f43f5e' },
 ];
 
-const MIN_SCALE = 85;
-const MAX_SCALE = 125;
-const SCALE_STEP = 5;
+const MIN_SCALE = 75;
+const MAX_SCALE = 150;
+const SCALE_STEP = 25;
 
 export interface AgoraSettingsPopoverProps {
   accent: AgoraAccentId;

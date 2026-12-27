@@ -265,10 +265,10 @@ describe('AgoraGLDemo', () => {
 
     expect(root).toHaveAttribute('data-font-scale', '100');
     fireEvent.click(screen.getByTestId('agentman-scale-inc'));
-    expect(root).toHaveAttribute('data-font-scale', '105');
+    expect(root).toHaveAttribute('data-font-scale', '125');
     fireEvent.click(screen.getByTestId('agentman-scale-dec'));
     fireEvent.click(screen.getByTestId('agentman-scale-dec'));
-    expect(root).toHaveAttribute('data-font-scale', '95');
+    expect(root).toHaveAttribute('data-font-scale', '75');
     fireEvent.click(screen.getByTestId('agentman-scale-reset'));
     expect(root).toHaveAttribute('data-font-scale', '100');
   });
