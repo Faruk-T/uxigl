@@ -99,8 +99,8 @@
 .uxi-demo-category-btn.is-active {
   background: var(--uxu-primary, #2563eb);
   border-color: var(--uxu-primary, #2563eb);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  color: var(--uxu-on-primary, #ffffff);
+  box-shadow: 0 6px 18px var(--uxu-accent-glow, rgba(37, 99, 235, 0.28));
 }
 
 .uxi-demo-category-count {
@@ -118,8 +118,8 @@
 }
 
 .uxi-demo-category-btn.is-active .uxi-demo-category-count {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--uxu-on-primary, #ffffff) 20%, transparent);
+  color: var(--uxu-on-primary, #ffffff);
 }
 
 .uxi-demo-marquee-nav-btn {
