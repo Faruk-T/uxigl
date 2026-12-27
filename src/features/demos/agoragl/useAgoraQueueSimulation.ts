@@ -76,6 +76,33 @@ export function derivePipelineStages(
   });
 }
 
+/**
+ * Resets all steps so the simulation replays cleanly from step 01.
+ */
+export function resetQueueFromStart(
+  steps: readonly AgoraStepCard[],
+): AgoraStepCard[] {
+  return steps.map((step, idx) =>
+    idx === 0
+      ? {
+          ...step,
+          tone: 'amber',
+          statusState: 'running',
+          statusLabel: 'Running...',
+          footerHint: 'Executing step...',
+          footerLoading: true,
+        }
+      : {
+          ...step,
+          tone: 'slate',
+          statusState: 'queued',
+          statusLabel: 'Queued',
+          footerHint: undefined,
+          footerLoading: false,
+        },
+  );
+}
+
 export function advanceQueueSteps(steps: readonly AgoraStepCard[]): AgoraStepCard[] {
   const runningIdx = steps.findIndex((s) => s.statusState === 'running');
   if (runningIdx >= 0) {

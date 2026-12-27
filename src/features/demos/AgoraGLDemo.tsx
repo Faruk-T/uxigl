@@ -40,6 +40,7 @@ import {
 } from './agoragl/useAgoraPaneResize';
 import {
   advanceQueueSteps,
+  resetQueueFromStart,
   useAgoraQueueSimulation,
 } from './agoragl/useAgoraQueueSimulation';
 import type {
@@ -188,9 +189,11 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
     setIsStopped(false);
     setStepsByAgent((prev) => ({
       ...prev,
-      [activeAgent.id]: activeAgent.steps,
+      [activeAgent.id]: resetQueueFromStart(
+        prev[activeAgent.id] ?? activeAgent.steps,
+      ),
     }));
-    handleNotify('Agent restarted', `${activeAgent.name} is syncing mesh state.`);
+    handleNotify('Agent restarted', `${activeAgent.name} is replaying from step 01.`);
   };
 
   const handleToggleStop = () => {
