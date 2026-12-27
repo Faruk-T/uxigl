@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommandPalette } from '../../components/composites/CommandPalette/CommandPalette';
 import { GlassSurfaceProvider } from '../../components/liquid-glass';
 import { useTheme } from '../../providers/ThemeProvider';
@@ -37,6 +37,10 @@ import {
   MIN_PANE_WIDTH,
   useAgoraPaneResize,
 } from './agoragl/useAgoraPaneResize';
+import {
+  advanceQueueSteps,
+  useAgoraQueueSimulation,
+} from './agoragl/useAgoraQueueSimulation';
 import type {
   AgoraAgent,
   AgoraMachineGroup,
@@ -113,7 +117,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   const [isStopped, setIsStopped] = useState(false);
   const [bypassPermissions, setBypassPermissions] = useState(true);
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
-  const [extraStepsByAgent, setExtraStepsByAgent] = useState<
+  const [stepsByAgent, setStepsByAgent] = useState<
     Record<string, AgoraStepCard[]>
   >({});
   const {
@@ -130,8 +134,21 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
 
   const steps = useMemo<AgoraStepCard[]>(() => {
     if (!activeAgent) return [];
-    return [...activeAgent.steps, ...(extraStepsByAgent[activeAgent.id] ?? [])];
-  }, [activeAgent, extraStepsByAgent]);
+    return stepsByAgent[activeAgent.id] ?? activeAgent.steps;
+  }, [activeAgent, stepsByAgent]);
+
+  const handleAdvanceQueue = useCallback(() => {
+    if (!activeAgent) return;
+    setStepsByAgent((prev) => {
+      const current = prev[activeAgent.id] ?? activeAgent.steps;
+      return {
+        ...prev,
+        [activeAgent.id]: advanceQueueSteps(current),
+      };
+    });
+  }, [activeAgent]);
+
+  useAgoraQueueSimulation(steps, isStopped, handleAdvanceQueue);
 
   if (!activeAgent) return null;
 
@@ -158,15 +175,19 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
       statusState: 'queued',
     };
 
-    setExtraStepsByAgent((prev) => ({
+    setStepsByAgent((prev) => ({
       ...prev,
-      [activeAgent.id]: [...(prev[activeAgent.id] ?? []), newStep],
+      [activeAgent.id]: [...(prev[activeAgent.id] ?? activeAgent.steps), newStep],
     }));
-    handleNotify('Instruction sent', `Delivered to ${activeAgent.shortNumber}.`);
+    handleNotify('Instruction sent', `Queued for ${activeAgent.shortNumber}.`);
   };
 
   const handleRestart = () => {
     setIsStopped(false);
+    setStepsByAgent((prev) => ({
+      ...prev,
+      [activeAgent.id]: activeAgent.steps,
+    }));
     handleNotify('Agent restarted', `${activeAgent.name} is syncing mesh state.`);
   };
 
