@@ -56,6 +56,7 @@ const PRESS_LEAD = 22
 /** The smallest `lensScale`: a held lens as tall as the thumb at rest. Above 1 it would leave the canvas. */
 const MIN_LENS = REST.h / LENS.h
 const MARGIN = { x: 68, top: 74, bottom: 138 }
+const DRAG_EMIT_INTERVAL_MS = 50
 const trackHeights = { sm: 8, md: 12, lg: 18, xl: 26 }
 
 export function RangeSlider({
@@ -113,6 +114,7 @@ export function RangeSlider({
     rectWidth: number
   } | null>(null)
   const pendingValueRef = useRef<number | null>(null)
+  const lastEmitAtRef = useRef<number>(0)
   const rafIdRef = useRef<number>(0)
 
   const flushPendingValue = () => {
@@ -123,8 +125,20 @@ export function RangeSlider({
     if (pendingValueRef.current !== null) {
       const next = pendingValueRef.current
       pendingValueRef.current = null
+      lastEmitAtRef.current = performance.now()
       setCurrent(next)
     }
+  }
+
+  const tickPendingValue = () => {
+    rafIdRef.current = 0
+    if (pendingValueRef.current === null) return
+    const now = performance.now()
+    if (now - lastEmitAtRef.current >= DRAG_EMIT_INTERVAL_MS) {
+      flushPendingValue()
+      return
+    }
+    rafIdRef.current = requestAnimationFrame(tickPendingValue)
   }
 
   useEffect(() => {
@@ -203,7 +217,24 @@ export function RangeSlider({
         frostEdge: '#e9ebef',
       }
     },
-  })
+  }, { autoInvalidate: false })
+
+  useEffect(() => {
+    invalidate()
+  }, [
+    invalidate,
+    fraction,
+    areaW,
+    unit,
+    theme,
+    color,
+    restFrost,
+    scale,
+    refraction,
+    dispersion,
+    rimIntensity,
+    magnification,
+  ])
 
   const scheduleValue = (f: number) => {
     const clamped = saturate(f)
@@ -212,7 +243,7 @@ export function RangeSlider({
     pendingValueRef.current = scrubTo(raw, { min, max, step }).value
     invalidate()
     if (!rafIdRef.current) {
-      rafIdRef.current = requestAnimationFrame(flushPendingValue)
+      rafIdRef.current = requestAnimationFrame(tickPendingValue)
     }
   }
 

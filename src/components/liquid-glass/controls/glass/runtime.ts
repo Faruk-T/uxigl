@@ -865,7 +865,7 @@ async function createRuntime() {
     const mixBefore = pointer.mix
     pointer.mix = reducedMotion.matches ? mixTarget : pointer.mix + (mixTarget - pointer.mix) * Math.min(1, dt * 6)
     if (Math.abs(pointer.mix - mixTarget) < 0.002) pointer.mix = mixTarget
-    const relight = pointer.moved || pointer.mix !== mixBefore
+    const relight = beam.id === -1 && (pointer.moved || pointer.mix !== mixBefore)
     pointer.moved = false
     let running = pointer.mix !== mixTarget
     for (const v of views) {

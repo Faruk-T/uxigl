@@ -11,7 +11,8 @@ import type { GlassViewHandle, GlassViewSpec, GlassViewStats } from './runtime'
  * `failed`: the glass cannot be drawn (no WebGL2, or its context was lost and has not come
  * back). The control then hides its canvas and shows a plain CSS look in its place.
  */
-export function useGlassCanvas(spec: GlassViewSpec) {
+export function useGlassCanvas(spec: GlassViewSpec, options?: { autoInvalidate?: boolean }) {
+  const autoInvalidate = options?.autoInvalidate ?? true
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const specRef = useRef(spec)
   specRef.current = spec
@@ -41,9 +42,9 @@ export function useGlassCanvas(spec: GlassViewSpec) {
     }
   }, [])
 
-  // Any React render (new props, theme, size) repaints once.
+  // Any React render (new props, theme, size) repaints once unless caller manages invalidation explicitly.
   useEffect(() => {
-    handle.current?.invalidate()
+    if (autoInvalidate) handle.current?.invalidate()
   })
 
   const invalidate = useCallback(() => handle.current?.invalidate(), [])
