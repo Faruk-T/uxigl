@@ -744,7 +744,7 @@ export default function App() {
           style={{
             display: 'flex',
             justifyContent: 'center',
-            marginBottom: isMobile ? 18 : 26,
+            marginBottom: isMobile ? 6 : 8,
             position: 'relative',
           }}
         >
@@ -755,12 +755,12 @@ export default function App() {
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: isMobile ? 160 : 230,
-              height: isMobile ? 160 : 230,
+              width: 'clamp(220px, 38vw, 480px)',
+              height: 'clamp(220px, 38vw, 480px)',
               borderRadius: '50%',
               background:
                 'radial-gradient(circle, rgba(0, 200, 255, 0.22) 0%, rgba(255, 107, 26, 0.16) 42%, transparent 72%)',
-              filter: 'blur(36px)',
+              filter: 'blur(48px)',
               pointerEvents: 'none',
               zIndex: 0,
             }}
@@ -768,16 +768,17 @@ export default function App() {
           <img
             src="/demos/isogl/sprites/iso-uxigl-logo.png"
             alt="uxiGL"
-            width={isMobile ? 220 : 300}
-            height={isMobile ? 220 : 300}
+            width={560}
+            height={560}
             decoding="async"
             style={{
               position: 'relative',
               zIndex: 1,
-              width: isMobile ? 220 : 300,
+              width: 'clamp(240px, 42vw, 560px)',
+              maxWidth: '90%',
               height: 'auto',
               objectFit: 'contain',
-              filter: 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35))',
+              filter: 'drop-shadow(0 28px 56px rgba(0, 0, 0, 0.38))',
               transition: 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease',
             }}
           />
