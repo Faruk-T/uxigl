@@ -50,6 +50,27 @@ const OSGL_THEMING_SPECS: readonly BilingualThemingRow[] = [
     notesTr: 'quality: WebGL + blur(26px); performance: düşük GPU yükü için statik arka plan.',
     notesEn: 'quality: WebGL + blur(26px); performance: disables heavy shader/blur for low-power devices.',
   },
+  {
+    group: 'TopMenuBar Tokens',
+    values: [
+      '--osgl-bar-control-height',
+      '--osgl-bar-control-radius',
+      '--osgl-bar-control-padding-x',
+      '--osgl-bar-control-font-size',
+      '--osgl-bar-control-font-weight',
+      '--osgl-bar-control-gap',
+      '--osgl-bar-pill-bg',
+      '--osgl-bar-pill-hover-bg',
+      '--osgl-bar-pill-border',
+      '--osgl-bar-pill-hover-border',
+      '--osgl-bar-fg',
+    ],
+    separator: ', ',
+    notesTr:
+      'OSGL üst menü çubuğuna (headerRightSlot) eklenen Select / Input kontrollerinin yükseklik, kenarlık, dolgu ve renklerini proje bazlı özelleştirir.',
+    notesEn:
+      'Customizes height, radius, padding, and surface/foreground colors of Select / Input controls inside OSGL top menubar (headerRightSlot).',
+  },
 ];
 
 export function getOsglThemingRows(isTR: boolean): OsglThemingRow[] {
