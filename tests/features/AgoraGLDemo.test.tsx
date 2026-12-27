@@ -258,13 +258,16 @@ describe('AgoraGLDemo', () => {
     expect(root.className).not.toContain('no-aurora');
   });
 
-  it('simulates sequential queue execution automatically', () => {
+  it('simulates sequential queue execution and completes pipeline stepper automatically', () => {
     vi.useFakeTimers();
     try {
       renderAgora('dark');
 
+      const pipeline = screen.getByLabelText('Execution pipeline');
       expect(screen.getByTestId('agora-step-04')).toHaveTextContent(/Running/i);
       expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Queued/i);
+      expect(pipeline).toHaveTextContent('Web Test (7s...)');
+      expect(pipeline).toHaveTextContent('Compact (Pending)');
 
       act(() => {
         vi.advanceTimersByTime(3000);
@@ -272,6 +275,17 @@ describe('AgoraGLDemo', () => {
 
       expect(screen.getByTestId('agora-step-04')).toHaveTextContent(/Completed/i);
       expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Running/i);
+      expect(pipeline).toHaveTextContent('Web Test (7s)');
+      expect(pipeline).toHaveTextContent('Compact (Running...)');
+
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+
+      expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Completed/i);
+      expect(pipeline).toHaveTextContent('Web Test (7s)');
+      expect(pipeline).toHaveTextContent('Compact (Done)');
+      expect(pipeline.querySelectorAll('.ag-pipe-stage.is-done')).toHaveLength(5);
     } finally {
       vi.useRealTimers();
     }
