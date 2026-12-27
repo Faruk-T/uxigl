@@ -109,7 +109,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
     AGORA_DEFAULT_AGENT_ID,
   );
   const [activeTab, setActiveTab] = useState<AgoraTabId>(initialTab);
-  const [accent, setAccent] = useState<AgoraAccentId>('violet');
+  const [accent, setAccent] = useState<AgoraAccentId>('blue');
   const [isStopped, setIsStopped] = useState(false);
   const [bypassPermissions, setBypassPermissions] = useState(true);
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);

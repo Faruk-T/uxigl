@@ -306,7 +306,7 @@
 
 .ag-agent-btn.is-active {
   background: var(--ag-active-row);
-  border-color: var(--ag-active-row-border);
+  border-color: transparent;
 }
 
 .ag-agent-dot {

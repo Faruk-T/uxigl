@@ -232,10 +232,10 @@ describe('AgoraGLDemo', () => {
     renderAgora('dark');
 
     const root = screen.getByTestId('agoragl-demo-root');
-    expect(root).toHaveAttribute('data-accent', 'violet');
-
-    fireEvent.click(screen.getByTestId('agentman-accent-blue'));
     expect(root).toHaveAttribute('data-accent', 'blue');
+
+    fireEvent.click(screen.getByTestId('agentman-accent-violet'));
+    expect(root).toHaveAttribute('data-accent', 'violet');
 
     fireEvent.click(screen.getByTestId('agentman-accent-emerald'));
     expect(root).toHaveAttribute('data-accent', 'emerald');
