@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Archive,
   ArrowUp,
@@ -77,11 +78,30 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   onToggleBypass,
   onSendMessage,
 }) => {
-  const [openTooltipId, setOpenTooltipId] = useState<string | null>(null);
+  const [openTooltip, setOpenTooltip] = useState<{
+    step: AgoraStepCard;
+    top: number;
+    left: number;
+    placeAbove: boolean;
+  } | null>(null);
   const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
   const displayName = agent.name.replace(/\s*\([^)]*\)$/, '');
   const livePipelineStages = derivePipelineStages(agent.pipelineStages, steps);
+
+  const showTooltipFor = (step: AgoraStepCard, el: HTMLElement) => {
+    if (!step.tooltipBody) return;
+    const rect = el.getBoundingClientRect();
+    const popoverWidth = Math.min(328, window.innerWidth - 24);
+    const left = Math.max(
+      12,
+      Math.min(rect.left, window.innerWidth - popoverWidth - 12),
+    );
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const placeAbove = spaceBelow < 150 && rect.top > 150;
+    const top = placeAbove ? rect.top - 8 : rect.bottom + 8;
+    setOpenTooltip({ step, top, left, placeAbove });
+  };
 
   const statusLabel = isStopped
     ? 'Stopped'
@@ -160,12 +180,12 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
 
         <div className="ag-steps">
           {steps.map((step) => {
-            const isTooltipOpen = openTooltipId === step.id;
+            const isTooltipOpen = openTooltip?.step.id === step.id;
             const isDetailOpen = Boolean(expandedDetailIds[step.id]);
             return (
               <article
                 key={step.id}
-                className={`ag-step-card tone-${step.tone}${isDetailOpen ? ' is-detail-open' : ''}`}
+                className={`ag-step-card tone-${step.tone}${isDetailOpen ? ' is-detail-open' : ''}${isTooltipOpen ? ' is-tooltip-open' : ''}`}
                 data-testid={`agora-step-${step.number}`}
               >
                 <div className="ag-step-rail">
@@ -194,21 +214,38 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                         className={`ag-step-snippet-row${step.tooltipBody ? ' has-tooltip' : ''}`}
                         tabIndex={step.tooltipBody ? 0 : undefined}
                         aria-expanded={step.tooltipBody ? isTooltipOpen : undefined}
-                        onMouseEnter={step.tooltipBody ? () => setOpenTooltipId(step.id) : undefined}
-                        onMouseLeave={
+                        onMouseEnter={
                           step.tooltipBody
-                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : prev))
+                            ? (e) => showTooltipFor(step, e.currentTarget)
                             : undefined
                         }
-                        onFocus={step.tooltipBody ? () => setOpenTooltipId(step.id) : undefined}
+                        onMouseLeave={
+                          step.tooltipBody
+                            ? () =>
+                                setOpenTooltip((prev) =>
+                                  prev?.step.id === step.id ? null : prev,
+                                )
+                            : undefined
+                        }
+                        onFocus={
+                          step.tooltipBody
+                            ? (e) => showTooltipFor(step, e.currentTarget)
+                            : undefined
+                        }
                         onBlur={
                           step.tooltipBody
-                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : prev))
+                            ? () =>
+                                setOpenTooltip((prev) =>
+                                  prev?.step.id === step.id ? null : prev,
+                                )
                             : undefined
                         }
                         onClick={
                           step.tooltipBody
-                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : step.id))
+                            ? (e) =>
+                                isTooltipOpen
+                                  ? setOpenTooltip(null)
+                                  : showTooltipFor(step, e.currentTarget)
                             : undefined
                         }
                       >
@@ -217,19 +254,6 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                         </span>
                         {step.extraMeta && (
                           <span className="ag-step-time">· {step.extraMeta}</span>
-                        )}
-                        {step.tooltipBody && isTooltipOpen && (
-                          <div
-                            className="ag-tooltip-popover"
-                            role="tooltip"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <div className="ag-tooltip-title">
-                              <MessageSquare size={12} aria-hidden="true" />
-                              <span>{step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
-                            </div>
-                            <div className="ag-tooltip-body">{step.tooltipBody}</div>
-                          </div>
                         )}
                       </div>
                     )}
@@ -369,6 +393,27 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
           </button>
         )}
       </form>
+
+      {openTooltip &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={`ag-tooltip-popover is-portal${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+            role="tooltip"
+            style={{
+              top: openTooltip.top,
+              left: openTooltip.left,
+              transform: openTooltip.placeAbove ? 'translateY(-100%)' : 'none',
+            }}
+          >
+            <div className="ag-tooltip-title">
+              <MessageSquare size={12} aria-hidden="true" />
+              <span>{openTooltip.step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
+            </div>
+            <div className="ag-tooltip-body">{openTooltip.step.tooltipBody}</div>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 };
