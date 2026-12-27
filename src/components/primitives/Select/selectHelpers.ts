@@ -73,6 +73,14 @@ export function matchesTrSearch(candidate: string | undefined, rawQuery: string)
   );
 }
 
+function getRootZoom(): number {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 1;
+  const inlineZoom = parseFloat(document.documentElement.style.zoom || '');
+  if (Number.isFinite(inlineZoom) && inlineZoom > 0) return inlineZoom;
+  const computedZoom = parseFloat(window.getComputedStyle(document.documentElement).zoom || '');
+  return Number.isFinite(computedZoom) && computedZoom > 0 ? computedZoom : 1;
+}
+
 export function useSelectPortalPosition(
   open: boolean,
   setOpen: React.Dispatch<React.SetStateAction<boolean>>,
@@ -86,9 +94,18 @@ export function useSelectPortalPosition(
   const updatePopoverPosition = useCallback(() => {
     const el = triggerRef.current;
     if (!el || typeof window === 'undefined') return;
-    const rect = el.getBoundingClientRect();
-    const viewportH = window.innerHeight || 800;
-    const viewportW = window.innerWidth || 1280;
+    const zoom = getRootZoom();
+    const rawRect = el.getBoundingClientRect();
+    const rect = {
+      left: rawRect.left / zoom,
+      right: rawRect.right / zoom,
+      top: rawRect.top / zoom,
+      bottom: rawRect.bottom / zoom,
+      width: rawRect.width / zoom,
+      height: rawRect.height / zoom,
+    };
+    const viewportH = (window.innerHeight || 800) / zoom;
+    const viewportW = (window.innerWidth || 1280) / zoom;
 
     if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > viewportH) {
       setOpen(false);
@@ -99,7 +116,7 @@ export function useSelectPortalPosition(
     const spaceAbove = rect.top - 10;
     const openUpward = spaceBelow < 210 && spaceAbove > spaceBelow;
     const maxHeight = Math.round(Math.max(140, Math.min(310, openUpward ? spaceAbove : spaceBelow)));
-    const width = Math.round(Math.min(viewportW - 16, Math.max(rect.width, 200)));
+    const width = Math.round(Math.min(viewportW - 16, Math.max(rect.width, 180)));
     const left = Math.round(Math.max(8, Math.min(rect.left, viewportW - width - 8)));
 
     setOptionsMaxHeight(Math.max(92, maxHeight - (searchable ? 54 : 14)));
