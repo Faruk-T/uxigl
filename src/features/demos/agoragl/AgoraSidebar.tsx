@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { GoogleIcon } from '../../../components/primitives';
 import { OsLogo } from './OsLogo';
 import { AGORA_FOOTER_STATS } from './agoraData';
@@ -24,6 +24,19 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
   const [query, setQuery] = useState('');
   const [collapsedMachines, setCollapsedMachines] = useState<Record<string, boolean>>({});
   const [collapsedFolders, setCollapsedFolders] = useState<Record<string, boolean>>({});
+  const filterInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        filterInputRef.current?.focus();
+        filterInputRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const filteredMachines = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -68,8 +81,9 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
       >
         <div className="ag-sidebar-search-row">
           <div className="ag-search-wrap">
-            <GoogleIcon name="search" filled size={15} />
+            <GoogleIcon name="filter_list" filled size={15} />
             <input
+              ref={filterInputRef}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -110,72 +124,78 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                   <span className="ag-count-pill">{machine.badgeCount}</span>
                 </button>
 
-                {!isMachineCollapsed &&
-                  machine.folders.map((folder) => {
-                    const isFolderCollapsed = Boolean(collapsedFolders[folder.id]);
-                    return (
-                      <div key={folder.id}>
-                        <button
-                          type="button"
-                          className="ag-folder-btn"
-                          aria-expanded={!isFolderCollapsed}
-                          onClick={() => toggleFolder(folder.id)}
-                        >
-                          {isFolderCollapsed ? (
-                            <GoogleIcon name="chevron_right" filled size={14} />
-                          ) : (
-                            <GoogleIcon name="expand_more" filled size={14} />
-                          )}
-                          {isFolderCollapsed ? (
-                            <GoogleIcon name="folder" filled size={15} />
-                          ) : (
-                            <GoogleIcon name="folder_open" filled size={15} />
-                          )}
-                          <span>{folder.name}</span>
-                        </button>
+                {!isMachineCollapsed && (
+                  <div className="ag-machine-children">
+                    {machine.folders.map((folder) => {
+                      const isFolderCollapsed = Boolean(collapsedFolders[folder.id]);
+                      return (
+                        <div key={folder.id}>
+                          <button
+                            type="button"
+                            className="ag-folder-btn"
+                            aria-expanded={!isFolderCollapsed}
+                            onClick={() => toggleFolder(folder.id)}
+                          >
+                            {isFolderCollapsed ? (
+                              <GoogleIcon name="chevron_right" filled size={14} />
+                            ) : (
+                              <GoogleIcon name="expand_more" filled size={14} />
+                            )}
+                            {isFolderCollapsed ? (
+                              <GoogleIcon name="folder" filled size={15} />
+                            ) : (
+                              <GoogleIcon name="folder_open" filled size={15} />
+                            )}
+                            <span>{folder.name}</span>
+                          </button>
 
-                        {!isFolderCollapsed &&
-                          folder.agents.map((agent) => {
-                            const isActive = agent.id === selectedAgentId;
-                            return (
-                              <button
-                                key={agent.id}
-                                type="button"
-                                className={`ag-agent-btn${isActive ? ' is-active' : ''}`}
-                                aria-current={isActive ? 'true' : undefined}
-                                onClick={() => {
-                                  onSelectAgent(agent.id);
-                                  onCloseMobile();
-                                }}
-                              >
-                                {isActive && (
-                                  <span className="ag-agent-dot" aria-hidden="true" />
-                                )}
-                                <span
-                                  style={{
-                                    color: agent.accentColor,
-                                    display: 'inline-flex',
-                                    marginTop: 1,
-                                    flexShrink: 0,
-                                  }}
-                                >
-                                  <GoogleIcon name="person" filled size={16} />
-                                </span>
-                                <div className="ag-agent-info">
-                                  <div className="ag-agent-name-row">
-                                    <span className="ag-agent-name">{agent.name}</span>
-                                    {agent.isLeader && (
-                                      <span className="ag-leader-pill">Leader</span>
+                          {!isFolderCollapsed && (
+                            <div className="ag-folder-agents">
+                              {folder.agents.map((agent) => {
+                                const isActive = agent.id === selectedAgentId;
+                                return (
+                                  <button
+                                    key={agent.id}
+                                    type="button"
+                                    className={`ag-agent-btn${isActive ? ' is-active' : ''}`}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    onClick={() => {
+                                      onSelectAgent(agent.id);
+                                      onCloseMobile();
+                                    }}
+                                  >
+                                    {isActive && (
+                                      <span className="ag-agent-dot" aria-hidden="true" />
                                     )}
-                                  </div>
-                                  <div className="ag-agent-model">{agent.model}</div>
-                                </div>
-                              </button>
-                            );
-                          })}
-                      </div>
-                    );
-                  })}
+                                    <span
+                                      style={{
+                                        color: agent.accentColor,
+                                        display: 'inline-flex',
+                                        marginTop: 1,
+                                        flexShrink: 0,
+                                      }}
+                                    >
+                                      <GoogleIcon name="person" filled size={16} />
+                                    </span>
+                                    <div className="ag-agent-info">
+                                      <div className="ag-agent-name-row">
+                                        <span className="ag-agent-name">{agent.name}</span>
+                                        {agent.isLeader && (
+                                          <span className="ag-leader-pill">Leader</span>
+                                        )}
+                                      </div>
+                                      <div className="ag-agent-model">{agent.model}</div>
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}

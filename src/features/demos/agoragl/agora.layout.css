@@ -185,10 +185,13 @@
   background: var(--ag-emerald);
 }
 
-/* Main 3-Column Resizable Grid */
+/* Main 3-Column Resizable Grid (left-aligned max-width for 2K+ screens) */
 .ag-workspace {
   flex: 1;
   min-height: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin-right: auto;
   display: grid;
   grid-template-columns: var(--ag-left-w, 296px) 5px minmax(0, 1fr) 5px var(--ag-right-w, 288px);
 }
@@ -249,7 +252,11 @@
 }
 
 .ag-machine-group {
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-surface-subtle);
 }
 
 .ag-machine-btn {
@@ -260,8 +267,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 6px;
-  border-radius: 6px;
+  padding: 6px 7px;
+  border-radius: 7px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -270,6 +277,18 @@
 
 .ag-machine-btn:hover {
   background: var(--ag-hover-row);
+}
+
+.ag-machine-children {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ag-border);
+}
+
+.ag-folder-agents {
+  margin-left: 15px;
+  padding-left: 6px;
+  border-left: 1px solid var(--ag-border-strong);
 }
 
 .ag-count-pill {
