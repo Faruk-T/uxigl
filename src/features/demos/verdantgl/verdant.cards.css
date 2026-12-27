@@ -1,0 +1,467 @@
+/* ── Topbar ─────────────────────────────────────────────────────────────── */
+.vg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vg-search-box {
+  flex: 1 1 240px;
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-pill);
+  padding: 9px 14px;
+  box-shadow: var(--vg-shadow-pill);
+}
+
+.vg-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.86rem;
+  color: var(--vg-text);
+}
+
+.vg-search-input::placeholder {
+  color: var(--vg-text-muted);
+}
+
+.vg-search-kbd {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vg-text-muted);
+  background: var(--vg-surface-soft);
+  border: 1px solid var(--vg-border);
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+
+.vg-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vg-date-pill {
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-pill);
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--vg-text-secondary);
+  box-shadow: var(--vg-shadow-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-icon-pill {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--vg-border);
+  background: var(--vg-surface);
+  color: var(--vg-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--vg-shadow-pill);
+}
+
+.vg-icon-dot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vg-warn);
+  border: 1.5px solid var(--vg-surface);
+}
+
+.vg-profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-pill);
+  padding: 4px 14px 4px 5px;
+  box-shadow: var(--vg-shadow-pill);
+}
+
+.vg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #274830 0%, #5e9445 100%);
+  color: #f4fae9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.vg-profile-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.vg-profile-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vg-text);
+}
+
+.vg-profile-id {
+  font-size: 0.7rem;
+  color: var(--vg-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Greeting Hero Banner ───────────────────────────────────────────────── */
+.vg-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--vg-radius-card);
+  padding: 24px 26px;
+  background:
+    radial-gradient(circle at 68% 35%, rgba(124, 186, 68, 0.24), transparent 52%),
+    linear-gradient(125deg, #1b3423 0%, #24432d 55%, #172b1e 100%);
+  color: #f4f8f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(181, 233, 82, 0.14);
+}
+
+.vg-hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.vg-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.vg-hero-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.vg-hero-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(235, 246, 232, 0.78);
+}
+
+.vg-mood-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vg-mood-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(235, 246, 232, 0.76);
+  border-radius: var(--vg-radius-pill);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.vg-mood-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.vg-mood-btn.is-active {
+  background: var(--vg-lime);
+  border-color: var(--vg-lime);
+  color: var(--vg-lime-ink);
+  padding: 8px 16px;
+}
+
+/* ── Section Controls & Cards ───────────────────────────────────────────── */
+.vg-section-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vg-view-toggle {
+  display: inline-flex;
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-pill);
+  padding: 3px;
+  box-shadow: var(--vg-shadow-pill);
+}
+
+.vg-view-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--vg-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vg-view-btn.is-active {
+  background: var(--vg-lime);
+  color: var(--vg-lime-ink);
+}
+
+.vg-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: var(--vg-radius-pill);
+  padding: 9px 18px;
+  background: var(--vg-lime);
+  color: var(--vg-lime-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.vg-export-btn:hover {
+  background: var(--vg-lime-hover);
+}
+
+.vg-card {
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-card);
+  padding: 18px 20px;
+  box-shadow: var(--vg-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.vg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vg-card-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--vg-text);
+}
+
+.vg-chip-select {
+  border: 1px solid var(--vg-border);
+  background: var(--vg-surface-soft);
+  color: var(--vg-text-secondary);
+  border-radius: var(--vg-radius-pill);
+  padding: 5px 11px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vg-log-btn {
+  border: none;
+  border-radius: var(--vg-radius-pill);
+  padding: 6px 13px;
+  background: var(--vg-pine);
+  color: var(--vg-on-pine);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vg-metric-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 98px;
+  align-items: end;
+  gap: 12px;
+}
+
+.vg-metric-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.vg-metric-num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vg-text);
+}
+
+.vg-metric-unit {
+  font-size: 0.72rem;
+  color: var(--vg-text-muted);
+  text-align: right;
+}
+
+.vg-status-pill {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--vg-lime-soft);
+  color: var(--vg-text);
+  border-radius: var(--vg-radius-pill);
+  padding: 3px 9px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vg-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6fae2b;
+}
+
+/* ── Medication Strip ───────────────────────────────────────────────────── */
+.vg-med-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--vg-surface);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-pill);
+  padding: 4px 12px 4px 5px;
+  font-size: 0.76rem;
+  color: var(--vg-text-secondary);
+}
+
+.vg-add-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--vg-lime);
+  color: var(--vg-lime-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vg-med-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  border: 1px solid var(--vg-border);
+  border-radius: 18px;
+  padding: 13px 14px;
+  background: var(--vg-surface);
+  color: var(--vg-text);
+  cursor: pointer;
+  box-shadow: var(--vg-shadow-card);
+  transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.vg-med-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--vg-border-strong);
+}
+
+.vg-med-card.is-taken {
+  background: var(--vg-surface-med-taken);
+  border-color: rgba(133, 194, 52, 0.34);
+}
+
+.vg-med-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--vg-pine);
+  color: var(--vg-on-pine);
+}
+
+.vg-med-card.is-taken .vg-med-icon {
+  background: var(--vg-lime);
+  color: var(--vg-lime-ink);
+}
+
+.vg-med-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vg-med-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vg-med-dose {
+  font-weight: 400;
+  color: var(--vg-text-secondary);
+}
+
+.vg-med-sub {
+  font-size: 0.7rem;
+  color: var(--vg-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vg-med-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5d9623;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vg-med-card:not(.is-taken) .vg-med-status {
+  color: #c27829;
+}

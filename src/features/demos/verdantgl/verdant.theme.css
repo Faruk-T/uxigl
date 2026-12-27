@@ -1,0 +1,78 @@
+.vg-root {
+  --vg-canvas: #eef1ec;
+  --vg-surface: #ffffff;
+  --vg-surface-soft: #f6f8f4;
+  --vg-surface-med-taken: #e9f6d2;
+  --vg-border: rgba(24, 48, 30, 0.08);
+  --vg-border-strong: rgba(24, 48, 30, 0.14);
+
+  --vg-pine: #1a3121;
+  --vg-pine-deep: #132519;
+  --vg-pine-soft: #24402c;
+  --vg-pine-muted: rgba(255, 255, 255, 0.12);
+
+  --vg-lime: #b5e952;
+  --vg-lime-hover: #a7de40;
+  --vg-lime-soft: #e6f5c9;
+  --vg-lime-ink: #132417;
+
+  --vg-text: #152419;
+  --vg-text-secondary: #4e6152;
+  --vg-text-muted: #6f8072;
+
+  --vg-on-pine: #f3f7f0;
+  --vg-on-pine-muted: rgba(235, 245, 232, 0.64);
+  --vg-on-pine-subtle: rgba(235, 245, 232, 0.44);
+
+  --vg-warn: #d86e58;
+  --vg-shadow-card: 0 10px 28px rgba(18, 38, 24, 0.05), 0 1px 2px rgba(18, 38, 24, 0.04);
+  --vg-shadow-pill: 0 4px 12px rgba(18, 38, 24, 0.06);
+
+  --vg-radius-shell: 28px;
+  --vg-radius-card: 22px;
+  --vg-radius-pill: 999px;
+
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: var(--vg-canvas);
+  color: var(--vg-text);
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vg-root *,
+.vg-root *::before,
+.vg-root *::after {
+  box-sizing: border-box;
+}
+
+.vg-root.is-dark {
+  --vg-canvas: #0c140f;
+  --vg-surface: #142119;
+  --vg-surface-soft: #1a2a20;
+  --vg-surface-med-taken: rgba(181, 233, 82, 0.14);
+  --vg-border: rgba(226, 245, 214, 0.1);
+  --vg-border-strong: rgba(226, 245, 214, 0.18);
+
+  --vg-pine: #111d16;
+  --vg-pine-deep: #0b140f;
+  --vg-pine-soft: #1b2d22;
+  --vg-pine-muted: rgba(255, 255, 255, 0.09);
+
+  --vg-lime: #b5e952;
+  --vg-lime-hover: #c3f16a;
+  --vg-lime-soft: rgba(181, 233, 82, 0.18);
+  --vg-lime-ink: #0e1c11;
+
+  --vg-text: #eef5ec;
+  --vg-text-secondary: #b4c7b7;
+  --vg-text-muted: #849a89;
+
+  --vg-on-pine: #f1f7ee;
+  --vg-on-pine-muted: rgba(232, 244, 228, 0.68);
+  --vg-on-pine-subtle: rgba(232, 244, 228, 0.42);
+
+  --vg-shadow-card: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --vg-shadow-pill: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
