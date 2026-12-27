@@ -1,7 +1,80 @@
 import { useEffect } from 'react';
-import type { AgoraStepCard } from './agoraTypes';
+import type { AgoraPipelineStage, AgoraStepCard } from './agoraTypes';
 
 const STEP_DURATION_MS = 2800;
+
+function formatStageLabel(label: string, state: AgoraPipelineStage['state']): string {
+  if (state === 'done') {
+    return label
+      .replace(/\s*\(Pending\)/i, ' (Done)')
+      .replace(/\s*\(Running\.\.\.\)/i, ' (Done)')
+      .replace(/\.\.\./g, '');
+  }
+  if (state === 'running') {
+    return label.replace(/\s*\(Pending\)/i, ' (Running...)');
+  }
+  return label;
+}
+
+/**
+ * Derives live pipeline stage states and labels from the current step cards so
+ * the top stepper stays synchronized with the queue execution simulation.
+ */
+export function derivePipelineStages(
+  stages: readonly AgoraPipelineStage[],
+  steps: readonly AgoraStepCard[],
+): AgoraPipelineStage[] {
+  if (stages.length === 0 || steps.length === 0) return stages as AgoraPipelineStage[];
+
+  const hasWork = steps.some(
+    (s) => s.statusState === 'running' || s.statusState === 'queued',
+  );
+  if (!hasWork) {
+    return stages.map((stage) => ({
+      ...stage,
+      state: 'done',
+      label: formatStageLabel(stage.label, 'done'),
+    }));
+  }
+
+  const lastStageIdx = stages.length - 1;
+  const offset = stages.length - steps.length;
+
+  return stages.map((stage, idx) => {
+    if (offset < 0 && idx === lastStageIdx) {
+      const tailSteps = steps.slice(lastStageIdx);
+      const anyRunning = tailSteps.some((s) => s.statusState === 'running');
+      const allDone = tailSteps.every((s) => s.statusState === 'completed');
+      const state: AgoraPipelineStage['state'] = allDone
+        ? 'done'
+        : anyRunning
+          ? 'running'
+          : 'pending';
+      return {
+        ...stage,
+        state,
+        label: formatStageLabel(stage.label, state),
+      };
+    }
+
+    const stepIdx = offset >= 0 ? idx - offset : idx;
+    const step = stepIdx >= 0 ? steps[stepIdx] : undefined;
+    if (!step) return stage;
+
+    const state: AgoraPipelineStage['state'] =
+      step.statusState === 'completed'
+        ? 'done'
+        : step.statusState === 'running'
+          ? 'running'
+          : 'pending';
+
+    return {
+      ...stage,
+      state,
+      label: formatStageLabel(stage.label, state),
+    };
+  });
+}
 
 export function advanceQueueSteps(steps: readonly AgoraStepCard[]): AgoraStepCard[] {
   const runningIdx = steps.findIndex((s) => s.statusState === 'running');

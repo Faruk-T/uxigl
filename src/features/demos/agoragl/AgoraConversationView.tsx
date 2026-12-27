@@ -26,6 +26,7 @@ import type {
   AgoraStepIconName,
 } from './agoraTypes';
 import type { AgoraAccentId } from './AgoraTopbar';
+import { derivePipelineStages } from './useAgoraQueueSimulation';
 
 const ACCENT_HEX: Record<AgoraAccentId, string> = {
   violet: '#8b5cf6',
@@ -80,6 +81,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
   const displayName = agent.name.replace(/\s*\([^)]*\)$/, '');
+  const livePipelineStages = derivePipelineStages(agent.pipelineStages, steps);
 
   const statusLabel = isStopped
     ? 'Stopped'
@@ -124,7 +126,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
         </div>
 
         <div className="ag-pipeline" aria-label="Execution pipeline">
-          {agent.pipelineStages.map((stage, idx) => (
+          {livePipelineStages.map((stage, idx) => (
             <React.Fragment key={stage.id}>
               <div
                 className={`ag-pipe-stage is-${stage.state}`}
@@ -146,7 +148,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                   {stage.label}
                 </span>
               </div>
-              {idx < agent.pipelineStages.length - 1 && (
+              {idx < livePipelineStages.length - 1 && (
                 <div
                   className={`ag-pipe-line${stage.state === 'done' ? ' is-done' : ''}`}
                   aria-hidden="true"
