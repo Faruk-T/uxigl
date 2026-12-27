@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Button, Slider } from '../../../components/primitives';
 import { Switch } from '../../../components/primitives';
 import type { GoogleIconStyle } from '../../../core/contracts/ThemeContract';
@@ -250,6 +250,14 @@ export function IconsTab({
   | 'setIconGlyphScale'
 >) {
   const [iconLabelScale, updateIconLabelScale] = useIconLabelScale();
+  const handleGlyphScaleChange = useCallback(
+    (pct: number) => setIconGlyphScale?.(Math.round(pct)),
+    [setIconGlyphScale]
+  );
+  const handleLabelScaleChange = useCallback(
+    (pct: number) => updateIconLabelScale(Math.round(pct)),
+    [updateIconLabelScale]
+  );
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -367,7 +375,7 @@ export function IconsTab({
               max={140}
               value={iconGlyphScale}
               showValue={false}
-              onChange={(pct) => setIconGlyphScale(Math.round(pct))}
+              onChange={handleGlyphScaleChange}
             />
           </div>
         )}
@@ -379,7 +387,7 @@ export function IconsTab({
             max={125}
             value={iconLabelScale}
             showValue={false}
-            onChange={(pct) => updateIconLabelScale(Math.round(pct))}
+            onChange={handleLabelScaleChange}
           />
         </div>
       </div>
