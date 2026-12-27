@@ -2,7 +2,7 @@
   "version": "4.0.4",
   "generatedAt": "2026-12-27",
   "screenCount": 24,
-  "blockCount": 130,
+  "blockCount": 131,
   "screens": {
     "agoragl": {
       "id": "agoragl",
@@ -17,6 +17,7 @@
         "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
         "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/OsLogo.tsx",
         "src/features/demos/agoragl/SkillIcon.tsx",
         "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
@@ -34,7 +35,8 @@
         "src/features/demos/agoragl/agoraWorkspaceData.ts",
         "src/features/demos/agoragl/buildAgoraCommandActions.tsx",
         "src/features/demos/agoragl/highlightCode.tsx",
-        "src/features/demos/agoragl/useAgoraPaneResize.ts"
+        "src/features/demos/agoragl/useAgoraPaneResize.ts",
+        "src/features/demos/agoragl/useAgoraQueueSimulation.ts"
       ],
       "blocks": [
         "agoragl-agora-add-machine-modal",
@@ -47,9 +49,13 @@
         "agoragl-agora-topbar",
         "agoragl-build-agora-command-actions",
         "agoragl-highlight-code",
+        "agoragl-os-logo",
         "agoragl-skill-icon"
       ],
-      "optionalPeers": []
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
     },
     "cloudsync": {
       "id": "cloudsync",
@@ -573,7 +579,10 @@
         "src/features/demos/AgoraGLDemo.tsx"
       ],
       "blocks": [],
-      "optionalPeers": []
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
     },
     "cargo": {
       "id": "cargo",
@@ -707,7 +716,10 @@
         "src/features/demos/agoragl/agoraTypes.ts",
         "src/features/demos/agoragl/agoraWorkspaceData.ts"
       ],
-      "optionalPeers": []
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
     },
     "agoragl-agora-files-view": {
       "id": "agoragl-agora-files-view",
@@ -822,7 +834,10 @@
         "src/features/demos/agoragl/agoraTypes.ts",
         "src/features/demos/agoragl/agoraWorkspaceData.ts"
       ],
-      "optionalPeers": []
+      "optionalPeers": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ]
     },
     "agoragl-build-agora-command-actions": {
       "id": "agoragl-build-agora-command-actions",
@@ -867,6 +882,29 @@
         "src/features/demos/agoragl/agoraTypes.ts",
         "src/features/demos/agoragl/agoraWorkspaceData.ts",
         "src/features/demos/agoragl/highlightCode.tsx"
+      ],
+      "optionalPeers": []
+    },
+    "agoragl-os-logo": {
+      "id": "agoragl-os-logo",
+      "screenId": "agoragl",
+      "name": "OsLogo",
+      "entry": "src/features/demos/agoragl/OsLogo.tsx",
+      "files": [
+        "src/features/demos/agoragl/OsLogo.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
+        "src/features/demos/agoragl/agora.cmd.css",
+        "src/features/demos/agoragl/agora.conversation.css",
+        "src/features/demos/agoragl/agora.glass.css",
+        "src/features/demos/agoragl/agora.layout.css",
+        "src/features/demos/agoragl/agora.modal.css",
+        "src/features/demos/agoragl/agora.scroll.css",
+        "src/features/demos/agoragl/agora.syntax.css",
+        "src/features/demos/agoragl/agora.theme.css",
+        "src/features/demos/agoragl/agora.views.css",
+        "src/features/demos/agoragl/agoraData.ts",
+        "src/features/demos/agoragl/agoraTypes.ts",
+        "src/features/demos/agoragl/agoraWorkspaceData.ts"
       ],
       "optionalPeers": []
     },

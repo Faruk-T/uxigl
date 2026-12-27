@@ -197,6 +197,9 @@ describe('AgoraGLDemo', () => {
     expect(screen.getByText('Windows Server')).toBeInTheDocument();
     expect(screen.getByText('Ubuntu 24.04')).toBeInTheDocument();
     expect(screen.getByText('macOS Studio')).toBeInTheDocument();
+    expect(
+      document.querySelector('img[data-os-logo="ubuntu"]')?.getAttribute('src'),
+    ).toContain('ngeenx/operating-system-logos');
 
     fireEvent.click(screen.getByRole('button', { name: 'Add machine' }));
     const dialog = screen.getByRole('dialog', { name: 'Add Machine' });
