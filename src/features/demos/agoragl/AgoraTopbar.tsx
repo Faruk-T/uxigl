@@ -12,7 +12,8 @@ import {
   type GlassTabOption,
 } from '../../../components/liquid-glass';
 import { AgoraSettingsPopover } from './AgoraSettingsPopover';
-import type { AgoraAgent, AgoraTabId } from './agoraTypes';
+import { OsLogo } from './OsLogo';
+import type { AgoraAgent, AgoraMachineOs, AgoraTabId } from './agoraTypes';
 
 const TABS: readonly GlassTabOption<AgoraTabId>[] = [
   { value: 'conversation', label: 'Conversation' },
@@ -25,6 +26,8 @@ export type AgoraAccentId = 'violet' | 'blue' | 'emerald' | 'rose';
 
 export interface AgoraTopbarProps {
   agent: AgoraAgent;
+  machineName?: string;
+  machineOs?: AgoraMachineOs;
   activeTab: AgoraTabId;
   accent: AgoraAccentId;
   isDark: boolean;
@@ -44,6 +47,8 @@ export interface AgoraTopbarProps {
 
 export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   agent,
+  machineName,
+  machineOs,
   activeTab,
   accent,
   isDark,
@@ -77,6 +82,15 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
         <nav className="ag-breadcrumb" aria-label="Agent breadcrumb">
           <span>Agents</span>
           <ChevronRight size={13} aria-hidden="true" />
+          {machineName && (
+            <>
+              <span className="ag-breadcrumb-os">
+                {machineOs && <OsLogo os={machineOs} size={14} />}
+                <span>{machineName}</span>
+              </span>
+              <ChevronRight size={13} aria-hidden="true" />
+            </>
+          )}
           <span>{agent.folder}</span>
           <ChevronRight size={13} aria-hidden="true" />
           <strong>{displayName}</strong>

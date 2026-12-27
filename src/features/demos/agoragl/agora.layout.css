@@ -75,6 +75,15 @@
   text-overflow: ellipsis;
 }
 
+.ag-breadcrumb-os {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ag-text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
 .ag-tabs {
   display: inline-flex;
   align-items: center;
@@ -466,7 +475,9 @@
 
 @media (max-width: 560px) {
   .ag-breadcrumb > span:first-of-type,
-  .ag-breadcrumb > svg:first-of-type {
+  .ag-breadcrumb > svg:first-of-type,
+  .ag-breadcrumb-os,
+  .ag-breadcrumb-os + svg {
     display: none;
   }
 

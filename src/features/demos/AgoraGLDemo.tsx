@@ -136,6 +136,16 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   const activeAgent =
     allAgents.find((agent) => agent.id === selectedAgentId) ?? allAgents[0];
 
+  const activeMachine = useMemo(
+    () =>
+      activeAgent
+        ? machineList.find((m) =>
+            m.folders.some((f) => f.agents.some((a) => a.id === activeAgent.id)),
+          )
+        : undefined,
+    [activeAgent, machineList],
+  );
+
   const steps = useMemo<AgoraStepCard[]>(() => {
     if (!activeAgent) return [];
     return stepsByAgent[activeAgent.id] ?? activeAgent.steps;
@@ -336,6 +346,8 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
       >
       <AgoraTopbar
         agent={activeAgent}
+        machineName={activeMachine?.name ?? activeAgent.machine}
+        machineOs={activeMachine?.os}
         activeTab={activeTab}
         accent={accent}
         isDark={isDark}
