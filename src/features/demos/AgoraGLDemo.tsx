@@ -317,6 +317,8 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
     handleNotify('Machine added', `${name} (${meta.label}) joined ${folder}.`);
   };
 
+  const effectiveZoom = (fontScale / 100) * 1.25;
+
   return (
     <GlassSurfaceProvider surface="hybrid">
       <div
@@ -327,8 +329,8 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         data-testid="agoragl-demo-root"
         style={
           {
-            '--ag-font-scale': fontScale / 100,
-            zoom: fontScale / 100,
+            '--ag-font-scale': effectiveZoom,
+            zoom: effectiveZoom,
           } as React.CSSProperties
         }
       >
