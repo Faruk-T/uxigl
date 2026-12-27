@@ -298,10 +298,11 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
             </div>
             <GlassButton
               type="submit"
-              size="sm"
+              size="md"
               surface="hybrid"
+              className="ag-glass-send-btn rounded-full"
               aria-label="Send message"
-              icon={<ArrowUp size={14} aria-hidden="true" />}
+              icon={<ArrowUp size={16} aria-hidden="true" />}
             />
           </div>
         ) : (
