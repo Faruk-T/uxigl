@@ -193,7 +193,6 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
       ...prev,
       [activeAgent.id]: [...(prev[activeAgent.id] ?? activeAgent.steps), newStep],
     }));
-    handleNotify('Instruction sent', `Queued for ${activeAgent.shortNumber}.`);
   };
 
   const handleRestart = () => {
