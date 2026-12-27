@@ -79,6 +79,7 @@ import 'truncgil-uxigl/styles';
 | [NuvestaGLDemo.md](./components/NuvestaGLDemo.md) | `NuvestaGLDemo` | 3 kolonlu modern emlak pazaryeri ve konut keşif arayüzü / 3-column modern real estate marketplace demo |
 | [IsoGL.md](./components/IsoGL.md) | `IsoGLDemo` | Domain-Driven WebGL izometrik modüler masaüstü ve komut merkezi / Domain-Driven WebGL isometric modular desktop |
 | [AgoraGLDemo.md](./components/AgoraGLDemo.md) | `AgoraGLDemo` | Dark/Light çoklu ajan orkestrasyon ve telemetri çalışma alanı / Dark/Light multi-agent orchestration workspace |
+| [VerdantGLDemo.md](./components/VerdantGLDemo.md) | `VerdantGLDemo` | Botanik çam yeşili ve lime paletli kişisel sağlık ve klinik randevu paneli / Botanical pine-and-lime clinical health & booking dashboard |
 
 ---
 
