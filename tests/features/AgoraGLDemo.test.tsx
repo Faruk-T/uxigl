@@ -262,6 +262,15 @@ describe('AgoraGLDemo', () => {
     expect(root.className).toContain('no-aurora');
     fireEvent.click(auroraToggle);
     expect(root.className).not.toContain('no-aurora');
+
+    expect(root).toHaveAttribute('data-font-scale', '100');
+    fireEvent.click(screen.getByTestId('agentman-scale-inc'));
+    expect(root).toHaveAttribute('data-font-scale', '105');
+    fireEvent.click(screen.getByTestId('agentman-scale-dec'));
+    fireEvent.click(screen.getByTestId('agentman-scale-dec'));
+    expect(root).toHaveAttribute('data-font-scale', '95');
+    fireEvent.click(screen.getByTestId('agentman-scale-reset'));
+    expect(root).toHaveAttribute('data-font-scale', '100');
   });
 
   it('simulates sequential queue execution and completes pipeline stepper automatically', () => {
