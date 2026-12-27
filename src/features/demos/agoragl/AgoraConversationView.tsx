@@ -58,6 +58,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   onSendMessage,
 }) => {
   const [openTooltipId, setOpenTooltipId] = useState<string | null>(null);
+  const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
   const displayName = agent.name.replace(/\s*\([^)]*\)$/, '');
 
@@ -139,10 +140,11 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
         <div className="ag-steps">
           {steps.map((step) => {
             const isTooltipOpen = openTooltipId === step.id;
+            const isDetailOpen = Boolean(expandedDetailIds[step.id]);
             return (
               <article
                 key={step.id}
-                className={`ag-step-card tone-${step.tone}`}
+                className={`ag-step-card tone-${step.tone}${isDetailOpen ? ' is-detail-open' : ''}`}
                 data-testid={`agora-step-${step.number}`}
               >
                 <div className="ag-step-rail">
@@ -163,64 +165,81 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                     <span className="ag-step-title">{step.title}</span>
                     <span className="ag-step-time">· {step.timestamp}</span>
                   </div>
-                  <div className="ag-step-subtitle">{step.subtitle}</div>
+                  <div className="ag-step-details">
+                    <div className="ag-step-subtitle">{step.subtitle}</div>
 
-                  {step.logSnippet && (
-                    <div className="ag-step-snippet-row">
-                      <span>{step.logSnippet}</span>
-                      {step.tooltipLabel && step.tooltipBody && (
-                        <button
-                          type="button"
-                          className="ag-tooltip-trigger"
-                          aria-expanded={isTooltipOpen}
-                          onMouseEnter={() => setOpenTooltipId(step.id)}
-                          onMouseLeave={() => setOpenTooltipId((prev) => (prev === step.id ? null : prev))}
-                          onClick={() => setOpenTooltipId((prev) => (prev === step.id ? null : step.id))}
-                        >
-                          <MessageSquare size={11} aria-hidden="true" />
-                          <span>{step.tooltipLabel}</span>
-                          {isTooltipOpen && (
-                            <div
-                              className="ag-tooltip-popover"
-                              role="tooltip"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <div className="ag-tooltip-title">
-                                <MessageSquare size={12} aria-hidden="true" />
-                                <span>{step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
+                    {step.logSnippet && (
+                      <div className="ag-step-snippet-row">
+                        <span>{step.logSnippet}</span>
+                        {step.tooltipLabel && step.tooltipBody && (
+                          <button
+                            type="button"
+                            className="ag-tooltip-trigger"
+                            aria-expanded={isTooltipOpen}
+                            onMouseEnter={() => setOpenTooltipId(step.id)}
+                            onMouseLeave={() => setOpenTooltipId((prev) => (prev === step.id ? null : prev))}
+                            onClick={() => setOpenTooltipId((prev) => (prev === step.id ? null : step.id))}
+                          >
+                            <MessageSquare size={11} aria-hidden="true" />
+                            <span>{step.tooltipLabel}</span>
+                            {isTooltipOpen && (
+                              <div
+                                className="ag-tooltip-popover"
+                                role="tooltip"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <div className="ag-tooltip-title">
+                                  <MessageSquare size={12} aria-hidden="true" />
+                                  <span>{step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
+                                </div>
+                                <div className="ag-tooltip-body">{step.tooltipBody}</div>
                               </div>
-                              <div className="ag-tooltip-body">{step.tooltipBody}</div>
-                            </div>
-                          )}
-                        </button>
-                      )}
-                      {step.extraMeta && (
-                        <span className="ag-step-time">· {step.extraMeta}</span>
-                      )}
-                    </div>
-                  )}
+                            )}
+                          </button>
+                        )}
+                        {step.extraMeta && (
+                          <span className="ag-step-time">· {step.extraMeta}</span>
+                        )}
+                      </div>
+                    )}
 
-                  {step.footerHint && (
-                    <div className="ag-step-footer">
-                      {step.footerLoading ? (
-                        <Sparkles size={12} aria-hidden="true" />
-                      ) : (
-                        <Info size={12} aria-hidden="true" />
-                      )}
-                      <span>{step.footerHint}</span>
-                    </div>
-                  )}
+                    {step.footerHint && (
+                      <div className="ag-step-footer">
+                        {step.footerLoading ? (
+                          <Sparkles size={12} aria-hidden="true" />
+                        ) : (
+                          <Info size={12} aria-hidden="true" />
+                        )}
+                        <span>{step.footerHint}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <div className={`ag-step-badge is-${step.statusState}`}>
-                  {step.statusState === 'completed' ? (
-                    <CheckCircle2 size={12} aria-hidden="true" />
-                  ) : step.statusState === 'running' ? (
-                    <Play size={10} fill="currentColor" aria-hidden="true" />
-                  ) : (
-                    <Circle size={11} aria-hidden="true" />
-                  )}
-                  <span>{step.statusLabel}</span>
+                <div className="ag-step-actions">
+                  <div className={`ag-step-badge is-${step.statusState}`}>
+                    {step.statusState === 'completed' ? (
+                      <CheckCircle2 size={12} aria-hidden="true" />
+                    ) : step.statusState === 'running' ? (
+                      <Play size={10} fill="currentColor" aria-hidden="true" />
+                    ) : (
+                      <Circle size={11} aria-hidden="true" />
+                    )}
+                    <span>{step.statusLabel}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="ag-detail-toggle"
+                    aria-expanded={isDetailOpen}
+                    onClick={() =>
+                      setExpandedDetailIds((prev) => ({
+                        ...prev,
+                        [step.id]: !prev[step.id],
+                      }))
+                    }
+                  >
+                    {isDetailOpen ? 'Hide' : 'Detail'}
+                  </button>
                 </div>
               </article>
             );

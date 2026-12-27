@@ -502,6 +502,77 @@
   background: #ffffff;
 }
 
+.ag-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ag-detail-toggle {
+  display: none;
+  border: 1px solid var(--ag-border-strong);
+  background: var(--ag-badge-bg);
+  color: var(--ag-text);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ag-step-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Narrow center pane: full-width compact header + collapsible Detail */
+@container ag-center (max-width: 560px) {
+  .ag-center-scroll {
+    padding: 12px;
+  }
+
+  .ag-step-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px;
+  }
+
+  .ag-step-rail {
+    display: none;
+  }
+
+  .ag-step-icon-box {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ag-step-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+
+  .ag-detail-toggle {
+    display: inline-flex;
+  }
+
+  .ag-step-details {
+    display: none;
+    grid-column: 1 / -1;
+    padding-top: 6px;
+  }
+
+  .ag-step-card.is-detail-open .ag-step-details {
+    display: flex;
+  }
+
+  .ag-step-card.is-detail-open .ag-step-body {
+    grid-column: 2;
+  }
+}
+
 @media (max-width: 640px) {
   .ag-step-card {
     grid-template-columns: 24px 30px minmax(0, 1fr);
