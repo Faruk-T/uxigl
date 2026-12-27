@@ -1,0 +1,79 @@
+/* AgentMan Theme Settings Popover */
+
+.ag-settings-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ag-settings-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ag-border-strong);
+  background: var(--ag-tooltip-bg);
+  color: var(--ag-text);
+  box-shadow: var(--ag-tooltip-shadow);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ag-shell.is-quality .ag-settings-popover {
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+}
+
+.ag-settings-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ag-text);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ag-border);
+}
+
+.ag-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ag-text-secondary);
+}
+
+.ag-settings-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ag-settings-pill-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--ag-border-strong);
+  background: var(--ag-surface-subtle);
+  color: var(--ag-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ag-settings-pill-btn:hover {
+  background: var(--ag-hover-row);
+}
+
+/* Disable ambient aurora in Quality Mode when user toggles it off */
+.ag-shell.is-quality.no-aurora {
+  background-image: none;
+  background-color: var(--ag-bg);
+}

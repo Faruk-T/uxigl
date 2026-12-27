@@ -13,6 +13,7 @@ import './agoragl/agora.cmd.css';
 import './agoragl/agora.syntax.css';
 import './agoragl/agora.modal.css';
 import './agoragl/agora.accents.css';
+import './agoragl/agora.settings.css';
 import { AGORA_DEFAULT_AGENT_ID, AGORA_MACHINES } from './agoragl/agoraData';
 import {
   AGORA_DIFF_FILES,
@@ -114,6 +115,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   );
   const [activeTab, setActiveTab] = useState<AgoraTabId>(initialTab);
   const [accent, setAccent] = useState<AgoraAccentId>('blue');
+  const [showAurora, setShowAurora] = useState(true);
   const [isStopped, setIsStopped] = useState(false);
   const [bypassPermissions, setBypassPermissions] = useState(true);
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
@@ -314,7 +316,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   return (
     <GlassSurfaceProvider surface="hybrid">
       <div
-        className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+        className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}${showAurora ? '' : ' no-aurora'}`}
         data-accent={accent}
         data-render-mode={isQualityMode ? 'quality' : 'performance'}
         data-testid="agoragl-demo-root"
@@ -325,10 +327,12 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         accent={accent}
         isDark={isDark}
         isQualityMode={isQualityMode}
+        showAurora={showAurora}
         isStopped={isStopped}
         onAccentChange={setAccent}
         onTabChange={setActiveTab}
         onToggleTheme={() => setMode(isDark ? 'light' : 'dark')}
+        onToggleAurora={() => setShowAurora((v) => !v)}
         onRestart={handleRestart}
         onToggleStop={handleToggleStop}
         onOpenSidebar={() => setSidebarOpenMobile(true)}

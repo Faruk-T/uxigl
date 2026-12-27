@@ -2,18 +2,16 @@ import React from 'react';
 import {
   ChevronRight,
   Menu,
-  Moon,
   Play,
   RotateCcw,
   Square,
-  Sun,
 } from 'lucide-react';
-import { QualityModeToggle } from '../../../components/composites';
 import {
   GlassButton,
   GlassTabs,
   type GlassTabOption,
 } from '../../../components/liquid-glass';
+import { AgoraSettingsPopover } from './AgoraSettingsPopover';
 import type { AgoraAgent, AgoraTabId } from './agoraTypes';
 
 const TABS: readonly GlassTabOption<AgoraTabId>[] = [
@@ -31,21 +29,16 @@ export interface AgoraTopbarProps {
   accent: AgoraAccentId;
   isDark: boolean;
   isQualityMode: boolean;
+  showAurora: boolean;
   isStopped: boolean;
   onAccentChange: (accent: AgoraAccentId) => void;
   onTabChange: (tab: AgoraTabId) => void;
   onToggleTheme: () => void;
+  onToggleAurora: () => void;
   onRestart: () => void;
   onToggleStop: () => void;
   onOpenSidebar: () => void;
 }
-
-const ACCENT_SWATCHES: readonly { id: AgoraAccentId; label: string; color: string }[] = [
-  { id: 'violet', label: 'Purple accent', color: '#8b5cf6' },
-  { id: 'blue', label: 'Blue accent', color: '#3b82f6' },
-  { id: 'emerald', label: 'Emerald accent', color: '#10b981' },
-  { id: 'rose', label: 'Rose accent', color: '#f43f5e' },
-];
 
 export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   agent,
@@ -53,10 +46,12 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   accent,
   isDark,
   isQualityMode,
+  showAurora,
   isStopped,
   onAccentChange,
   onTabChange,
   onToggleTheme,
+  onToggleAurora,
   onRestart,
   onToggleStop,
   onOpenSidebar,
@@ -117,46 +112,14 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
       )}
 
       <div className="ag-topbar-right">
-        <div
-          className="ag-accent-picker"
-          role="radiogroup"
-          aria-label="Accent color"
-        >
-          {ACCENT_SWATCHES.map((swatch) => {
-            const isActive = accent === swatch.id;
-            return (
-              <button
-                key={swatch.id}
-                type="button"
-                role="radio"
-                aria-checked={isActive}
-                aria-label={swatch.label}
-                title={swatch.label}
-                data-testid={`agentman-accent-${swatch.id}`}
-                className={`ag-accent-swatch${isActive ? ' is-active' : ''}`}
-                style={{ backgroundColor: swatch.color }}
-                onClick={() => onAccentChange(swatch.id)}
-              />
-            );
-          })}
-        </div>
-
-        <QualityModeToggle
-          locale="tr"
-          compact
-          className="ag-quality-btn"
-          data-testid="agoragl-quality-toggle"
+        <AgoraSettingsPopover
+          accent={accent}
+          isDark={isDark}
+          showAurora={showAurora}
+          onAccentChange={onAccentChange}
+          onToggleTheme={onToggleTheme}
+          onToggleAurora={onToggleAurora}
         />
-
-        <button
-          type="button"
-          className="ag-icon-btn"
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={isDark ? 'Light Mode' : 'Dark Mode'}
-          onClick={onToggleTheme}
-        >
-          {isDark ? <Sun size={15} /> : <Moon size={15} />}
-        </button>
 
         {isQualityMode ? (
           <>
