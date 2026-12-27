@@ -29,7 +29,7 @@ export const BORDER_CONTRAST_PRESETS: ReadonlyArray<{
 
 export const DEFAULT_THEME_PREFERENCES: ThemePreferences = {
   mode: 'dark',
-  seedPalette: 'cupertino-blue',
+  seedPalette: 'graphite-mono',
   radiusScale: 'squircle',
   customRadiusPx: 12,
   density: 'comfortable',

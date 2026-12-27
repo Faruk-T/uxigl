@@ -402,7 +402,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
           themePrefs: {
             ...prev.themePrefs,
             mode: 'light',
-            seedPalette: props.theme.availablePalettes[0]?.id ?? 'cupertino-blue',
+            seedPalette: 'graphite-mono',
             workspaceShell: 'auto',
             customRadiusPx: 12,
             glassIntensity: 84,
@@ -455,7 +455,7 @@ export function useThemeStudioDraft(props: OSThemeStudioProps) {
             themePrefs: {
               ...prev.themePrefs,
               mode: 'light',
-              seedPalette: props.theme.availablePalettes[0]?.id ?? 'cupertino-blue',
+              seedPalette: 'graphite-mono',
               workspaceShell: 'auto',
               customRadiusPx: 12,
               glassIntensity: 84,
