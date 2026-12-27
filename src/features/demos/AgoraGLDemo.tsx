@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CommandPalette } from '../../components/composites/CommandPalette/CommandPalette';
+import { GlassSurfaceProvider } from '../../components/liquid-glass';
 import { useTheme } from '../../providers/ThemeProvider';
 import { useToast } from '../../providers/ToastProvider';
 import './agoragl/agora.theme.css';
@@ -290,17 +291,19 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   };
 
   return (
-    <div
-      className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
-      data-accent={accent}
-      data-render-mode={isQualityMode ? 'quality' : 'performance'}
-      data-testid="agoragl-demo-root"
-    >
+    <GlassSurfaceProvider surface="hybrid">
+      <div
+        className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}`}
+        data-accent={accent}
+        data-render-mode={isQualityMode ? 'quality' : 'performance'}
+        data-testid="agoragl-demo-root"
+      >
       <AgoraTopbar
         agent={activeAgent}
         activeTab={activeTab}
         accent={accent}
         isDark={isDark}
+        isQualityMode={isQualityMode}
         isStopped={isStopped}
         onAccentChange={setAccent}
         onTabChange={setActiveTab}
@@ -415,6 +418,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         onClose={() => setAddMachineOpen(false)}
         onAdd={handleAddMachine}
       />
-    </div>
+      </div>
+    </GlassSurfaceProvider>
   );
 };

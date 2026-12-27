@@ -9,13 +9,18 @@ import {
   Sun,
 } from 'lucide-react';
 import { QualityModeToggle } from '../../../components/composites';
+import {
+  GlassButton,
+  GlassTabs,
+  type GlassTabOption,
+} from '../../../components/liquid-glass';
 import type { AgoraAgent, AgoraTabId } from './agoraTypes';
 
-const TABS: readonly { id: AgoraTabId; label: string }[] = [
-  { id: 'conversation', label: 'Conversation' },
-  { id: 'terminal', label: 'Terminal' },
-  { id: 'files', label: 'Files' },
-  { id: 'changes', label: 'Changes' },
+const TABS: readonly GlassTabOption<AgoraTabId>[] = [
+  { value: 'conversation', label: 'Conversation' },
+  { value: 'terminal', label: 'Terminal' },
+  { value: 'files', label: 'Files' },
+  { value: 'changes', label: 'Changes' },
 ];
 
 export type AgoraAccentId = 'violet' | 'blue' | 'emerald' | 'amber';
@@ -25,6 +30,7 @@ export interface AgoraTopbarProps {
   activeTab: AgoraTabId;
   accent: AgoraAccentId;
   isDark: boolean;
+  isQualityMode: boolean;
   isStopped: boolean;
   onAccentChange: (accent: AgoraAccentId) => void;
   onTabChange: (tab: AgoraTabId) => void;
@@ -46,6 +52,7 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   activeTab,
   accent,
   isDark,
+  isQualityMode,
   isStopped,
   onAccentChange,
   onTabChange,
@@ -77,23 +84,37 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
         </nav>
       </div>
 
-      <div className="ag-tabs" role="tablist" aria-label="Workspace views">
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`ag-tab-btn${isActive ? ' is-active' : ''}`}
-              onClick={() => onTabChange(tab.id)}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      {isQualityMode ? (
+        <div className="ag-glass-tabs-wrap" data-testid="agentman-glass-tabs">
+          <GlassTabs<AgoraTabId>
+            aria-label="Workspace views"
+            size="sm"
+            surface="hybrid"
+            appearance="glass"
+            value={activeTab}
+            onValueChange={onTabChange}
+            options={TABS}
+          />
+        </div>
+      ) : (
+        <div className="ag-tabs" role="tablist" aria-label="Workspace views">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`ag-tab-btn${isActive ? ' is-active' : ''}`}
+                onClick={() => onTabChange(tab.value)}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="ag-topbar-right">
         <div
@@ -137,28 +158,64 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
           {isDark ? <Sun size={15} /> : <Moon size={15} />}
         </button>
 
-        <button type="button" className="ag-action-btn" onClick={onRestart}>
-          <RotateCcw size={13} aria-hidden="true" />
-          <span>Restart</span>
-        </button>
+        {isQualityMode ? (
+          <>
+            <GlassButton
+              size="sm"
+              surface="hybrid"
+              icon={<RotateCcw size={13} aria-hidden="true" />}
+              iconPosition="start"
+              onClick={onRestart}
+            >
+              Restart
+            </GlassButton>
+            <GlassButton
+              size="sm"
+              material="tinted"
+              className={
+                isStopped
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-red-500 text-white'
+              }
+              icon={
+                isStopped ? (
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                ) : (
+                  <Square size={10} fill="currentColor" aria-hidden="true" />
+                )
+              }
+              iconPosition="start"
+              onClick={onToggleStop}
+            >
+              {isStopped ? 'Start' : 'Stop'}
+            </GlassButton>
+          </>
+        ) : (
+          <>
+            <button type="button" className="ag-action-btn" onClick={onRestart}>
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>Restart</span>
+            </button>
 
-        <button
-          type="button"
-          className={`ag-stop-btn${isStopped ? ' is-stopped' : ''}`}
-          onClick={onToggleStop}
-        >
-          {isStopped ? (
-            <>
-              <Play size={12} fill="currentColor" aria-hidden="true" />
-              <span>Start</span>
-            </>
-          ) : (
-            <>
-              <Square size={10} fill="currentColor" aria-hidden="true" />
-              <span>Stop</span>
-            </>
-          )}
-        </button>
+            <button
+              type="button"
+              className={`ag-stop-btn${isStopped ? ' is-stopped' : ''}`}
+              onClick={onToggleStop}
+            >
+              {isStopped ? (
+                <>
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                  <span>Start</span>
+                </>
+              ) : (
+                <>
+                  <Square size={10} fill="currentColor" aria-hidden="true" />
+                  <span>Stop</span>
+                </>
+              )}
+            </button>
+          </>
+        )}
       </div>
     </header>
   );
