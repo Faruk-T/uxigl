@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { GoogleIcon } from '../../../components/primitives';
+import { OsLogo } from './OsLogo';
 import {
   AGORA_APP_PRESETS,
   AGORA_MODEL_PRESETS,
@@ -98,7 +99,7 @@ export const AgoraAddMachineModal: React.FC<AgoraAddMachineModalProps> = ({
                     className={`ag-os-card${isSelected ? ' is-selected' : ''}`}
                     onClick={() => setSelectedOs(os.id)}
                   >
-                    <GoogleIcon name={os.materialIcon} size={20} />
+                    <OsLogo os={os.id} size={26} />
                     <span className="ag-os-card-label">{os.label}</span>
                     <span className="ag-os-card-sub">{os.subtitle}</span>
                   </button>

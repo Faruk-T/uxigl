@@ -9,9 +9,8 @@ import {
   Server,
   User,
 } from 'lucide-react';
-import { GoogleIcon } from '../../../components/primitives';
+import { OsLogo } from './OsLogo';
 import { AGORA_FOOTER_STATS } from './agoraData';
-import { getAgoraOsMeta } from './agoraMachineOs';
 import type { AgoraMachineGroup } from './agoraTypes';
 
 export interface AgoraSidebarProps {
@@ -102,7 +101,6 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
         <div className="ag-tree-scroll">
           {filteredMachines.map((machine) => {
             const isMachineCollapsed = Boolean(collapsedMachines[machine.id]);
-            const osMeta = getAgoraOsMeta(machine.os);
             return (
               <div key={machine.id} className="ag-machine-group">
                 <button
@@ -116,11 +114,7 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                   ) : (
                     <ChevronDown size={13} aria-hidden="true" />
                   )}
-                  <GoogleIcon
-                    name={osMeta.materialIcon}
-                    size={15}
-                    style={{ color: osMeta.accentColor, flexShrink: 0 }}
-                  />
+                  <OsLogo os={machine.os} size={16} />
                   <span>{machine.name}</span>
                   <span className="ag-count-pill">{machine.badgeCount}</span>
                 </button>
