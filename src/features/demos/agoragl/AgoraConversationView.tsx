@@ -190,36 +190,46 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                     <div className="ag-step-subtitle">{step.subtitle}</div>
 
                     {step.logSnippet && (
-                      <div className="ag-step-snippet-row">
-                        <span>{step.logSnippet}</span>
-                        {step.tooltipLabel && step.tooltipBody && (
-                          <button
-                            type="button"
-                            className="ag-tooltip-trigger"
-                            aria-expanded={isTooltipOpen}
-                            onMouseEnter={() => setOpenTooltipId(step.id)}
-                            onMouseLeave={() => setOpenTooltipId((prev) => (prev === step.id ? null : prev))}
-                            onClick={() => setOpenTooltipId((prev) => (prev === step.id ? null : step.id))}
-                          >
-                            <MessageSquare size={11} aria-hidden="true" />
-                            <span>{step.tooltipLabel}</span>
-                            {isTooltipOpen && (
-                              <div
-                                className="ag-tooltip-popover"
-                                role="tooltip"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                <div className="ag-tooltip-title">
-                                  <MessageSquare size={12} aria-hidden="true" />
-                                  <span>{step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
-                                </div>
-                                <div className="ag-tooltip-body">{step.tooltipBody}</div>
-                              </div>
-                            )}
-                          </button>
-                        )}
+                      <div
+                        className={`ag-step-snippet-row${step.tooltipBody ? ' has-tooltip' : ''}`}
+                        tabIndex={step.tooltipBody ? 0 : undefined}
+                        aria-expanded={step.tooltipBody ? isTooltipOpen : undefined}
+                        onMouseEnter={step.tooltipBody ? () => setOpenTooltipId(step.id) : undefined}
+                        onMouseLeave={
+                          step.tooltipBody
+                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : prev))
+                            : undefined
+                        }
+                        onFocus={step.tooltipBody ? () => setOpenTooltipId(step.id) : undefined}
+                        onBlur={
+                          step.tooltipBody
+                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : prev))
+                            : undefined
+                        }
+                        onClick={
+                          step.tooltipBody
+                            ? () => setOpenTooltipId((prev) => (prev === step.id ? null : step.id))
+                            : undefined
+                        }
+                      >
+                        <span className={step.tooltipBody ? 'ag-step-snippet-text' : undefined}>
+                          {step.logSnippet}
+                        </span>
                         {step.extraMeta && (
                           <span className="ag-step-time">· {step.extraMeta}</span>
+                        )}
+                        {step.tooltipBody && isTooltipOpen && (
+                          <div
+                            className="ag-tooltip-popover"
+                            role="tooltip"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="ag-tooltip-title">
+                              <MessageSquare size={12} aria-hidden="true" />
+                              <span>{step.tooltipTitle ?? 'Agent Output (Full Transcript)'}</span>
+                            </div>
+                            <div className="ag-tooltip-body">{step.tooltipBody}</div>
+                          </div>
                         )}
                       </div>
                     )}

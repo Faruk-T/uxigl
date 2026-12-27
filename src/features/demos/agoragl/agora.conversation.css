@@ -328,6 +328,7 @@
 }
 
 .ag-step-snippet-row {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -338,19 +339,19 @@
   color: var(--ag-text);
 }
 
-.ag-tooltip-trigger {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 5px;
-  border: 1px solid var(--ag-border-strong);
-  background: var(--ag-badge-bg);
-  color: var(--ag-text);
-  font-size: 11.5px;
-  font-weight: 500;
+.ag-step-snippet-row.has-tooltip {
   cursor: pointer;
+  outline: none;
+  border-radius: 5px;
+  transition: color 0.14s ease;
+}
+
+.ag-step-snippet-row.has-tooltip:hover .ag-step-snippet-text,
+.ag-step-snippet-row.has-tooltip:focus-visible .ag-step-snippet-text {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ag-text-muted);
+  text-underline-offset: 3px;
 }
 
 .ag-tooltip-popover {
