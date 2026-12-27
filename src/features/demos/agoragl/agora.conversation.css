@@ -9,10 +9,54 @@
   background: var(--ag-bg);
 }
 
+.ag-conv-pinned {
+  flex-shrink: 0;
+  padding: 14px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--ag-bg);
+  border-bottom: 1px solid transparent;
+  transition: padding 0.16s ease, gap 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.ag-conv-pinned.is-compact {
+  padding: 8px 18px 7px;
+  gap: 5px;
+  border-bottom-color: var(--ag-border);
+  background: var(--ag-surface);
+}
+
+.ag-shell.is-quality .ag-conv-pinned {
+  background: transparent;
+}
+
+.ag-shell.is-quality .ag-conv-pinned.is-compact {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+.ag-shell.is-dark.is-quality .ag-conv-pinned.is-compact {
+  background: rgba(22, 22, 30, 0.64);
+}
+
+.ag-conv-pinned.is-compact .ag-agent-title {
+  font-size: 14.5px;
+}
+
+.ag-conv-pinned.is-compact .ag-agent-meta {
+  display: none;
+}
+
+.ag-conv-pinned.is-compact .ag-pipeline {
+  padding: 2px 2px 0;
+}
+
 .ag-center-scroll {
   flex: 1;
   min-height: 0;
-  padding: 14px 18px 12px;
+  padding: 8px 18px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;

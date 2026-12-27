@@ -71,6 +71,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   } | null>(null);
   const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const displayName = agent.name.replace(/\s*\([^)]*\)$/, '');
   const livePipelineStages = derivePipelineStages(agent.pipelineStages, steps);
@@ -124,7 +125,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
 
   return (
     <section className="ag-center" aria-label="Agent conversation">
-      <div ref={scrollRef} className="ag-center-scroll">
+      <div className={`ag-conv-pinned${isScrolled ? ' is-compact' : ''}`}>
         <div className="ag-agent-header">
           <div className="ag-agent-title-row">
             <h1 className="ag-agent-title">{displayName}</h1>
@@ -172,7 +173,16 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
             </React.Fragment>
           ))}
         </div>
+      </div>
 
+      <div
+        ref={scrollRef}
+        className="ag-center-scroll"
+        onScroll={(e) => {
+          const next = e.currentTarget.scrollTop > 18;
+          if (next !== isScrolled) setIsScrolled(next);
+        }}
+      >
         <div className="ag-steps">
           {steps.map((step) => {
             const isTooltipOpen = openTooltip?.step.id === step.id;
