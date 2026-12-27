@@ -393,47 +393,15 @@ export default function App() {
             </div>
           </a>
 
-          {/* CENTER: NAV LINKS (Desktop — All with Real Route URLs) */}
+          {/* CENTER: CLEAN NAV LINKS (Dashboard, Docs, Demos) */}
           {!isCompactNav && (
             <nav
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 24,
+                gap: 28,
               }}
             >
-              <a
-                href="#preview"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('preview');
-                }}
-                style={{
-                  color: isDark ? '#D1D5DB' : '#334155',
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                {isTR ? 'Önizleme' : 'Preview'}
-              </a>
-
-              <a
-                href="#features"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('features');
-                }}
-                style={{
-                  color: isDark ? '#D1D5DB' : '#334155',
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                {isTR ? 'Özellikler' : 'Features'}
-              </a>
-
               <a
                 href="/dashboard/overview"
                 onClick={(e) => {
@@ -449,23 +417,6 @@ export default function App() {
                 }}
               >
                 Dashboard
-              </a>
-
-              <a
-                href="/components/inputs/button"
-                onClick={(e) => {
-                  if (RouteService.isModifiedClick(e)) return;
-                  e.preventDefault();
-                  onNavigate('components-inputs', 'button');
-                }}
-                style={{
-                  color: isDark ? '#D1D5DB' : '#334155',
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                {isTR ? 'Bileşenler' : 'Components'}
               </a>
 
               <a
@@ -486,10 +437,10 @@ export default function App() {
               </a>
 
               <a
-                href="#faq"
+                href="#demos"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('faq');
+                  scrollToSection('demos');
                 }}
                 style={{
                   color: isDark ? '#D1D5DB' : '#334155',
@@ -498,25 +449,7 @@ export default function App() {
                   textDecoration: 'none',
                 }}
               >
-                {isTR ? 'SSS' : 'FAQ'}
-              </a>
-
-              <a
-                href="https://github.com/umitunc/uxigl"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  color: isDark ? '#D1D5DB' : '#334155',
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                <GithubIcon size={15} />
-                <span>GitHub</span>
+                {isTR ? 'Demolar' : 'Demos'}
               </a>
             </nav>
           )}
@@ -731,26 +664,6 @@ export default function App() {
               Dashboard
             </a>
             <a
-              href="/components/inputs/button"
-              onClick={(e) => {
-                if (RouteService.isModifiedClick(e)) return;
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                onNavigate('components-inputs', 'button');
-              }}
-              style={{
-                padding: '10px 12px',
-                borderRadius: 8,
-                backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                color: colors.text,
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
-            >
-              {isTR ? 'Bileşenler' : 'Components'}
-            </a>
-            <a
               href="/docs/getting-started"
               onClick={(e) => {
                 if (RouteService.isModifiedClick(e)) return;
@@ -769,6 +682,25 @@ export default function App() {
               }}
             >
               {isTR ? 'Dokümantasyon' : 'Docs'}
+            </a>
+            <a
+              href="#demos"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                scrollToSection('demos');
+              }}
+              style={{
+                padding: '10px 12px',
+                borderRadius: 8,
+                backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
+                color: colors.text,
+                fontSize: 14,
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              {isTR ? 'Demolar' : 'Demos'}
             </a>
             <a
               href="https://github.com/umitunc/uxigl"
