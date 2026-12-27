@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, CornerDownLeft, Sparkles, X } from 'lucide-react';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { useBackStackEntry } from '../../../hooks/useBackStackEntry';
 import { matchesTrSearch } from '../../primitives/Select/selectHelpers';
 
 /**
@@ -115,6 +116,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   useKeyboardShortcut('Escape', handleClose, { enabled: open });
+  useBackStackEntry({
+    id: 'uxu-command-palette',
+    active: open,
+    onBack: handleClose,
+  });
 
   // Whenever the palette opens, clear query, reset index, and auto-focus
   useEffect(() => {

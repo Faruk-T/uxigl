@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { useBackStackEntry } from '../../../hooks/useBackStackEntry';
 import { OverlayCloseButton } from '../OverlayCloseButton/OverlayCloseButton';
 import type {
   IdentifiableProps,
@@ -63,6 +64,8 @@ export interface ModalProps extends IdentifiableProps {
   closeOnBackdrop?: boolean;
   /** Whether pressing the Escape key dismisses the modal (defaults to `false`). */
   closeOnEscape?: boolean;
+  /** Whether pressing mobile/browser Back button dismisses the modal (defaults to `true`). */
+  closeOnBackButton?: boolean;
   /** Main dialog body content. */
   children: React.ReactNode;
 }
@@ -104,12 +107,19 @@ export const Modal: React.FC<ModalProps> = ({
   showMacTrafficLights = false,
   closeOnBackdrop = false,
   closeOnEscape = false,
+  closeOnBackButton = true,
   children,
 }) => {
   const titleId = useId();
   const subtitleId = useId();
 
   useKeyboardShortcut('Escape', onClose, { enabled: open && closeOnEscape });
+  useBackStackEntry({
+    id: id ? `modal-${id}` : undefined,
+    active: open,
+    enabled: closeOnBackButton,
+    onBack: onClose,
+  });
   const mouseDownOnBackdropRef = useRef(true);
 
   useEffect(() => {

@@ -12,6 +12,7 @@ export interface BackStackEntry {
   id: string;
   onBack: () => void;
   stateToken: string;
+  pushedHistory: boolean;
 }
 
 class BackStackManager {
@@ -61,7 +62,7 @@ class BackStackManager {
 
     this.tokenSeq += 1;
     const stateToken = `uxu-back-${id}-${Date.now()}-${this.tokenSeq}`;
-    this.entries.push({ id, onBack, stateToken });
+    let pushedHistory = false;
 
     try {
       const prevState =
@@ -73,20 +74,23 @@ class BackStackManager {
         {
           ...prevState,
           __uxuBackToken: stateToken,
-          __uxuDepth: this.entries.length,
+          __uxuDepth: this.entries.length + 1,
         },
         '',
         currentHref || '/'
       );
+      pushedHistory = true;
     } catch {
       // Degrade gracefully in restricted iframe/sandboxed history environments
     }
+
+    this.entries.push({ id, onBack, stateToken, pushedHistory });
   }
 
   /**
    * Removes an entry when dismissed programmatically (close button, Escape, backdrop).
-   * If the entry is still on the stack and its synthetic history token is active,
-   * unwinds one history step silently without triggering `onBack` again.
+   * If the entry is still on the stack (not already popped via `popstate`),
+   * unwinds its synthetic history record silently without triggering `onBack` again.
    */
   public remove(id: string): void {
     if (typeof window === 'undefined' || !id) return;
@@ -94,15 +98,11 @@ class BackStackManager {
     if (idx === -1) return;
 
     const [removed] = this.entries.splice(idx, 1);
+    if (!removed.pushedHistory) return;
+
     try {
-      const currentToken =
-        window.history.state && typeof window.history.state === 'object'
-          ? (window.history.state as Record<string, unknown>).__uxuBackToken
-          : undefined;
-      if (currentToken === removed.stateToken) {
-        this.programmaticUnwindCount += 1;
-        window.history.back();
-      }
+      this.programmaticUnwindCount += 1;
+      window.history.back();
     } catch {
       this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
     }

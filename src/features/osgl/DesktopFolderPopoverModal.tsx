@@ -5,6 +5,7 @@ import { GoogleIcon } from '../../components/primitives';
 import { FOLDER_COLOR_PRESETS } from './desktopFoldersAndDock';
 import { computeIconLabelFontSize, useIconLabelScale } from './useIconLabelScale';
 import { FolderAppCatalogEditor } from './FolderAppCatalogEditor';
+import { useBackStackEntry } from '../../hooks/useBackStackEntry';
 import {
   resolveIconSurface,
   type DesktopFolder,
@@ -65,6 +66,11 @@ export function DesktopFolderPopoverModal({
 
   const [iconLabelScale] = useIconLabelScale();
   const innerLabelFontSize = computeIconLabelFontSize(11.5, iconLabelScale);
+  useBackStackEntry({
+    id: folder ? `osgl-folder-popover-${folder.id}` : 'osgl-folder-popover-closed',
+    active: Boolean(folder),
+    onBack: onClose,
+  });
 
   if (!folder) return null;
   const accent = folder.color || primaryColor;

@@ -1,6 +1,7 @@
 import React, { useEffect, useId } from 'react';
 import type { IdentifiableProps } from '../../../core/contracts/ComponentContracts';
 import { useKeyboardShortcut } from '../../../hooks/useKeyboardShortcut';
+import { useBackStackEntry } from '../../../hooks/useBackStackEntry';
 import { OverlayCloseButton } from '../OverlayCloseButton/OverlayCloseButton';
 
 /**
@@ -41,6 +42,8 @@ export interface DrawerProps extends IdentifiableProps {
   variant?: 'glass' | 'elevated' | 'tonal';
   /** Optional sticky footer slot for action buttons. */
   footer?: React.ReactNode;
+  /** Whether pressing mobile/browser Back button dismisses the drawer (defaults to `true`). */
+  closeOnBackButton?: boolean;
   /** Main drawer body content. */
   children: React.ReactNode;
 }
@@ -80,12 +83,19 @@ export const Drawer: React.FC<DrawerProps> = ({
   size = 'md',
   variant = 'glass',
   footer,
+  closeOnBackButton = true,
   children,
 }) => {
   const titleId = useId();
   const subtitleId = useId();
 
   useKeyboardShortcut('Escape', onClose, { enabled: open });
+  useBackStackEntry({
+    id: id ? `drawer-${id}` : undefined,
+    active: open,
+    enabled: closeOnBackButton,
+    onBack: onClose,
+  });
 
   useEffect(() => {
     if (!open) return;

@@ -6,6 +6,7 @@ import type { SidebarVariant } from '../../core/contracts/NavigationContract';
 import type { ConcreteWorkspaceShellId } from '../../core/contracts/ThemeContract';
 import { ThemeStudioPanel } from './ThemeStudioPanel';
 import { useFloatingStudioWindow } from './useFloatingStudioWindow';
+import { useBackStackEntry } from '../../hooks/useBackStackEntry';
 
 function useCompactViewport(query = '(max-width: 768px)'): boolean {
   const [isCompact, setIsCompact] = useState<boolean>(() => {
@@ -58,6 +59,11 @@ export const ThemeStudioDrawer: React.FC<ThemeStudioDrawerProps> = ({
 }) => {
   const win = useFloatingStudioWindow(open, onClose);
   const isCompactViewport = useCompactViewport();
+  useBackStackEntry({
+    id: 'uxu-theme-studio-drawer',
+    active: open,
+    onBack: onClose,
+  });
 
   if (!open) return null;
 

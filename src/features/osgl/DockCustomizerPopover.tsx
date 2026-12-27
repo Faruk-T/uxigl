@@ -2,6 +2,7 @@
 import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
+import { useBackStackEntry } from '../../hooks/useBackStackEntry';
 import {
   resolveIconSurface,
   type IconBgStyle,
@@ -40,6 +41,11 @@ export function DockCustomizerPopover({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
+  useBackStackEntry({
+    id: 'osgl-dock-customizer',
+    active: open,
+    onBack: onClose,
+  });
 
   const pinnedApps = useMemo(
     () =>

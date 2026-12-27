@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { X } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
 import {
   OS_THEME_STUDIO_APP_ID,
@@ -75,17 +75,21 @@ export function MobileBottomDock({
 
 export function MobileActiveSheet({
   app,
+  onBack,
   onClose,
   renderWindowContent,
   renderThemeStudio,
 }: {
   app: OSWorkspaceApp;
+  onBack?: () => void;
   onClose: () => void;
   renderWindowContent: (appId: string) => React.ReactNode;
   renderThemeStudio: () => React.ReactNode;
 }) {
+  const handleStepBack = onBack ?? onClose;
   return (
     <div
+      data-testid="osgl-mobile-active-sheet"
       style={{
         position: 'absolute', inset: 0,
         backgroundColor: 'var(--canvas)', color: 'var(--text)',
@@ -102,6 +106,19 @@ export function MobileActiveSheet({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <button
+            type="button"
+            onClick={handleStepBack}
+            aria-label="Geri"
+            data-testid="osgl-mobile-back-btn"
+            style={{
+              border: '1px solid var(--border)', width: 30, height: 30, borderRadius: 999,
+              backgroundColor: 'var(--surface-muted)', color: 'inherit',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
+            }}
+          >
+            <ArrowLeft size={14} />
+          </button>
           {app.iconNode ?? <GoogleIcon name={app.googleIcon} size={18} />}
           <strong style={{ fontSize: 14.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {app.label}

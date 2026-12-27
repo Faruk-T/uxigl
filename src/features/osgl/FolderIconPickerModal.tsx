@@ -9,6 +9,7 @@ import { FOLDER_COLOR_PRESETS, type DesktopFolderIconPatch } from './desktopFold
 import { ICON_CATALOG_ROWS, type IconCatalogRow } from './iconCatalog';
 import { normalizeSearchText } from './iconLocalization';
 import { ensureSheetGLIconColumnRegistered } from './sheetglIconColumn';
+import { useBackStackEntry } from '../../hooks/useBackStackEntry';
 import {
   resolveIconSurface,
   type DesktopFolder,
@@ -106,6 +107,12 @@ export function FolderIconPickerModal({
     if (!q) return ICON_CATALOG_ROWS;
     return ICON_CATALOG_ROWS.filter((row) => row.searchIndex.includes(q));
   }, [searchQuery]);
+
+  useBackStackEntry({
+    id: folder ? `osgl-folder-icon-picker-${folder.id}` : 'osgl-folder-icon-picker-closed',
+    active: Boolean(folder),
+    onBack: onClose,
+  });
 
   if (!folder) return null;
 

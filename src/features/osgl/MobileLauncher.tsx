@@ -1,8 +1,24 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { GoogleIcon } from '../../components/primitives';
+import { useBackStackEntry } from '../../hooks/useBackStackEntry';
 import { MobileActiveSheet, MobileBottomDock } from './MobileActiveSheet';
 import { resolveIconSurface, type IconBgStyle, type OSWorkspaceApp } from './types';
+
+function MobileHistoryStepSentinel({
+  entryId,
+  onBack,
+}: {
+  entryId: string;
+  onBack: () => void;
+}) {
+  useBackStackEntry({
+    id: entryId,
+    active: true,
+    onBack,
+  });
+  return null;
+}
 
 export function MobileLauncher({
   apps,
@@ -15,7 +31,6 @@ export function MobileLauncher({
   chromeText,
   glassBlur,
   barTextColor,
-  effectiveIsLightBg,
   paletteTokens,
   iconBgStyle,
   iconBgColor,
@@ -63,6 +78,43 @@ export function MobileLauncher({
   renderWindowContent: (appId: string) => React.ReactNode;
   renderThemeStudio: () => React.ReactNode;
 }) {
+  const [appTrail, setAppTrail] = useState<string[]>([]);
+  const unwindingRef = useRef(false);
+
+  useEffect(() => {
+    if (!mobileOpenAppId) {
+      setAppTrail([]);
+      unwindingRef.current = false;
+      return;
+    }
+    if (unwindingRef.current) {
+      unwindingRef.current = false;
+      return;
+    }
+    setAppTrail((prev) => {
+      if (prev[prev.length - 1] === mobileOpenAppId) return prev;
+      return [...prev, mobileOpenAppId];
+    });
+  }, [mobileOpenAppId]);
+
+  const handleMobileStepBack = useCallback(() => {
+    setAppTrail((prev) => {
+      if (prev.length <= 1) {
+        setMobileOpenAppId(null);
+        return [];
+      }
+      const next = prev.slice(0, -1);
+      unwindingRef.current = true;
+      setMobileOpenAppId(next[next.length - 1]);
+      return next;
+    });
+  }, [setMobileOpenAppId]);
+
+  const handleMobileCloseAll = useCallback(() => {
+    setAppTrail([]);
+    setMobileOpenAppId(null);
+  }, [setMobileOpenAppId]);
+
   const filteredApps = useMemo(() => {
     const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
     return apps.filter(
@@ -88,6 +140,14 @@ export function MobileLauncher({
         minHeight: 0,
       }}
     >
+      {appTrail.map((trailAppId, idx) => (
+        <MobileHistoryStepSentinel
+          key={`${idx}:${trailAppId}`}
+          entryId={`osgl-mobile-trail-${idx}-${trailAppId}`}
+          onBack={handleMobileStepBack}
+        />
+      ))}
+
       <div
         style={{
           width: isMobileViewport ? '100%' : 390,
@@ -191,7 +251,8 @@ export function MobileLauncher({
         {mobileActiveApp && (
           <MobileActiveSheet
             app={mobileActiveApp}
-            onClose={() => setMobileOpenAppId(null)}
+            onBack={handleMobileStepBack}
+            onClose={handleMobileCloseAll}
             renderWindowContent={renderWindowContent}
             renderThemeStudio={renderThemeStudio}
           />
