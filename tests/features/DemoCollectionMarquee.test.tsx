@@ -35,7 +35,7 @@ describe('DemoCollectionMarquee', () => {
     return { ...utils, onNavigate };
   }
 
-  it('renders 3 infinite copies of all 21 demos with accessible primary copy', () => {
+  it('renders 3 infinite copies of all 22 demos with accessible primary copy', () => {
     renderMarquee();
 
     const marquee = screen.getByTestId('demo-collection-marquee');
@@ -47,8 +47,8 @@ describe('DemoCollectionMarquee', () => {
     expect(sets[1].getAttribute('aria-hidden')).toBeNull();
     expect(sets[2].getAttribute('aria-hidden')).toBe('true');
 
-    // All 21 demo cards exist in each set (63 total)
-    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(63);
+    // All 22 demo cards exist in each set (66 total)
+    expect(marquee.querySelectorAll('.uxi-demo-marquee-card').length).toBe(66);
 
     // Preserved test ids appear once (on the primary copy)
     expect(screen.getByTestId('landing-demo-projectpro')).toBeDefined();
@@ -66,6 +66,7 @@ describe('DemoCollectionMarquee', () => {
     expect(screen.getByTestId('landing-demo-nuvesta')).toBeDefined();
     expect(screen.getByTestId('landing-demo-isogl')).toBeDefined();
     expect(screen.getByTestId('landing-demo-agoragl')).toBeDefined();
+    expect(screen.getByTestId('landing-demo-verdantgl')).toBeDefined();
   });
 
   it('navigates when clicking a demo launch button', () => {
