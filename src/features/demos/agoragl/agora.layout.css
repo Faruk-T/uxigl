@@ -7,7 +7,11 @@
   flex-direction: column;
   background: var(--ag-bg);
   color: var(--ag-text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   box-sizing: border-box;
 }
 
@@ -17,17 +21,17 @@
   box-sizing: border-box;
 }
 
-/* 52px Topbar (no macOS window header) */
+/* 46px Apple HIG Toolbar (no macOS window header) */
 .ag-topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 52px;
-  padding: 0 14px;
+  height: 46px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   background: var(--ag-surface);
   border-bottom: 1px solid var(--ag-border);
 }
@@ -57,9 +61,10 @@
 .ag-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
-  font-size: 13px;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
   color: var(--ag-text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -77,8 +82,8 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 2px;
+  border-radius: 8px;
   background: var(--ag-surface-subtle);
   border: 1px solid var(--ag-border);
   flex-shrink: 0;
@@ -88,10 +93,11 @@
   border: 0;
   background: transparent;
   color: var(--ag-text-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 5px 13px;
-  border-radius: 7px;
+  letter-spacing: -0.008em;
+  padding: 4px 12px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease;
   white-space: nowrap;
@@ -118,27 +124,28 @@
 
 .ag-icon-btn,
 .ag-action-btn {
-  height: 30px;
-  border-radius: 8px;
+  height: 28px;
+  border-radius: 7px;
   border: 1px solid var(--ag-border);
   background: var(--ag-surface-subtle);
   color: var(--ag-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.008em;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .ag-icon-btn {
-  width: 30px;
+  width: 28px;
 }
 
 .ag-action-btn {
-  padding: 0 12px;
+  padding: 0 10px;
 }
 
 .ag-icon-btn:hover,
@@ -148,17 +155,18 @@
 }
 
 .ag-stop-btn {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 8px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
   border: 0;
   background: var(--ag-stop-bg);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: -0.008em;
   cursor: pointer;
   transition: background 0.16s ease;
 }
@@ -192,13 +200,13 @@
 .ag-search-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 10px;
-  border-radius: 8px;
+  gap: 7px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
   background: var(--ag-surface-input);
   border: 1px solid var(--ag-border);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ag-search-wrap input {
@@ -208,7 +216,8 @@
   outline: 0;
   background: transparent;
   color: var(--ag-text);
-  font-size: 12.5px;
+  font-size: 12px;
+  letter-spacing: -0.005em;
 }
 
 .ag-search-wrap input::placeholder {
@@ -216,11 +225,12 @@
 }
 
 .ag-kbd {
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text-muted);
-  padding: 2px 5px;
-  border-radius: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
   border: 1px solid var(--ag-border);
   background: var(--ag-surface);
 }
@@ -244,10 +254,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 6px;
-  border-radius: 7px;
-  font-size: 12.5px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   cursor: pointer;
 }
 
@@ -257,10 +268,11 @@
 
 .ag-count-pill {
   margin-left: auto;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   background: var(--ag-badge-bg);
   color: var(--ag-text-secondary);
 }
@@ -273,10 +285,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 6px 5px 16px;
-  border-radius: 7px;
-  font-size: 12px;
+  padding: 4px 6px 4px 15px;
+  border-radius: 6px;
+  font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: -0.008em;
   cursor: pointer;
 }
 
@@ -291,10 +304,10 @@
   color: var(--ag-text);
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 7px 8px 7px 20px;
+  gap: 7px;
+  padding: 6px 8px 6px 20px;
   margin: 1px 0;
-  border-radius: 8px;
+  border-radius: 7px;
   text-align: left;
   cursor: pointer;
   transition: background 0.14s ease, border-color 0.14s ease;
@@ -309,9 +322,13 @@
   border-color: transparent;
 }
 
+.ag-agent-btn.is-active .ag-agent-name {
+  font-weight: 600;
+}
+
 .ag-agent-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
   background: var(--ag-emerald);
   margin-top: 6px;
@@ -327,13 +344,15 @@
 .ag-agent-name-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
 .ag-agent-name {
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.3;
   color: var(--ag-text);
   white-space: nowrap;
   overflow: hidden;
@@ -341,9 +360,9 @@
 }
 
 .ag-leader-pill {
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   background: var(--ag-emerald-soft);
   color: var(--ag-emerald);
@@ -351,19 +370,21 @@
 }
 
 .ag-agent-model {
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.25;
   color: var(--ag-text-muted);
   margin-top: 1px;
 }
 
 .ag-sidebar-footer {
   margin: 0 -10px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-top: 1px solid var(--ag-border);
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 5px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text-muted);
   white-space: nowrap;
   overflow: hidden;

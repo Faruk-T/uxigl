@@ -260,62 +260,67 @@
   container-name: ag-telemetry;
   background: var(--ag-surface);
   border-left: 1px solid var(--ag-border);
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
   min-width: 0;
 }
 
 .ag-telemetry-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 700;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
   color: var(--ag-text);
-  padding: 2px 2px 4px;
+  padding: 2px 2px 2px;
 }
 
 .ag-ring-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .ag-metric-card {
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--ag-border);
   background: var(--ag-surface-subtle);
-  padding: 12px 13px;
+  padding: 11px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .ag-ring-card {
   align-items: center;
   text-align: center;
-  gap: 6px;
-  padding: 12px 10px;
+  gap: 5px;
+  padding: 10px 8px;
   min-width: 0;
 }
 
 .ag-metric-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: -0.004em;
   color: var(--ag-text-muted);
 }
 
 .ag-metric-value {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text);
 }
 
 .ag-metric-sub {
-  font-size: 11px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text-muted);
   white-space: nowrap;
 }
@@ -327,7 +332,7 @@
 
 .ag-progress-track {
   width: 100%;
-  height: 5px;
+  height: 4px;
   border-radius: 999px;
   background: var(--ag-ring-track);
   overflow: hidden;
@@ -342,12 +347,13 @@
 .ag-shell-link {
   border: 0;
   background: transparent;
-  padding: 4px 0 0;
+  padding: 2px 0 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11.5px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text-secondary);
   cursor: pointer;
   text-decoration: underline;
@@ -363,7 +369,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 @container ag-telemetry (max-width: 256px) {
