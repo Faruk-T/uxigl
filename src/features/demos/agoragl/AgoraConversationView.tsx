@@ -273,9 +273,10 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
             style={{ flex: 1, minWidth: 200, display: 'flex', alignItems: 'center', gap: 8 }}
             data-testid="agentman-glass-composer"
           >
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="ag-glass-input-fill">
               <GlassInput
                 size="md"
+                className="w-full"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={`Message ${displayName} or run command...`}

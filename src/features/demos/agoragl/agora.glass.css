@@ -150,6 +150,18 @@
   background: rgba(255, 255, 255, 0.09);
 }
 
+.ag-glass-input-fill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.ag-glass-input-fill > * {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ag-shell.is-quality .ag-topbar,
   .ag-shell.is-quality .ag-sidebar,
