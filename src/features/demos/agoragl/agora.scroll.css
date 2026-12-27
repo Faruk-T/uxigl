@@ -100,8 +100,8 @@
 /* Desktop split-pane viewport lock so each pane scrolls only when needed */
 @media (min-width: 1181px) {
   .ag-shell {
-    height: 100vh;
-    height: 100dvh;
+    height: calc(100vh / var(--ag-font-scale, 1));
+    height: calc(100dvh / var(--ag-font-scale, 1));
     overflow: hidden;
   }
 
