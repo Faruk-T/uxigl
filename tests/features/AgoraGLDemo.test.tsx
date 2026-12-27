@@ -197,7 +197,8 @@ describe('AgoraGLDemo', () => {
     renderAgora('dark');
 
     expect(screen.getByText('Windows Server')).toBeInTheDocument();
-    expect(screen.getByText('Ubuntu 24.04')).toBeInTheDocument();
+    expect(screen.getAllByText('Ubuntu 24.04').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByLabelText('Agent breadcrumb')).toHaveTextContent('Ubuntu 24.04');
     expect(screen.getByText('macOS Studio')).toBeInTheDocument();
     expect(
       document.querySelector('svg[data-os-logo="ubuntu"]'),
@@ -218,7 +219,8 @@ describe('AgoraGLDemo', () => {
     });
     fireEvent.click(dialog.querySelector('button[type="submit"]')!);
 
-    expect(screen.getByText('Docker Prod-01')).toBeInTheDocument();
+    expect(screen.getAllByText('Docker Prod-01').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByLabelText('Agent breadcrumb')).toHaveTextContent('Docker Prod-01');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /claude-code · docker/i,
     );
