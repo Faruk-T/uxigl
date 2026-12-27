@@ -7,11 +7,7 @@
   flex-direction: column;
   background: var(--ag-bg);
   color: var(--ag-text);
-  font-family: "Cal Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
   box-sizing: border-box;
 }
 
