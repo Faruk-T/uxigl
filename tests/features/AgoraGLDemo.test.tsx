@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
 import React from 'react';
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ThemeProvider } from '../../src/providers/ThemeProvider';
 import { ToastProvider } from '../../src/providers/ToastProvider';
 import { AgoraGLDemo } from '../../src/features/demos/AgoraGLDemo';
@@ -242,5 +242,24 @@ describe('AgoraGLDemo', () => {
 
     fireEvent.click(screen.getByTestId('agentman-accent-rose'));
     expect(root).toHaveAttribute('data-accent', 'rose');
+  });
+
+  it('simulates sequential queue execution automatically', () => {
+    vi.useFakeTimers();
+    try {
+      renderAgora('dark');
+
+      expect(screen.getByTestId('agora-step-04')).toHaveTextContent(/Running/i);
+      expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Queued/i);
+
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+
+      expect(screen.getByTestId('agora-step-04')).toHaveTextContent(/Completed/i);
+      expect(screen.getByTestId('agora-step-05')).toHaveTextContent(/Running/i);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
