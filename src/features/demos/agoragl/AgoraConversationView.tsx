@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GoogleIcon } from '../../../components/primitives';
 import {
@@ -71,6 +71,7 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   } | null>(null);
   const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
+  const scrollRef = useRef<HTMLDivElement>(null);
   const displayName = agent.name.replace(/\s*\([^)]*\)$/, '');
   const livePipelineStages = derivePipelineStages(agent.pipelineStages, steps);
 
@@ -110,11 +111,20 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
     if (!trimmed) return;
     onSendMessage(trimmed);
     setDraft('');
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (typeof el.scrollTo === 'function') {
+        el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      } else {
+        el.scrollTop = el.scrollHeight;
+      }
+    });
   };
 
   return (
     <section className="ag-center" aria-label="Agent conversation">
-      <div className="ag-center-scroll">
+      <div ref={scrollRef} className="ag-center-scroll">
         <div className="ag-agent-header">
           <div className="ag-agent-title-row">
             <h1 className="ag-agent-title">{displayName}</h1>
