@@ -39,6 +39,11 @@ export interface SelectProps
   warningText?: React.ReactNode;
   leadingIcon?: React.ReactNode;
   required?: boolean;
+  title?: string;
+  'aria-label'?: string;
+  onCreateOption?: (query: string) => void;
+  createOptionLabel?: (query: string) => React.ReactNode;
+  renderFooter?: React.ReactNode;
 }
 
 export const foldTrSearch = (input: string): string =>

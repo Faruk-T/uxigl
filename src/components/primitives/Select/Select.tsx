@@ -1,15 +1,14 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Check,
   ChevronDown,
-  Search,
   X,
   CheckCircle2,
   AlertTriangle,
   AlertCircle,
 } from 'lucide-react';
 import type { ComponentSize } from '../../../core/contracts/ComponentContracts';
+import { useBackStackEntry } from '../../../hooks/useBackStackEntry';
 import type { InputValidationState } from '../Input/Input';
 import {
   foldTrSearch,
@@ -18,6 +17,7 @@ import {
   type SelectOptionItem,
   type SelectProps,
 } from './selectHelpers';
+import { SelectPopoverPortalContent } from './SelectPopoverPortalContent';
 
 export { foldTrSearch, matchesTrSearch, type SelectOptionItem, type SelectProps };
 
@@ -43,6 +43,12 @@ export const Select: React.FC<SelectProps> = ({
   leadingIcon,
   disabled = false,
   required = false,
+  title,
+  'aria-label': ariaLabel,
+  onCreateOption,
+  createOptionLabel,
+  renderFooter,
+  'data-testid': dataTestId,
 }) => {
   const autoId = useId();
   const selectId = id ?? autoId;
@@ -54,6 +60,17 @@ export const Select: React.FC<SelectProps> = ({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
+
+  const closeDropdown = useCallback(() => {
+    setOpen(false);
+    setQuery('');
+  }, []);
+
+  useBackStackEntry({
+    id: `uxu-select-${selectId}`,
+    active: open,
+    onBack: closeDropdown,
+  });
 
   const { popoverPos, optionsMaxHeight, updatePopoverPosition } = useSelectPortalPosition(
     open,
@@ -87,13 +104,12 @@ export const Select: React.FC<SelectProps> = ({
         !containerRef.current.contains(target) &&
         (!popoverRef.current || !popoverRef.current.contains(target))
       ) {
-        setOpen(false);
-        setQuery('');
+        closeDropdown();
       }
     };
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
-  }, [open]);
+  }, [closeDropdown, open]);
 
   useEffect(() => {
     if (!open || !searchable) return;
@@ -111,8 +127,13 @@ export const Select: React.FC<SelectProps> = ({
   const handleSelect = (opt: SelectOptionItem) => {
     if (opt.disabled) return;
     onChange(opt.value);
-    setOpen(false);
-    setQuery('');
+    closeDropdown();
+  };
+
+  const handleTriggerCreate = (trimmed: string) => {
+    if (!onCreateOption || !trimmed) return;
+    onCreateOption(trimmed);
+    closeDropdown();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -127,8 +148,7 @@ export const Select: React.FC<SelectProps> = ({
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
-      setOpen(false);
-      setQuery('');
+      closeDropdown();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       setHighlightedIndex((prev) =>
@@ -146,6 +166,8 @@ export const Select: React.FC<SelectProps> = ({
       const target = filteredOptions[highlightedIndex];
       if (target && !target.disabled) {
         handleSelect(target);
+      } else if (filteredOptions.length === 0 && onCreateOption && query.trim()) {
+        handleTriggerCreate(query.trim());
       }
     }
   };
@@ -160,113 +182,34 @@ export const Select: React.FC<SelectProps> = ({
     helperText;
 
   const popoverNode = open ? (
-    <div
-      ref={popoverRef}
-      className="uxu-select-popover uxu-select-popover--portal"
-      role="listbox"
-      style={popoverPos}
+    <SelectPopoverPortalContent
+      popoverRef={popoverRef}
+      searchInputRef={searchInputRef}
+      popoverPos={popoverPos}
+      optionsMaxHeight={optionsMaxHeight}
+      searchable={searchable}
+      searchPlaceholder={searchPlaceholder}
+      query={query}
+      setQuery={setQuery}
+      value={value}
+      filteredOptions={filteredOptions}
+      highlightedIndex={highlightedIndex}
+      setHighlightedIndex={setHighlightedIndex}
+      onSelect={handleSelect}
       onKeyDown={handleKeyDown}
-    >
-      {searchable && (
-        <div className="uxu-select-search">
-          <Search size={14} className="uxu-select-search__icon" />
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setHighlightedIndex(0);
-            }}
-            placeholder={searchPlaceholder}
-            className="uxu-select-search__input"
-          />
-          {query && (
-            <button
-              type="button"
-              className="uxu-select-search__clear"
-              onClick={() => setQuery('')}
-              aria-label="Aramayı temizle"
-            >
-              <X size={12} />
-            </button>
-          )}
-        </div>
-      )}
-
-      <div className="uxu-select-options" style={{ maxHeight: optionsMaxHeight, overflowY: 'auto' }}>
-        {filteredOptions.length === 0 ? (
-          <div className="uxu-select-empty">Eşleşen sonuç bulunamadı.</div>
-        ) : (
-          filteredOptions.map((opt, idx) => {
-            const isSelected = opt.value === value;
-            const isHighlighted = idx === highlightedIndex;
-            const prevGroup = idx > 0 ? filteredOptions[idx - 1].group : undefined;
-            const showGroupHeader = opt.group && opt.group !== prevGroup;
-
-            return (
-              <React.Fragment key={opt.value}>
-                {showGroupHeader && (
-                  <div className="uxu-select-group-header">{opt.group}</div>
-                )}
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  disabled={opt.disabled}
-                  onMouseEnter={() => setHighlightedIndex(idx)}
-                  onClick={() => handleSelect(opt)}
-                  className={[
-                    'uxu-select-option',
-                    isSelected ? 'uxu-select-option--selected' : '',
-                    isHighlighted ? 'uxu-select-option--highlighted' : '',
-                    opt.disabled ? 'uxu-select-option--disabled' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                >
-                  <div className="uxu-select-option__left">
-                    {opt.icon && (
-                      <span className="uxu-select-option__icon">{opt.icon}</span>
-                    )}
-                    <div className="uxu-select-option__texts">
-                      <span className="uxu-select-option__label">{opt.label}</span>
-                      {opt.description && (
-                        <span className="uxu-select-option__desc">{opt.description}</span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="uxu-select-option__right">
-                    {opt.badge && (
-                      <span
-                        className={`uxu-select-option__badge uxu-select-option__badge--${
-                          opt.badgeTone ?? 'primary'
-                        }`}
-                      >
-                        {opt.badge}
-                      </span>
-                    )}
-                    {isSelected && (
-                      <Check size={15} className="uxu-select-option__check" />
-                    )}
-                  </div>
-                </button>
-              </React.Fragment>
-            );
-          })
-        )}
-      </div>
-    </div>
+      onCreateOption={onCreateOption}
+      createOptionLabel={createOptionLabel}
+      onTriggerCreate={handleTriggerCreate}
+      renderFooter={renderFooter}
+    />
   ) : null;
 
   return (
     <div
       ref={containerRef}
       style={style}
-      className={['uxu-field', 'uxu-select-field', className]
-        .filter(Boolean)
-        .join(' ')}
+      data-testid={dataTestId}
+      className={['uxu-field', 'uxu-select-field', className].filter(Boolean).join(' ')}
       onKeyDown={handleKeyDown}
     >
       {label && (
@@ -284,13 +227,14 @@ export const Select: React.FC<SelectProps> = ({
           id={selectId}
           type="button"
           disabled={disabled}
+          title={title}
+          aria-label={ariaLabel ?? title}
           aria-haspopup="listbox"
           aria-expanded={open}
           onClick={() => {
             if (disabled) return;
             if (open) {
-              setOpen(false);
-              setQuery('');
+              closeDropdown();
             } else {
               openPopover();
             }
@@ -301,18 +245,14 @@ export const Select: React.FC<SelectProps> = ({
             `uxu-input-box--${surface}`,
             `uxu-input-box--${size as ComponentSize}`,
             open ? 'uxu-input-box--focused' : '',
-            resolvedValidation !== 'default'
-              ? `uxu-input-box--${resolvedValidation}`
-              : '',
+            resolvedValidation !== 'default' ? `uxu-input-box--${resolvedValidation}` : '',
             disabled ? 'uxu-input-box--disabled' : '',
           ]
             .filter(Boolean)
             .join(' ')}
         >
           {(selectedOption?.icon || leadingIcon) && (
-            <span className="uxu-input-box__icon">
-              {selectedOption?.icon ?? leadingIcon}
-            </span>
+            <span className="uxu-input-box__icon">{selectedOption?.icon ?? leadingIcon}</span>
           )}
 
           <span
@@ -365,9 +305,7 @@ export const Select: React.FC<SelectProps> = ({
       {statusMessage && (
         <div
           className={`uxu-field__helper ${
-            resolvedValidation !== 'default'
-              ? `uxu-field__helper--${resolvedValidation}`
-              : ''
+            resolvedValidation !== 'default' ? `uxu-field__helper--${resolvedValidation}` : ''
           }`}
         >
           {resolvedValidation === 'success' && <CheckCircle2 size={13} />}
