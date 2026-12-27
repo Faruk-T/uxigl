@@ -63,9 +63,10 @@ describe('AgoraGLDemo', () => {
     expect(screen.getByText('5d 2h uptime')).toBeInTheDocument();
 
     const step01 = screen.getByTestId('agora-step-01');
-    const tooltipBtn = step01.querySelector('.ag-tooltip-trigger');
-    expect(tooltipBtn).not.toBeNull();
-    fireEvent.click(tooltipBtn!);
+    const snippetRow = step01.querySelector('.ag-step-snippet-row.has-tooltip');
+    expect(snippetRow).not.toBeNull();
+    expect(step01.querySelector('.ag-tooltip-trigger')).toBeNull();
+    fireEvent.mouseEnter(snippetRow!);
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
     expect(screen.getByText(/Agent Output \(Full Transcript\)/i)).toBeInTheDocument();
   });
