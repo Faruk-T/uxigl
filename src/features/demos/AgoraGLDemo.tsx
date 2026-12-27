@@ -117,6 +117,7 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
   const [activeTab, setActiveTab] = useState<AgoraTabId>(initialTab);
   const [accent, setAccent] = useState<AgoraAccentId>('blue');
   const [showAurora, setShowAurora] = useState(true);
+  const [fontScale, setFontScale] = useState<number>(100);
   const [isStopped, setIsStopped] = useState(false);
   const [bypassPermissions, setBypassPermissions] = useState(true);
   const [sidebarOpenMobile, setSidebarOpenMobile] = useState(false);
@@ -321,8 +322,15 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
       <div
         className={`ag-shell${isDark ? ' is-dark' : ''}${isQualityMode ? ' is-quality' : ''}${showAurora ? '' : ' no-aurora'}`}
         data-accent={accent}
+        data-font-scale={fontScale}
         data-render-mode={isQualityMode ? 'quality' : 'performance'}
         data-testid="agoragl-demo-root"
+        style={
+          {
+            '--ag-font-scale': fontScale / 100,
+            zoom: fontScale / 100,
+          } as React.CSSProperties
+        }
       >
       <AgoraTopbar
         agent={activeAgent}
@@ -331,11 +339,13 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
         isDark={isDark}
         isQualityMode={isQualityMode}
         showAurora={showAurora}
+        fontScale={fontScale}
         isStopped={isStopped}
         onAccentChange={setAccent}
         onTabChange={setActiveTab}
         onToggleTheme={() => setMode(isDark ? 'light' : 'dark')}
         onToggleAurora={() => setShowAurora((v) => !v)}
+        onFontScaleChange={setFontScale}
         onRestart={handleRestart}
         onToggleStop={handleToggleStop}
         onOpenSidebar={() => setSidebarOpenMobile(true)}

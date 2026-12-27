@@ -30,11 +30,13 @@ export interface AgoraTopbarProps {
   isDark: boolean;
   isQualityMode: boolean;
   showAurora: boolean;
+  fontScale: number;
   isStopped: boolean;
   onAccentChange: (accent: AgoraAccentId) => void;
   onTabChange: (tab: AgoraTabId) => void;
   onToggleTheme: () => void;
   onToggleAurora: () => void;
+  onFontScaleChange: (scale: number) => void;
   onRestart: () => void;
   onToggleStop: () => void;
   onOpenSidebar: () => void;
@@ -47,11 +49,13 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
   isDark,
   isQualityMode,
   showAurora,
+  fontScale,
   isStopped,
   onAccentChange,
   onTabChange,
   onToggleTheme,
   onToggleAurora,
+  onFontScaleChange,
   onRestart,
   onToggleStop,
   onOpenSidebar,
@@ -116,9 +120,11 @@ export const AgoraTopbar: React.FC<AgoraTopbarProps> = ({
           accent={accent}
           isDark={isDark}
           showAurora={showAurora}
+          fontScale={fontScale}
           onAccentChange={onAccentChange}
           onToggleTheme={onToggleTheme}
           onToggleAurora={onToggleAurora}
+          onFontScaleChange={onFontScaleChange}
         />
 
         {isQualityMode ? (

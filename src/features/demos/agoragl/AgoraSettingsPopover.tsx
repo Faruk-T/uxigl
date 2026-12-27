@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Moon, Settings, Sun } from 'lucide-react';
+import { Minus, Moon, Plus, Settings, Sun } from 'lucide-react';
 import { QualityModeToggle } from '../../../components/composites';
 import type { AgoraAccentId } from './AgoraTopbar';
 
@@ -10,22 +10,30 @@ const ACCENT_SWATCHES: readonly { id: AgoraAccentId; label: string; color: strin
   { id: 'rose', label: 'Rose accent', color: '#f43f5e' },
 ];
 
+const MIN_SCALE = 85;
+const MAX_SCALE = 125;
+const SCALE_STEP = 5;
+
 export interface AgoraSettingsPopoverProps {
   accent: AgoraAccentId;
   isDark: boolean;
   showAurora: boolean;
+  fontScale: number;
   onAccentChange: (accent: AgoraAccentId) => void;
   onToggleTheme: () => void;
   onToggleAurora: () => void;
+  onFontScaleChange: (scale: number) => void;
 }
 
 export const AgoraSettingsPopover: React.FC<AgoraSettingsPopoverProps> = ({
   accent,
   isDark,
   showAurora,
+  fontScale,
   onAccentChange,
   onToggleTheme,
   onToggleAurora,
+  onFontScaleChange,
 }) => {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -134,6 +142,41 @@ export const AgoraSettingsPopover: React.FC<AgoraSettingsPopoverProps> = ({
             >
               <span className="ag-switch-thumb" />
             </button>
+          </div>
+
+          <div className="ag-settings-row">
+            <span>Scale</span>
+            <div className="ag-scale-stepper" role="group" aria-label="Font size scale">
+              <button
+                type="button"
+                className="ag-scale-btn"
+                aria-label="Decrease scale"
+                data-testid="agentman-scale-dec"
+                disabled={fontScale <= MIN_SCALE}
+                onClick={() => onFontScaleChange(Math.max(MIN_SCALE, fontScale - SCALE_STEP))}
+              >
+                <Minus size={12} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="ag-scale-value"
+                title="Reset scale to 100%"
+                data-testid="agentman-scale-reset"
+                onClick={() => onFontScaleChange(100)}
+              >
+                {fontScale}%
+              </button>
+              <button
+                type="button"
+                className="ag-scale-btn"
+                aria-label="Increase scale"
+                data-testid="agentman-scale-inc"
+                disabled={fontScale >= MAX_SCALE}
+                onClick={() => onFontScaleChange(Math.min(MAX_SCALE, fontScale + SCALE_STEP))}
+              >
+                <Plus size={12} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       )}
