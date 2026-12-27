@@ -228,25 +228,34 @@
 }
 
 .ag-step-card.is-completed {
-  border-color: var(--ag-border);
-  background: var(--ag-surface-subtle);
-  opacity: 0.7;
+  border-color: rgba(16, 185, 129, 0.22);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.085) 0%, rgba(16, 185, 129, 0.03) 100%);
+  opacity: 0.84;
   transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ag-step-card.is-completed:hover,
 .ag-step-card.is-completed:focus-within {
-  opacity: 0.96;
-  border-color: var(--ag-border-strong);
+  opacity: 1;
+  border-color: rgba(16, 185, 129, 0.36);
 }
 
 .ag-step-card.is-completed .ag-step-icon-box {
-  background: var(--ag-badge-bg);
-  color: var(--ag-text-muted);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--ag-emerald);
 }
 
 .ag-step-card.is-completed .ag-step-rail {
+  color: var(--ag-emerald);
+}
+
+.ag-step-done-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ag-text-muted);
+  padding: 2px 4px;
+  white-space: nowrap;
 }
 
 .ag-step-card.is-queued {
@@ -254,6 +263,10 @@
   background: var(--ag-surface);
   opacity: 0.56;
   transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.ag-step-card.is-queued .ag-step-rail {
+  color: var(--ag-text-muted);
 }
 
 .ag-step-card.is-queued:hover,

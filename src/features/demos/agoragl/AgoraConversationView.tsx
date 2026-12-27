@@ -257,16 +257,21 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
                 </div>
 
                 <div className="ag-step-actions">
-                  <div className={`ag-step-badge is-${step.statusState}`}>
-                    {step.statusState === 'completed' ? (
-                      <GoogleIcon name="check_circle" filled size={13} />
-                    ) : step.statusState === 'running' ? (
-                      <GoogleIcon name="play_arrow" filled size={13} />
-                    ) : (
-                      <GoogleIcon name="schedule" filled size={12} />
-                    )}
-                    <span>{step.statusLabel}</span>
-                  </div>
+                  {step.statusState === 'completed' ? (
+                    <span className="ag-step-done-meta" title={step.statusLabel}>
+                      <span className="sr-only">{step.statusLabel}</span>
+                      {step.statusLabel.match(/\(([^)]+)\)/)?.[1] ?? ''}
+                    </span>
+                  ) : (
+                    <div className={`ag-step-badge is-${step.statusState}`}>
+                      {step.statusState === 'running' ? (
+                        <GoogleIcon name="play_arrow" filled size={13} />
+                      ) : (
+                        <GoogleIcon name="schedule" filled size={12} />
+                      )}
+                      <span>{step.statusLabel}</span>
+                    </div>
+                  )}
                   <button
                     type="button"
                     className="ag-detail-toggle"
