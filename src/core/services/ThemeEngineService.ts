@@ -317,14 +317,18 @@ export function generateThemeCssExport(
  * so that Canvas 2D surfaces (`bg`, `headerBg`, `rowNumberBg`, `groupRowBg`, `gridLine`)
  * and DOM overlays (`toolbarBg`, `popoverBg`, `inputBg`, `badgeBg`) match uxiGL's active palette.
  */
+let globalExtraPalettes: SeedPaletteDefinition[] = [];
+
 export function buildInheritedSheetGLTheme(
   prefs: ThemePreferences,
   resolvedMode: ResolvedThemeMode,
   styleVariant: 'apple' | 'google' = 'apple',
+  extraPalettes?: SeedPaletteDefinition[],
 ): UXISheetGLThemeTokens {
   const modeTokens: SeedPaletteModeTokens = resolveEffectiveModeTokens(
     prefs,
     resolvedMode,
+    extraPalettes ?? globalExtraPalettes,
   );
   const isDark = resolvedMode === 'dark';
 
@@ -507,6 +511,7 @@ export class CssVariableThemeEngine implements IThemeEngine {
 
   public setExtraPalettes(palettes: SeedPaletteDefinition[]): void {
     this.extraPalettes = palettes;
+    globalExtraPalettes = palettes;
   }
   private readonly onApplyTokens?: CssVariableThemeEngineOptions['onApplyTokens'];
 
@@ -516,6 +521,9 @@ export class CssVariableThemeEngine implements IThemeEngine {
     } else if (optionsOrResolver) {
       this.brandResolver = optionsOrResolver.brandResolver;
       this.extraPalettes = optionsOrResolver.extraPalettes;
+      if (optionsOrResolver.extraPalettes) {
+        globalExtraPalettes = optionsOrResolver.extraPalettes;
+      }
       this.onApplyTokens = optionsOrResolver.onApplyTokens;
     }
   }

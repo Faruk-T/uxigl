@@ -6,10 +6,8 @@
   top: 0;
   z-index: 40;
   background: var(--uxu-surface-glass);
-  -webkit-backdrop-filter: blur(var(--uxu-glass-blur))
-    saturate(var(--uxu-glass-saturation));
-  backdrop-filter: blur(var(--uxu-glass-blur))
-    saturate(var(--uxu-glass-saturation));
+  -webkit-backdrop-filter: blur(var(--uxu-glass-blur)) saturate(var(--uxu-glass-saturation));
+  backdrop-filter: blur(var(--uxu-glass-blur)) saturate(var(--uxu-glass-saturation));
   border-bottom: 1px solid var(--uxu-border-subtle);
   box-shadow: var(--uxu-specular-inset);
 }
@@ -37,11 +35,9 @@
   width: 38px;
   height: 38px;
   border-radius: var(--uxu-radius-md);
-  background: linear-gradient(
-    135deg,
-    var(--uxu-primary),
-    var(--uxu-secondary)
-  );
+  background: linear-gradient(135deg,
+      var(--uxu-primary),
+      var(--uxu-secondary));
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -72,6 +68,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.uxu-topbar .uxu-select-trigger,
+.uxu-topbar .uxu-input-wrapper,
+.uxu-topbar .uxu-input {
+  height: var(--uxu-topbar-control-height, 26px);
+  min-height: var(--uxu-topbar-control-height, 26px);
+  font-size: var(--uxu-topbar-control-font-size, 11.5px);
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .uxu-spotlight-trigger {
@@ -147,3 +153,68 @@ body:has(.uxu-app-frame),
   scroll-padding-top: 78px;
 }
 
+/* ============================================================================
+ * OSGL TOP MENUBAR — ADAPTIVE & TOKEN-CUSTOMIZABLE FORM CONTROLS
+ * Any form control placed inside OSGL's top menubar (`headerRightSlot`)
+ * adapts to the compact menubar height and bar color/surface tokens.
+ * Projects can override any `--osgl-bar-*` token on `:root` or on the bar.
+ * ============================================================================ */
+[data-testid='osgl-top-menubar'] .uxu-select-container,
+[data-testid='osgl-top-menubar'] .uxu-select-anchor {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+}
+
+[data-testid='osgl-top-menubar'] .uxu-select-trigger {
+  height: var(--osgl-bar-control-height, 26px);
+  min-height: var(--osgl-bar-control-height, 26px);
+  padding: 0 var(--osgl-bar-control-padding-x, 10px);
+  border-radius: var(--osgl-bar-control-radius, 7px);
+  border: 1px solid var(--osgl-bar-control-border, transparent);
+  background: var(--osgl-bar-control-bg, transparent);
+  color: var(--osgl-bar-fg, #ffffff);
+  font-size: var(--osgl-bar-control-font-size, 12.5px);
+  font-weight: var(--osgl-bar-control-font-weight, 650);
+  line-height: 1;
+  box-shadow: none;
+  gap: var(--osgl-bar-control-gap, 5px);
+}
+
+[data-testid='osgl-top-menubar'] .uxu-select-trigger:hover:not(:disabled),
+[data-testid='osgl-top-menubar'] .uxu-select-trigger:focus,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger:focus-visible,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger:active,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger--open {
+  border-color: var(--osgl-bar-control-hover-border, transparent);
+  background: var(--osgl-bar-control-hover-bg, var(--osgl-bar-pill-bg, rgba(255, 255, 255, 0.16)));
+  background-color: var(--osgl-bar-control-hover-bg, var(--osgl-bar-pill-bg, rgba(255, 255, 255, 0.16)));
+  color: var(--osgl-bar-fg, #ffffff);
+  box-shadow: none;
+  outline: none;
+}
+
+[data-testid='osgl-top-menubar'] .uxu-select-trigger__text,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger__value,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger__icon,
+[data-testid='osgl-top-menubar'] .uxu-select-trigger__chevron {
+  color: inherit;
+}
+
+[data-testid='osgl-top-menubar'] .uxu-input-wrapper,
+[data-testid='osgl-top-menubar'] .uxu-input {
+  height: var(--osgl-bar-control-height, 26px);
+  min-height: var(--osgl-bar-control-height, 26px);
+  border-radius: var(--osgl-bar-control-radius, 7px);
+  border-color: var(--osgl-bar-pill-border, rgba(255, 255, 255, 0.24));
+  background: var(--osgl-bar-pill-bg, rgba(255, 255, 255, 0.16));
+  color: var(--osgl-bar-fg, #ffffff);
+  font-size: var(--osgl-bar-control-font-size, 11.5px);
+  box-shadow: none;
+}
+
+[data-testid='osgl-top-menubar'] .uxu-input::placeholder {
+  color: var(--osgl-bar-fg, #ffffff);
+  opacity: 0.65;
+}
