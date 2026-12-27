@@ -225,4 +225,20 @@ describe('AgoraGLDemo', () => {
     expect(tsImg?.getAttribute('src')).toContain('LelouchFR/skill-icons');
     expect(tsImg?.getAttribute('src')).toContain('TypeScript.svg');
   });
+
+  it('switches accent color between the 4 header swatches', () => {
+    renderAgora('dark');
+
+    const root = screen.getByTestId('agoragl-demo-root');
+    expect(root).toHaveAttribute('data-accent', 'violet');
+
+    fireEvent.click(screen.getByTestId('agentman-accent-blue'));
+    expect(root).toHaveAttribute('data-accent', 'blue');
+
+    fireEvent.click(screen.getByTestId('agentman-accent-emerald'));
+    expect(root).toHaveAttribute('data-accent', 'emerald');
+
+    fireEvent.click(screen.getByTestId('agentman-accent-amber'));
+    expect(root).toHaveAttribute('data-accent', 'amber');
+  });
 });

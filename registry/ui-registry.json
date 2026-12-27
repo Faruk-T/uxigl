@@ -1,7 +1,7 @@
 {
   "version": "4.0.4",
-  "generatedAt": "2026-12-26",
-  "screenCount": 23,
+  "generatedAt": "2026-12-27",
+  "screenCount": 24,
   "blockCount": 130,
   "screens": {
     "agoragl": {
@@ -18,6 +18,7 @@
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
         "src/features/demos/agoragl/AgoraTopbar.tsx",
         "src/features/demos/agoragl/SkillIcon.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -454,6 +455,16 @@
       ],
       "optionalPeers": []
     },
+    "seo": {
+      "id": "seo",
+      "title": "SeoScreen",
+      "entry": "src/features/demos/seo/useDemoSeo.ts",
+      "files": [
+        "src/features/demos/seo/useDemoSeo.ts"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
     "skillora": {
       "id": "skillora",
       "title": "SkilloraGLDemo",
@@ -636,6 +647,7 @@
       "entry": "src/features/demos/agoragl/AgoraAddMachineModal.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraAddMachineModal.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -658,6 +670,7 @@
       "entry": "src/features/demos/agoragl/AgoraChangesView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraChangesView.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -680,6 +693,7 @@
       "entry": "src/features/demos/agoragl/AgoraConversationView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraConversationView.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -702,6 +716,7 @@
       "entry": "src/features/demos/agoragl/AgoraFilesView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraFilesView.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -724,6 +739,7 @@
       "entry": "src/features/demos/agoragl/AgoraSidebar.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraSidebar.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -746,6 +762,7 @@
       "entry": "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTelemetryRail.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -768,6 +785,7 @@
       "entry": "src/features/demos/agoragl/AgoraTerminalView.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTerminalView.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -790,6 +808,7 @@
       "entry": "src/features/demos/agoragl/AgoraTopbar.tsx",
       "files": [
         "src/features/demos/agoragl/AgoraTopbar.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -811,6 +830,7 @@
       "name": "buildAgoraCommandActions",
       "entry": "src/features/demos/agoragl/buildAgoraCommandActions.tsx",
       "files": [
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -833,6 +853,7 @@
       "name": "highlightCode",
       "entry": "src/features/demos/agoragl/highlightCode.tsx",
       "files": [
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
@@ -856,6 +877,7 @@
       "entry": "src/features/demos/agoragl/SkillIcon.tsx",
       "files": [
         "src/features/demos/agoragl/SkillIcon.tsx",
+        "src/features/demos/agoragl/agora.accents.css",
         "src/features/demos/agoragl/agora.cmd.css",
         "src/features/demos/agoragl/agora.conversation.css",
         "src/features/demos/agoragl/agora.glass.css",
