@@ -46,7 +46,7 @@ export const AGORA_OS_OPTIONS: readonly AgoraOsMeta[] = [
     id: 'docker',
     label: 'Docker',
     materialIcon: 'deployed_code',
-    accentColor: '#0EA5E9',
+    accentColor: '#6172FF',
     defaultName: 'Docker Swarm',
     subtitle: 'Container cluster',
   },
