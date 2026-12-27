@@ -238,6 +238,15 @@ export const DEMO_REGISTRY: readonly DemoRegistryItem[] = [
     commandShortcut: 'D M',
     component: lazyNamed(() => import('./AgoraGLDemo'), 'AgoraGLDemo'),
   },
+  {
+    id: 'verdantgl',
+    sectionId: 'demo-verdantgl',
+    subItemId: 'verdantgl',
+    commandTitle: 'VerdantGL — Botanik Klinik & Kişisel Sağlık Paneli',
+    commandSubtitle: 'Çam yeşili & lime paletli hasta paneli: nabız, uyku, glukoz aralığı, kilo kadranı, ilaç takibi ve randevu planlama rayı',
+    commandShortcut: 'D B',
+    component: lazyNamed(() => import('./VerdantGLDemo'), 'VerdantGLDemo'),
+  },
 ];
 
 const DEMO_BY_SECTION = new Map<string, DemoRegistryItem>(

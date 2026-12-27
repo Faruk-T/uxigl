@@ -449,5 +449,26 @@ export function buildDemoCollectionItems(isTR: boolean): DemoCollectionItem[] {
       previewBgDark: '#131317',
       previewBgLight: '#F5F6FA',
     },
+    {
+      id: 'verdantgl',
+      testId: 'landing-demo-verdantgl',
+      title: 'VerdantGL',
+      category: 'specialized',
+      href: '/demos/verdantgl',
+      sectionId: 'demo-verdantgl',
+      subItemId: 'verdantgl',
+      badgeLabel: isTR ? 'Sağlık & Klinik' : 'Health & Clinic',
+      badgeTone: 'success',
+      description: isTR
+        ? 'Botanik çam yeşili ve lime paletli klinik sağlık paneli: nabız dalgası, uyku çubukları, glukoz aralığı, radyal kilo kadranı, ilaç takibi ve randevu planlayıcı.'
+        : 'Botanical pine-and-lime clinical health dashboard featuring live heart rate wave, weekly sleep bars, glucose target range, radial weight dial, medication tracker, and visit booking rail.',
+      ctaVariant: 'filled',
+      darkImageSrc: '/demos/verdantgl-dark.jpg',
+      lightImageSrc: '/demos/verdantgl-light.jpg',
+      imageAlt: 'VerdantGL — Botanical Health & Clinic Dashboard',
+      imagePosition: 'top left',
+      previewBgDark: '#0C140F',
+      previewBgLight: '#EEF1EC',
+    },
   ];
 }

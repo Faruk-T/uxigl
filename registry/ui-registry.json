@@ -1,8 +1,8 @@
 {
-  "version": "4.0.4",
+  "version": "4.0.5",
   "generatedAt": "2026-12-27",
-  "screenCount": 24,
-  "blockCount": 132,
+  "screenCount": 26,
+  "blockCount": 141,
   "screens": {
     "agoragl": {
       "id": "agoragl",
@@ -564,6 +564,40 @@
       ],
       "optionalPeers": []
     },
+    "verdantgl": {
+      "id": "verdantgl",
+      "title": "VerdantglScreen",
+      "entry": "src/features/demos/verdantgl/VerdantBookingPanel.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantBookingPanel.tsx",
+        "src/features/demos/verdantgl/VerdantGlucoseCard.tsx",
+        "src/features/demos/verdantgl/VerdantGreetingBanner.tsx",
+        "src/features/demos/verdantgl/VerdantHeartRateCard.tsx",
+        "src/features/demos/verdantgl/VerdantMedicationStrip.tsx",
+        "src/features/demos/verdantgl/VerdantSidebar.tsx",
+        "src/features/demos/verdantgl/VerdantSleepCard.tsx",
+        "src/features/demos/verdantgl/VerdantTopbar.tsx",
+        "src/features/demos/verdantgl/VerdantWeightCard.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "blocks": [
+        "verdantgl-verdant-booking-panel",
+        "verdantgl-verdant-glucose-card",
+        "verdantgl-verdant-greeting-banner",
+        "verdantgl-verdant-heart-rate-card",
+        "verdantgl-verdant-medication-strip",
+        "verdantgl-verdant-sidebar",
+        "verdantgl-verdant-sleep-card",
+        "verdantgl-verdant-topbar",
+        "verdantgl-verdant-weight-card"
+      ],
+      "optionalPeers": []
+    },
     "adlume": {
       "id": "adlume",
       "title": "AdlumeGLDemo",
@@ -646,6 +680,16 @@
       "entry": "src/features/demos/SynthGLDemo.tsx",
       "files": [
         "src/features/demos/SynthGLDemo.tsx"
+      ],
+      "blocks": [],
+      "optionalPeers": []
+    },
+    "verdant": {
+      "id": "verdant",
+      "title": "VerdantGLDemo",
+      "entry": "src/features/demos/VerdantGLDemo.tsx",
+      "files": [
+        "src/features/demos/VerdantGLDemo.tsx"
       ],
       "blocks": [],
       "optionalPeers": []
@@ -2763,6 +2807,150 @@
         "src/features/demos/tessera/data.ts",
         "src/features/demos/tessera/theme.ts",
         "src/features/demos/tessera/types.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-booking-panel": {
+      "id": "verdantgl-verdant-booking-panel",
+      "screenId": "verdantgl",
+      "name": "VerdantBookingPanel",
+      "entry": "src/features/demos/verdantgl/VerdantBookingPanel.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantBookingPanel.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-glucose-card": {
+      "id": "verdantgl-verdant-glucose-card",
+      "screenId": "verdantgl",
+      "name": "VerdantGlucoseCard",
+      "entry": "src/features/demos/verdantgl/VerdantGlucoseCard.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantGlucoseCard.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-greeting-banner": {
+      "id": "verdantgl-verdant-greeting-banner",
+      "screenId": "verdantgl",
+      "name": "VerdantGreetingBanner",
+      "entry": "src/features/demos/verdantgl/VerdantGreetingBanner.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantGreetingBanner.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-heart-rate-card": {
+      "id": "verdantgl-verdant-heart-rate-card",
+      "screenId": "verdantgl",
+      "name": "VerdantHeartRateCard",
+      "entry": "src/features/demos/verdantgl/VerdantHeartRateCard.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantHeartRateCard.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-medication-strip": {
+      "id": "verdantgl-verdant-medication-strip",
+      "screenId": "verdantgl",
+      "name": "VerdantMedicationStrip",
+      "entry": "src/features/demos/verdantgl/VerdantMedicationStrip.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantMedicationStrip.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-sidebar": {
+      "id": "verdantgl-verdant-sidebar",
+      "screenId": "verdantgl",
+      "name": "VerdantSidebar",
+      "entry": "src/features/demos/verdantgl/VerdantSidebar.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantSidebar.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-sleep-card": {
+      "id": "verdantgl-verdant-sleep-card",
+      "screenId": "verdantgl",
+      "name": "VerdantSleepCard",
+      "entry": "src/features/demos/verdantgl/VerdantSleepCard.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantSleepCard.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-topbar": {
+      "id": "verdantgl-verdant-topbar",
+      "screenId": "verdantgl",
+      "name": "VerdantTopbar",
+      "entry": "src/features/demos/verdantgl/VerdantTopbar.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantTopbar.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
+      ],
+      "optionalPeers": []
+    },
+    "verdantgl-verdant-weight-card": {
+      "id": "verdantgl-verdant-weight-card",
+      "screenId": "verdantgl",
+      "name": "VerdantWeightCard",
+      "entry": "src/features/demos/verdantgl/VerdantWeightCard.tsx",
+      "files": [
+        "src/features/demos/verdantgl/VerdantWeightCard.tsx",
+        "src/features/demos/verdantgl/verdant.booking.css",
+        "src/features/demos/verdantgl/verdant.cards.css",
+        "src/features/demos/verdantgl/verdant.layout.css",
+        "src/features/demos/verdantgl/verdant.theme.css",
+        "src/features/demos/verdantgl/verdantData.ts",
+        "src/features/demos/verdantgl/verdantTypes.ts"
       ],
       "optionalPeers": []
     }

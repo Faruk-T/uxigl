@@ -27,7 +27,8 @@ export type DemoSectionId =
   | 'demo-skillora'
   | 'demo-nuvesta'
   | 'demo-isogl'
-  | 'demo-agora';
+  | 'demo-agora'
+  | 'demo-verdantgl';
 
 export interface DemoRouteEntry {
   id: string;
@@ -177,6 +178,13 @@ export const DEMO_ROUTE_ENTRIES: readonly DemoRouteEntry[] = [
     subItemId: 'agentman',
     path: '/demos/agentman',
     aliases: ['agentman', 'agent-man', 'agoragl', 'agora', 'agent-mesh'],
+  },
+  {
+    id: 'verdantgl',
+    sectionId: 'demo-verdantgl',
+    subItemId: 'verdantgl',
+    path: '/demos/verdantgl',
+    aliases: ['verdantgl', 'verdant', 'verdant-clinic', 'yarrow'],
   },
 ];
 
