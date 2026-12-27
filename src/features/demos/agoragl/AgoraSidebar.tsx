@@ -1,14 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ChevronDown,
-  ChevronRight,
-  Folder,
-  FolderOpen,
-  Plus,
-  Search,
-  Server,
-  User,
-} from 'lucide-react';
+import { GoogleIcon } from '../../../components/primitives';
 import { OsLogo } from './OsLogo';
 import { AGORA_FOOTER_STATS } from './agoraData';
 import type { AgoraMachineGroup } from './agoraTypes';
@@ -77,7 +68,7 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
       >
         <div className="ag-sidebar-search-row">
           <div className="ag-search-wrap">
-            <Search size={14} color="var(--ag-text-muted)" aria-hidden="true" />
+            <GoogleIcon name="search" filled size={15} />
             <input
               type="search"
               value={query}
@@ -94,7 +85,7 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
             title="Add machine"
             onClick={onOpenAddMachine}
           >
-            <Plus size={16} aria-hidden="true" />
+            <GoogleIcon name="add" filled size={17} />
           </button>
         </div>
 
@@ -110,9 +101,9 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                   onClick={() => toggleMachine(machine.id)}
                 >
                   {isMachineCollapsed ? (
-                    <ChevronRight size={13} aria-hidden="true" />
+                    <GoogleIcon name="chevron_right" filled size={15} />
                   ) : (
-                    <ChevronDown size={13} aria-hidden="true" />
+                    <GoogleIcon name="expand_more" filled size={15} />
                   )}
                   <OsLogo os={machine.os} size={16} />
                   <span>{machine.name}</span>
@@ -131,14 +122,14 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                           onClick={() => toggleFolder(folder.id)}
                         >
                           {isFolderCollapsed ? (
-                            <ChevronRight size={12} aria-hidden="true" />
+                            <GoogleIcon name="chevron_right" filled size={14} />
                           ) : (
-                            <ChevronDown size={12} aria-hidden="true" />
+                            <GoogleIcon name="expand_more" filled size={14} />
                           )}
                           {isFolderCollapsed ? (
-                            <Folder size={13} aria-hidden="true" />
+                            <GoogleIcon name="folder" filled size={15} />
                           ) : (
-                            <FolderOpen size={13} aria-hidden="true" />
+                            <GoogleIcon name="folder_open" filled size={15} />
                           )}
                           <span>{folder.name}</span>
                         </button>
@@ -160,12 +151,16 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
                                 {isActive && (
                                   <span className="ag-agent-dot" aria-hidden="true" />
                                 )}
-                                <User
-                                  size={14}
-                                  color={agent.accentColor}
-                                  style={{ marginTop: 2, flexShrink: 0 }}
-                                  aria-hidden="true"
-                                />
+                                <span
+                                  style={{
+                                    color: agent.accentColor,
+                                    display: 'inline-flex',
+                                    marginTop: 1,
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  <GoogleIcon name="person" filled size={16} />
+                                </span>
                                 <div className="ag-agent-info">
                                   <div className="ag-agent-name-row">
                                     <span className="ag-agent-name">{agent.name}</span>
@@ -187,7 +182,7 @@ export const AgoraSidebar: React.FC<AgoraSidebarProps> = ({
         </div>
 
         <footer className="ag-sidebar-footer">
-          <Server size={12} aria-hidden="true" />
+          <GoogleIcon name="dns" filled size={14} />
           <span>
             {AGORA_FOOTER_STATS.machinesOnline} machines online ·{' '}
             {AGORA_FOOTER_STATS.working} working · {AGORA_FOOTER_STATS.unread} unread
