@@ -112,7 +112,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build:demo": "tsc -b && vite build",
+    "build:demo": "tsc -b && vite build && node ./scripts/generate-og-pages.mjs",
     "build:lib": "node -e \"require('node:fs').rmSync('dist/lib',{recursive:true,force:true})\" && tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts",
     "build": "npm run build:demo && npm run build:lib",
     "prepublishOnly": "npm run build:lib",

@@ -765,13 +765,19 @@ export default function App() {
               zIndex: 0,
             }}
           />
-          <UXILogo
-            width={isMobile ? 168 : 220}
-            height={isMobile ? 168 : 220}
-            glow={true}
+          <img
+            src="/demos/isogl/sprites/iso-uxigl-logo.png"
+            alt="uxiGL"
+            width={isMobile ? 220 : 300}
+            height={isMobile ? 220 : 300}
+            decoding="async"
             style={{
               position: 'relative',
               zIndex: 1,
+              width: isMobile ? 220 : 300,
+              height: 'auto',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.35))',
               transition: 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease',
             }}
           />
