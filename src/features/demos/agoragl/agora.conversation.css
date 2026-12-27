@@ -366,7 +366,7 @@
   box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
   text-align: left;
   pointer-events: none;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-family: "Cal Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
 }
 
 .ag-tooltip-popover.is-dark {
