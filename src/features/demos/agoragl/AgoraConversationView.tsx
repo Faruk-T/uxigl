@@ -15,11 +15,20 @@ import {
   TerminalSquare,
   Zap,
 } from 'lucide-react';
+import { GlassSwitch } from '../../../components/liquid-glass';
 import type {
   AgoraAgent,
   AgoraStepCard,
   AgoraStepIconName,
 } from './agoraTypes';
+import type { AgoraAccentId } from './AgoraTopbar';
+
+const ACCENT_HEX: Record<AgoraAccentId, string> = {
+  violet: '#8b5cf6',
+  blue: '#3b82f6',
+  emerald: '#10b981',
+  amber: '#f59e0b',
+};
 
 function renderStepIcon(icon: AgoraStepIconName) {
   switch (icon) {
@@ -44,6 +53,9 @@ export interface AgoraConversationViewProps {
   agent: AgoraAgent;
   steps: readonly AgoraStepCard[];
   isStopped: boolean;
+  isDark?: boolean;
+  isQualityMode?: boolean;
+  accent?: AgoraAccentId;
   bypassPermissions: boolean;
   onToggleBypass: () => void;
   onSendMessage: (text: string) => void;
@@ -53,6 +65,9 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
   agent,
   steps,
   isStopped,
+  isDark = true,
+  isQualityMode = false,
+  accent = 'blue',
   bypassPermissions,
   onToggleBypass,
   onSendMessage,
@@ -271,18 +286,32 @@ export const AgoraConversationView: React.FC<AgoraConversationViewProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
-          className="ag-bypass-pill"
-          role="switch"
-          aria-checked={bypassPermissions}
-          onClick={onToggleBypass}
-        >
-          <span>Bypass permissions</span>
-          <span className={`ag-switch${bypassPermissions ? ' is-on' : ''}`}>
-            <span className="ag-switch-thumb" />
-          </span>
-        </button>
+        {isQualityMode ? (
+          <div className="ag-bypass-pill" data-testid="agentman-glass-switch">
+            <GlassSwitch
+              checked={bypassPermissions}
+              onChange={() => onToggleBypass()}
+              label="Bypass permissions"
+              labelSide="left"
+              size="sm"
+              theme={isDark ? 'dark' : 'light'}
+              color={ACCENT_HEX[accent]}
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="ag-bypass-pill"
+            role="switch"
+            aria-checked={bypassPermissions}
+            onClick={onToggleBypass}
+          >
+            <span>Bypass permissions</span>
+            <span className={`ag-switch${bypassPermissions ? ' is-on' : ''}`}>
+              <span className="ag-switch-thumb" />
+            </span>
+          </button>
+        )}
       </form>
     </section>
   );

@@ -351,6 +351,9 @@ export const AgoraGLDemo: React.FC<AgoraGLDemoProps> = ({
             agent={activeAgent}
             steps={steps}
             isStopped={isStopped}
+            isDark={isDark}
+            isQualityMode={isQualityMode}
+            accent={accent}
             bypassPermissions={bypassPermissions}
             onToggleBypass={() => setBypassPermissions((v) => !v)}
             onSendMessage={handleSendMessage}
