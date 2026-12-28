@@ -236,19 +236,23 @@ export function FloatingWindows({
                 '--osgl-dock-dx': `${dockVec.dx}px`,
                 '--osgl-dock-dy': `${dockVec.dy}px`,
                 '--osgl-win-body-h': isFullscreen
-                  ? 'calc(100dvh - 44px)'
+                  ? 'calc(100% - 44px)'
                   : `${Math.max(180, win.height - 44)}px`,
                 position: isFullscreen ? 'fixed' : 'absolute',
                 left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
                 top: isFullscreen ? 0 : isMaximized ? 12 : win.y,
-                width: isFullscreen ? '100vw' : isMaximized ? 'calc(100% - 28px)' : win.width,
+                right: isFullscreen ? 0 : undefined,
+                bottom: isFullscreen ? 0 : undefined,
+                width: isFullscreen ? 'auto' : isMaximized ? 'calc(100% - 28px)' : win.width,
                 height: isFullscreen
-                  ? '100dvh'
+                  ? 'auto'
                   : isMaximized
                     ? `calc(100% - ${maxBottomReserve}px)`
                     : win.height,
-                maxWidth: isFullscreen ? '100vw' : 'calc(100% - 24px)',
-                maxHeight: isFullscreen ? '100dvh' : `calc(100% - ${maxBottomReserve}px)`,
+                maxWidth: isFullscreen ? 'none' : 'calc(100% - 24px)',
+                maxHeight: isFullscreen ? 'none' : `calc(100% - ${maxBottomReserve}px)`,
+                boxSizing: 'border-box',
+                overflow: isFullscreen ? 'hidden' : undefined,
                 zIndex: isFullscreen ? 3100 + (win.zIndex % 200) : win.zIndex,
                 borderRadius: radius,
                 border: isFullscreen

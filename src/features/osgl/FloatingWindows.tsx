@@ -179,9 +179,9 @@ export function FloatingWindows({
           .join(' ');
 
         const bodyHeightVar = isFullscreen
-          ? 'calc(100dvh - 38px)'
+          ? 'calc(100% - 38px)'
           : isMaximized
-            ? `calc(100dvh - ${44 + maxBottomReserve + 38}px)`
+            ? 'calc(100% - 38px)'
             : `${Math.max(220, win.height - 38)}px`;
 
         return (
@@ -207,10 +207,14 @@ export function FloatingWindows({
                 position: isFullscreen ? 'fixed' : 'absolute',
                 left: isFullscreen ? 0 : isMaximized ? 14 : win.x,
                 top: isFullscreen ? 0 : isMaximized ? 10 : win.y,
-                width: isFullscreen ? '100vw' : isMaximized ? 'calc(100% - 28px)' : win.width,
-                height: isFullscreen ? '100dvh' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : win.height,
-                maxWidth: isFullscreen ? '100vw' : isMaximized ? 'calc(100% - 24px)' : '100%',
-                maxHeight: isFullscreen ? '100dvh' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : '100%',
+                right: isFullscreen ? 0 : undefined,
+                bottom: isFullscreen ? 0 : undefined,
+                width: isFullscreen ? 'auto' : isMaximized ? 'calc(100% - 28px)' : win.width,
+                height: isFullscreen ? 'auto' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : win.height,
+                maxWidth: isFullscreen ? 'none' : isMaximized ? 'calc(100% - 24px)' : '100%',
+                maxHeight: isFullscreen ? 'none' : isMaximized ? `calc(100% - ${maxBottomReserve}px)` : '100%',
+                boxSizing: 'border-box',
+                overflow: isFullscreen ? 'hidden' : undefined,
                 zIndex: isFullscreen ? 3100 + (win.zIndex % 200) : Math.min(win.zIndex, WINDOW_Z_MAX),
                 borderRadius: radius,
                 border: isFullscreen
