@@ -72,6 +72,31 @@ export function TypographyTab({ theme }: Pick<OSThemeStudioProps, 'theme'>) {
           ))}
         </div>
       </div>
+
+      <div>
+        <Slider
+          label="Genel Yazı Boyutu (Font Ölçeği)"
+          value={preferences.fontScale ?? 100}
+          onChange={theme.setFontScale}
+          min={80}
+          max={125}
+          step={5}
+          showTicks
+          valueSuffix="%"
+        />
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+          {[85, 95, 100, 110, 120].map((pct) => (
+            <Button
+              key={pct}
+              variant={(preferences.fontScale ?? 100) === pct ? 'filled' : 'outlined'}
+              size="xs"
+              onClick={() => theme.setFontScale(pct)}
+            >
+              %{pct}
+            </Button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
