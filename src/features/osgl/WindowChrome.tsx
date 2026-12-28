@@ -196,7 +196,7 @@ export function TrafficLights({
             color: '#f8fafc',
             border: '1px solid rgba(255, 255, 255, 0.14)',
             boxShadow: '0 8px 20px rgba(0, 0, 0, 0.24)',
-            fontSize: 11,
+            fontSize: '0.6875rem',
             fontWeight: 600,
             letterSpacing: '-0.005em',
             whiteSpace: 'nowrap',
@@ -229,7 +229,7 @@ export function ContextMenuItem({
       style={{
         display: 'flex', alignItems: 'center', gap: 9, padding: '6px 10px', borderRadius: 7, border: 'none',
         background: 'transparent', color: danger ? 'var(--uxu-danger)' : 'inherit',
-        fontSize: 12.5, fontWeight: 500, letterSpacing: '-0.008em', cursor: 'pointer', textAlign: 'left', width: '100%',
+        fontSize: '0.78125rem', fontWeight: 500, letterSpacing: '-0.008em', cursor: 'pointer', textAlign: 'left', width: '100%',
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.backgroundColor = danger ? 'rgba(244, 63, 94, 0.14)' : 'rgba(59, 130, 246, 0.16)';
@@ -271,7 +271,7 @@ export function ContextSubMenu({
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 9,
           padding: '6px 10px', borderRadius: 7, border: 'none',
           backgroundColor: open ? 'rgba(59, 130, 246, 0.16)' : 'transparent',
-          color: 'inherit', fontSize: 12.5, fontWeight: 500, cursor: 'pointer', textAlign: 'left', width: '100%',
+          color: 'inherit', fontSize: '0.78125rem', fontWeight: 500, cursor: 'pointer', textAlign: 'left', width: '100%',
         }}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
@@ -311,7 +311,7 @@ export const MenuBarClock = memo(function MenuBarClock() {
     return () => window.clearInterval(timer);
   }, []);
   return (
-    <span style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums' }}>
+    <span style={{ fontSize: '0.78125rem', fontWeight: 600, letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums' }}>
       {clock}
     </span>
   );

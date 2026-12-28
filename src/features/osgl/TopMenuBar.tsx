@@ -86,7 +86,7 @@ export function TopMenuBar({
 
   const menuBtnStyle = (active: boolean): React.CSSProperties => ({
     border: 'none', background: active ? topPillBg : 'transparent', color: topTextColor,
-    fontSize: 12.5, fontWeight: 650, padding: '5px 10px', borderRadius: 7, cursor: 'pointer', whiteSpace: 'nowrap',
+    fontSize: '0.78125rem', fontWeight: 650, padding: '5px 10px', borderRadius: 7, cursor: 'pointer', whiteSpace: 'nowrap',
   });
 
   const trayIconBtnStyle = (active = false): React.CSSProperties => ({
@@ -149,9 +149,9 @@ export function TopMenuBar({
             style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '2px 6px 2px 2px', marginRight: 2, minWidth: 0, cursor: onBrandClick ? 'pointer' : undefined }}
           >
             {brandLogo}
-            <span style={{ fontWeight: 800, fontSize: 13.5, letterSpacing: '-0.015em', whiteSpace: 'nowrap' }}>{brandTitle}</span>
+            <span style={{ fontWeight: 800, fontSize: '0.84375rem', letterSpacing: '-0.015em', whiteSpace: 'nowrap' }}>{brandTitle}</span>
             {brandSubtitle && !showMobileLayout && (
-              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, backgroundColor: topPillBg, border: `1px solid ${topPillBorder}`, whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.6875rem', fontWeight: 700, padding: '2px 8px', borderRadius: 999, backgroundColor: topPillBg, border: `1px solid ${topPillBorder}`, whiteSpace: 'nowrap' }}>
                 {brandSubtitle}
               </span>
             )}
@@ -273,7 +273,7 @@ export function TopMenuBar({
                 border: `1px solid ${topPillBorder}`,
                 backgroundColor: topPillBg,
                 color: topTextColor,
-                fontSize: 11.5,
+                fontSize: '0.71875rem',
                 fontWeight: 700,
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',

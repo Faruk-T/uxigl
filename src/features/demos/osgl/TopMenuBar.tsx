@@ -143,7 +143,7 @@ export function TopMenuBar({
     border: 'none',
     background: active ? topPillBg : 'transparent',
     color: topTextColor,
-    fontSize: 13,
+    fontSize: '0.8125rem',
     fontWeight: 500,
     letterSpacing: '-0.008em',
     padding: '3px 9px',
@@ -216,7 +216,7 @@ export function TopMenuBar({
               filter: effectiveIsLightBg ? 'brightness(0) opacity(0.88)' : 'brightness(100)',
             }}
           />
-          <span style={{ fontWeight: 700, fontSize: 13.5, letterSpacing: '-0.015em' }}>OSGL</span>
+          <span style={{ fontWeight: 700, fontSize: '0.84375rem', letterSpacing: '-0.015em' }}>OSGL</span>
         </button>
 
         {!showMobileLayout && (

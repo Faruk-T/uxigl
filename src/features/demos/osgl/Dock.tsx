@@ -107,7 +107,7 @@ export function Dock({
           WebkitBackdropFilter: glassBlur > 0 ? 'blur(16px) saturate(160%)' : undefined,
           border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(15, 23, 42, 0.10)',
           boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
-          fontSize: 12,
+          fontSize: '0.75rem',
           fontWeight: 600,
           lineHeight: 1.2,
           whiteSpace: 'nowrap',

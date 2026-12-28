@@ -62,7 +62,7 @@ export function ContextMenuItem({
         outline: 'none',
         background: 'transparent',
         color: 'inherit',
-        fontSize: 13,
+        fontSize: '0.8125rem',
         fontWeight: 400,
         letterSpacing: '-0.008em',
         cursor: 'pointer',
@@ -149,7 +149,7 @@ export function ContextSubMenu({
           outline: 'none',
           backgroundColor: open ? 'rgba(59, 130, 246, 0.16)' : 'transparent',
           color: 'inherit',
-          fontSize: 13,
+          fontSize: '0.8125rem',
           fontWeight: 400,
           letterSpacing: '-0.008em',
           cursor: 'pointer',
@@ -211,7 +211,7 @@ export const MenuBarClock = memo(function MenuBarClock() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <span style={{ fontSize: 12.5, fontWeight: 500, letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums' }}>
+    <span style={{ fontSize: '0.78125rem', fontWeight: 500, letterSpacing: '-0.01em', fontVariantNumeric: 'tabular-nums' }}>
       {clock}
     </span>
   );

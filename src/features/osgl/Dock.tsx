@@ -100,7 +100,7 @@ export function Dock({
           WebkitBackdropFilter: glassBlur > 0 ? 'blur(16px) saturate(160%)' : undefined,
           border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(15, 23, 42, 0.10)',
           boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
-          fontSize: 12, fontWeight: 600, lineHeight: 1.2, whiteSpace: 'nowrap',
+          fontSize: '0.75rem', fontWeight: 600, lineHeight: 1.2, whiteSpace: 'nowrap',
         }}
       >
         {label}
@@ -351,7 +351,7 @@ export function Dock({
               background: useDarkDockGlass ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.08)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer', color: useDarkDockGlass ? '#f8fafc' : '#0f172a',
-              fontSize: 13, fontWeight: 700, flexShrink: 0,
+              fontSize: '0.8125rem', fontWeight: 700, flexShrink: 0,
               boxShadow: '0 8px 18px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.25)',
               transition: 'width 0.1s ease-out, height 0.1s ease-out, border-radius 0.1s ease-out',
             }}
@@ -399,7 +399,7 @@ export function Dock({
                     border: 'none',
                     background: 'transparent',
                     color: useDarkDockGlass ? '#f8fafc' : '#0f172a',
-                    fontSize: 12,
+                    fontSize: '0.75rem',
                     fontWeight: 600,
                     textAlign: 'left',
                     cursor: 'pointer',

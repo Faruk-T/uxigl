@@ -158,7 +158,7 @@ export function ContextMenu({
       />
       <div style={{ height: 1, backgroundColor: 'rgba(148,163,184,0.2)', margin: '4px 0' }} />
 
-      <div style={{ padding: '4px 8px', fontSize: 10.5, fontWeight: 700, opacity: 0.65 }}>
+      <div style={{ padding: '4px 8px', fontSize: '0.65625rem', fontWeight: 700, opacity: 0.65 }}>
         Masaüstü Duvar Kağıdı
       </div>
       <div style={{ display: 'flex', gap: 6, padding: '4px 8px 6px', flexWrap: 'wrap' }}>
