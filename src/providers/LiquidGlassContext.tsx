@@ -1,4 +1,4 @@
-import React, { Suspense, createContext, lazy, useContext, useMemo } from 'react';
+import React, { Suspense, createContext, lazy, useContext, useEffect, useMemo } from 'react';
 
 const LazyGlassStyles = lazy(() =>
   import('../components/liquid-glass/glass-layer').then((mod) => ({
@@ -24,6 +24,15 @@ export function supportsWebGL2(): boolean {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2');
     cachedWebGL2Support = Boolean(gl);
+    if (gl) {
+      try {
+        (gl as WebGL2RenderingContext)
+          .getExtension?.('WEBGL_lose_context')
+          ?.loseContext();
+      } catch {
+        // Ignore browsers that block manual context release on probe canvas.
+      }
+    }
   } catch {
     cachedWebGL2Support = false;
   }
@@ -43,6 +52,15 @@ export const LiquidGlassProvider: React.FC<LiquidGlassProviderProps> = ({
   children,
 }) => {
   const isActive = useMemo(() => Boolean(active && supportsWebGL2()), [active]);
+
+  useEffect(() => {
+    if (!isActive) return;
+    // Warm-start the shared WebGL2 engine immediately so parallel shader compilation
+    // overlaps with lazy bridge chunk loading.
+    void import('../components/liquid-glass/engine').then((mod) => {
+      mod.getGlassEngine();
+    });
+  }, [isActive]);
 
   return (
     <LiquidGlassContext.Provider value={isActive}>

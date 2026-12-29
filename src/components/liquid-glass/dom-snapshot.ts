@@ -784,6 +784,9 @@ function localeOf(lang: string) {
   return is
 }
 
+/** Tags that never produce painted pixels — skipped before `getComputedStyle`. */
+const IGNORED_TAGS = new Set(['SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'TEMPLATE'])
+
 /** A line of text counts as inside a rectangle from this many px of it, each way. */
 const TEXT_IN = 4
 
@@ -835,6 +838,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
           children.push({ node, childStyle: null, layer: 1, z: 0 })
           continue
         }
+        if (IGNORED_TAGS.has(node.tagName) || skip?.(node)) continue
         const childStyle = getComputedStyle(node)
         // Most siblings on the way down to the region lie outside it, and nothing of such a box is
         // painted (see `walk`): it is left out here, before its place among its siblings is worked

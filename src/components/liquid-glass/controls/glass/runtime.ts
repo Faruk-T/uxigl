@@ -400,26 +400,17 @@ async function createRuntime() {
   let block = new Float32Array(0)
   /** Shared 1x1 transparent texture bound when a view draws no foreground layer. */
   let emptyFgTex: WebGLTexture | null = null
-  /** False between a lost context and its return: nothing is drawn. */
+  const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null
+  let pendingProgram: { program: WebGLProgram; vs: WebGLShader; fs: WebGLShader } | null = null
+  let compiling = false
+  /** False between a lost context and its return, or while shader links in background. */
   let alive = false
 
-  /** The program, the quad and the state every draw shares. Again after a lost context comes back. */
-  function setUp() {
-    const compile = (type: number, src: string) => {
-      const sh = gl.createShader(type)!
-      gl.shaderSource(sh, src)
-      gl.compileShader(sh)
-      return sh
-    }
-    const vs = compile(gl.VERTEX_SHADER, VERTEX)
-    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
-    const program = gl.createProgram()!
-    gl.attachShader(program, vs)
-    gl.attachShader(program, fs)
-    gl.bindAttribLocation(program, 0, 'aPos')
-    gl.bindAttribLocation(program, 1, 'aUv')
-    gl.linkProgram(program)
-    // A shader's own status is asked for only when linking fails (as in engine.ts).
+  function finishSetup(): boolean {
+    if (!pendingProgram) return alive
+    const { program, vs, fs } = pendingProgram
+    pendingProgram = null
+    compiling = false
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       if (gl.isContextLost()) return false
       for (const sh of [vs, fs]) if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.warn('[liquid-glass] control shader failed to compile', gl.getShaderInfoLog(sh))
@@ -457,6 +448,30 @@ async function createRuntime() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]))
     return true
+  }
+
+  /** Starts shader compile & link; finalizes immediately if ready (or without KHR_parallel_shader_compile). */
+  function setUp() {
+    const compile = (type: number, src: string) => {
+      const sh = gl.createShader(type)!
+      gl.shaderSource(sh, src)
+      gl.compileShader(sh)
+      return sh
+    }
+    const vs = compile(gl.VERTEX_SHADER, VERTEX)
+    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
+    const program = gl.createProgram()!
+    gl.attachShader(program, vs)
+    gl.attachShader(program, fs)
+    gl.bindAttribLocation(program, 0, 'aPos')
+    gl.bindAttribLocation(program, 1, 'aUv')
+    gl.linkProgram(program)
+    pendingProgram = { program, vs, fs }
+    if (!parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      return finishSetup()
+    }
+    compiling = true
+    return false
   }
   alive = setUp()
 
@@ -507,6 +522,8 @@ async function createRuntime() {
   glCanvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
     alive = false
+    compiling = false
+    pendingProgram = null
     clearTimeout(goneTimer)
     goneTimer = window.setTimeout(() => setGone(true), GONE_AFTER)
   })
@@ -859,6 +876,17 @@ async function createRuntime() {
   let last = 0
   function tick(now: number) {
     raf = 0
+    if (compiling && pendingProgram) {
+      if (parallel && !gl.getProgramParameter(pendingProgram.program, parallel.COMPLETION_STATUS_KHR)) {
+        raf = requestAnimationFrame(tick)
+        return
+      }
+      alive = finishSetup()
+      if (alive) {
+        setGone(false)
+        for (const v of views) v.dirty = true
+      }
+    }
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const mixTarget = pointer.active ? 1 : 0

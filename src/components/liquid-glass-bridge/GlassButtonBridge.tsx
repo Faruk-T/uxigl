@@ -1,6 +1,6 @@
 import React from 'react';
-import { GlassButton } from '../liquid-glass/glass-button';
-import type { GlassOptics } from '../liquid-glass/glass-layer';
+import { GlassLayer, type GlassOptics } from '../liquid-glass/glass-layer';
+import { DEFAULT_SURFACE, useGlassSurface } from '../liquid-glass/glass-surface';
 import type { ButtonProps } from '../primitives/Button/Button';
 
 const SIZE_METRICS: Record<
@@ -17,6 +17,12 @@ const SIZE_METRICS: Record<
 const BRIDGE_BUTTON_OPTICS: GlassOptics = {
   cursorLight: false,
 };
+
+const BASE_BUTTON_CLASSES =
+  'inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&_svg]:shrink-0';
+
+const CLEAR_FALLBACK_CLASSES =
+  'border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900';
 
 export const GlassButtonBridge: React.FC<ButtonProps> = ({
   variant = 'filled',
@@ -55,18 +61,15 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
   pill = false,
   ...rest
 }) => {
-  const material =
+  const isTinted =
     variant === 'filled' ||
     variant === 'danger' ||
     variant === 'success' ||
     variant === 'warning' ||
     variant === 'outlined' ||
-    variant === 'tonal'
-      ? 'tinted'
-      : 'clear';
-
-  const mappedSize =
-    size === 'xs' || size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md';
+    variant === 'tonal';
+  const material = isTinted ? 'tinted' : 'clear';
+  const glassSurface = useGlassSurface(undefined, DEFAULT_SURFACE);
   const metric = SIZE_METRICS[size] ?? SIZE_METRICS.md;
 
   const variantStyle: React.CSSProperties | undefined =
@@ -95,17 +98,24 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
                   }
                 : undefined;
 
+  const mergedClassName = [
+    BASE_BUTTON_CLASSES,
+    isTinted ? '' : CLEAR_FALLBACK_CLASSES,
+    'rounded-[inherit]',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <GlassButton
+    <button
       id={id}
       type={type}
-      material={material}
-      size={mappedSize}
-      pull={false}
-      optics={BRIDGE_BUTTON_OPTICS}
+      data-glass-host=""
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       aria-label={ariaLabel}
-      onClick={(e) => onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement>)}
+      onClick={onClick}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -130,9 +140,16 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
         ...(fullWidth ? { width: '100%' } : null),
         ...style,
       }}
-      className={`rounded-[inherit] ${className}`.trim()}
-      {...(rest as Record<string, unknown>)}
+      className={mergedClassName}
+      {...rest}
     >
+      <GlassLayer
+        material={material}
+        surface={material === 'clear' ? glassSurface : undefined}
+        pull={false}
+        optics={BRIDGE_BUTTON_OPTICS}
+        resampleOnHover={false}
+      />
       <span
         className="uxu-glass-btn__inner"
         style={{
@@ -151,6 +168,6 @@ export const GlassButtonBridge: React.FC<ButtonProps> = ({
         )}
         {!loading && trailingIcon}
       </span>
-    </GlassButton>
+    </button>
   );
 };

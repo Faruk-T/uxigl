@@ -226,6 +226,12 @@ export type GlassLayerProps = {
   restHeight?: number
   /** Fine-tuning: tint colour, a rim line, frost mix, bend, light and shadow (see GlassOptics). */
   optics?: GlassOptics
+  /**
+   * Re-sample host background/border CSS on pointer enter/leave (for tinted buttons with CSS `:hover` backgrounds).
+   * Set to `false` when hover colors do not change, avoiding forced style recalcs and `data-glass-ready` toggling.
+   * Default `true`.
+   */
+  resampleOnHover?: boolean
 }
 
 /** Size of the hover/press response. Matches the kit's Button. */
@@ -569,6 +575,7 @@ export function GlassLayer({
   darkSurface,
   look,
   floating = false,
+  resampleOnHover = true,
 }: GlassLayerProps) {
   const liquidGlassActive = useLiquidGlassActive()
   const effectiveDisabled = disabled || !liquidGlassActive
@@ -624,6 +631,7 @@ export function GlassLayer({
     const ctx = canvas?.getContext('2d')
     const engine = effectiveDisabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
+    if (tuneRef.current.surfaced) engine.prepare()
 
     const clear = material === 'clear'
     let w = 0
@@ -792,7 +800,6 @@ export function GlassLayer({
       const levels = adapting && readLevels(page.canvas, { x: at.x, y: at.y, w: w * at.a, h: h * at.d }, at.a, page.fill)
       if (!levels || !adapting?.read(levels)) return
       answered = true
-      view.dirty = true
       engine.wake()
     }
     /** The tone its labels go by: what it reads (clear glass), or what a strong colour calls for. */
@@ -824,9 +831,9 @@ export function GlassLayer({
           }
         }
         const answering = !!adapting?.step(dt, still)
-        if (adapting && (answering || answered)) {
+        const wasAnswered = answered
+        if (adapting && (answering || wasAnswered)) {
           setTone()
-          view.dirty = true
         }
         answered = answering
         if (still) {
@@ -882,7 +889,7 @@ export function GlassLayer({
         view.grow = scale.x
         const fading = 1 - colorT > 0.004
         colorT = fading ? colorT + (1 - colorT) * Math.min(1, dt * 14) : 1
-        return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || veiling || answering || (clear && live && view.visible)
+        return a || b || c || d || e || greeting || nodding || nodDue || bend > 0 || fading || veiling || answering || wasAnswered || (clear && live && view.visible)
       },
       lens: (refresh) => {
         if (refresh) {
@@ -1367,7 +1374,7 @@ export function GlassLayer({
     const isDisabled = () => host.matches(":disabled, [aria-disabled='true']")
     const dirty = () => {
       view.dirty = true
-      engine.wake()
+      if (view.visible) engine.wake()
     }
     pokeRef.current = dirty
     // The nod: a hover's swell alone, for PULSE seconds. A droplet melting in swells once it is
@@ -1420,12 +1427,14 @@ export function GlassLayer({
     const onEnter = (e: PointerEvent) => {
       if (!swell || e.pointerType !== 'mouse' || isDisabled()) return
       hovered = true
-      dirty()
+      if (clear || !resampleOnHover) engine.wake()
+      else dirty()
     }
     const onLeave = () => {
       pressed = false
       hovered = false
-      dirty()
+      if (clear || !resampleOnHover) engine.wake()
+      else dirty()
     }
     const target: HTMLElement = (trigger ? host.closest<HTMLElement>(trigger) : null) ?? host
     if (target !== host) view.pressArea = target
@@ -1435,11 +1444,17 @@ export function GlassLayer({
     target.addEventListener('pointerenter', onEnter)
     target.addEventListener('pointerleave', onLeave)
     const io = new IntersectionObserver(([entry]) => {
+      const wasVisible = view.visible
       view.visible = entry.isIntersecting
-      dirty()
+      if (!entry.isIntersecting) return
+      if (!ready || view.dirty) dirty()
+      else if (!wasVisible) engine.wake()
     })
     io.observe(host)
-    const ro = new ResizeObserver(dirty)
+    const ro = new ResizeObserver(() => {
+      if (sampled && host.offsetWidth === w && host.offsetHeight === h) return
+      dirty()
+    })
     ro.observe(host)
     // The host's owner resized it by hand and says so (see the top of this file).
     host.addEventListener('glass-measure', dirty)
@@ -1499,7 +1514,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, effectiveDisabled, swell, flash, pull])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, effectiveDisabled, swell, flash, pull, resampleOnHover])
 
   return (
     <>
