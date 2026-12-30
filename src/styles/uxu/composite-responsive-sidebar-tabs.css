@@ -276,6 +276,15 @@
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto minmax(0, 1fr);
   }
+  .uxu-rst--full-height {
+    height: auto;
+    min-height: 0;
+  }
+  .uxu-rst--full-height > .uxu-rst__content {
+    height: auto;
+    min-height: 0;
+    overflow-y: visible;
+  }
   .uxu-rst__divider,
   .uxu-rst__nav-title,
   .uxu-rst__group-label,
@@ -356,8 +365,17 @@
     border-right: none !important;
     border-bottom: 1px solid var(--uxu-border-subtle, var(--border));
   }
+  .uxu-rst--full-height {
+    height: auto;
+    min-height: 0;
+  }
   .uxu-rst__content {
     grid-column: 1 / -1;
+  }
+  .uxu-rst--full-height > .uxu-rst__content {
+    height: auto;
+    min-height: 0;
+    overflow-y: visible;
   }
   .uxu-rst__rail {
     flex-direction: row !important;

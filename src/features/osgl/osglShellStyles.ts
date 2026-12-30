@@ -150,9 +150,23 @@ export const OSGL_SHELL_CSS = `
     container-type: inline-size;
     container-name: osgl-win;
   }
-  .osgl-window-body:has([data-osgl-viewport-lock="true"]) {
+  .osgl-window-body:has(
+    [data-osgl-viewport-lock="true"] .sheetgl-container:not(.sheetgl-container--fullscreen):not([data-sheetgl-embedded="true"] *):not(.djs-universal-sheetgl-wrap--embedded *),
+    [data-osgl-viewport-lock="true"] [data-grid-split="true"],
+    [data-osgl-viewport-lock="true"] .uxu-rst--full-height,
+    [data-osgl-viewport-lock="true"][data-osgl-self-scroll="true"]
+  ) {
     overflow-y: hidden !important;
     overflow-x: hidden !important;
+  }
+  @media (max-width: 900px) {
+    .osgl-window-body:has(
+      [data-osgl-viewport-lock="true"] [data-grid-split="true"],
+      [data-osgl-viewport-lock="true"] .uxu-rst--full-height
+    ) {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
   }
   @container osgl-win (max-width: 650px) {
     .osgl-theme-studio {
