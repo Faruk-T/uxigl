@@ -18,6 +18,7 @@
 
 import { resolveSurfaceCssColor } from './glass-backdrop-fallback'
 import { parseFastCssColor } from './glass-color-parse'
+import { beginGlassFrame, endGlassFrame, getFrameComputedStyle, viewportPriorityOf } from './glass-frame-cache'
 
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
@@ -3603,7 +3604,7 @@ function createEngine(): GlassEngine | null {
     } else if (LIGHT.on && m.pointerLight !== false) {
       if (!lit) {
         const host = hostOf(v)
-        lit = { glow: { x: 0, v: 0 }, x: 0, y: 0, press: false, key: false, free: !!host && getComputedStyle(host).pointerEvents === 'none', sx: 0, sy: 0, hx: 0, hy: 0, bodyX: 0, blob: null, onBlob: false }
+        lit = { glow: { x: 0, v: 0 }, x: 0, y: 0, press: false, key: false, free: !!host && getFrameComputedStyle(host).pointerEvents === 'none', sx: 0, sy: 0, hx: 0, hy: 0, bodyX: 0, blob: null, onBlob: false }
         lights.set(v, lit)
       }
       lit.sx = m.screenX + m.bodyX
@@ -3759,7 +3760,9 @@ function createEngine(): GlassEngine | null {
     raf = 0
     if (dead) return
     const frameStart = performance.now()
-    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
+    beginGlassFrame()
+    try {
+      const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const still = reduced.matches
     const target = pointer.active && !still ? 1 : 0
@@ -3868,6 +3871,10 @@ function createEngine(): GlassEngine | null {
       }
     }
     // Frame-budgeted progressive initial hydration so first paint never stalls.
+    // Prioritize visible in-viewport hosts top-to-bottom before off-viewport hosts.
+    if (hydrateBatch.length > 1) {
+      hydrateBatch.sort((a, b) => viewportPriorityOf(hostOf(a.v)) - viewportPriorityOf(hostOf(b.v)))
+    }
     let hydrateCount = 0
     for (let i = 0; i < hydrateBatch.length; i++) {
       const job = hydrateBatch[i]
@@ -3939,6 +3946,9 @@ function createEngine(): GlassEngine | null {
     // A fade of the surroundings asks for the next frame and for nothing else: it is no motion on
     // the page, and no picture waits for it to end.
     if (turning.size || waiting || deferred) wake()
+    } finally {
+      endGlassFrame()
+    }
   }
   const wake = () => {
     if (!raf && !dead) raf = requestAnimationFrame(frame)
