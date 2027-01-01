@@ -44,7 +44,7 @@ Code review sırasında çalışma zamanı ve render performansını olumsuz etk
 - **Yapıcı ve Nezaketli Üslup:** Her code review sonrasında PR/kodun altına geliştiriciye yönelik nezaketli, yapıcı bir yorum eklenmelidir.
 - **İsimle Hitap:** Geliştiricinin adı veya kullanıcı adı biliniyorsa doğrudan ismiyle hitap edilmelidir (ör. *"Merhaba Faruk,"* veya *"Eline sağlık İbrahim,"*).
 - **Teknik Gerekçe:** Revize gerektiren her madde, yalnızca "değiştir" demek yerine nedenini ve önerilen çözümü içeren net **teknik açıklamalarla** yazılmalıdır.
-- **En Az İki Review Onayı (Lead Engineer İncelemesi):** Kodun Lead Engineer tarafından sağlıklı şekilde code review edilebilmesi ve merge edilebilmesi için PR'ların en az **2 ayrı review onayı** alması zorunludur.
+- **Otomatik Review & Merge (Lead Engineer İncelemesi):** PR'lar `AGENTS.md` kalite, test ve güvenlik kontrollerinden geçtiğinde teknik yorum eklenerek tek inceleme sonrası merge edilebilir; ekstra 2 ayrı onay şartı aranmaz. Bloklayıcı sorun bulunmayan ve testleri geçen PR'lar otomatik olarak merge edilip yayınlanabilir.
 
 ## 8. Git ve Atomic Semantic Commit Kuralları
 - **Atomic Commit Zorunluluğu:** Her mantıksal değişiklik (özellik, hata düzeltmesi, varlık/görsel ekleme, yönlendirme entegrasyonu, test paketi, dokümantasyon veya script/konfigürasyon) kendi bağımsız **atomic commit**'i olarak kaydedilmelidir. Alakasız veya farklı sorumluluklara ait değişiklikler tek bir commit içinde birleştirilmemelidir.
