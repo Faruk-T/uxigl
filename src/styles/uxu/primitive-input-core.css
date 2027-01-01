@@ -72,6 +72,28 @@
   box-shadow: var(--uxu-specular-inset);
 }
 
+/* Performance Mode: disable frosted glass blur and specular inset on glass inputs */
+:root[data-webgl='false'] .uxu-input-box--glass,
+:root[data-webgl='off'] .uxu-input-box--glass,
+:root[data-reduced-motion='true'] .uxu-input-box--glass,
+[data-glass-off] .uxu-input-box--glass,
+.uxu-input-box--glass[data-glass-off] {
+  background: var(--uxu-bg-elevated);
+  border-color: var(--uxu-border-strong);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+:root[data-webgl='false'] .uxu-input-box--glass:focus-within,
+:root[data-webgl='off'] .uxu-input-box--glass:focus-within,
+:root[data-reduced-motion='true'] .uxu-input-box--glass:focus-within,
+[data-glass-off] .uxu-input-box--glass:focus-within,
+.uxu-input-box--glass[data-glass-off]:focus-within {
+  border-color: var(--uxu-primary);
+  box-shadow: 0 0 0 3px var(--uxu-accent-glow);
+}
+
 .uxu-input-box--tonal {
   background: var(--uxu-surface-tonal);
   border-color: transparent;

@@ -173,6 +173,14 @@
   gap: 6px;
 }
 
+:root[data-webgl='false'] .uxu-select-popover,
+:root[data-webgl='off'] .uxu-select-popover,
+:root[data-reduced-motion='true'] .uxu-select-popover,
+[data-glass-off] .uxu-select-popover {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .uxu-select-search {
   display: flex;
   align-items: center;
