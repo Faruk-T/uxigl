@@ -100,6 +100,10 @@ import { GlassExpandButton } from 'truncgil-uxigl';
 | `tempo` | `GlassTempo` | `'quick'` | Açılma geçiş temposu / Reveal transition tempo |
 | `className` / `buttonClassName` | `string` | `''` | Dış grup ve iç `<button>` için ek sınıflar / Extra classes for outer group and inner `<button>` |
 
+### Performance Mode Parity (`GlassButton`, `GlassExpandButton`, `.uxu-input-box--glass`)
+
+- **TR / EN:** Performans Modu (`active={false}` / `webglEnabled={false}`) altında `GlassButton`, `GlassButtonGroup` ve `GlassExpandButton` `[data-glass-host]`, `<canvas>`, `backdrop-blur` ve 3B gölge üretmez (`data-glass-off=""` ile yüksek kontrastlı düz Light/Dark yüzeye geçer); `.uxu-input-box--glass` ve `.uxu-select-popover` da `:root[data-webgl='false']` altında `backdrop-filter: none; box-shadow: none;` uygular. Kalite Modu (`active={true}`) davranışı %100 korunur / In Performance Mode (`active={false}` / `webglEnabled={false}`), `GlassButton`, `GlassButtonGroup`, and `GlassExpandButton` omit `[data-glass-host]`, `<canvas>`, `backdrop-blur`, and 3D shadows (switching to a flat, WCAG AA high-contrast Light/Dark surface marked with `data-glass-off=""`), while `.uxu-input-box--glass` and `.uxu-select-popover` enforce `backdrop-filter: none; box-shadow: none;` under `:root[data-webgl='false']`, preserving 100% of Quality Mode styling.
+
 ### Additional Control Props (`GlassSelect`, `GlassBadge`, `GlassInput`)
 
 | Component & Prop | Type | Default | TR / EN Açıklama / Description |
