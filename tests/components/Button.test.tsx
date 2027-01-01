@@ -209,49 +209,63 @@ describe('Button Primitive Component', () => {
       vi.restoreAllMocks();
     });
 
-    it('renders lightweight CSS button by default even when LiquidGlass is active', () => {
+    it('renders flat CSS .uxu-btn by default for secondary variants even when LiquidGlass is active', () => {
       vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
 
       const { container } = render(
         <>
-          <Button variant="filled">Default Filled</Button>
-          <Button variant="glass">Default Glass</Button>
+          <Button variant="outlined">Default Outlined</Button>
+          <Button variant="tonal">Default Tonal</Button>
+          <Button variant="ghost">Default Ghost</Button>
+          <Button variant="danger">Default Danger</Button>
         </>
       );
 
       expect(container.querySelector('[data-glass-host]')).toBeNull();
-      expect(screen.getByRole('button', { name: 'Default Filled' }).classList.contains('uxu-btn--filled')).toBe(true);
-      expect(screen.getByRole('button', { name: 'Default Glass' }).classList.contains('uxu-btn--glass')).toBe(true);
+      expect(screen.getByRole('button', { name: 'Default Outlined' }).classList.contains('uxu-btn--outlined')).toBe(true);
+      expect(screen.getByRole('button', { name: 'Default Tonal' }).classList.contains('uxu-btn--tonal')).toBe(true);
+      expect(screen.getByRole('button', { name: 'Default Ghost' }).classList.contains('uxu-btn--ghost')).toBe(true);
+      expect(screen.getByRole('button', { name: 'Default Danger' }).classList.contains('uxu-btn--danger')).toBe(true);
     });
 
-    it('mounts GlassButtonBridge when liquidGlass={true} and LiquidGlass is active', async () => {
+    it('mounts GlassButtonBridge by default for filled/glass and when liquidGlass={true} on secondary variants', async () => {
       vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
 
       const { container } = render(
-        <Button variant="glass" liquidGlass>
-          Hero Glass CTA
-        </Button>
+        <>
+          <Button variant="filled">Primary CTA</Button>
+          <Button variant="outlined" liquidGlass>
+            Opt-in Outlined
+          </Button>
+        </>
       );
 
       await waitFor(
         () => {
-          expect(container.querySelector('[data-glass-host]')).not.toBeNull();
+          expect(container.querySelectorAll('[data-glass-host]')).toHaveLength(2);
         },
         { timeout: 5000 }
       );
-      expect(screen.getByRole('button', { name: /Hero Glass CTA/i })).toBeDefined();
+      expect(screen.getByRole('button', { name: /Primary CTA/i })).toBeDefined();
+      expect(screen.getByRole('button', { name: /Opt-in Outlined/i })).toBeDefined();
     });
 
-    it('respects disableLiquidGlass even when liquidGlass={true}', () => {
+    it('respects explicit liquidGlass={false} and disableLiquidGlass={true} overrides', () => {
       vi.spyOn(LiquidGlassContext, 'useLiquidGlassActive').mockReturnValue(true);
 
       const { container } = render(
-        <Button variant="glass" liquidGlass disableLiquidGlass>
-          Forced CSS
-        </Button>
+        <>
+          <Button variant="filled" liquidGlass={false}>
+            Opt-out Filled
+          </Button>
+          <Button variant="glass" liquidGlass disableLiquidGlass>
+            Forced CSS
+          </Button>
+        </>
       );
 
       expect(container.querySelector('[data-glass-host]')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Opt-out Filled' }).classList.contains('uxu-btn--filled')).toBe(true);
       expect(screen.getByRole('button', { name: 'Forced CSS' }).classList.contains('uxu-btn--glass')).toBe(true);
     });
   });

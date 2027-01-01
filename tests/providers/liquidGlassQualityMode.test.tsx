@@ -89,6 +89,36 @@ describe('Liquid Glass Quality Mode automatic component switching', () => {
     expect(screen.queryByTestId('mock-glass-button')).toBeNull();
   });
 
+  it('keeps secondary button variants on flat .uxu-btn by default and honors explicit liquidGlass overrides', async () => {
+    render(
+      <>
+        <Button variant="glass">Glass CTA</Button>
+        <Button variant="outlined">Outlined Secondary</Button>
+        <Button variant="tonal">Tonal Secondary</Button>
+        <Button variant="ghost">Ghost Secondary</Button>
+        <Button variant="outlined" liquidGlass>
+          Outlined Opt-in
+        </Button>
+        <Button variant="filled" liquidGlass={false}>
+          Filled Opt-out
+        </Button>
+      </>
+    );
+
+    const glassButtons = await waitFor(() => {
+      const els = screen.getAllByTestId('mock-glass-button');
+      expect(els).toHaveLength(2);
+      return els;
+    });
+    expect(glassButtons[0]).toHaveTextContent('Glass CTA');
+    expect(glassButtons[1]).toHaveTextContent('Outlined Opt-in');
+
+    expect(screen.getByRole('button', { name: 'Outlined Secondary' })).toHaveClass('uxu-btn', 'uxu-btn--outlined');
+    expect(screen.getByRole('button', { name: 'Tonal Secondary' })).toHaveClass('uxu-btn', 'uxu-btn--tonal');
+    expect(screen.getByRole('button', { name: 'Ghost Secondary' })).toHaveClass('uxu-btn', 'uxu-btn--ghost');
+    expect(screen.getByRole('button', { name: 'Filled Opt-out' })).toHaveClass('uxu-btn', 'uxu-btn--filled');
+  });
+
   it('switches Card variant="glass" to GlassCardBridge and keeps variant="tonal" standard', async () => {
     render(
       <>
