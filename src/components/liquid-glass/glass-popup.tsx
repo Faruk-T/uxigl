@@ -58,13 +58,15 @@
 // Without WebGL2 the surface is a plain frosted panel and the anchor keeps its CSS look.
 // COPY VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { Children, createContext, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { Children, createContext, useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 
 import { drawAround, drawDom } from './dom-snapshot'
 import { GLOW, GLOW_SMALL, GOOEY, HANDED_ON, MENU, MORPH, MORPH_GLOW, MORPH_GLOW_SMALL, QUICK, SPRINGS, TEMPO_CSS, clamp, getGlassEngine, lerp, mixRgb, rgbCss, smooth, stepSpring, surfaceColorOf, tempoOf, type GlassEngine, type GlassTempo, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'
 import { GlassStyles, whenSettled, type GlassOptics } from './glass-layer'
 import { DEFAULT_SURFACE, FROSTED, faceOf, frameOf, useGlassSurface, type GlassSurface } from './glass-surface'
 import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 const DESIGN_HEIGHT = 120
 /** The control is GlassButton's glass: its tint, no frost, its light and shadow. */
@@ -355,7 +357,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
 
   const isOpen = () => !!content && content.hasAttribute('data-open') && !content.hasAttribute('data-ending-style')
   // The closing popup leaves the moment the glass is back inside the trigger.
-  const release = () => holdEl?.getAnimations().forEach((a) => a.finish())
+  const release = () => holdEl?.getAnimations?.().forEach((a) => a.finish())
   // The list comes in once the panel is open, one option after another (`reveal` = seconds since
   // the first one started); closing fades them out together.
   let reveal = 0
@@ -1526,6 +1528,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       el.dataset.glassOff = ''
       return () => {}
     }
+    delete el.dataset.glassOff
     engine = e
     content = el
     holdEl = hold
@@ -1665,7 +1668,20 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       mo.disconnect()
       ro.disconnect()
       io.disconnect()
+      release()
       delete el.dataset.glassTone
+      delete el.dataset.glassArriving
+      for (const name of ['--glass-out', '--glass-items', '--glass-gap', '--glass-fade']) el.style.removeProperty(name)
+      const list = listOf()
+      if (list) {
+        for (const name of [...RIDE, '--glass-list-lit']) list.style.removeProperty(name)
+        written.delete(list)
+      }
+      if (cardShadow) {
+        for (const name of ['inset', 'border-radius', 'opacity']) cardShadow.style.removeProperty(name)
+        written.delete(cardShadow)
+      }
+      written.delete(canvas)
       panelView = null
       clearTimeout(page.timer)
       panelPage = null
@@ -1737,10 +1753,20 @@ export function GlassPopupSurface({ popup: morph }: { popup: GlassPopup }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const holdRef = useRef<HTMLSpanElement>(null)
   const shadowRef = useRef<HTMLSpanElement>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    const popupEl = holdRef.current?.parentElement
+    if (!liquidGlassActive) {
+      if (popupEl) popupEl.dataset.glassOff = ''
+      return
+    }
+    if (popupEl) delete popupEl.dataset.glassOff
+  }, [liquidGlassActive])
+
   useEffect(() => (liquidGlassActive ? morph.setPanel(canvasRef.current, holdRef.current, shadowRef.current) : undefined), [morph, liquidGlassActive])
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
+      {liquidGlassActive && <canvas ref={canvasRef} aria-hidden style={canvasStyle} />}
       <span ref={holdRef} aria-hidden data-glass-hold="" />
       <span ref={shadowRef} aria-hidden data-glass-card-shadow="" />
     </>
@@ -1758,7 +1784,7 @@ export function GlassPopupAnchor({ popup }: { popup: GlassPopup }) {
       <style href="liquid-glass-popup" precedence="default">
         {CSS}
       </style>
-      <canvas ref={canvasRef} aria-hidden style={canvasStyle} />
+      {liquidGlassActive && <canvas ref={canvasRef} aria-hidden style={canvasStyle} />}
     </>
   )
 }
