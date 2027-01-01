@@ -112,7 +112,7 @@ describe('Liquid Glass startup performance optimizations', () => {
     it('dom-snapshot skips ignored tags and skipped elements before getComputedStyle', () => {
       expect(snapshotSrc).toContain('const IGNORED_TAGS = new Set([');
       const skipIdx = snapshotSrc.indexOf('if (IGNORED_TAGS.has(node.tagName) || skip?.(node)) continue');
-      const styleIdx = snapshotSrc.indexOf('const childStyle = getComputedStyle(node)');
+      const styleIdx = snapshotSrc.search(/const childStyle = get(?:Frame)?ComputedStyle\(node\)/);
       expect(skipIdx).toBeGreaterThan(-1);
       expect(styleIdx).toBeGreaterThan(skipIdx);
     });
