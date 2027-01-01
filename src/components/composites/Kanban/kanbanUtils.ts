@@ -174,3 +174,84 @@ export function computeKanbanStats(tasks: KanbanTask[]) {
   const completionPct = total > 0 ? Math.round((done / total) * 100) : 0;
   return { total, done, inProgress, review, completionPct };
 }
+
+export interface KanbanPopoverRect {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  width: number;
+  height: number;
+}
+
+export interface KanbanPopoverSize {
+  width: number;
+  height: number;
+}
+
+export interface KanbanPopoverPosition {
+  left: number;
+  top: number;
+  side: 'left' | 'right' | 'center';
+}
+
+/**
+ * Clamps a floating popover coordinate inside the visible viewport bounds.
+ */
+export function clampPopoverPosition(
+  pos: { left: number; top: number },
+  popoverSize: KanbanPopoverSize,
+  viewport: { width: number; height: number },
+  margin = 12
+): { left: number; top: number } {
+  const maxLeft = Math.max(margin, viewport.width - popoverSize.width - margin);
+  const maxTop = Math.max(margin, viewport.height - popoverSize.height - margin);
+  return {
+    left: Math.min(Math.max(margin, pos.left), maxLeft),
+    top: Math.min(Math.max(margin, pos.top), maxTop),
+  };
+}
+
+/**
+ * Computes the optimal left/right popover position beside a task card,
+ * placing it on whichever horizontal side offers more room and clamping
+ * it within the viewport. Falls back to centered when no anchor is given.
+ */
+export function computeTaskPopoverPosition(
+  anchorRect: KanbanPopoverRect | null | undefined,
+  popoverSize: KanbanPopoverSize,
+  viewport: { width: number; height: number },
+  gap = 12,
+  margin = 12
+): KanbanPopoverPosition {
+  if (!anchorRect || (anchorRect.width === 0 && anchorRect.height === 0)) {
+    const centered = clampPopoverPosition(
+      {
+        left: (viewport.width - popoverSize.width) / 2,
+        top: (viewport.height - popoverSize.height) / 2,
+      },
+      popoverSize,
+      viewport,
+      margin
+    );
+    return { ...centered, side: 'center' };
+  }
+
+  const spaceRight = viewport.width - anchorRect.right;
+  const spaceLeft = anchorRect.left;
+  const side: 'left' | 'right' = spaceRight >= spaceLeft ? 'right' : 'left';
+
+  const rawLeft =
+    side === 'right'
+      ? anchorRect.right + gap
+      : anchorRect.left - popoverSize.width - gap;
+
+  const clamped = clampPopoverPosition(
+    { left: rawLeft, top: anchorRect.top },
+    popoverSize,
+    viewport,
+    margin
+  );
+
+  return { ...clamped, side };
+}

@@ -96,6 +96,7 @@ export const Kanban: React.FC<KanbanProps> = ({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [draftTask, setDraftTask] = useState<Partial<KanbanTask>>({});
+  const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
 
   const filteredTasks = useMemo(
     () => filterKanbanTasks(tasks, searchQuery, priorityFilter),
@@ -146,16 +147,24 @@ export const Kanban: React.FC<KanbanProps> = ({
     );
   };
 
-  const handleOpenCreateModal = (columnId = columns[0]?.id ?? 'backlog') => {
+  const handleOpenCreateModal = (
+    columnId = columns[0]?.id ?? 'backlog',
+    nextAnchorRect: DOMRect | null = null
+  ) => {
     setEditingTaskId(null);
     setDraftTask({ column: columnId, priority: 'medium', progress: 0 });
+    setAnchorRect(nextAnchorRect);
     setModalOpen(true);
   };
 
-  const handleOpenEditModal = (task: KanbanTask) => {
+  const handleOpenEditModal = (
+    task: KanbanTask,
+    nextAnchorRect?: DOMRect | null
+  ) => {
     onTaskClick?.(task);
     setEditingTaskId(task.id);
     setDraftTask(task);
+    setAnchorRect(nextAnchorRect ?? null);
     setModalOpen(true);
   };
 
@@ -275,7 +284,7 @@ export const Kanban: React.FC<KanbanProps> = ({
               variant="filled"
               size="sm"
               leadingIcon={<Plus size={15} />}
-              onClick={() => handleOpenCreateModal()}
+              onClick={(e) => handleOpenCreateModal(columns[0]?.id ?? 'backlog', e.currentTarget.getBoundingClientRect())}
             >
               {isTR ? 'Yeni Görev' : 'New Task'}
             </Button>
@@ -320,12 +329,12 @@ export const Kanban: React.FC<KanbanProps> = ({
                   key={task.id}
                   role="button"
                   tabIndex={0}
-                  onClick={() => handleOpenEditModal(task)}
+                  onClick={(e) => handleOpenEditModal(task, e.currentTarget.getBoundingClientRect())}
                   onKeyDown={(e) => {
                     if (e.target !== e.currentTarget) return;
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      handleOpenEditModal(task);
+                      handleOpenEditModal(task, e.currentTarget.getBoundingClientRect());
                     }
                   }}
                   style={{
@@ -372,6 +381,7 @@ export const Kanban: React.FC<KanbanProps> = ({
         columns={columns}
         initialDraft={draftTask}
         editingTaskId={editingTaskId}
+        anchorRect={anchorRect}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveTask}
         onDelete={handleDeleteTask}

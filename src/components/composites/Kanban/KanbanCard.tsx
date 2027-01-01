@@ -16,7 +16,7 @@ export interface KanbanCardProps {
   canMoveNext: boolean;
   enableDragDrop: boolean;
   onMove: (taskId: string, direction: 'prev' | 'next') => void;
-  onClick: (task: KanbanTask) => void;
+  onClick: (task: KanbanTask, anchorRect?: DOMRect | null) => void;
 }
 
 /**
@@ -46,14 +46,14 @@ export const KanbanCard: React.FC<KanbanCardProps> = ({
         e.dataTransfer.setData('text/plain', task.id);
         e.dataTransfer.effectAllowed = 'move';
       }}
-      onClick={() => onClick(task)}
+      onClick={(e) => onClick(task, e.currentTarget.getBoundingClientRect())}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onClick(task);
+          onClick(task, e.currentTarget.getBoundingClientRect());
         }
       }}
       style={{

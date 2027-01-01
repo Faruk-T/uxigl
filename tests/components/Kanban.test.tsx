@@ -9,6 +9,8 @@ import {
   buildSeedKanbanTasks,
   filterKanbanTasks,
   computeKanbanStats,
+  computeTaskPopoverPosition,
+  clampPopoverPosition,
 } from '../../src/components/composites/Kanban';
 
 describe('Kanban Composite & kanbanUtils', () => {
@@ -116,5 +118,40 @@ describe('Kanban Composite & kanbanUtils', () => {
       screen.getByText('Zero-Copy WebGPU Tensor Pipeline')
     ).toBeInTheDocument();
     expect(onTasksChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('positions the task popover on the side with more horizontal space and renders without a dimmed backdrop', async () => {
+    const rightPos = computeTaskPopoverPosition(
+      { left: 40, right: 300, top: 200, bottom: 320, width: 260, height: 120 },
+      { width: 440, height: 480 },
+      { width: 1280, height: 800 }
+    );
+    expect(rightPos.side).toBe('right');
+    expect(rightPos.left).toBe(312);
+
+    const leftPos = computeTaskPopoverPosition(
+      { left: 900, right: 1200, top: 200, bottom: 320, width: 300, height: 120 },
+      { width: 440, height: 480 },
+      { width: 1280, height: 800 }
+    );
+    expect(leftPos.side).toBe('left');
+    expect(leftPos.left).toBe(900 - 440 - 12);
+
+    const clamped = clampPopoverPosition(
+      { left: -50, top: 9999 },
+      { width: 440, height: 480 },
+      { width: 1280, height: 800 },
+      12
+    );
+    expect(clamped.left).toBe(12);
+    expect(clamped.top).toBe(800 - 480 - 12);
+
+    const user = userEvent.setup();
+    render(<Kanban locale="en" />);
+    await user.click(screen.getByRole('button', { name: /New Task/i }));
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'false');
+    expect(document.querySelector('.uxu-modal-backdrop')).toBeNull();
   });
 });

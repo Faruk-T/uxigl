@@ -17,8 +17,8 @@ export interface KanbanColumnViewProps {
   enableDragDrop: boolean;
   onMoveTask: (taskId: string, direction: 'prev' | 'next') => void;
   onDropTask: (taskId: string, targetColumnId: string) => void;
-  onTaskClick: (task: KanbanTask) => void;
-  onQuickAdd: (columnId: string) => void;
+  onTaskClick: (task: KanbanTask, anchorRect?: DOMRect | null) => void;
+  onQuickAdd: (columnId: string, anchorRect?: DOMRect | null) => void;
 }
 
 /**
@@ -94,7 +94,7 @@ export const KanbanColumnView: React.FC<KanbanColumnViewProps> = ({
 
           <button
             type="button"
-            onClick={() => onQuickAdd(column.id)}
+            onClick={(e) => onQuickAdd(column.id, e.currentTarget.getBoundingClientRect())}
             title={isTR ? 'Bu sütuna görev ekle' : 'Add task to column'}
             aria-label={isTR ? 'Bu sütuna görev ekle' : 'Add task to column'}
             style={{
