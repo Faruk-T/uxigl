@@ -38,6 +38,12 @@ export type ButtonVariant =
   | 'success'
   | 'warning';
 
+/** Prominent CTA variants that opt into WebGL2 Liquid Glass by default when Kalite Modu is active. */
+const DEFAULT_LIQUID_GLASS_VARIANTS: ReadonlySet<ButtonVariant> = new Set([
+  'filled',
+  'glass',
+]);
+
 export interface SplitButtonMenuItem {
   id: string;
   label: string;
@@ -82,7 +88,12 @@ export interface ButtonProps
   onSplitSelect?: (itemId: string) => void;
   /** Optional counter or status badge inside the button */
   badgeCount?: number | string;
-  /** Opt in to WebGL2 Liquid Glass surface when Kalite Modu is active (ideal for prominent hero/CTA buttons) */
+  /**
+   * Controls WebGL2 Liquid Glass surface when Kalite Modu is active.
+   * Defaults to `true` only for prominent primary/CTA variants (`'filled'`, `'glass'`) and `false`
+   * for secondary variants (`'outlined'`, `'tonal'`, `'ghost'`, `'danger'`, `'success'`, `'warning'`).
+   * Explicit `true`/`false` or `disableLiquidGlass` always takes precedence.
+   */
   liquidGlass?: boolean;
   /** Opt out of WebGL2 Liquid Glass mode even when `liquidGlass` is true */
   disableLiquidGlass?: boolean;
@@ -117,7 +128,7 @@ export const Button: React.FC<ButtonProps> = ({
   splitItems,
   onSplitSelect,
   badgeCount,
-  liquidGlass = true,
+  liquidGlass,
   disableLiquidGlass = false,
   type = 'button',
   onClick,
@@ -130,8 +141,13 @@ export const Button: React.FC<ButtonProps> = ({
   const splitContainerRef = useRef<HTMLDivElement>(null);
   const isLiquidGlassActive = useLiquidGlassActive();
 
+  const effectiveLiquidGlass =
+    liquidGlass !== undefined
+      ? liquidGlass
+      : DEFAULT_LIQUID_GLASS_VARIANTS.has(variant);
+
   const shouldUseLiquidGlass =
-    liquidGlass &&
+    effectiveLiquidGlass &&
     isLiquidGlassActive &&
     !disableLiquidGlass &&
     !splitAction &&
