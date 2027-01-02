@@ -20,12 +20,19 @@ export interface BackStackPushOptions {
   url?: string;
 }
 
-class BackStackManager {
+export class BackStackManager {
   private entries: BackStackEntry[] = [];
+  private pendingRemovals = new Map<string, BackStackEntry>();
+  private flushScheduled = false;
+  private flushGeneration = 0;
   private listenerAttached = false;
   private programmaticUnwindCount = 0;
   private unwindSafetyTimer: ReturnType<typeof setTimeout> | null = null;
   private tokenSeq = 0;
+
+  constructor() {
+    this.ensureListener();
+  }
 
   private armUnwindSafetyReset(): void {
     if (this.unwindSafetyTimer !== null) {
@@ -66,9 +73,59 @@ class BackStackManager {
     this.listenerAttached = true;
   }
 
+  private replaceCurrentUrl(url: string): void {
+    try {
+      window.history.replaceState(window.history.state, '', url);
+    } catch {
+      // Ignore sandboxed history errors
+    }
+  }
+
+  private unwindHistory(pushedCount: number): void {
+    if (pushedCount <= 0 || typeof window === 'undefined') return;
+    try {
+      this.programmaticUnwindCount += 1;
+      this.armUnwindSafetyReset();
+      if (pushedCount === 1) {
+        window.history.back();
+      } else {
+        window.history.go(-pushedCount);
+      }
+    } catch {
+      this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
+    }
+  }
+
+  private schedulePendingFlush(): void {
+    if (this.flushScheduled) return;
+    this.flushScheduled = true;
+    const scheduledGen = this.flushGeneration;
+
+    queueMicrotask(() => {
+      if (scheduledGen !== this.flushGeneration) {
+        return;
+      }
+      this.flushScheduled = false;
+      if (this.pendingRemovals.size === 0) {
+        return;
+      }
+
+      let pushedCount = 0;
+      for (const item of this.pendingRemovals.values()) {
+        if (item.pushedHistory) {
+          pushedCount += 1;
+        }
+      }
+      this.pendingRemovals.clear();
+      this.unwindHistory(pushedCount);
+    });
+  }
+
   /**
    * Registers or updates an active transient overlay or tab step in the LIFO back stack.
-   * Idempotent for identical `id` (safe under React 19 StrictMode double-effects).
+   * Cancels any same-tick pending `remove(id)` unwind so React 19 `<React.StrictMode>`
+   * double-effect cycles (`push -> remove -> push`) never fire a racing `history.back()`
+   * or push duplicate synthetic history records.
    */
   public push(id: string, onBack: () => void, options?: BackStackPushOptions): void {
     if (typeof window === 'undefined' || !id) return;
@@ -78,18 +135,34 @@ class BackStackManager {
     if (existing) {
       existing.onBack = onBack;
       if (options?.url) {
-        try {
-          window.history.replaceState(window.history.state, '', options.url);
-        } catch {
-          // Ignore sandboxed history errors
-        }
+        this.replaceCurrentUrl(options.url);
       }
       return;
+    }
+
+    const pending = this.pendingRemovals.get(id);
+    if (pending) {
+      this.pendingRemovals.delete(id);
+      pending.onBack = onBack;
+      if (pending.pushedHistory) {
+        if (options?.url) {
+          this.replaceCurrentUrl(options.url);
+        }
+        this.entries.push(pending);
+        return;
+      }
     }
 
     this.tokenSeq += 1;
     const stateToken = `uxu-back-${id}-${Date.now()}-${this.tokenSeq}`;
     let pushedHistory = false;
+    let donor: BackStackEntry | undefined;
+    for (const candidate of this.pendingRemovals.values()) {
+      if (candidate.pushedHistory) {
+        donor = candidate;
+        break;
+      }
+    }
 
     try {
       const prevState =
@@ -98,15 +171,17 @@ class BackStackManager {
           : {};
       const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       const targetUrl = options?.url || currentHref || '/';
-      window.history.pushState(
-        {
-          ...prevState,
-          __uxuBackToken: stateToken,
-          __uxuDepth: this.entries.length + 1,
-        },
-        '',
-        targetUrl
-      );
+      const nextState = {
+        ...prevState,
+        __uxuBackToken: stateToken,
+        __uxuDepth: this.entries.length + 1,
+      };
+      if (donor) {
+        window.history.replaceState(nextState, '', targetUrl);
+        donor.pushedHistory = false;
+      } else {
+        window.history.pushState(nextState, '', targetUrl);
+      }
       pushedHistory = true;
     } catch {
       // Degrade gracefully in restricted iframe/sandboxed history environments
@@ -117,7 +192,8 @@ class BackStackManager {
 
   /**
    * Removes an entry when dismissed programmatically (close button, Escape, backdrop).
-   * Unwinds its synthetic history record silently without triggering `onBack` again.
+   * Defers `window.history.back()` to a cancellable microtask so React 19 StrictMode
+   * simulated unmount/remount cycles cancel cleanly without corrupting tab query history.
    */
   public remove(id: string): void {
     if (typeof window === 'undefined' || !id) return;
@@ -127,13 +203,8 @@ class BackStackManager {
     const [removed] = this.entries.splice(idx, 1);
     if (!removed.pushedHistory) return;
 
-    try {
-      this.programmaticUnwindCount += 1;
-      this.armUnwindSafetyReset();
-      window.history.back();
-    } catch {
-      this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
-    }
+    this.pendingRemovals.set(id, removed);
+    this.schedulePendingFlush();
   }
 
   /**
@@ -153,22 +224,15 @@ class BackStackManager {
         kept.push(item);
       }
     }
-    if (removedTotal === 0) return 0;
-    this.entries = kept;
-
-    if (pushedCount > 0) {
-      try {
-        this.programmaticUnwindCount += 1;
-        this.armUnwindSafetyReset();
-        if (pushedCount === 1) {
-          window.history.back();
-        } else {
-          window.history.go(-pushedCount);
-        }
-      } catch {
-        this.programmaticUnwindCount = Math.max(0, this.programmaticUnwindCount - 1);
+    for (const [pendingId, pendingItem] of this.pendingRemovals.entries()) {
+      if (pendingId.startsWith(prefix)) {
+        if (pendingItem.pushedHistory) pushedCount += 1;
+        this.pendingRemovals.delete(pendingId);
       }
     }
+    if (removedTotal === 0 && pushedCount === 0) return 0;
+    this.entries = kept;
+    this.unwindHistory(pushedCount);
     return removedTotal;
   }
 
@@ -182,14 +246,25 @@ class BackStackManager {
     return this.entries.some((item) => item.id === id);
   }
 
+  /** Detaches the window `popstate` listener (used by isolated constructor tests). */
+  public detachListenerForTests(): void {
+    if (!this.listenerAttached || typeof window === 'undefined') return;
+    window.removeEventListener('popstate', this.handlePopState, true);
+    this.listenerAttached = false;
+  }
+
   /** Resets stack state (primarily for isolated unit test suites). */
   public resetForTests(): void {
     this.entries = [];
+    this.pendingRemovals.clear();
+    this.flushScheduled = false;
+    this.flushGeneration += 1;
     this.programmaticUnwindCount = 0;
     if (this.unwindSafetyTimer !== null) {
       clearTimeout(this.unwindSafetyTimer);
       this.unwindSafetyTimer = null;
     }
+    this.ensureListener();
   }
 }
 
