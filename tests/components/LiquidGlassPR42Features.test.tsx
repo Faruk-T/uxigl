@@ -96,7 +96,7 @@ describe('Liquid Glass PR #42 features', () => {
         <GlassExpandButton label="Back to Overview" onClick={onClick} />,
       );
 
-      const group = container.querySelector('[data-glass-off], [data-glass-host]') as HTMLElement | null;
+      const group = container.querySelector('[data-glass-host]') as HTMLElement | null;
       expect(group).toBeTruthy();
       expect(group?.className).toContain('bg-neutral-900');
 
@@ -119,7 +119,7 @@ describe('Liquid Glass PR #42 features', () => {
         />,
       );
 
-      const group = container.querySelector('[data-glass-off], [data-glass-host]') as HTMLElement | null;
+      const group = container.querySelector('[data-glass-host]') as HTMLElement | null;
       expect(group?.className).not.toContain('bg-neutral-900');
       expect(group?.getAttribute('aria-label')).toBe('Expand workspace');
 

@@ -25,7 +25,7 @@ import { Children, cloneElement, type ComponentProps, type ReactElement, type Re
 import type { GlassTempo } from './engine'
 import { GlassLayer, GlassSwap, type GlassMaterial, type GlassOptics } from './glass-layer'
 import { DEFAULT_SURFACE, useGlassSurface, type GlassSurface } from './glass-surface'
-import { useLiquidGlassActive } from '../../providers/LiquidGlassContext'
+import { useLiquidGlassActive, useLiquidGlassPerformanceMode } from '../../providers/LiquidGlassContext'
 
 export type GlassButtonSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -91,17 +91,18 @@ export function GlassButton({
   ...rest
 }: GlassButtonProps) {
   const liquidGlassActive = useLiquidGlassActive()
+  const isPerfMode = useLiquidGlassPerformanceMode() && !liquidGlassActive
   // A pill unless you bring your own corners: any `rounded-*` class replaces `rounded-full`
   // (the stylesheet's order, not the class order, would otherwise decide which one wins).
   const own = asChild ? `${(Children.only(children) as ReactElement<{ className?: string }>).props.className ?? ''} ${className}` : className
   const corners = /(^|\s)!?rounded-/.test(own) ? '' : 'rounded-full'
-  const surfaceClass = liquidGlassActive ? fallback[material] : perfFallback[material]
+  const surfaceClass = isPerfMode ? perfFallback[material] : fallback[material]
   const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center ${corners} font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&_svg]:shrink-0 ${sizes[size]} ${surfaceClass}`
   // (A tint of yours, how much or its colour, is that of `liquid`.)
   const glass = useGlassSurface(surface, tint === undefined && !own.includes('--glass-tint') ? DEFAULT_SURFACE : 'liquid')
-  const hostAttrs = liquidGlassActive
-    ? { 'data-glass-host': '', 'data-glass-tempo': tempo }
-    : { 'data-glass-off': '' }
+  const hostAttrs = isPerfMode
+    ? { 'data-glass-off': '' }
+    : { 'data-glass-host': '', 'data-glass-tempo': tempo }
   // The glass layer must be the host's first child when Quality Mode is active.
   const content = (label: ReactNode) => (
     <>
